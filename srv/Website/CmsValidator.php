@@ -41,7 +41,10 @@ final class CmsValidator
     /** Page sync of a module instance (plan 27l §2.4; SYNC_MODES of shared/src/sync/SyncEngine.js). */
     public const SYNC_MODES = array('all', 'selection', 'none');
     /** A source of the records of a module (plan 27l §12; CMS_RECORDS_TOKEN of cmsDocument.js). */
-    public const RECORDS_TOKEN = '/^(own|links|filter:[A-Za-z0-9_-]+|module:[A-Za-z0-9_-]+)$/';
+    public const RECORDS_TOKEN = '/^(own|links|filter:[A-Za-z0-9_-]+|module:[A-Za-z0-9_-]+|select:[A-Za-z0-9_-]+)$/';
+
+    /** The deepest level of an expansion rule run on a selection (plan 27l1; MAX_RULE_DEPTH of expansionRules.js). */
+    public const SELECT_MAX_LEVEL = 4;
     /** Record modules with their own records on a page (plan 27l §11.3; CMS_SOURCE_MODULES of cmsDocument.js). */
     public const SOURCE_MODULES = array('data', 'map', 'timeline', 'graph', 'recordview');
     /** Actions of a media element (CMS_MEDIA_ACTIONS of cmsDocument.js). */
@@ -285,22 +288,52 @@ final class CmsValidator
         }
         // records and selection (plan 27l §12)
         if((isset($settings['records']) || isset($settings['selection'])) && ($kind !== 'module' || !self::recordsValid($settings))){
-            return array('records', 'records must be {from: [own | links | filter:<id> | module:<id>]} and selection true or false');
+            return array('records', 'records must be {from: [own | links | filter:<id> | module:<id> | select:<id>], select: {<id>: {query} | {rules, level}}} and selection true or false');
         }
         return null;
     }
 
-    /** Whether `records` / `selection` of an instance have the stored form (plan 27l §12; cmsRecordsValid of cmsDocument.js). */
+    /**
+     * Whether `records` / `selection` of an instance have the stored form (plan 27l §12; cmsRecordsValid of cmsDocument.js):
+     * every `select:<id>` of `from` with a valid action in `records.select` (plan 27l1 §3.6).
+     */
     public static function recordsValid(array $settings): bool
     {
         if(isset($settings['records'])){
             $from = is_array($settings['records']) ? ($settings['records']['from'] ?? null) : null;
             if(!is_array($from) || isset($settings['records'][0])){ return false; }
+            $select = $settings['records']['select'] ?? array();
+            if(!is_array($select)){ return false; }
+            foreach($select as $action){
+                if(!self::selectActionValid($action)){ return false; }
+            }
             foreach($from as $token){
                 if(!is_string($token) || preg_match(self::RECORDS_TOKEN, $token) !== 1){ return false; }
+                if(strpos($token, 'select:') === 0 && !self::selectActionValid($select[substr($token, 7)] ?? null)){ return false; }
             }
         }
         return !isset($settings['selection']) || is_bool($settings['selection']);
+    }
+
+    /**
+     * The action of a target on the selection of a source module (plan 27l1 §3.5; cmsSelectAction of cmsDocument.js):
+     * {query: [...]} with $SELECTED$, or {rules: [...], level: 1-4}.
+     *
+     * @param mixed $action
+     */
+    public static function selectActionValid($action): bool
+    {
+        if(!is_array($action) || isset($action[0])){ return false; }
+        if(array_key_exists('query', $action)){
+            return is_array($action['query']) && count($action['query']) > 0;
+        }
+        $rules = $action['rules'] ?? null;
+        if(!is_array($rules) || !$rules || array_keys($rules) !== range(0, count($rules) - 1)){ return false; }
+        foreach($rules as $rule){
+            if(!is_array($rule)){ return false; }
+        }
+        $level = $action['level'] ?? 1;
+        return is_int($level) && $level >= 1 && $level <= self::SELECT_MAX_LEVEL;
     }
 
     /**
