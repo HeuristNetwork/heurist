@@ -29,6 +29,11 @@ final class StoryMapSettings
     public const END_MODES = array('inline', 'tab', 'footer', 'none');
     public const ORDERS = array('date', 'rule', 'manual');
     public const PLACE_ROLES = array('begin', 'transition', 'end');
+    /** Patterns of the places of an element and animation (plan 27q4 §4, §5; storyMapPatterns.js). */
+    public const CONNECTS = array('none', 'auto', 'path', 'arc', 'star', 'pairs', 'change');
+    public const ANIMATION_PRESETS = array('none', 'fly', 'fly_fade', 'draw_path', 'follow_path', 'morph', 'custom');
+    public const ANIMATION_ACTIONS = array('fly', 'fade_in', 'fade_out', 'style', 'draw_line', 'follow_path', 'morph');
+    public const ANIMATION_SCOPES = array('begin', 'transition', 'end', 'line', 'all');
     /** Most story elements read for one topic. */
     public const MAX_LIMIT = 500;
 
@@ -138,7 +143,7 @@ final class StoryMapSettings
         }
     }
 
-    /** map: {background, places, symbology, duration, keep}. */
+    /** map: {background, places, connect, animation, symbology, duration, keep}. */
     private static function map($map, array &$problems): void
     {
         if($map === null){ return; }
@@ -166,6 +171,8 @@ final class StoryMapSettings
                 }
             }
         }
+        self::mode('map.connect', $map['connect'] ?? null, self::CONNECTS, $problems);
+        self::animation($map['animation'] ?? null, $problems);
         foreach(array('elementSymbology', 'lineSymbology') as $key){
             if(isset($map[$key]) && !self::isObject($map[$key])){
                 $problems[] = 'map.'.$key.' must be an object';
@@ -174,6 +181,32 @@ final class StoryMapSettings
         self::number('map.duration', $map['duration'] ?? null, $problems);
         if(isset($map['keep']) && !is_bool($map['keep'])){
             $problems[] = 'map.keep must be true or false';
+        }
+    }
+
+    /** map.animation: {preset, steps (own steps with the preset custom)}, when given. */
+    private static function animation($animation, array &$problems): void
+    {
+        if($animation === null){ return; }
+        if(!self::isObject($animation)){
+            $problems[] = 'map.animation must be an object';
+            return;
+        }
+        self::mode('map.animation.preset', $animation['preset'] ?? null, self::ANIMATION_PRESETS, $problems);
+        $steps = $animation['steps'] ?? null;
+        if($steps === null){ return; }
+        if(!is_array($steps) || !self::isList($steps)){
+            $problems[] = 'map.animation.steps must be a list';
+            return;
+        }
+        foreach($steps as $index => $step){
+            $name = 'map.animation.steps['.$index.']';
+            if(!self::isObject($step) || !in_array($step['action'] ?? null, self::ANIMATION_ACTIONS, true)){
+                $problems[] = $name.' must have an action of '.implode(', ', self::ANIMATION_ACTIONS);
+                continue;
+            }
+            self::mode($name.'.scope', $step['scope'] ?? null, self::ANIMATION_SCOPES, $problems);
+            self::number($name.'.duration', $step['duration'] ?? null, $problems);
         }
     }
 
