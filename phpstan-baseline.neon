@@ -333,18 +333,6 @@ parameters:
 			path: hserv/report/ReportRecord.php
 
 		-
-			message: '#^Instantiated class DbDefCalcFunctions not found\.$#'
-			identifier: class.notFound
-			count: 1
-			path: hserv/structure/import/dbsImport.php
-
-		-
-			message: '#^Instantiated class ReportActions not found\.$#'
-			identifier: class.notFound
-			count: 1
-			path: hserv/structure/import/dbsImport.php
-
-		-
 			message: '#^Undefined variable\: \$pre_query$#'
 			identifier: variable.undefined
 			count: 3
