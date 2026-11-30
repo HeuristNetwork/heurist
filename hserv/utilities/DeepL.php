@@ -252,23 +252,27 @@ class DeepL{
         }
 
         // Ensure both source and target are AR2
-        $defSourceLanguage = $this->system->userGetPreference('layout_language', 'fr');
+        $defSourceLanguage = $this->system->userGetPreference('layout_language', 'FR');
         if(strlen($sourceLanguage) == 3){
             $sourceLanguage = $glb_lang_codes_index[$sourceLanguage];
         }
         $sourceLanguage = strtoupper($sourceLanguage);
 
-        $isValidSourceLanguage = !in_array($sourceLanguage, $this->DeepLLanguages) || array_key_exists('source', $this->DeepLLanguages) && !in_array($sourceLanguage, $this->DeepLLanguages['source']);
+        $isValidSourceLanguage = in_array($sourceLanguage, $this->DeepLLanguages) || array_key_exists('source', $this->DeepLLanguages) && in_array($sourceLanguage, $this->DeepLLanguages['source']);
         $sourceLanguage = $isValidSourceLanguage ? $sourceLanguage : '';
-        $sourceLanguage = $sourceLanguage === '' && !empty($defSourceLanguage) ? $defSourceLanguage : $sourceLanguage;
+
+        if($sourceLanguage === '' && !empty($defSourceLanguage)){
+            $isValidSourceLanguage = in_array($defSourceLanguage, $this->DeepLLanguages) || array_key_exists('source', $this->DeepLLanguages) && in_array($defSourceLanguage, $this->DeepLLanguages['source']);
+            $sourceLanguage = $isValidSourceLanguage ? $defSourceLanguage : '';
+        }
 
         if(strlen($targetLanguage) == 3){
             $targetLanguage = $glb_lang_codes_index[$targetLanguage];
         }
         $targetLanguage = strtoupper($targetLanguage);
-        $isValidTargetLanguage = !in_array($targetLanguage, $this->DeepLLanguages) || array_key_exists('target', $this->DeepLLanguages) && !in_array($targetLanguage, $this->DeepLLanguages['target']);
+        $isValidTargetLanguage = in_array($targetLanguage, $this->DeepLLanguages) || array_key_exists('target', $this->DeepLLanguages) && in_array($targetLanguage, $this->DeepLLanguages['target']);
 
-        if($isValidTargetLanguage){
+        if(!$isValidTargetLanguage){
             $this->system->addError(HEURIST_INVALID_REQUEST, "The target language \"{$targetLanguage}\" is not supported by DeepL.");
             return false;
         }
