@@ -2544,7 +2544,7 @@ function recordUpdateCalcFields($system, $recID, $rty_ID=null, $progress_session
  * @return string|array Returns the string output of the rendered Smarty template on success.
  *                      Returns an array `['error', string $message]` if:
  *                      - The 'template' in `$params` is empty or not provided.
- *                      - A Smarty exception occurs during template fetching.
+ *                      - An exception or PHP error occurs during template fetching.
  *                      Returns an empty string if `$params['records']` is empty.
  */
 function executeSmarty($system, $smarty, $params, $mode=null, $heuristRec=null){
@@ -2584,7 +2584,7 @@ function executeSmarty($system, $smarty, $params, $mode=null, $heuristRec=null){
   try{
       $output = $smarty->fetch($mode.$content);
 
-  } catch (Exception $e) {
+  } catch (\Throwable $e) {
       $output = array('error', 'Exception on field calculation: '.$e->getMessage());
   }
   //unlink($file);
