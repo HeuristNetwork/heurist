@@ -11,7 +11,7 @@ final class DBUtilsTest extends TestCase
     {
         global $system;
         $system = new System();
-        $successful = $system->init(null, false);
+        $successful = $system->init("", false);
         TestCase::assertTrue($successful);
     }
 

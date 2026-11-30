@@ -15,7 +15,7 @@ final class SystemTest extends TestCase
     public function testCanInitializeWithoutDatabase(): void
     {
         $system = new System();
-        $successful = $system->init(null, false);
+        $successful = $system->init("", false);
 
         $this->assertTrue($successful);
     }
