@@ -119,7 +119,8 @@ final class ReportEntityHandler extends RecordEntityHandler
         $file = $this->file;
         $this->file = null;
         if($file !== null && !$this->templates->exists($file['to'])){
-            $this->templates->write($file['to'], '');
+            // a name of a sample template of Heurist: its body (plan 27i1, one file per database, no copies)
+            $this->templates->write($file['to'], $this->templates->sample($file['to']) ?? '');
         }
         return array();
     }
