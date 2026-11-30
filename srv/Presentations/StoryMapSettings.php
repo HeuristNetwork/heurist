@@ -29,6 +29,9 @@ final class StoryMapSettings
     public const END_MODES = array('inline', 'tab', 'footer', 'none');
     public const ORDERS = array('date', 'rule', 'manual');
     public const PLACE_ROLES = array('begin', 'transition', 'end');
+    /** Roles of the symbology of a story map (plan 27q4 §11; SYMBOLOGY_ROLES of storyMapPatterns.js). */
+    public const SYMBOLOGY_ROLES = array('begin', 'transition', 'end', 'mover', 'line');
+
     /** Patterns of the places of an element and animation (plan 27q4 §4, §5; storyMapPatterns.js). */
     public const CONNECTS = array('none', 'auto', 'path', 'arc', 'star', 'pairs', 'change');
     public const ANIMATION_PRESETS = array('none', 'fly', 'fly_fade', 'draw_path', 'follow_path', 'morph', 'custom');
@@ -143,7 +146,7 @@ final class StoryMapSettings
         }
     }
 
-    /** map: {background, places, connect, animation, symbology, duration, keep}. */
+    /** map: {background, places, connect, animation, symbology (by role), duration, keep}. */
     private static function map($map, array &$problems): void
     {
         if($map === null){ return; }
@@ -173,9 +176,24 @@ final class StoryMapSettings
         }
         self::mode('map.connect', $map['connect'] ?? null, self::CONNECTS, $problems);
         self::animation($map['animation'] ?? null, $problems);
+        // the older keys (read once by the client) and the symbology by role (plan 27q4 §11)
         foreach(array('elementSymbology', 'lineSymbology') as $key){
             if(isset($map[$key]) && !self::isObject($map[$key])){
                 $problems[] = 'map.'.$key.' must be an object';
+            }
+        }
+        $symbology = $map['symbology'] ?? null;
+        if($symbology !== null){
+            if(!self::isObject($symbology)){
+                $problems[] = 'map.symbology must be an object';
+            }else{
+                foreach($symbology as $role => $value){
+                    if(!in_array($role, self::SYMBOLOGY_ROLES, true)){
+                        $problems[] = 'map.symbology.'.$role.' is not a role (begin, transition, end, mover, line)';
+                    }elseif($value !== null && !self::isObject($value) && $value !== array()){
+                        $problems[] = 'map.symbology.'.$role.' must be an object or null';
+                    }
+                }
             }
         }
         self::number('map.duration', $map['duration'] ?? null, $problems);
