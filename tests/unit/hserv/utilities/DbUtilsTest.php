@@ -12,6 +12,7 @@ final class DBUtilsTest extends TestCase
         global $system;
         $system = new System();
         $successful = $system->init(null, false);
+        TestCase::assertTrue($successful);
     }
 
     public static function tearDownAfterClass(): void
@@ -41,4 +42,3 @@ final class DBUtilsTest extends TestCase
     }
 
 }
-?>
