@@ -2325,7 +2325,10 @@ $.widget( "heurist.svs_list", {
                             let qsearch = response.data[svs_ID][Hul._QUERY];
                             that.doSearch( svs_ID, query_name || svs_ID, qsearch, null );
                         }else{
-                            window.hWin.HEURIST4.msg.showMsgFlash('Saved filter not found ( ID: '+svs_ID+' )');    
+                            window.hWin.HEURIST4.msg.showMsgFlash(
+                                `Sorry, unable to find the saved filter specified ( ID: ${svs_ID} )`, 2000, null,
+                                { position: {my: 'left+150 top+150', at: 'left top', of: window} }
+                            );
                         }
                     }
             });

@@ -104,7 +104,10 @@ $.widget( 'heurist.HFilter', $.heurist.HBaseView, {
                             that._savedFilters[svsID] = resp.fld(resp.getFirstRecord(), 'svs_Query');
                             that.doSearch( svsID, that._savedFilters[svsID] );
                         }else{
-                            window.hWin.HEURIST4.msg.showMsgFlash('Saved filter not found ( ID: '+svsID+' )');    
+                            window.hWin.HEURIST4.msg.showMsgFlash(
+                                `Sorry, unable to find the saved filter specified ( ID: ${svsID} )`, 2000, null,
+                                { position: {my: 'left+150 top+150', at: 'left top', of: window} }
+                            );
                         }
                     }
             });
