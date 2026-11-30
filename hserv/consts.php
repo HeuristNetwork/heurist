@@ -882,15 +882,15 @@ function includeJQuery($useBootstrap=false){
    if(isLocalHost()){
 ?>
         <script type="text/javascript" src="<?php echo PDIR;?>hclient/bundles/external/jquery/jquery.js"></script>
-        <script type="text/javascript" src="<?php echo PDIR;?>external/jquery/jquery-ui.js"></script>
-        <link rel="stylesheet" type="text/css" href="<?php echo PDIR;?>external/jquery/jquery-ui.css"/>
+        <script type="text/javascript" src="<?php echo PDIR;?>hclient/bundles/external/jquery-ui/jquery-ui.js"></script>
+        <link rel="stylesheet" type="text/css" href="<?php echo PDIR;?>hclient/bundles/external/jquery-ui/themes/base/jquery-ui.css"/>
 <?php
    }else{
 ?>
         <script src="<?php echo PDIR;?>hclient/bundles/external/jquery/jquery.min.js" ></script>
 
-        <script src="https://code.jquery.com/ui/1.14.0/jquery-ui.js" crossorigin="anonymous"></script>
-        <link rel="stylesheet" type="text/css" href="https://code.jquery.com/ui/1.14.0/themes/base/jquery-ui.css">
+        <script src="<?php echo PDIR;?>hclient/bundles/external/jquery-ui/jquery-ui.min.js"></script>
+        <link rel="stylesheet" type="text/css" href="<?php echo PDIR;?>hclient/bundles/external/jquery-ui/themes/base/jquery-ui.min.css">
 
         <script src="https://js-de.sentry-cdn.com/bd493ee1a58acc612b6cc71d055d8ff9.min.js"
                 crossorigin="anonymous"></script>

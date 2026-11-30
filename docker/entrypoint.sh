@@ -67,12 +67,8 @@ fi
 #     (localhost mode uses local files; remote hosts get CDN links).
 EXT="$BASE/HEURIST_SUPPORT/external_h5"
 if [[ -d "$EXT" && ! -f "$EXT/bootstrap/bootstrap.bundle.min.js" ]]; then
-    echo "==> Downloading missing external libraries (jquery-ui, bootstrap)..."
-    mkdir -p "$EXT/jquery" "$EXT/bootstrap"
-    download_https -o "$EXT/jquery/jquery-ui.js" \
-        https://code.jquery.com/ui/1.14.0/jquery-ui.js || true
-    download_https -o "$EXT/jquery/jquery-ui.css" \
-        https://code.jquery.com/ui/1.14.0/themes/base/jquery-ui.css || true
+    echo "==> Downloading missing external libraries (bootstrap)..."
+    mkdir -p "$EXT/bootstrap"
     download_https -o "$EXT/bootstrap/bootstrap.bundle.min.js" \
         https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js || true
     download_https -o "$EXT/bootstrap/bootstrap.min.css" \

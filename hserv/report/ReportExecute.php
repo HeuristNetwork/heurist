@@ -1000,7 +1000,7 @@ class ReportExecute
                  $baseURL = HEURIST_BASE_URL;
                  $head .= <<<EXP
                             {$script_tag}hclient/bundles/external/jquery/jquery.min.js"></script>
-                            {$script_tag}external/jquery/jquery-ui.js"></script>
+                            {$script_tag}hclient/bundles/external/jquery-ui/jquery-ui.min.js"></script>
                             {$script_tag}external/jquery.fancybox/jquery.fancybox.js"></script>
                             {$script_tag}hclient/core/detectHeurist.js"></script>
                             {$script_tag}hclient/widgets/viewers/mediaViewer.js"></script>
@@ -1039,7 +1039,7 @@ class ReportExecute
 
                  $head = <<<EXP
     {$script_tag}hclient/bundles/external/jquery/jquery.min.js"></script>
-    {$script_tag}external/jquery/jquery-ui.js"></script>
+    {$script_tag}hclient/bundles/external/jquery-ui/jquery-ui.min.js"></script>
     {$script_tag}external/jquery.fancybox/jquery.fancybox.js"></script>
     {$script_tag}hclient/core/detectHeurist.js"></script>
     {$script_tag}hclient/widgets/viewers/mediaViewer.js"></script>
