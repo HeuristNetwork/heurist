@@ -6,7 +6,8 @@ use hserv\System;
 #[CoversClass(System::class)]
 final class SystemTest extends TestCase
 {
-    protected function tearDown(): void {
+    protected function tearDown(): void
+    {
         // System creates an error handler
         restore_error_handler();
     }
