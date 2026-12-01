@@ -1591,13 +1591,18 @@ window.hWin.HEURIST4.ui = {
            //window.hWin.HEURIST4.ui.switchHintState(usrPrefKey, $dialog, false);         
         }
 
-        if(hasContextHelp){                    
+        if(hasContextHelp){
             let $info_button = $('<div>')
                     .addClass('dialog-title-button')
                     .css({'right':'26px'})
                     .appendTo(titlebar);
-                    
-            window.hWin.HEURIST4.ui.initHelper({button:$info_button, url:helpcontent_url});
+
+            let $extendInfoButton = $('<div>')
+                    .addClass('dialog-title-button')
+                    .css({'right':'46px'})
+                    .appendTo(titlebar);
+
+            window.hWin.HEURIST4.ui.initHelper({button:$info_button, extend: $extendInfoButton, url:helpcontent_url});
         }
                     
     },
@@ -1674,9 +1679,13 @@ window.hWin.HEURIST4.ui = {
         
         
         let $help_button = $(options.button);
+        let $extendInfoButton = $(options.extend ?? null);
 
         if(options.no_init!==true){ //do not init button    ui-icon-circle-b-info  carat-2-e
             $help_button.button({icon:"ui-icon-circle-help", label:window.hWin.HR('Show context help'), showLabel:false});
+            if($extendInfoButton.length > 0){
+                $extendInfoButton.button({icon: 'ui-icon-carat-2-w', label: window.hWin.HR('Extend help window'), showLabel: false});
+            }
         }
         
         let is_popup = false;
@@ -1693,139 +1702,141 @@ window.hWin.HEURIST4.ui = {
         }
         
         $help_button.on('click', function(event){
-            
-                        let $helper_div = options.container.find('.ui-helper-popup');
-                        
-                        if($helper_div.length==0){
-                            $helper_div = $('<div>').addClass('ui-helper-popup')
-                                            .hide().appendTo(options.container);
-                            
-                            if(is_popup){
-                                
-                                $helper_div.dialog({
-                                            autoOpen: false, 
-                                            //title: window.hWin.HR(options.title),
-                                            show: oEffect,
-                                            hide: oEffect
-                                         });                 
-                            }else{
-                                $helper_div.addClass('ui-helper-slideout');
-                                $helper_div.css('width','30%');
-                                /*
-                                _innerTitle = $('<div>').addClass('ui-heurist-header').appendTo($helper_div);  
-                                
-                                $('<span>').appendTo(_innerTitle);
-                                $('<button>').button({icon:'ui-icon-closethick',showLabel:false, title:'Close'}) 
-                                                        //classes:'ui-corner-all ui-dialog-titlebar-close'})
-                                         .css({'position':'absolute', 'right':'4px', 'top':'6px', height:24, width:24})
-                                         .appendTo(_innerTitle)
-                                         .on({click:function(){
-                                             $helper_div.hide(oEffect);
-                                            
-                                         }});
-                                
-                                
-                                $('<div>').css({top:38}).addClass('ent_wrapper').appendTo($helper_div);  
-                                */
-                            }
-                        }
-                        
-                        if(is_popup){
-                            
-                            if($helper_div.dialog('instance') && $helper_div.dialog( 'isOpen' )){
-                                $helper_div.dialog( "close" );
-                            }else{                        
-                            
-                                let divpos = null;
-                                if(options.position && $.isPlainObject(options.position)){
-                                    divpos = options.position;
-                                   
-                                }else if(options.position=='top'){ //show div above button
-                                    divpos = { my: "right bottom", at: "right top", of: $help_button }
-                                }else{
-                                    divpos = { my: "right top", at: "right bottom", of: $help_button };
-                                }
-                                
-                                $helper_div.load(options.url, function(response, status, xhr){
-                                    
-                                    if(status=='error'){
-                                        
-                                        window.hWin.HEURIST4.msg.showMsgFlash(window.hWin.HR('Sorry context help was not found'),1000);
-                                        
-                                    }else{
 
-                                        let div_width  = Math.min(700, $(document.body).width() *0.8);
-                                       
-                                        let head = $helper_div.find('#content>h2');
-                                        if(head.length==1){
-                                            if(!options.title) options.title = head.text();
-                                            head.empty();
-                                        }
-                                        if(!options.title){
-                                            options.title = window.hWin.HR('Heurist context help');
-                                        }
-                                    
-                                        $helper_div.dialog('option','title', options.title);
-                                        $helper_div.dialog('option', {width:div_width, height: 500, position: divpos});
-                                        $helper_div.dialog( "open" );
-                                        setTimeout(function(){
-                                                $helper_div.find('#content').scrollTop(1);
-                                        }, 1000);
-                                    
-                                        //click outside    
-                                        $( document ).one( "click", function() { $helper_div.dialog( "close" ); });
-                                    }
-                                });
-                            }
-                            
-                            
+            let $helper_div = options.container.find('.ui-helper-popup');
+
+            if($helper_div.length==0){
+                $helper_div = $('<div>').addClass('ui-helper-popup')
+                                .hide().appendTo(options.container);
+
+                if(is_popup){
+                    $helper_div.dialog({
+                        autoOpen: false, 
+                        //title: window.hWin.HR(options.title),
+                        show: oEffect,
+                        hide: oEffect
+                    }); 
+                }else{
+                    $helper_div.addClass('ui-helper-slideout');
+                    $helper_div.css('width','30%');
+                }
+            }
+
+            if(is_popup){
+
+                if($helper_div.dialog('instance') && $helper_div.dialog( 'isOpen' )){
+                    $helper_div.dialog( "close" );
+                }else{                        
+
+                    let divpos = null;
+                    if(options.position && $.isPlainObject(options.position)){
+                        divpos = options.position;
+                    }else if(options.position=='top'){ //show div above button
+                        divpos = { my: "right bottom", at: "right top", of: $help_button };
+                    }else{
+                        divpos = { my: "right top", at: "right bottom", of: $help_button };
+                    }
+
+                    $helper_div.load(options.url, function(response, status, xhr){
+
+                        if(status=='error'){
+
+                            window.hWin.HEURIST4.msg.showMsgFlash(window.hWin.HR('Sorry context help was not found'),1000);
+
                         }else{
-                            
-                            if($helper_div.is(':visible')){
-                                __closeHelpDiv($helper_div);         
-                            }else{
-                                $help_button.button({icon:"ui-icon-carat-2-e"});
-                                //find('.ent_wrapper')
-                                $helper_div.load(options.url, function(response, status, xhr){
 
-                                    if(status=='error'){
-                                        
-                                        window.hWin.HEURIST4.msg.showMsgFlash(window.hWin.HR('Sorry context help was not found'));
-                                        __closeHelpDiv($helper_div);
-                                        
-                                    }else{
+                            let div_width  = Math.min(700, $(document.body).width() *0.8);
 
-                                        /*
-                                        $helper_div.css({position:'absolute',right:1,top:38,bottom:1,
-                                                    width:300,'font-size':'0.9em',padding:'4px'});
-                                        */
-                                        
-                                        let head = $helper_div.find('#content>h2');
-                                        if(head.length==1){
-                                            if(!options.title) options.title = head.text();
-                                            head.empty();
-                                        }
-                                        if(!options.title){
-                                            options.title = window.hWin.HR('Heurist context help');                                    
-                                        }
-                                        
-                                       
-                                        $helper_div.show( 'slide', {direction:'right'}, 500 );                        
-                                        options.container.children('.ent_content_full').css({width:'70%'}); //right:424
-                                    
-                                        setTimeout(function(){
-                                                $helper_div.find('#content').scrollTop(1);
-                                        }, 1000);
-                                    }
-
-                                
-                                });
+                            let head = $helper_div.find('#content>h2');
+                            if(head.length==1){
+                                if(!options.title) options.title = head.text();
+                                head.empty();
                             }
-                            
-                        } 
-                        
-                        
-                 });
+                            if(!options.title){
+                                options.title = window.hWin.HR('Heurist context help');
+                            }
+
+                            $helper_div.dialog('option','title', options.title);
+                            $helper_div.dialog('option', {width:div_width, height: 500, position: divpos});
+                            $helper_div.dialog( "open" );
+                            setTimeout(function(){
+                                    $helper_div.find('#content').scrollTop(1);
+                            }, 1000);
+
+                            //click outside    
+                            $( document ).one( "click", function() { $helper_div.dialog( "close" ); });
+                        }
+                    });
+                }
+
+            }else{
+
+                if($helper_div.is(':visible')){
+
+                    __closeHelpDiv($helper_div);
+                    $extendInfoButton.hide();
+
+                }else{
+
+                    $help_button.button({icon:"ui-icon-carat-2-e"});
+                    $extendInfoButton.show();
+
+                    $helper_div.load(options.url, function(response, status, xhr){
+
+                        if(status=='error'){
+
+                            window.hWin.HEURIST4.msg.showMsgFlash(window.hWin.HR('Sorry context help was not found'));
+                            __closeHelpDiv($helper_div);
+
+                        }else{
+
+                            let head = $helper_div.find('#content>h2');
+                            if(head.length==1){
+                                if(!options.title) options.title = head.text();
+                                head.empty();
+                            }
+                            if(!options.title){
+                                options.title = window.hWin.HR('Heurist context help');                                    
+                            }
+
+                            $helper_div.show( 'slide', {direction:'right'}, 500 );                        
+                            options.container.children('.ent_content_full').css({width:'70%'}); //right:424
+
+                            setTimeout(function(){
+                                $helper_div.find('#content').scrollTop(1);
+                            }, 1000);
+                        }
+                    });
+                }
+            }
+        });
+
+        if($extendInfoButton.length > 0){
+
+            $extendInfoButton.on('click', () => {
+
+                let $helper_div = options.container.find('.ui-helper-popup');
+
+                if(!$helper_div.is(':visible')){
+                    return;
+                }
+
+                let isExtend = $extendInfoButton.find('.ui-button-icon').hasClass('ui-icon-carat-2-w');
+                if(isExtend){
+                    options.container.children('.ent_content_full').width('40%');
+                    $helper_div.width('60%');
+                    $help_button.hide();
+                    $extendInfoButton.attr('title', window.hWin.HR('Shrink help window'));
+                }else{
+                    options.container.children('.ent_content_full').width('70%');
+                    $helper_div.width('30%');
+                    $help_button.show();
+                    $extendInfoButton.attr('title', window.hWin.HR('Extend help window'));
+                }
+
+                $extendInfoButton.find('.ui-button-icon').toggleClass('ui-icon-carat-2-w ui-icon-carat-2-e');
+            });
+        }
                  
         if(options.is_open_at_once && options.container){
             options.container.find('.ui-helper-popup').hide();

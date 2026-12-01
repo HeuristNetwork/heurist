@@ -1086,7 +1086,7 @@ if (! window.hWin.HEURIST4.msg) window.hWin.HEURIST4.msg = {
             let $dosframe = $container.find('iframe');
             let _innerTitle = $container.children('.ui-heurist-header');
             let frame_container = $container.children('.ent_content_full');
-            let $info_button;
+            let $info_button, $extendInfoButton;
                
             if($dosframe.length==0)
             {
@@ -1155,9 +1155,15 @@ if (! window.hWin.HEURIST4.msg) window.hWin.HEURIST4.msg = {
                             .addClass('ui-helper-popup-button')
                             .css({'position':'absolute', 'right':'34px', 'top':'6px', height:24, width:24})
                             .appendTo(_innerTitle);
-                    
+                    $extendInfoButton = $('<button>')
+                            .button({icon: 'ui-icon-carat-2-w', showLabel: false, label: window.hWin.HR('Extend help window')})
+                            .addClass('ui-helper-popup-button')
+                            .css({'position':'absolute', 'right':'64px', 'top':'6px', height:24, width:24})
+                            .appendTo(_innerTitle);
+
                     window.hWin.HEURIST4.ui.initHelper({
-                            button:$info_button, 
+                            button:$info_button,
+                            extend: $extendInfoButton,
                             url: window.hWin.HRes(options['context_help']),
                             position:{my:'right top', at:'right top', of:$container},
                             container: $container,
