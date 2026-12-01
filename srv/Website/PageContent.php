@@ -266,7 +266,10 @@ final class PageContent
                     ? call_user_func($this->services['querySource'], intval($settings['querySource'])) : null)
                 : ($settings['query'] ?? null);
             if(!is_array($query) || empty($query) || self::hasParameters($query) || $file === ''){ return ''; }
-            $ids = array_slice(array_map('intval', (array)call_user_func($this->services['search'], $query, self::CARD_LIMIT)), 0, self::CARD_LIMIT);
+            // at most `limit` cards (plan 27i1 review 1: the featured posts), never more than CARD_LIMIT
+            $limit = intval($settings['limit'] ?? 0);
+            $limit = $limit > 0 ? min($limit, self::CARD_LIMIT) : self::CARD_LIMIT;
+            $ids = array_slice(array_map('intval', (array)call_user_func($this->services['search'], $query, $limit)), 0, $limit);
         }
         // the link of each card (plan 27g §6): rec_URL or the record page, a stretched link over the card
         $links = $this->recordLinks($ids, $settings, $context);
