@@ -41,7 +41,9 @@ final class StyleCompiler
     public const BASE = array(
         'font-family', 'color-text', 'color-bg', 'color-surface', 'color-primary', 'color-link',
         'color-border', 'radius', 'site-font-size', 'site-heading-font', 'site-heading-color', 'site-width',
-        'color-selected', 'color-selected-border', 'color-primary-text', 'color-text-muted', 'site-logo-height'
+        'color-selected', 'color-selected-border', 'color-primary-text', 'color-text-muted', 'site-logo-height',
+        // the gap between an overlay and the edge of its stage (plan 27o)
+        'site-overlay-gap'
     );
 
     /** Screen sizes: key in a node style => max width. */
