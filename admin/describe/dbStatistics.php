@@ -218,14 +218,11 @@ if($is_csv){
         <link rel="shortcut icon" href="<?php echo PDIR;?>favicon.ico" type="image/x-icon">
 
         <!-- jQuery UI -->
-        <script type="text/javascript" src="<?php echo PDIR;?>hclient/bundles/external/jquery1/jquery.min.js"></script>
+        <script type="text/javascript" src="<?php echo PDIR;?>hclient/bundles/external/jquery/jquery.js"></script>
         <script type="text/javascript" src="<?php echo PDIR;?>hclient/bundles/external/jquery-ui/jquery-ui.js"></script>
-<!--
-        <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.24/css/jquery.dataTables.css">
-        <script type="text/javascript" src="https://cdn.datatables.net/1.10.24/js/jquery.dataTables.min.js" charset="utf8"></script>
--->
-        <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/v/dt/jszip-2.5.0/dt-1.10.21/b-1.6.2/b-html5-1.6.2/datatables.min.css"/>
-        <script type="text/javascript" src="https://cdn.datatables.net/v/dt/jszip-2.5.0/dt-1.10.21/b-1.6.2/b-html5-1.6.2/datatables.min.js"></script>
+
+        <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/v/dt/dt-3.1.6/datatables.min.css"/>
+        <script type="text/javascript" src="https://cdn.datatables.net/v/dt/dt-3.1.6/datatables.min.js"></script>
 
         <!-- CSS -->
         <?php include_once dirname(__FILE__).'/../../hclient/framecontent/initPageCss.php';?>
@@ -323,7 +320,6 @@ if($is_csv){
                 var epoch = new Date(0);
                 epoch.setSeconds(val);
                 return epoch.toISOString().replace('T', ' ').replace('.000Z','');
-                redate;
             }else{
                 return '';
             }
