@@ -12,3 +12,19 @@ await cp(
 );
 
 console.log("Copied jQuery to hclient/bundles/external/jquery/");
+
+await cp(
+  new URL("node_modules/jquery-ui/dist", root),
+  new URL("hclient/bundles/external/jquery-ui/", root),
+  { recursive: true }
+);
+
+console.log("Copied jQuery UI to hclient/bundles/external/jquery-ui/");
+
+await cp(
+  new URL("node_modules/jquery1/dist", root),
+  new URL("hclient/bundles/external/jquery1/", root),
+  { recursive: true }
+);
+
+console.log("Copied jQuery 1 to hclient/bundles/external/jquery1/");

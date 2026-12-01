@@ -132,7 +132,7 @@ final class OutputSanitizer
             }
             if($hasThumbs){
                 $head .= $script.'hclient/bundles/external/jquery/jquery.min.js"></script>'
-                    .$script.'external/jquery/jquery-ui.js"></script>'
+                    .$script.'hclient/bundles/external/jquery-ui/jquery-ui.min.js"></script>'
                     .$script.'external/jquery.fancybox/jquery.fancybox.js"></script>'
                     .$script.'hclient/core/detectHeurist.js"></script>'
                     .$script.'hclient/widgets/viewers/mediaViewer.js"></script>'
@@ -150,7 +150,7 @@ final class OutputSanitizer
         $head = $styles;
         if($hasThumbs){
             $head = $script.'hclient/bundles/external/jquery/jquery.min.js"></script>'
-                .$script.'external/jquery/jquery-ui.js"></script>'
+                .$script.'hclient/bundles/external/jquery-ui/jquery-ui.min.js"></script>'
                 .$script.'external/jquery.fancybox/jquery.fancybox.js"></script>'
                 .$script.'hclient/core/detectHeurist.js"></script>'
                 .$script.'hclient/widgets/viewers/mediaViewer.js"></script>'
