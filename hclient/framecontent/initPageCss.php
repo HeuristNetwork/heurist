@@ -17,7 +17,7 @@
 */
 ?>
 <!-- jQuery UI CSS -->
-<link rel="stylesheet" type="text/css" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<link rel="stylesheet" type="text/css" href="<?php echo PDIR;?>hclient/bundles/external/jquery-ui/themes/base/jquery-ui.css">
 <!-- Heurist CSS -->
 <link rel="stylesheet" type="text/css" href="<?php echo PDIR;?>h4styles.css" />
 <?php
