@@ -378,8 +378,21 @@ class DeepL{
 
         $DeepLError = curl_error($this->CurlHandle);
 
-        if($DeepLError){
+        if($DeepLResponse === false){
             $this->processError($DeepLError);
+            return false;
+        }
+
+        $status = (int) curl_getinfo($this->CurlHandle, CURLINFO_HTTP_CODE);
+        if($status >= 400){
+            $error = "DeepL returned HTTP {$status}.";
+            $details = json_decode($DeepLResponse, true);
+            $message = $details['message'] ?? null;
+            if(is_string($message) && trim($message) !== ''){
+                $message = str_replace($this->DeepLKey, '[redacted]', $message);
+                $error .= ' ' . htmlspecialchars($message, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+            }
+            $this->processError($error);
             return false;
         }
 
@@ -534,7 +547,6 @@ class DeepL{
             CURLOPT_MAXREDIRS => 5, // no more than 5 redirections
 
             CURLOPT_USERAGENT => 'Mozilla/5.0 (Windows; U; Windows NT 6.0; en-US; rv:1.9.0.6) Gecko/2009011913 Firefox/3.0.6',
-            CURLOPT_FAILONERROR => true,
             CURLOPT_AUTOREFERER => true
         ];
 
