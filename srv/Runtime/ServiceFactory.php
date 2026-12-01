@@ -803,7 +803,9 @@ final class ServiceFactory
     public function mapDataController(): MapDataController
     {
         return new MapDataController(
-            new MapFeatureService($this->database, $this->runtime), $this->runtime
+            new MapFeatureService($this->database, $this->runtime, null, null, null, null, null,
+                new TimeDataService($this->database, $this->runtime, $this->codes)),
+            $this->runtime
         );
     }
 
