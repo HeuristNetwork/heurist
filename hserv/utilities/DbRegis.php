@@ -919,7 +919,7 @@ class DbRegis {
         $sysmsg = isset($error['sysmsg']) && is_array($error['sysmsg']) ?$error['sysmsg'] :[];
 
         if(!empty($error['message'])){
-            $message .= '<p>'.strip_tags($error['message'],['p','b','br','strong']).'</p>';
+            $message .= '<p>'.strip_tags($error['message'],['p', 'b', 'br', 'strong']).'</p>';
         }
 
         if(!empty($sysmsg['remote_url'])){

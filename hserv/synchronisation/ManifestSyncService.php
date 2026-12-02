@@ -147,7 +147,7 @@ final class ManifestSyncService
                 $parentID = (int)ConceptCode::getTermLocalID($parentConcept);
                 if ($parentID < 1) continue;
                 $parent = mysql__select_row($this->mysqli,
-                    'SELECT trm_Domain,trm_Depth,trm_VocabularyGroupID FROM defTerms WHERE trm_ID=?', ['i',$parentID]);
+                    'SELECT trm_Domain,trm_Depth,trm_VocabularyGroupID FROM defTerms WHERE trm_ID=?', ['i', $parentID]);
                 if (!$parent) continue;
                 $label = trim((string)($term['label'] ?? ''));
                 if ($label === '') throw new \RuntimeException("Satellite term $concept has no label.");
@@ -199,7 +199,7 @@ final class ManifestSyncService
                     if($parentConcept==='') throw new \RuntimeException("Master term $concept is a vocabulary or top-level structure item missing from the Satellite. Run database structure synchronisation from the Master configuration form.");
                     $domain='enum'; $depth=0; $group=0;
                     if ($parentID > 0) {
-                        $parent=mysql__select_row($this->mysqli,'SELECT trm_Domain,trm_Depth,trm_VocabularyGroupID FROM defTerms WHERE trm_ID=?',['i',$parentID]);
+                        $parent=mysql__select_row($this->mysqli,'SELECT trm_Domain,trm_Depth,trm_VocabularyGroupID FROM defTerms WHERE trm_ID=?',['i', $parentID]);
                         $domain=(string)$parent[0]; $depth=(int)$parent[1]+1; $group=(int)$parent[2];
                     }
                     $stmt=$this->mysqli->prepare('INSERT INTO defTerms '
@@ -215,7 +215,7 @@ final class ManifestSyncService
             if(!$progress) throw new \RuntimeException('Master term hierarchy cannot be resolved on Satellite. Run database structure synchronisation from the Master configuration form.');
             $pending=array_values($pending);
         }
-        return ['inserted'=>$inserted,'updated'=>$updated];
+        return ['inserted'=>$inserted, 'updated'=>$updated];
     }
 
     /** Complete file manifest. Origin pair is identity; MD5 diagnoses differing content. */
@@ -248,14 +248,14 @@ final class ManifestSyncService
                 if($origin<1||$originID<1) throw new \RuntimeException("Invalid file concept $concept.");
                 $row=mysql__select_row($this->mysqli,
                     'SELECT ulf_ID,ulf_MD5Checksum,ulf_SyncState FROM recUploadedFiles WHERE ulf_OriginatingDBID=? AND ulf_IDInOriginatingDB=?',
-                    ['ii',$origin,$originID]);
+                    ['ii', $origin, $originID]);
                 if(!$row){
                     // Initial legacy-clone rule from the specification: equal
                     // ulf_ID + equal MD5 is the same pre-existing file, despite
                     // the new origin columns not existing when it was copied.
                     $legacy=mysql__select_row($this->mysqli,
                         'SELECT ulf_ID,ulf_OriginatingDBID,ulf_IDInOriginatingDB,ulf_MD5Checksum FROM recUploadedFiles WHERE ulf_ID=?',
-                        ['i',(int)($file['localID']??0)]);
+                        ['i', (int)($file['localID']??0)]);
                     $incomingMD5=strtolower((string)($file['md5']??''));
                     $legacyMD5=strtolower((string)($legacy[3]??''));
                     if($legacy&&$incomingMD5!==''&&$legacyMD5!==''&&hash_equals($legacyMD5,$incomingMD5)){
@@ -277,18 +277,18 @@ final class ManifestSyncService
                 }else{
                     $masterID=(int)$row[0];
                     $masterConcept=$concept;
-                    if(in_array((string)$row[2],['pending_metadata','pending_content'],true)) $requested[]=$concept;
+                    if(in_array((string)$row[2],['pending_metadata', 'pending_content'],true)) $requested[]=$concept;
                     $incomingMD5=strtolower((string)($file['md5']??'')); $masterMD5=strtolower((string)$row[1]);
                     if($incomingMD5!==''&&$masterMD5!==''&&!hash_equals($masterMD5,$incomingMD5))
                         $warnings[]="File $concept has different MD5 checksums; Master content will be retained and sent back to Satellite.";
                 }
-                $mapping[]=['conceptID'=>$concept,'masterConceptID'=>$masterConcept,
-                    'satelliteFileID'=>(int)($file['localID']??0),'masterFileID'=>$masterID];
+                $mapping[]=['conceptID'=>$concept, 'masterConceptID'=>$masterConcept,
+                    'satelliteFileID'=>(int)($file['localID']??0), 'masterFileID'=>$masterID];
             }
             $ok=$transaction->finish(true);
         } finally {$transaction->close();}
         if(!$ok) throw new \RuntimeException('Master file allocation failed and was rolled back.');
-        return ['mapping'=>$mapping,'requestedConcepts'=>array_values(array_unique($requested)),'warnings'=>$warnings];
+        return ['mapping'=>$mapping, 'requestedConcepts'=>array_values(array_unique($requested)), 'warnings'=>$warnings];
     }
 
     /** Return complete metadata and, for local files, verified bytes. */
@@ -298,7 +298,7 @@ final class ManifestSyncService
         foreach(array_map('strval',$concepts) as $concept){
             [$origin,$originID]=$this->splitConcept($concept);
             $result=mysql__select_param_query($this->mysqli,
-                'SELECT * FROM recUploadedFiles WHERE ulf_OriginatingDBID=? AND ulf_IDInOriginatingDB=?',['ii',$origin,$originID]);
+                'SELECT * FROM recUploadedFiles WHERE ulf_OriginatingDBID=? AND ulf_IDInOriginatingDB=?',['ii', $origin, $originID]);
             $row=$result?$result->fetch_assoc():null; if($result)$result->close();
             if(!$row) throw new \RuntimeException("Requested file $concept does not exist.");
             $path=$this->localFilePath($row); $content=null;
@@ -309,7 +309,7 @@ final class ManifestSyncService
                 throw new \RuntimeException("File $concept has neither local content nor an external reference.");
             }
             unset($row['ulf_Thumbnail'],$row['ulf_FilePath'],$row['ulf_FileName']);
-            $payload[]=['conceptID'=>$concept,'metadata'=>$row,'contentBase64'=>$content];
+            $payload[]=['conceptID'=>$concept, 'metadata'=>$row, 'contentBase64'=>$content];
         }
         return $payload;
     }
@@ -327,7 +327,7 @@ final class ManifestSyncService
             $metadata=is_array($payload['metadata']??null)?$payload['metadata']:[];
             $row=mysql__select_row($this->mysqli,
                 'SELECT ulf_ID,ulf_MD5Checksum,ulf_SyncState FROM recUploadedFiles WHERE ulf_OriginatingDBID=? AND ulf_IDInOriginatingDB=?',
-                ['ii',$origin,$originID]);
+                ['ii', $origin, $originID]);
             if(!$row) throw new \RuntimeException("No allocated row exists for file $concept.");
             $localID=(int)$row[0];
             if(!$masterAuthoritative && (string)$row[2]==='complete'){
@@ -362,7 +362,7 @@ final class ManifestSyncService
             if(!$stmt->execute()) throw new \RuntimeException("Unable to complete file $concept: ".$stmt->error);
             $stmt->close(); $completed++;
         }
-        return ['completed'=>$completed,'warnings'=>$warnings];
+        return ['completed'=>$completed, 'warnings'=>$warnings];
     }
 
     /** Satellite creates missing Master rows at their Master ulf_ID before requesting payloads. */
@@ -374,9 +374,9 @@ final class ManifestSyncService
             $masterID=(int)($file['localID']??0);
             $row=mysql__select_row($this->mysqli,
                 'SELECT ulf_ID,ulf_MD5Checksum,ulf_SyncState FROM recUploadedFiles WHERE ulf_OriginatingDBID=? AND ulf_IDInOriginatingDB=?',
-                ['ii',$origin,$originID]);
+                ['ii', $origin, $originID]);
             if(!$row){
-                if(mysql__select_value($this->mysqli,'SELECT ulf_ID FROM recUploadedFiles WHERE ulf_ID=?',['i',$masterID]))
+                if(mysql__select_value($this->mysqli,'SELECT ulf_ID FROM recUploadedFiles WHERE ulf_ID=?',['i', $masterID]))
                     throw new \RuntimeException("Master file ID $masterID is occupied by a different concept on Satellite.");
                 $name='Pending Master file '.$concept;
                 $stmt=$this->mysqli->prepare('INSERT INTO recUploadedFiles '
@@ -388,20 +388,20 @@ final class ManifestSyncService
             }
             if((int)$row[0]!==$masterID) throw new \RuntimeException("File $concept is not using Master file ID $masterID on Satellite.");
             $masterMD5=strtolower((string)($file['md5']??'')); $localMD5=strtolower((string)$row[1]);
-            if(in_array((string)$row[2],['local','pending_metadata','pending_content'],true)
+            if(in_array((string)$row[2],['local', 'pending_metadata', 'pending_content'],true)
                 ||($masterMD5!==''&&!hash_equals($masterMD5,$localMD5))){
                 if($masterMD5!==''&&$localMD5!==''&&!hash_equals($masterMD5,$localMD5))
                     $warnings[]="File $concept differs; Master content will replace Satellite content.";
                 $requested[]=$concept;
             }
         }
-        return ['requestedConcepts'=>array_values(array_unique($requested)),'warnings'=>$warnings];
+        return ['requestedConcepts'=>array_values(array_unique($requested)), 'warnings'=>$warnings];
     }
 
     private function splitConcept(string $concept): array
     {
-        if(!preg_match('/^(\d+)-(\d+)$/',$concept,$m)) return [0,0];
-        return [(int)$m[1],(int)$m[2]];
+        if(!preg_match('/^(\d+)-(\d+)$/',$concept,$m)) return [0, 0];
+        return [(int)$m[1], (int)$m[2]];
     }
 
     private function localFilePath(array $row): ?string

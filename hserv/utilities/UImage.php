@@ -1174,7 +1174,7 @@ class UImage {
      */
     private static function runPdfThumbnailCommand(array $command, &$errorMessage){
         $pipes = [];
-        $process = @proc_open($command, [0=>['pipe','r'], 1=>['pipe','w'], 2=>['pipe','w']], $pipes);
+        $process = @proc_open($command, [0=>['pipe', 'r'], 1=>['pipe', 'w'], 2=>['pipe', 'w']], $pipes);
         if(!is_resource($process)){
             $errorMessage = 'Cannot start renderer; check PHP process permissions.';
             return false;

@@ -125,7 +125,7 @@ if($imageURL !== ''){
     $__getFileDetails($ulfQuery);
 }else{
 
-    $recordset = recordSearch($system, ['q' => "ids:{$recID}", 'detail' => ['rec_NonOwnerVisibility','rec_OwnerUGrpID','rec_RecTypeID']]);
+    $recordset = recordSearch($system, ['q' => "ids:{$recID}", 'detail' => ['rec_NonOwnerVisibility', 'rec_OwnerUGrpID', 'rec_RecTypeID']]);
     if(empty($recordset['data']['records'])){
         echo $system->hasAccess(1) ? "Cannot find record #{$recID}" : "<strong style='color: red;'>You do not have permission to view this record</strong>";
         exit;

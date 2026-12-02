@@ -94,10 +94,10 @@ class DbExportTSV {
         $this->backupFolder = rtrim($this->backupFolder, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR;
 
         $this->backupTablesFolder = "{$this->backupFolder}{$tableDirectory}" . DIRECTORY_SEPARATOR;
-        $this->backupTablesFolder = str_replace(['/','\\'], DIRECTORY_SEPARATOR, $this->backupTablesFolder);
+        $this->backupTablesFolder = str_replace(['/', '\\'], DIRECTORY_SEPARATOR, $this->backupTablesFolder);
 
         $this->backupRecordsFolder = "{$this->backupFolder}{$recordDirectory}" . DIRECTORY_SEPARATOR;
-        $this->backupRecordsFolder = str_replace(['/','\\'], DIRECTORY_SEPARATOR, $this->backupRecordsFolder);
+        $this->backupRecordsFolder = str_replace(['/', '\\'], DIRECTORY_SEPARATOR, $this->backupRecordsFolder);
 
         return folderCreate($this->backupTablesFolder, true) && folderCreate($this->backupRecordsFolder, true);
     }

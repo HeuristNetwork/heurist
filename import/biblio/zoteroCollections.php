@@ -3,7 +3,7 @@
 /** Import missing base definitions once; record-type assignment is optional. */
 function zoteroEnsureCollectionDefinitions($system, &$messages) {
     $messages = [];
-    foreach (['1774-1189','1774-1190','1774-1191'] as $concept) {
+    foreach (['1774-1189', '1774-1190', '1774-1191'] as $concept) {
         if (\hserv\structure\ConceptCode::getDetailTypeLocalID($concept)) { continue; }
         $messages[] = 'Importing missing Zotero collection field '.$concept.' from Heurist_Core_Definitions automatically.';
         $import = new DbsImport($system);
@@ -17,12 +17,12 @@ function zoteroEnsureCollectionDefinitions($system, &$messages) {
 
 function zoteroCollectionFields($mysqli, array $recordTypes, &$errors, &$nonstandard = null) {
     $errors = []; $fields = []; $nonstandard = [];
-    $spec = ['1774-1189'=>['names','freetext'], '1774-1190'=>['identifiers','freetext'], '1774-1191'=>['paths','enum']];
+    $spec = ['1774-1189'=>['names', 'freetext'], '1774-1190'=>['identifiers', 'freetext'], '1774-1191'=>['paths', 'enum']];
     foreach ($spec as $concept => $config) {
         $id = intval(\hserv\structure\ConceptCode::getDetailTypeLocalID($concept));
         if (!$id) { $errors[] = 'Collection field '.$concept.' could not be obtained from Heurist_Core_Definitions.'; continue; }
         $type = mysql__select_value($mysqli, 'SELECT dty_Type FROM defDetailTypes WHERE dty_ID='.$id);
-        if (($config[1]==='enum' && $type!=='enum') || ($config[1]==='freetext' && !in_array($type,['freetext','blocktext']))) {
+        if (($config[1]==='enum' && $type!=='enum') || ($config[1]==='freetext' && !in_array($type,['freetext', 'blocktext']))) {
             $errors[] = 'Existing collection field '.$concept.' differs from its base definition. Please contact support.';
             continue;
         }
@@ -59,7 +59,7 @@ function zoteroCollectionVocabulary($system, $fieldID) {
     }
     $root = intval(mysql__select_value($mysqli,
         'SELECT trm_ID FROM defTerms WHERE (trm_ParentTermID IS NULL OR trm_ParentTermID=0) AND trm_Domain="enum" AND trm_Label=?',
-        ['s','Zotero collections']));
+        ['s', 'Zotero collections']));
     if (!$root) {
         $entity = new \hserv\entity\DbDefTerms($system);
         $entity->setData(['isfull'=>1, 'fields'=>[['trm_Label'=>'Zotero collections', 'trm_ParentTermID'=>null, 'trm_Depth'=>0, 'trm_Domain'=>'enum']]]);

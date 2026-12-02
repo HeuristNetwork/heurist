@@ -173,9 +173,9 @@ if($is_dir_writable === -1){ // Create directory
     exit($msg);
 }
 
-$value_to_replace = ['{db_name}','{db_desc}','{db_url}','{db_website}','{db_rights}','{db_owner}','{db_id}','{db_logo}','{db_dname}',
-                     '{server_host}','{server_url}','{owner_name}','{owner_email}',
-                     '{rec_count}','{file_count}','{rec_last}','{struct_last}','{struct_names}','{date_now}'];
+$value_to_replace = ['{db_name}', '{db_desc}', '{db_url}', '{db_website}', '{db_rights}', '{db_owner}', '{db_id}', '{db_logo}', '{db_dname}',
+                     '{server_host}', '{server_url}', '{owner_name}', '{owner_email}',
+                     '{rec_count}', '{file_count}', '{rec_last}', '{struct_last}', '{struct_names}', '{date_now}'];
 
 $curr_date = date('Y-m-d');
 

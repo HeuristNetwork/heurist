@@ -39,7 +39,7 @@ final class RequestRouter
     private static $databaseFolder = null;
 
     // Actions supported in pretty routes
-    private const ALLOWED_ACTIONS = ['website','web','site','hml','tpl','view','edit','adm','rec','record','rty','dty','trm'];
+    private const ALLOWED_ACTIONS = ['website', 'web', 'site', 'hml', 'tpl', 'view', 'edit', 'adm', 'rec', 'record', 'rty', 'dty', 'trm'];
 
     // Content negotiation for /db/* when fmt not provided
     private const REQUEST_CONTENT = [
@@ -646,7 +646,7 @@ final class RequestRouter
         }
 
         // Records accept a field list after either DBID-RECID or DBID/RECID.
-        $isRecord = !in_array($kind, ['rty','dty','rst','trm'], true);
+        $isRecord = !in_array($kind, ['rty', 'dty', 'rst', 'trm'], true);
         $concept = $segments[2] ?? '';
         $fieldsIndex = 3;
         if (isset($segments[3]) && (!$isRecord || strpos($concept, '-') === false)) {
@@ -664,7 +664,7 @@ final class RequestRouter
             $params['fmt'] = $ext;
         }
 
-        if (in_array($kind, ['rty','dty','rst','trm'], true)) {
+        if (in_array($kind, ['rty', 'dty', 'rst', 'trm'], true)) {
             $params[$kind] = $concept;
         } else {
             $params['recID'] = $concept;
@@ -1251,7 +1251,7 @@ final class RequestRouter
     {
         if (count($segments) < 2) return false;
         if ($segments[0] !== 'db') return false;
-        return in_array($segments[1], ['record','rec','rty','dty','rst','trm','file'], true);
+        return in_array($segments[1], ['record', 'rec', 'rty', 'dty', 'rst', 'trm', 'file'], true);
     }
 
     private static function stripKnownExtensions(string $token): array
