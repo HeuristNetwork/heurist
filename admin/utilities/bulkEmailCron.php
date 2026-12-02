@@ -68,7 +68,7 @@ if ($rtn !== 0) {
     }else{
         echo $sMsg;
     }
-    
+
     exit(1);
 }
 

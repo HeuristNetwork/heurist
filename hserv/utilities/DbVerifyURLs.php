@@ -45,10 +45,10 @@ class DbVerifyURLs {
 
     /** @var bool Indicates if the process is running within a session. */
     private $isSession = false;
-    
+
     /** @var bool Flag to indicate if the process was terminated. */
     private $isTerminated = false;
-    
+
     /** @var bool $isVerbose Whether echo results at once */
     private $isVerbose = false;
     /** @var bool $listOnly Whether to check urls */
@@ -59,16 +59,16 @@ class DbVerifyURLs {
     /** @var int $checkedCount Number of URLs checked in the current run */
     private $checkedCount = 0;
 
-    
+
     private $context = null;
 
     private $timeoutDomains = [];
     private $alreadyChecked = [];
-    
+
     private $results;
 
     private $checkingAll = false;
-    
+
 
     /** @var int $maxRecId Maximum rec_ID in Records table (records are never deleted) */
     private $maxRecId = 0;
@@ -81,7 +81,7 @@ class DbVerifyURLs {
      * @param bool $isHeuristReferenceIndex True if the current database is the Heurist Reference Index.
      */
     public function __construct($system, $heuristDomain, $isHeuristReferenceIndex) {
-        
+
         $this->system = $system;
         $this->mysqli = $system->getMysqli();
 
@@ -89,7 +89,7 @@ class DbVerifyURLs {
         $this->heuristDomain = $info['scheme'].'://'.$info['host'];
 
         $this->isHeuristReferenceIndex = $isHeuristReferenceIndex;
-        
+
 
         // Cache MAX(rec_ID) once (rec_ID is primary key and records are never deleted)
         $this->maxRecId = $this->getMaxRecId();
@@ -105,14 +105,14 @@ class DbVerifyURLs {
         if(empty($this->passedRecIds)){
             return;
         }
-        
+
         $date = date(DATE_8601);
         $query = 'UPDATE Records SET rec_URLLastVerified="' . $date . '", rec_URLErrorMessage=null WHERE rec_ID IN ('
                             . implode(',', $this->passedRecIds) . ')';
         $this->mysqli->query($query);
         $this->passedRecIds = []; // reset the array
     }
-    
+
     /**
      * Retrieves information about the current or previous URL verification session.
      * Reads session data from the database settings.
@@ -124,14 +124,14 @@ class DbVerifyURLs {
 
         //load previous result
         $this->readResultFile();
-        
+
         if(@$this->results['session_id']>0){
             //session is in progress
             return array('session_id'=>$this->results['session_id']); 
         }elseif(@$this->results['total_checked']>0){
             return array('total_checked'=>$this->results['total_checked'], 'total_bad'=>$this->results['total_bad'], 'formats' => @$this->results['formats']);
         }
-        
+
         return array();
     }
 
@@ -163,7 +163,7 @@ class DbVerifyURLs {
 
         $this->isVerbose = $isVerbose || $listOnly;
         $this->listOnly = $listOnly;
-        
+
         $this->maxCountToCheck = intval($maxCountToCheck) ?? 150;
         $this->checkedCount = 0;
         if($this->maxCountToCheck === 0 && $session_id > 0){
@@ -172,13 +172,13 @@ class DbVerifyURLs {
 
         //load previous result
         $this->readResultFile($mode==2); //if 2 - reset
-        
+
         //start new session
         $this->isTerminated = false;
         if($session_id>0){
             $this->results['session_id'] = $session_id;
             $this->saveResultFile();
-            
+
             $this->isSession = true;
             DbUtils::setSessionId($session_id);
             ob_start();
@@ -200,20 +200,20 @@ class DbVerifyURLs {
         if($checkText && $res && $this->checkedCount < $this->maxCountToCheck && !$this->isTerminated){
             $res = $this->checkTextFieldURLs();
         }
-  
+
         //2. Check external URLs in use (e.g., file fields)
         if($checkExternal && $res && $this->checkedCount < $this->maxCountToCheck && !$this->isTerminated){
             $res = $this->checkExternalFileURLs();
         }
-        
+
         if(!$res){
             //fatal curl error
             $this->results = false;
         }
-        
+
         if(@$this->results['session_id']){
             unset($this->results['session_id']);
-            
+
             if(!isPositiveInt(@$this->results['total_checked'])){
                 $this->results['total_checked'] = 0;
             }
@@ -223,14 +223,14 @@ class DbVerifyURLs {
 
             $this->results['formats'] = $formats;
         }
-            
+
         $this->saveResultFile();  
-        
+
         if($res && $this->isSession && $this->isVerbose){
-            
+
             $this->results['output'] = ob_get_clean();
         }        
-          
+
         return $this->results;
     }
 
@@ -238,9 +238,9 @@ class DbVerifyURLs {
     //
     //
     private function getTotalBad(){
-        
+
         $this->results['record_bad'] = count($this->results['record']);
-        
+
         foreach(array('text','file') as $key){
             $this->results[$key.'_bad'] = 0;
             if(array_key_exists($key, $this->results) && is_array($this->results[$key])){
@@ -266,16 +266,16 @@ class DbVerifyURLs {
      * @return void
      */
     public function outputSummaryInfoAsCSV(){
-        
+
         $this->readResultFile();
-        
+
         $csv_delimiter = ',';
         $csv_enclosure = '"';
-        
+
         $fd = fopen(TEMP_MEMORY, 'w');//less than 1MB in memory otherwise as temp file
         fputcsv($fd, array('rec_ID','dty_ID','URL'), $csv_delimiter, $csv_enclosure, '\\');
-        
-        
+
+
         foreach($this->results['record'] as $recId=>$url){
             fputcsv($fd, array($recId, 0, $url), $csv_delimiter, $csv_enclosure, '\\');
         }
@@ -295,14 +295,14 @@ class DbVerifyURLs {
         rewind($fd);
         $res = stream_get_contents($fd);
         fclose($fd);
-        
+
         header('Content-Type: text/csv');
         header('Content-Disposition: attachment; filename=bad_urls.csv');
         header(CONTENT_LENGTH . strlen($res));
         exit($res);
     }
-    
-    
+
+
     //
     //
     //
@@ -332,7 +332,7 @@ class DbVerifyURLs {
     private function saveResultFile(){
         $this->system->settings->setDatabaseSetting('Invalid URLs', $this->results?$this->results:[]);
     }
-        
+
     //
     //
     //
@@ -481,7 +481,7 @@ class DbVerifyURLs {
     private function isReferenceDatabase( $recTypeId ){
         return $this->isHeuristReferenceIndex && ($recTypeId == 101 || $recTypeId == 103);
     }
-    
+
     private function updateSessionProgress($counter){
         if($this->isSession){
             if(DbUtils::setSessionVal($counter)){
@@ -504,8 +504,8 @@ class DbVerifyURLs {
                 $this->system->addError(HEURIST_ACTION_BLOCKED, $errMsg);
             }
     }
-    
-    
+
+
     /**
      * Check URLs from records and validate.
      *
@@ -513,7 +513,7 @@ class DbVerifyURLs {
      */
     private function checkRecordURLs() {
         $query = 'SELECT rec_ID, rec_URL, rec_RecTypeID FROM Records WHERE (rec_URL != "") AND (rec_URL IS NOT NULL)';
-        
+
         if(!$this->listOnly){
             if(@$this->results['ts_record']){
                 $query = $query.' AND rec_Modified>"'.$this->results['ts_record'].'"';    
@@ -523,7 +523,7 @@ class DbVerifyURLs {
                 $query = $query.' LIMIT '.$this->maxCountToCheck;
             }
         }
-        
+
         $res = $this->mysqli->query($query);
 
         $this->printHeader('<hr><h4>Records URLs</h4>');
@@ -558,8 +558,8 @@ class DbVerifyURLs {
                 print intval($recId) . " : <a href=\"$recUrl\" target=\"_blank\" rel=\"noopener\">$recUrl</a><br>";
                 continue;
             }
-            
-            
+
+
             if(@$this->results['record'][$recId]==$recUrl){
                 //already in broken list - skip
                 continue;
@@ -595,7 +595,7 @@ class DbVerifyURLs {
                     return false;
                 }
             }
-            
+
             $this->checkedCount++;
             if($this->isVerbose && ($this->checkedCount % 50)==0){
                 print '<div style="color:#666">Progress: checked '.$this->checkedCount.' URL(s)...</div>';
@@ -618,10 +618,10 @@ class DbVerifyURLs {
         $this->results['ts_record'] = (new \DateTime())->format(DATE_8601);
         $this->results['session_processed_record'] = $passed_cnt;
         $this->results['session_bad_record'] = count($this->results['record']);
-   
+
         $broken_cnt = count($this->results['record']);
         $this->printFooter($broken_cnt, $passed_cnt, 'Record URLs', 'Search "_BROKEN_" for details', $timestart);
-        
+
         return true;
     }
 
@@ -655,7 +655,7 @@ class DbVerifyURLs {
                 $this->updateRecordsLastVerified();
             }
         }
-        
+
     }
 
     /**
@@ -668,8 +668,8 @@ class DbVerifyURLs {
             'INNER JOIN defDetailTypes ON dty_ID = dtl_DetailTypeID ' .
             'INNER JOIN Records ON rec_ID = dtl_RecID ' .
             'WHERE (dty_Type = "freetext" OR dty_Type = "blocktext") AND (dtl_Value LIKE "%http://%" OR dtl_Value LIKE "%https://%" OR dtl_Value LIKE "%href=%" OR dtl_Value LIKE "%./?%" OR dtl_Value LIKE "%?db=%")';
-            
-            
+
+
         if(!$this->listOnly){
             if(@$this->results['ts_text']>0){
                 $query = $query.' AND dtl_ID > '.intval($this->results['ts_text']);    
@@ -679,7 +679,7 @@ class DbVerifyURLs {
                 $query = $query.' LIMIT '.$this->maxCountToCheck;
             }
         }
-            
+
 
         $res = $this->mysqli->query($query);
 
@@ -696,7 +696,7 @@ class DbVerifyURLs {
         $this->results['session_bad_text'] = 0;
         $passed_cnt = 0;
         $currentDtlID = 0;
-        
+
         while ($row = $res->fetch_row()) {
             $recId = $row[0];
             $value = $row[1];
@@ -725,11 +725,11 @@ class DbVerifyURLs {
                     }
                     continue;
                 }
-                
+
                 if($this->validateAndHandleFieldUrl($recId, $url, $detailTypeId, 'text')){
                     return false; //fatal error
                 }
-                
+
                 $this->results['ts_text'] = $dtlID;
                 $passed_cnt++;
 
@@ -783,7 +783,7 @@ class DbVerifyURLs {
                 $query = $query.' LIMIT '.$this->maxCountToCheck;
             }
         }
-            
+
         $res = $this->mysqli->query($query);
 
         $this->printHeader('<hr><h4>External URLs (File fields)</h4>');
@@ -805,11 +805,11 @@ class DbVerifyURLs {
             if($this->skipFieldUrl($recId, $url, $detailTypeId, 'file')){
                 continue;
             }
-            
+
             if($this->validateAndHandleFieldUrl($recId, $url, $detailTypeId, 'file')){
                 return false; //fatal error
             }
-            
+
             $this->results['ts_file'] = $dtlID;
             $passed_cnt++;
             $this->checkedCount++;
@@ -829,7 +829,7 @@ class DbVerifyURLs {
 
         $this->results['session_processed_file'] = $passed_cnt;
         $this->printFooter($this->results['session_bad_file'], $passed_cnt, 'External URLs (File fields)', '', $timestart);
-        
+
         return true;
     }
 
@@ -951,7 +951,7 @@ class DbVerifyURLs {
         if (strpos(strtolower($url), $this->heuristDomain) === 0) {
             return true;
         }
-                                                   
+
         //Skip if it is already in broken list
         if(is_array(@$this->results[$field_type_idx][$recId][$detailTypeId]) &&
            in_array($url, $this->results[$field_type_idx][$recId][$detailTypeId])){
@@ -960,7 +960,7 @@ class DbVerifyURLs {
 
         return false;
     }
-    
+
     /**
      * Validates and handles URLs found in free text or block text fields or in file fields.
      *

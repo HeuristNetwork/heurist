@@ -194,7 +194,7 @@ $reference_bdts = mysql__select_assoc2($mysqli,'select dty_ID, dty_Name from def
         </script>
     </head>
 <?php
-        
+
                         $rtyNameLookup = mysql__select_assoc2($mysqli,
                             'select rty_ID, rty_Name from Records left join defRecTypes on rty_ID=rec_RecTypeID '
                             .'where rec_ID in ('.$bib_ids_list.')');
@@ -209,7 +209,7 @@ $reference_bdts = mysql__select_assoc2($mysqli,'select dty_ID, dty_Name from def
                         $res->close();
 
                         $is_admin = $system->isAdmin();
-                        
+
                         $query2 = 'select * from Records where rec_ID in ('.$bib_ids_list.') order by find_in_set(rec_ID, "'.$bib_ids_list.'")';
                         $res = $mysqli->query($query2);
                         $records = array();
@@ -224,8 +224,8 @@ $reference_bdts = mysql__select_assoc2($mysqli,'select dty_ID, dty_Name from def
                             }
                         }
                         $res->close();
-        
-        
+
+
 ?>    
     <body class="popup" width="800" height="600">
         <form>
@@ -239,18 +239,18 @@ $reference_bdts = mysql__select_assoc2($mysqli,'select dty_ID, dty_Name from def
                         'data with the master record.<br><br>'.
                         'Bookmarks, Tags and Relationships from deleted records are added to the master record.<br><br>'.
                         'None of these data are duplicated if they already exist in the master record.';
-                        
+
                         if(count($records_noaccess)>0){
-                            
+
                             print '<p style="color:red">';
                             print 'You may only merge records for which you are the owner or an administrator of the owner group.<br>Other records are shown in grey and disabled';
-    
+
                             if(count($records)-2<=count($records_noaccess)){
                                 print '<br><b>Sorry, you need a minimum of two records to merge</b>';
                             }
                             print '</p>';
                         }
-                        
+
                     } else{
                         print 'Select the data items which should be retained, added or replaced in the master records.'.
                         ' Repeatable (multi-valued)fields are indicated by checkboxes and single value fields are '.
@@ -273,11 +273,11 @@ $reference_bdts = mysql__select_assoc2($mysqli,'select dty_ID, dty_Name from def
 
                         //print TR_S.TR_E;
 
-                        
+
                         foreach($records as $index => $record){
-                            
+
                             $rec_ID = intval($records[$index]['rec_ID']);
-                            
+
                             if(in_array($rec_ID, $records_noaccess)){
                                 $counts[$index] = 0;
                                 continue;   
@@ -324,7 +324,7 @@ $reference_bdts = mysql__select_assoc2($mysqli,'select dty_ID, dty_Name from def
                             $counts[$index] = $res->num_rows;
                             $res->close();
                         }//for records
-                        
+
                         //Output records in order of most field values - first is the default 'master' record
                         $rec_keys = array_keys($records);
                         if (! @$master_rec_id){
@@ -332,7 +332,7 @@ $reference_bdts = mysql__select_assoc2($mysqli,'select dty_ID, dty_Name from def
                             $master_rec_id = intval($rec_keys[0]);
                         }
                         if (! @$do_merge_details){  // display a page to user for selecting which record should be the master record
-                        
+
                             //    foreach($records as $index) {
                             foreach($records as $record) {
 
@@ -340,19 +340,19 @@ $reference_bdts = mysql__select_assoc2($mysqli,'select dty_ID, dty_Name from def
                                 $has_access = !in_array($rec_ID, $records_noaccess);
 
                                 $is_master = ($rec_ID== $master_rec_id);
-                                
+
                                 if($has_access){
                                     $style = ($is_master && !$finished_merge ? ' style="background-color: #EEE;" ': '').' id="row'.$rec_ID.'"';
                                 }else{
                                     $style = ' class="rec-no-access" style="background-color: #DDD;color:#AAA;"';
                                 }
-                                
+
                                 print '<tr'.$style.'>';
-                                
+
                                 if(!$has_access){
                                     print '<td style="font-size: 70%;">NO ACCESS</td><td style="width: 500px;">';
                                 }else{
-                                
+
                                     $checkKeep =  $is_master? "checked" : "";
                                     $checkDup = !$is_master && count($records) < 5 ? "checked" : "";
                                     $disableDup = $is_master? "none" : "block";
@@ -374,12 +374,12 @@ $reference_bdts = mysql__select_assoc2($mysqli,'select dty_ID, dty_Name from def
                                         }
                                     }
                                 }
-                                
+
                                 print '<span style="font-size: 120%;">'
                                     .edit_link($rec_ID,$rec_ID.' <b>'.htmlspecialchars(strip_tags($record['rec_Title'])).'</b>', false, false)
                                     .' - <span style="background-color: #EEE;">'. htmlspecialchars($rtyNameLookup[$record['rec_RecTypeID']]).'</span></span>';
                                 print TABLE_S;
-                                
+
                                 foreach ($record['details'] as $rd_type => $detail) {
                                     if (! $detail) {continue;}    //FIXME  check if required and mark it as missing and required
                                     if(!@$rec_requirements[$record['rec_RecTypeID']][$rd_type]) {continue;}
@@ -436,7 +436,7 @@ $reference_bdts = mysql__select_assoc2($mysqli,'select dty_ID, dty_Name from def
 
                                     print TD_E;
                                 }
-                                
+
                                 if ($record['rec_URL']) {print '<tr><td>URL</td><td><a href="'.$record['rec_URL'].'">'.htmlspecialchars($record['rec_URL']).'</a></td></tr>';}
 
                                 if ($record['rec_Added']) {print '<tr><td>Added</td><td style="padding-left:10px;">'.htmlspecialchars(substr($record['rec_Added'], 0, 10)).TR_E;}
@@ -746,7 +746,7 @@ function edit_link($rec_id, $label, $id_only=false, $strip_tags=true){
     if($strip_tags){
         $label = htmlspecialchars(strip_tags($label));
     }
-            
+
     if($id_only){
         $link .= "<span title=\"$label\">$rec_id</span></a> ";
     }else{

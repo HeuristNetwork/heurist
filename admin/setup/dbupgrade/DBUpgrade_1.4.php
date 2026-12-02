@@ -55,7 +55,7 @@ require_once dirname(__FILE__).'/../../../hserv/structure/import/dbsImport.php';
         $dbVerSubSub = intval($system->settings->get('sys_dbSubSubVersion'));
 
         $dbRegisteredID = intval($system->settings->get('sys_dbRegisteredID'));
-        
+
         $report = array();
 
         $report[] = 'Db version : '.$dbVer.'.'.$dbVerSub.'.'.$dbVerSubSub;

@@ -82,6 +82,8 @@ $.widget( "heurist.manageDefTerms", $.heurist.manageEntity, {
 
     _getTranslatedLabels: false, // get translated labels, runs once
 
+    _collapsedTerms: [], // terms that have been collapsed for this instance only
+
     /**
      * @brief Initializes the manageDefTerms widget.
      * @memberof heurist.manageDefTerms
@@ -93,9 +95,7 @@ $.widget( "heurist.manageDefTerms", $.heurist.manageEntity, {
 
         this.options.default_palette_class = 'ui-heurist-design';
 
-        if(!window.hWin.HEURIST4.ui.collapsed_terms){
-            window.hWin.HEURIST4.ui.collapsed_terms = [];
-        }
+        this._collapsedTerms = [];
 
         this.options.innerTitle = false;
 
@@ -597,28 +597,14 @@ $.widget( "heurist.manageDefTerms", $.heurist.manageEntity, {
                         if(that.space_for_drop){ that.space_for_drop.droppable(_move_to_top); }
 
                         //collapses 
-                        if(window.hWin.HEURIST4.ui.collapsed_terms.length>0){
-                            $.each(that.recordList.find('.recordDiv'),
-                                function(i,pitem){
-                                    pitem = $(pitem);
-                                    let recID =pitem.attr('recID');
-                                    if(window.hWin.HEURIST4.ui.collapsed_terms.indexOf(recID)>=0){
-
-                                        pitem.find('span.ui-icon-triangle-1-s') 
-                                        .removeClass('ui-icon-triangle-1-s')
-                                        .addClass('ui-icon-triangle-1-e');
-
-                                        $.each(that.recordList.find('div.recordDiv[data-parent]'),
-                                            function(i,item){
-                                                item = $(item);
-                                                if(item.attr('data-parent').indexOf(';'+recID+';')>=0){
-                                                    item.hide();
-                                                }
-                                        });
-                                    }
+                        if(that._collapsedTerms.length > 0){
+                            for(let idx = 0; idx < that._collapsedTerms.length; idx++){
+                                const trmID = that._collapsedTerms[idx];
+                                const $item = that.recordList.find(`.recordDiv[recid="${trmID}"]`);
+                                if($item.length > 0 && $item.is(':visible')){
+                                    that._toggleTermsBranch(trmID, -1);
                                 }
-                            );    
-
+                            }
                         }
 
                     },
@@ -1160,7 +1146,8 @@ $.widget( "heurist.manageDefTerms", $.heurist.manageEntity, {
             +sLabel+'&nbsp;&nbsp;'
             //+`<img src='${window.hWin.HAPI4.baseURL}hclient/assets/16x16.gif' style='background-image: url("${recIcon}"); background-size:contain; background-repeat:no-repeat; vertical-align:bottom;' />`
             //+'&nbsp;&nbsp;'
-            +'<span class="term_usage"></span>'
+            +'<span class="term_usage" title="Usage count for this term"></span>'
+            +'<span class="child_usage" title="Usage count for hidden child terms"></span>'
             +'<span class="term_languages"></span></div>';
 
             let html_thumb = '';
@@ -2805,41 +2792,48 @@ $.widget( "heurist.manageDefTerms", $.heurist.manageEntity, {
      * @param {number} recID The ID of the parent term whose branch is to be toggled.
      * @param {number} [force_expand_collapse] 0 to toggle, 1 to force expand, -1 to force collapse.
      * @description Shows or hides child terms in the list by toggling their visibility.
-     * Updates the expand/collapse icon and stores the state in `window.hWin.HEURIST4.ui.collapsed_terms`.
+     * Updates the expand/collapse icon and stores the state in `this._collapsedTerms`.
      */
-    _toggleTermsBranch: function(recID, force_expand_collapse) {
-        let is_collapsed = window.hWin.HEURIST4.ui.collapsed_terms.indexOf(recID)>=0;
-        
+    _toggleTermsBranch: function(recID, force_expand_collapse){
+
+        let is_collapsed = this._collapsedTerms.indexOf(recID) >= 0;
+
         if(force_expand_collapse==1) is_collapsed = true;
         else if(force_expand_collapse==-1) is_collapsed = false;
 
+        let $parentTerm = this.recordList.find(`div.recordDiv[recid="${recID}"]`);
+        let parentCodes = `${$parentTerm.attr('data-parent')}${recID};`;
+
         //find all record divs with given parent and show them
-        $.each(this.recordList.find('div.recordDiv[data-parent]'),
-            function(i,item){
-                item = $(item);
-                if(item.attr('data-parent').indexOf(';'+recID+';')>=0){
-                    
-                    if(is_collapsed){
-                        item.show();
-                    }else{
-                        item.hide();
-                    }
-                }
+        let count = 0;
+        $.each(this.recordList.find(`div.recordDiv[data-parent^="${parentCodes}"]`), (i, item) => {
+            item = $(item);
+            is_collapsed ? item.show() : item.hide();
+            if(!is_collapsed){
+                const trmID = parseInt(item.attr('recid'));
+                count += window.hWin.HEURIST4.util.isPositiveInt(this._cachedUsages[trmID]) ? parseInt(this._cachedUsages[trmID]) : 0;
+            }
         });
 
-        is_collapsed =!is_collapsed;
-
-        let ele = this.recordList.find('div.recordDiv[recID='+recID+']')
-        .find('span.ui-icon-triangle-1-'+(is_collapsed?'s':'e'));
-        
-        let k = window.hWin.HEURIST4.ui.collapsed_terms.indexOf(recID);
-        
-        if(is_collapsed){
-            if(k<0) window.hWin.HEURIST4.ui.collapsed_terms.push(recID);
-            ele.removeClass('ui-icon-triangle-1-s').addClass('ui-icon-triangle-1-e');
+        // Display child term usages
+        if(!is_collapsed){
+            $parentTerm.find('.child_usage').text(`[${count}]`).css('padding', '0px 5px');
         }else{
-            if(k>=0) window.hWin.HEURIST4.ui.collapsed_terms.splice(k, 1);
-            ele.removeClass('ui-icon-triangle-1-e').addClass('ui-icon-triangle-1-s');
+            $parentTerm.find('.child_usage').text('').css('padding', '');
+        }
+
+        is_collapsed = !is_collapsed;
+
+        let $iconElement = $parentTerm.find(`span.ui-icon-triangle-1-${is_collapsed ? 's' : 'e'}`);
+
+        let k = this._collapsedTerms.indexOf(recID);
+
+        if(is_collapsed){
+            if(k < 0) this._collapsedTerms.push(recID);
+            $iconElement.removeClass('ui-icon-triangle-1-s').addClass('ui-icon-triangle-1-e');
+        }else{
+            if(k >= 0) this._collapsedTerms.splice(k, 1);
+            $iconElement.removeClass('ui-icon-triangle-1-e').addClass('ui-icon-triangle-1-s');
         }
     },
             
@@ -3230,7 +3224,7 @@ $.widget( "heurist.manageDefTerms", $.heurist.manageEntity, {
 
             const trm_id = $record.attr('recid');
 
-            if(trm_id && that._cachedUsages[trm_id] && that._cachedUsages[trm_id] > 0){ // has usage
+            if(window.hWin.HEURIST4.util.isPositiveInt(trm_id) && window.hWin.HEURIST4.util.isPositiveInt(that._cachedUsages[trm_id])){ // has usage
                 $usage.text(`[${that._cachedUsages[trm_id]}]`)
                       .addClass('has-usage')
                       .css({

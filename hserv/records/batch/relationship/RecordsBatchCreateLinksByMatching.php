@@ -49,7 +49,7 @@ use hserv\records\batch\RecordsBatchAction;
 
 class RecordsBatchCreateLinksByMatching extends RecordsBatchAction
 {
-    
+
         public function execute(){
 
             // Can only be used by an administrator
@@ -159,7 +159,7 @@ class RecordsBatchCreateLinksByMatching extends RecordsBatchAction
                 $mysqli->commit();
             }
             if($keep_autocommit===true) {$mysqli->autocommit(true);}
-            
+
             //update titles for both source and target records
             foreach ([0, 1] as $idx) {
                 $titleMask = null;
@@ -169,7 +169,7 @@ class RecordsBatchCreateLinksByMatching extends RecordsBatchAction
                         continue;
                     }
                     if(!$titleMask){
-                        
+
                         $titleMask = mysql__select_value(
                             $mysqli,
                             'SELECT rty_TitleMask
@@ -177,7 +177,7 @@ class RecordsBatchCreateLinksByMatching extends RecordsBatchAction
                                JOIN defRecTypes ON rty_ID = rec_RecTypeID
                               WHERE rec_ID = '.$recID
                         );
-                        
+
                     }
                     recordUpdateTitle($system, $recID, $titleMask, null);
                 }    

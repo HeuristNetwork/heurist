@@ -51,7 +51,7 @@ END IF
 */
 
 foreach($databases as $database){
-    
+
     $res = mysql__usedatabase($mysqli, $database);
 
     $database = htmlspecialchars($database);
@@ -68,7 +68,7 @@ foreach($databases as $database){
         [$usr_ID, $usr_email, $user_fullname, $organisation, $interests, $last_login] = $db_user;
 
         $usr_ID = intval($usr_ID);
-        
+
         if(!array_key_exists($usr_email, $user_list)){
             $user_list[$usr_email] = [];
         }

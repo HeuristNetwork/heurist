@@ -34,7 +34,7 @@ use hserv\records\batch\RecordsBatchAction;
  */
 class RecordsBatchResetThumbnails extends RecordsBatchAction
 {
-    
+
     public function execute(){
 
         if(!$this->_validateParamsAndCounts()){

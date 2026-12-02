@@ -31,7 +31,7 @@ $db_name = 'Heurist_Job_Tracker'; // Database names or paths??
 if (isset($argv)) {
 	$ARGV = []; // Stores parsed command-line arguments
 	$i = 0;
-	
+
 	// Parse command-line arguments
 	while ($i < count($argv)) {
 		// Handle arguments starting with '-'
@@ -41,7 +41,7 @@ if (isset($argv)) {
 				$ARGV[$argv[$i]] = $argv[$i + 1];
 				++$i; // Skip the next value as it's already assigned
 			} 
-				
+
 			// Handle inline argument formats like -db=value
 			elseif (strpos($argv[$i], '-db=') === 0) {
 				$ARGV['-db'] = substr($argv[$i], 4);
@@ -52,7 +52,7 @@ if (isset($argv)) {
 		}
 		++$i;
 	}
-	
+
 	// Parse the database argument (-db)
 	if (isset($ARGV['-db'])) {
 		$db_name = $ARGV['-db'];
@@ -87,7 +87,7 @@ if (!defined('HEURIST_SERVER_NAME') || empty(HEURIST_SERVER_NAME)) {
 	exit("The script was unable to determine the server's name, please define it within heuristConfigIni.php then re-run this script.\n");
 }
 echo "checkMembershipBatch: check db $db_name on ".HEURIST_SERVER_NAME."\n";
-	
+
 //1. Find all "Ticket" records (8-23) and field "Reporter" (1317-242) order by reporter
 $rty_ID = ConceptCode::getRecTypeLocalID('8-23');
 $dty_ID_reporter = ConceptCode::getDetailTypeLocalID('1317-242');
@@ -133,12 +133,12 @@ while ( true ){
         if($email){
             //2. Find membership status for reporter
             $status = checkHeuristNetworkMembership('', $email);
-            
+
             //3. Update all Tickets for this reporter. Set field "Membership" (1623-1067) 
             // Membership status (1623-7643), other remove this field for nonmember
             $query = 'DELETE FROM recDetails WHERE dtl_DetailTypeID='.$dty_ID_membershipStatus
                 .' AND dtl_RecID IN ('.implode(',', $rec_IDs).')';
-                
+
             $res2 = $mysqli->query($query);
             if(!$res2){
                 exit("checkMembershipBatch: database error - " .$mysqli->error. "\n");
@@ -157,12 +157,12 @@ while ( true ){
                 $cnt_non_members++;
                 $cnt_non_members_tickets = $cnt_non_members_tickets + count($rec_IDs);
             }
-            
+
         }elseif(!$row){
             break;
         }
-        
-        
+
+
         $email = $row[1];
         $rec_IDs = [];
     }
@@ -171,4 +171,4 @@ while ( true ){
 $res->close();
 echo "checkMembershipBatch:\n $cnt_members_tickets tickets for $cnt_members members \n $cnt_non_members_tickets tickets for $cnt_non_members non-members \n";
 
-    
+

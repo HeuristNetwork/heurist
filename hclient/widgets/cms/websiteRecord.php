@@ -137,14 +137,14 @@ if(isPositiveInt(@$_REQUEST['recID'])) {
 
 if(!isPositiveInt($rec_id)){
     // if recID is not defined - use fist available "CMS home" record
-    
+
     //find default website
     $res = recordSearch($system, array('q'=>array('t'=>RT_CMS_HOME), 'detail'=>'ids'));
     $def_rec_id = 0;
     if(@$res['status']==HEURIST_OK){
         $def_rec_id = @$res['data']['records'][0];
     }
-    
+
     $rec_id = $def_rec_id;
     if(!isPositiveInt($rec_id)){
         $try_login = $system->getCurrentUser() == null;
@@ -288,7 +288,7 @@ if(!$current_language) {$current_language = $website_language_def;}
 if(!empty($website_languages_links)){
     $curr_lang_text = 'data-lang="'.$website_language_def.'"';
     $website_languages_links = str_replace($curr_lang_text, $curr_lang_text . ' class="lang-selected"', $website_languages_links);
-    
+
     $curr_lang_text = 'value="'.$website_language_def.'"';
     $website_languages_options = str_replace($curr_lang_text, $curr_lang_text . ' selected', $website_languages_options);
 }

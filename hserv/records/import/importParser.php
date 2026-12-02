@@ -646,7 +646,7 @@ public static function parseAndValidate($encoded_filename, $original_filename, $
         }elseif($csv_delimiter==null) {
             $csv_delimiter = ",";
         }
-        
+
         // Native CSV parsing handles quoted multiline fields. Normalize legacy bare CR
         // to LF (also inside fields), leaving existing LF and CRLF bytes unchanged.
         $lb = null;
@@ -673,9 +673,9 @@ public static function parseAndValidate($encoded_filename, $original_filename, $
 
         $line_no = 0;
         while (!feof($handle)) {
-            
+
             if($check_encoding){
-                
+
                 if($lb===null){
                     $line = fgets($handle, 1000000);//read line and auto detect line break
                 }else{
@@ -698,7 +698,7 @@ public static function parseAndValidate($encoded_filename, $original_filename, $
                 }
                 $line = implode($csv_delimiter, $fields);
             }
-            
+
             if($len==0){ //first line is header with field names
                 $header = $fields;
 

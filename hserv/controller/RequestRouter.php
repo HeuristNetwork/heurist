@@ -88,7 +88,7 @@ final class RequestRouter
             $versionPrefix = array_shift($segments);
         }
         $activeVersion = $mappedVersion ?: ($versionPrefix ?: $defaultVersion);
-        
+
         // Normalize "/index.php" (and optionally "/index.html") to "/"
         if (count($segments) === 1) {
             $s0 = strtolower($segments[0]);
@@ -96,7 +96,7 @@ final class RequestRouter
                 $segments = [];
             }
         }        
-        
+
         $query = self::queryParamsFromRequestUri();
 
         // If host is not mapped and request is root "/", show welcome page
@@ -109,7 +109,7 @@ final class RequestRouter
             return self::resultRedirect("/{$activeVersion}/startup/", 302, []);
             //or 404 self::result404();
         }        
-        
+
         // Parameterized entry: /<version>/?db=...
         if (!empty($query['db']) && !self::isApiRoute($segments)) {
             // normalize / apply DBREF if you want:
@@ -118,7 +118,7 @@ final class RequestRouter
 
             return self::resultInternal($activeVersion, $query);
         }        
-        
+
         // Reserved paths (either from options or mapping file)
         $builtinReserved = ['startup', 'matomo', 'errors', 'db', 'api'];
 
@@ -273,7 +273,7 @@ final class RequestRouter
         return self::result404();
         // Fallback: let app decide (db browser / 404 / etc.)
         //return self::resultInternal($activeVersion, []);
-        
+
     }
 
     /**
@@ -282,7 +282,7 @@ final class RequestRouter
     public static function dispatch(array $options = []): void
     {
         $res = self::route($options);
-        
+
         if (!empty($_GET['routerDebug'])) {
             header('Content-Type: text/plain; charset=utf-8');
             print_r($res);
@@ -366,7 +366,7 @@ final class RequestRouter
             $_REQUEST = $requestBak;
         }
     }
-    
+
     /**
     * Detects database for own domain and DBREF 
     */
@@ -415,7 +415,7 @@ final class RequestRouter
             'source' => 'none',
         ];
     }
-    
+
     // ----------------- Route builders -----------------
 
     private static function resultInternal(string $activeVersion, array $params, string $script=''): array
@@ -423,7 +423,7 @@ final class RequestRouter
         if($script===''){
             $script = self::serverRoot() . "/{$activeVersion}/index.php";
         }
-        
+
         return [
             'mode'     => 'INTERNAL',
             'status'   => 200,
@@ -657,9 +657,9 @@ final class RequestRouter
             $params['fields'] = $segments[$fieldsIndex];
             $params['fmt'] = 'json';
         }
-        
+
         [$concept, $ext] = self::stripKnownExtensions($concept);
-        
+
         if(empty($params['fmt']) && !empty($ext) && !empty(self::REQUEST_CONTENT[$ext])){
             $params['fmt'] = $ext;
         }
@@ -839,14 +839,14 @@ final class RequestRouter
         }
         return $res;
     }
-    
+
 
     private static function isHeuristCodeFolder(string $folderName): bool
     {
         return $folderName === 'heurist'
             || preg_match('/^h7-[A-Za-z0-9_-]+$/', $folderName) === 1;
     }    
-    
+
     private static function isPositiveIntToken($value): bool
     {
         return is_string($value) && ctype_digit($value) && (int)$value > 0;
@@ -949,7 +949,7 @@ final class RequestRouter
     private static function databaseFolder(string $db): ?string
     {
         //global $defaultRootFileUploadPath;
-        
+
         $config = self::serverRoot() . "/HEURIST/heuristConfigIni.php";
         if (!is_file($config)) {
             $config = self::serverRoot() . "/heuristConfigIni.php";
@@ -1297,7 +1297,7 @@ final class RequestRouter
         }
         return $dbCandidate;
     }
-    
+
     private static function getDefWebsite(array $mapping, string $dbCandidate): ?int
     {
         $dbref = $mapping['dbref'][$dbCandidate] ?? null;
@@ -1313,7 +1313,7 @@ final class RequestRouter
     {
         return $db !== '' && preg_match('/^[A-Za-z0-9_\-\$]+$/', $db) === 1;
     }
-    
+
     private static function queryParamsFromRequestUri(): array
     {
         $uri = $_SERVER['REQUEST_URI'] ?? '';

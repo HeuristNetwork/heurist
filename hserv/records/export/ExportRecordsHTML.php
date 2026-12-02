@@ -196,8 +196,8 @@ class ExportRecordsHTML extends ExportRecords {
         return true;
     }
 
-    
-    
+
+
     /**
      * Clear all cached HTML files from html-output language subfolders.
      * $cacheDir = $system->getSysDir('html-output');
@@ -224,7 +224,7 @@ class ExportRecordsHTML extends ExportRecords {
         );
 
         foreach ($iterator as $item) {
-            
+
             if ($item->isFile() && 
                 strtolower($item->getFilename()) !== 'index.html' && 
                 strtolower($item->getExtension()) === 'html') 
@@ -237,7 +237,7 @@ class ExportRecordsHTML extends ExportRecords {
 
         return $deleted;
     }
-    
+
     public static function clearHtmlOutputCacheForRecord(string $htmlOutputDir, int $recId): int
     {
         $deleted = 0;
@@ -255,6 +255,6 @@ class ExportRecordsHTML extends ExportRecords {
 
         return $deleted;
     }
-    
+
 
 } //end class

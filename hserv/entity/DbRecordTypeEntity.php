@@ -54,11 +54,11 @@ abstract class DbRecordTypeEntity extends DbEntityBase
 
     /** @var array Request-local cache for vocabulary term-code lookup. */
     private static $termCodeCache = array();
-    
+
     protected $definitionsChecked = false;
     protected $definitionsReady = false;
     protected $definitionsCheckedWithAutoImport = false;
-    
+
 
     public function __construct($system, $data=null)
     {
@@ -162,7 +162,7 @@ abstract class DbRecordTypeEntity extends DbEntityBase
         }
         return $missing;
     }
-    
+
     protected function ensureDefinitionsReady(bool $autoImport=false): bool
     {
         if($this->definitionsChecked){
@@ -454,7 +454,7 @@ abstract class DbRecordTypeEntity extends DbEntityBase
         self::$termCodeCache[$cacheKey] = $id ? intval($id) : null;
         return self::$termCodeCache[$cacheKey];
     } 
-    
+
     protected function getLanguageTermId($lang): ?int
     {
         if($lang === null || $lang === ''){
@@ -472,7 +472,7 @@ abstract class DbRecordTypeEntity extends DbEntityBase
 
         return $this->getTermIdByCode('TRM_VOCAB_LANGUAGE', $lang3);
     }       
-    
+
     protected function hasTermState(array $details, array $termConstNames, $stateField='DT_ANNOTATION_STATE'): bool
     {
         $state = intval($this->getFirstDetailValue($details, $stateField));

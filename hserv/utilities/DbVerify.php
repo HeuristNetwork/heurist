@@ -2824,7 +2824,7 @@ ORDER BY child.dtl_RecID";
 
                 }elseif($suggest_cnt > 0){
                     $resStatus = false;
-                    
+
                     $fixButton = $this->simplifiedOutput ? '' : <<<FIXBTN
                     <br><button data-fix="expected_terms">Click here to change these terms</button> to the ones in the vocabularies specified for each field,<br>otherwise they can be fixed for each term individually in record editing.
                     FIXBTN;

@@ -47,10 +47,10 @@ if(!$init_client || !empty($sessionId)){ //2a. init operation on client side
 
     if(!empty($sessionId))
     {
-        
+
         // IMPORTANT: allow concurrent progress.php calls from same browser session
         $system->session()->close();
-        
+
         $rty_IDs = null;
         if(@$_REQUEST['recTypeIDs']!=null){
             $rty_IDs = prepareIds(filter_var($_REQUEST['recTypeIDs']));

@@ -519,7 +519,7 @@ if($step == 1){  // info about current status
 if(!$syncingStep){
 
     print DIV_E;
-        
+
     print "<div>Mapping check completed. {$warning_count} warnings"
     .'<button class="h3button report-btn" onclick="showMappingReport()" style="margin-left: 10px;">Show report</button>'
     .'</div><br>';
@@ -1751,7 +1751,7 @@ function createResourceRecord($mysqli, $record_type, $recdetails, $missing_point
         }else{ // all other record types
             $query = "select r.rec_ID from Records r $qd where r.rec_RecTypeID=".intval($record_type).$query;
         }
-          
+
         // The SELECT is already complete above; do not prepend another SELECT.
         //$res = $mysqli->query($query);
         $res = mysql__select_param_query($mysqli,$query,$value_params);

@@ -123,7 +123,7 @@ if($has_executed && $status === null){
                     LOCK_EX
                 );
             }
-                        
+
             @file_put_contents(
                 $log_file,
                 "\n\n================ updateAlphaBetaTestCode.php started {$started} for {$codebase} ================\n",

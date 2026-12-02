@@ -90,7 +90,7 @@ if( $system->verifyActionPassword($sysadmin_pwd, $passwordForServerFunctions) ){
 
     //1. find all database
     $databases = mysql__getdatabases4($mysqli, true);
-    
+
     print DIV_S;
     $k = 1;
 

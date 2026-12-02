@@ -64,8 +64,8 @@ class DbSysDatabases extends DbEntityBase
             $email_filter = $this->data['ugr_eMail'];
         }
         $databases = mysql__getdatabases4($mysqli, false, $database_filter, $email_filter, 'user');
-        
-        
+
+
         if(@$this->data['restapi']==1){
 
             if(parent::search()===false){
@@ -179,10 +179,10 @@ class DbSysDatabases extends DbEntityBase
 
             return $response;
         }//restapi
-        
+
         $order = [];
         $records = [];
-        
+
         foreach($databases as $database){
             $records[$database] = [$database];
             $order[] = $database;

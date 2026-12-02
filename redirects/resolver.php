@@ -69,7 +69,7 @@ $requestContent = array('xml'=>'text/xml',
                         'html'=>'text/html');
 
 $allowedVersions = ['heurist','h6-alpha','h7-alpha','h7-hn'];
-                        
+
 $format = null;
 $redirection_path = '../';
 
@@ -77,17 +77,17 @@ $is_own_domain = (strpos($_SERVER["SERVER_NAME"],'.huma-num.fr')>0 &&
                     !($_SERVER["SERVER_NAME"]=='heurist.huma-num.fr' ||
                       $_SERVER["SERVER_NAME"]=='heurist2025.huma-num.fr'));
 
-                      
+
 //echo  $_SERVER["SERVER_NAME"].'  '.$is_own_domain.'  '.$requestUri;
 //exit;
-                      
+
 if($is_own_domain){
     //'dicobiosport' and 'privileges'
     //detect databasename
     $database_name_from_domain = substr($_SERVER["SERVER_NAME"],0,-12);//remove .huma-num.fr
     //replace hyphens with underscores
     $database_name_from_domain = str_replace('-','_',$database_name_from_domain);
-    
+
     if(!in_array($database_name_from_domain, $requestUri)){
         array_unshift($requestUri, $database_name_from_domain); //add to beginning of array
     }
@@ -126,10 +126,10 @@ elseif (!( ($requestUri[0]=='db')
     || (count($requestUri)>1 && (in_array($requestUri[1], $allowedActions) || in_array(@$requestUri[2], $allowedActions)))
     ))
 {
-    
+
     $idx = in_array($requestUri[0], $allowedVersions)?1:0; // heurst/dbname/action
     $dbname = filter_var(@$requestUri[$idx]);
-     
+
     if(!preg_match('/[^A-Za-z0-9_\-\$]/', $dbname)){
         //include_once '../startup/index.php';
         redirectURL2('/'.rawurlencode($dbname).'/web/');
@@ -165,7 +165,7 @@ if( (count($requestUri)==3 || count($requestUri)==4)
     }else{
         $recID = $requestUri[2];    
     }
-    
+
 
     if(strpos($recID,'?')>0){
         list($recID, $query) = explode('?',$recID);
@@ -193,20 +193,20 @@ if( (count($requestUri)==3 || count($requestUri)==4)
 
         $_REQUEST['fmt'] = $format;
     }
-    
+
 
     $redirection_path = '../../heurist/';
 
     $isMediaRequest = ($requestUri[1]=='file');
-    
+
     if(in_array($requestUri[1], array('rty','dty','rst','trm'))){
         $_REQUEST[$requestUri[1]] = $recID;    
     }else{
         $_REQUEST['recID'] = $recID;    
     }
-    
+
 // --------------- 
-    
+
 }elseif(count($requestUri)>1 && (in_array($requestUri[1],$allowedActions) || in_array(@$requestUri[2],$allowedActions))){
                              // dbname/action                               heurist/dbname/action
 
@@ -268,11 +268,11 @@ $requestUri:
         if($action=='web' || $action=='website'){
 
             define('PDIR', $host_params['baseURL']);
-            
+
             $redirect .= '?db='.$database.'&website';
 
             $params['db'] = $database;    
-            
+
             if(intval(@$requestUri[3])>0){
                 $redirect .= '&website='.intval($requestUri[3]);
                 $params['website'] = intval($requestUri[3]);
@@ -295,7 +295,7 @@ $requestUri:
             if(@$_REQUEST['newlycreated']){
                 $params['newlycreated'] = $_REQUEST['newlycreated'];    
             }
-            
+
             //$_SERVER["REQUEST_URI"] = $host_params['install_dir'];
             $rewrite_path = dirname(__FILE__).'/../index.php';
 
@@ -373,15 +373,15 @@ $requestUri:
 
                     $redirect = $redirect.'&q='.$query;
                 }
-                
+
                 // in case to keep url as   domain/database/adm remove these remarks
                 //define('PDIR', $host_params['baseURL']);
                 //$rewrite_path = dirname(__FILE__).'/../index.php';
             }
             elseif($action=='tpl'){ // call FrontController from index.php
-            
+
                 //   /tpl/template-name/query    /tpl/person-all/t:10 or /tpl/person-view/123
-            
+
                 $query = null;
 
                 if(@$requestUri[3]){
@@ -497,7 +497,7 @@ if ($database_id>0) {
     include_once dirname(__FILE__).'/../hserv/utilities/DbRegis.php';
 
     require_once dirname(__FILE__).'/../autoload.php';
-    
+
     if(!isset($system)){
         $system = new hserv\System();//to keep error
     }

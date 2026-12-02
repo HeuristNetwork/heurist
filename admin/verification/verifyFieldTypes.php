@@ -214,7 +214,7 @@ function getInvalidDefaultValues($mysqli, $rectype_id=null){
                             if($row['dty_PtrTargetRectypeIDs'] &&
                                 !in_array($res2, explode(',',$row['dty_PtrTargetRectypeIDs']))){
                                     $reason = ' Record type does not fit constraints';
-                                
+
                             }
                         }else{
                             //record does not exist
@@ -427,7 +427,7 @@ function getInvalidTerms($formattedStringOfTermIDs, $is_tree) {
  *                or all its terms are invalid.
  */
 function createValidTermTree($termTree, $invalidTermIDs){
-    
+
     $res = "";
     foreach ($termTree as $termid=>$child_terms){
 

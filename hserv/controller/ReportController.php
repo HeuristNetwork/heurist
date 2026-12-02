@@ -117,11 +117,11 @@ class ReportController
             if (in_array($action, ['get', 'export', 'save', 'delete', 'rename'], true)) {
                 $this->repAction->requireTemplateRights($template_file, !in_array($action, ['get', 'export'], true));
             }
-            
+
             if ($template_file && $action == null) {
                 $action = 'execute'; //by default
             }
-            
+
             switch ($action) {
                 case 'execute':
                     if (!$this->isExecutionAllowed()) {
@@ -297,13 +297,13 @@ class ReportController
     private function getTemplateFileName($action)
     {
         if (array_key_exists('template', $this->req_params)) {
-            
+
             $templateName = USanitize::sanitizeFileName(basename(urldecode($this->req_params['template'])), false);
 
             if($action==='get' &&  strpos($this->req_params['template'],'def/')===0){
                 $templateName = 'def/'.$templateName;
             }
-            
+
             return $templateName;
         }
 
@@ -370,7 +370,7 @@ class ReportController
                     'template' => $row['rps_Template'],
                     'rps_id' => $row['rps_ID'],
                     'void' => $is_void
-                     
+
                 ];
 
 

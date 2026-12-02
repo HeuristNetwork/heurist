@@ -170,7 +170,7 @@ function reltype_inverse($system, $relTermID) {
     if (isset($inverses[$relTermID]) && $inverses[$relTermID] !== null && $inverses[$relTermID] != 0) { // Check for actual inverse value
         return (int)$inverses[$relTermID];
     }
-    
+
     // Attempt reverse search if direct lookup failed or inverse was null/0.
     // This assumes that if B is inverse of A, then A is inverse of B, and this might not always be explicitly set both ways.
     $inverse_key = array_search($relTermID, $inverses, true); // Strict search for $relTermID in the values of $inverses

@@ -3529,7 +3529,7 @@ public static function performImport($params, $mode_output){
                                     }
 
                                 }elseif($params['sa_upd']==0 || $params['sa_upd']==3){ //add distinct only
-                                
+
                                     if(@$details_orig["t:".$field_type] && !@$details["t:".$field_type]){
                                         $details["t:".$field_type] = $details_orig["t:".$field_type];
                                     }
@@ -3854,7 +3854,7 @@ public static function importTerms($params){
             'trm_ParentTermID' => $parent_ID,
             'trm_Domain' => 'enum'
         ];
-        
+
         //prepare possible multivalues
         $terms2 = [];
         $enclosure = $imp_session['csv_enclosure'] ?? '"';
@@ -3866,7 +3866,7 @@ public static function importTerms($params){
 
         $row_total = count($terms);
         mysql__update_progress(null, $progress_session_id, false, "0,$row_total");
-        
+
         $row_count = 1;
         foreach($terms as $rowId => $term){
 

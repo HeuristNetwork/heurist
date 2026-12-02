@@ -669,7 +669,7 @@ function db_script($db_name, $filename, $verbose = false){
         ob_end_clean();
         echo $out1;
     }else{
-        ob_clean();
+        ob_end_clean();
     }
 
 

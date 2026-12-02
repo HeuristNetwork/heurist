@@ -1,7 +1,7 @@
 <?php
 /**
 * DbUtils.php - Class DbUtils
-* 
+*
 * Handles various database lifecycle and utility operations with database folders.
 *
 * @project     Heurist academic knowledge management system
@@ -17,15 +17,15 @@
 namespace hserv\utilities;
 use hserv\utilities\DbRegis;
 use hserv\utilities\UArchive;
+use Ifsnop\Mysqldump\Mysqldump;
 
 require_once 'DbExecuteScript.php';
-require_once dirname(__FILE__).'/../../external/php/Mysqldump8.php';
 require_once dirname(__FILE__).'/../structure/import/importDefintions.php';
 
 
 /**
 * Class DbUtils
-* 
+*
 * Static class to perform various database lifecycle and utility operations.
 *
 * This class provides functionality for creating, dropping, cloning, renaming, dumping,
@@ -92,7 +92,7 @@ class DbUtils {
 
         self::$initialized = true;
     }
-    
+
     public static function prepareSessionId($session_id){
         // Normalize session_id to string
         if (is_int($session_id)) {
@@ -550,13 +550,18 @@ class DbUtils {
                 if(@$dump_options['quick']){ unset($dump_options['quick']);} //not supported
                 if(@$dump_options['no-create-db']){ unset($dump_options['no-create-db']);}
 
+                if (!isset($dump_options['extended-insert'])) {
+                    // was manually set to false in external/Mysqldump8.php
+                    $dump_options['extended-insert'] = false;
+                }
+
                 try{
                     $port = '';
                     if(HEURIST_DB_PORT){
                         $port = ';port='.HEURIST_DB_PORT;
                     }
                     $pdo_dsn = 'mysql:host='.HEURIST_DBSERVER_NAME.$port.';dbname='.$database_name_full.';charset=utf8mb4';
-                    $dump = new \Mysqldump( $pdo_dsn, ADMIN_DBUSERNAME, ADMIN_DBUSERPSWD, $dump_options);
+                    $dump = new Mysqldump( $pdo_dsn, ADMIN_DBUSERNAME, ADMIN_DBUSERPSWD, $dump_options);
 
                     $dump->start($database_dumpfile);
                 } catch (\Exception $e) {
@@ -1105,7 +1110,7 @@ class DbUtils {
 
                 if(folderRecurseCopy( HEURIST_FILESTORE_DIR, $database_folder )){
                     self::databaseUpdateFilePaths(self::$system->dbname() , $database_name);
-                    
+
                     //drop defintions cache
                     $entityDir = self::$system->getSysDir('entity', $database_name);
                     fileDelete( $entityDir. 'dbdef_cache.json');
@@ -1117,13 +1122,13 @@ class DbUtils {
                 }
             }
             $dumpfile_from_archive = $database_folder.basename($dumpfile);
-          
+
             $res = self::databaseCreate($database_name, 1, $dumpfile_from_archive);//from archive
 
             self::setSessionVal(4);//database restored from dump
 
             fileDelete($dumpfile_from_archive);
-            
+
             if(!$res){
                 folderDelete($database_folder);
             }else{
@@ -1136,7 +1141,7 @@ class DbUtils {
             return $res;
         }
     }
-    
+
     /**
      * Stream-rewrite a MySQL dump:
      *  - DEFINER=`user`@`host`  => DEFINER=CURRENT_USER
@@ -1221,15 +1226,15 @@ class DbUtils {
 
         fclose($in);
         fclose($out);
-        
+
         // Replace original file
         @unlink($src);
         if (!rename($tmp, $src)) {
             @unlink($tmp);
             throw new \RuntimeException("Failed to replace dump file: $src");
-        }    
+        }
     }
-        
+
 
     /**
      * Creates a new Heurist database.
@@ -1256,7 +1261,7 @@ class DbUtils {
         }
 
         $database_folder = null;
-        
+
         $start = microtime(true);
 
         if($dumpfile==null){
@@ -1267,20 +1272,20 @@ class DbUtils {
             $upload_root = self::$system->getFileStoreRootFolder();
             $database_folder = $upload_root.$database_name.'/';
             $dump_name_full = $database_folder.$dumpfile;
-            
+
             try{
                 self::rewriteDump($dump_name_full, [
                     'dropCollation' => true,
                     // safest for MySQL 5.7 + MariaDB
                     //'replaceCollation' => 'utf8mb4_general_ci',
-                ]); 
-            }catch (\RuntimeException $e) {         
+                ]);
+            }catch (\RuntimeException $e) {
                     $error = 'Error: '.print_r($e->getMessage(), true);
                     error_log($error);
                     self::$system->addErrorArr($error);
                     return false;
             }
-            
+
             $elapsed = microtime(true) - $start;
             error_log('rewriteDump '.$dumpfile.' execution time: '.number_format($elapsed, 3). 'seconds');
             $start = microtime(true);
@@ -1301,10 +1306,10 @@ class DbUtils {
 
         //restore data from sql dump
         $res = mysql__script($database_name_full, $dumpfile, $database_folder);//restore from dump
-        
+
         $elapsed = microtime(true) - $start;
         error_log('Restore '.$database_name_full.' from dump execution time: '.number_format($elapsed, 3). 'seconds');
-        
+
         if($res!==true){
             $res[1] = 'Cannot create database tables. '.$res[1];
             //error_log('Error :'.$res[1]);
@@ -1728,7 +1733,7 @@ class DbUtils {
                 $tables = $mysqli->query("SHOW TABLES");//get all tables from target db
                 if($tables){
 
-                    // SET unique_checks=0; SET foreign_key_checks=0; 
+                    // SET unique_checks=0; SET foreign_key_checks=0;
                     mysql__foreign_check( $mysqli, false );
                     $mysqli->query("SET SQL_MODE='NO_AUTO_VALUE_ON_ZERO'");
 
@@ -1747,7 +1752,7 @@ class DbUtils {
                         if (!preg_match('/^[a-zA-Z0-9_]+$/', $table)) {//invalid tablename
                             continue;
                         }
-                        
+
 
                         if(strtolower($table)=='usrrecpermissions'){
                             $cnt = mysql__select_value($mysqli,'select count(*) from usrRecPermissions');
@@ -2267,7 +2272,7 @@ class DbUtils {
         }
 
         /*
-            Modes: 
+            Modes:
             0 - use the waiting list (add to text file, file will be read by bash script, file store directory will be created in the bash script)
             1 - use the sync script (create file store directory, on next sync files will be added)
         */
@@ -2371,7 +2376,7 @@ class DbUtils {
             $result = empty($result) && mb_ereg("{$syncDatabase},", $waitingList) ? ['status' => 'busy', 'message' => $SYNC_BUSY] : $result;
             $result = empty($result) ? ['status' => 'error', 'message' => $SYNC_ERROR] : $result;
 
-        }else{ // creates the basic filestore, then waits for the 5 minute auto sync to run 
+        }else{ // creates the basic filestore, then waits for the 5 minute auto sync to run
 
             $warnings = self::databaseCreateFolders($remoteDatabase, $serverPrefix);
 

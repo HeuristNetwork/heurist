@@ -137,7 +137,7 @@ if( @$_REQUEST['isalive']==1){
     if(!$controller->isInited()){
         exit;
     }
-    
+
     if(array_key_exists('ver', $_REQUEST)){
         $websiteVersion = $_REQUEST['ver'];
     }else{
@@ -162,7 +162,7 @@ if( @$_REQUEST['isalive']==1){
         }
         include_once dirname(__FILE__).'/hclient/widgets/cms/websiteRecord.php';
     }
-    
+
     exit;
 
     return;
@@ -176,7 +176,7 @@ if( @$_REQUEST['isalive']==1){
 
     redirectURL('hserv/controller/api.php?'.$query_string);
     return;
-    
+
 }elseif (in_array(@$_REQUEST['controller'], array('ReportController','ImportAnnotations','UserController')) ||
             array_key_exists('template', $_REQUEST) ||
             array_key_exists('template_id', $_REQUEST)){
@@ -199,7 +199,7 @@ if( @$_REQUEST['isalive']==1){
     exit;
 //  use FileResolver and remark array_key_exists('file',$_REQUEST)
 }elseif ($r = FileResolver::resolve($version, $_REQUEST)) {
-    
+
     $status = (int)($r['status']??302);
     if(empty($r['url']) || $status===404){
         http_response_code(404);
@@ -225,7 +225,7 @@ if( @$_REQUEST['isalive']==1){
     $params = USanitize::sanitizeInputArray();
 
     $name = $_REQUEST['disclaimer'];
-    
+
     if($name=='association_membership.html'){
         $path = 'admin/verification/';
     }elseif ($name=='terms_and_conditions.html'){
@@ -237,7 +237,7 @@ if( @$_REQUEST['isalive']==1){
     }else{
         exit('Requested document is not allowed: ' . htmlspecialchars($name));
     }
-    
+
     $file = $path.basename($name);
 
     if(file_exists($file)){

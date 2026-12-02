@@ -337,7 +337,7 @@ class DbsTerms
      * @return int|null The ID of the found term, or null if no term matches the label within the vocabulary.
      */
     public function getTermByLabel($vocab_id, $label){
-        
+
         if(!isset($label) || $label===null || $label===''){
             return null;
         }
@@ -356,7 +356,7 @@ class DbsTerms
         }
         return null;
     }
-    
+
     //
     //
     //

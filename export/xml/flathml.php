@@ -93,7 +93,7 @@ if (isset($argv)) {
     if (@$ARGV['-file']) {$_REQUEST['file'] = '1';}// inline file content
 
     $_REQUEST['linkmode'] = @$ARGV['-linkmode'] ? $ARGV['-linkmode'] : 'none';
-    
+
     if (@$ARGV['-backup']) { //save output to backup folder
        if(!$_REQUEST['q']){
             $_REQUEST['q'] = 'sortby:-m';
@@ -451,7 +451,7 @@ if(@$_REQUEST['depth']=='all'){
 // handle special case for collection where ids are stored in the session.
 if (array_key_exists('q', $_REQUEST)) {
     if (preg_match('/_COLLECTED_/', $_REQUEST['q'])) {
-        
+
         //#todo collection will be stored in localStorage, so _COLLECTED_ will be dropped
 
         if (session_status() !== PHP_SESSION_ACTIVE) {
@@ -1488,7 +1488,7 @@ function outputRecord($recID, $depth, $outputStub = false, $parentID = null){
                 if ($TL[$trmID]['trm_Code']) {
                     $attrs['code'] = $TL[$trmID]['trm_Code'];
                 }
-                
+
                 if (array_key_exists($trmID, $INV) && $INV[$trmID]) {
                     $attrs['inverse'] = $TL[$INV[$trmID]]['trm_Label'];
                     $attrs['invTermID'] = $INV[$trmID];

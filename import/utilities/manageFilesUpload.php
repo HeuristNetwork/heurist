@@ -43,7 +43,7 @@ if(!($max_size>0)) {$max_size = 0;}
         
         <title>File upload manager</title>
 
-        <script type="text/javascript" src="<?php echo PDIR;?>hclient/bundles/external/jquery1/jquery.min.js"></script>
+        <script type="text/javascript" src="<?php echo PDIR;?>hclient/bundles/external/jquery/jquery.js"></script>
         <script type="text/javascript" src="<?php echo PDIR;?>hclient/bundles/external/jquery-ui/jquery-ui.js"></script>
 
         <script type="text/javascript" src="<?php echo PDIR;?>hclient/core/detectHeurist.js"></script>

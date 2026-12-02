@@ -149,14 +149,14 @@ class ReportTemplateMgr
 
         return $results;
     }
-    
+
     /*
     * Returns templates for cms headers or footers
     */
     public function getListForCms($template_type=null){
-    
+
         $dir = HEURIST_DIR.'hserv/web/templates/'.($template_type=='header'?'headers':'footers');
-        
+
         $files = scandir($dir);
         $results = [];
 
@@ -167,7 +167,7 @@ class ReportTemplateMgr
                 $results[] = ['filename' => $filename, 'name' => $name];
             }
         }
-        
+
         return $results;
     }
 
@@ -218,7 +218,7 @@ class ReportTemplateMgr
      */
     public function downloadTemplate($template_file, $cms_type=null)
     {
-        
+
         try {
             if ($template_file == null || $template_file == '') {
                 $template_file = dirname(__FILE__) . DIRECTORY_SEPARATOR . 'template.tpl';
@@ -301,17 +301,17 @@ class ReportTemplateMgr
      */
     public function checkTemplate($templateFile)
     {
-            
+
         //$safeFileName = basename($templateFile);
         $path_parts = pathinfo($templateFile);
         $safeFileName = $path_parts['filename'] . '.tpl';
-        
+
         if(strpos($templateFile,'def/')===0){
             $templateFile = HEURIST_DIR.'hclient/widgets/HRecordList/'.$safeFileName;
         }else{
             $templateFile = $this->dir . $safeFileName;
         }
-        
+
         if (file_exists($templateFile)) {
             return $templateFile;
         } else {

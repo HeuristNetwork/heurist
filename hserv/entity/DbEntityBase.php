@@ -257,7 +257,7 @@ abstract class DbEntityBase
         }
         return $res;
     }
-    
+
 
     /**
      * Gets the current records being processed by the entity.

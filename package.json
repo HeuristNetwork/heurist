@@ -21,15 +21,14 @@
   "homepage": "https://github.com/HeuristNetwork/heurist#readme",
   "dependencies": {
     "jquery": "3.7.1",
-    "jquery-ui": "1.14.2",
-    "jquery1": "npm:jquery@1.12.4"
+    "jquery-ui": "1.14.2"
   },
   "devDependencies": {
     "@eslint/js": "^9.8.0",
     "eslint": "^9.8.0",
     "globals": "^15.8.0",
     "jsdoc": "^4.0.4",
-    "terser": "^5.48.0"
+    "terser": "^5.51.3"
   },
   "keywords": []
 }

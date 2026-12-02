@@ -32,9 +32,9 @@ $is_error_unknown = false; // True if the source or exact nature of the error is
 
 //variable message can be defined as global
 if(!isset($message)){
-    
+
     $req_params = USanitize::sanitizeInputArray();
-    
+
     if( @$req_params['error'] ){
         $message = $req_params['error'];
         if(is_array($message)){

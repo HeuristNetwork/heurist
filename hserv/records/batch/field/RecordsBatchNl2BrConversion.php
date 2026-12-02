@@ -98,7 +98,7 @@ class RecordsBatchNl2BrConversion extends RecordsBatchAction
 
                 if($values[1] == strip_tags($values[1])){ // skip values with HTML
                     $value = nl2br(str_replace('  ', '&nbsp; ', $values[1]));
-                    
+
                     if($value==$values[1]){
                         array_push($skipped_recs, $recID);
                         continue;

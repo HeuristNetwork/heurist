@@ -72,13 +72,13 @@ if(defined('LOGIN_REQUIRED') && !$system->hasAccess()){
     $message = $login_warning.' as Database Owner';
 }elseif(defined('ASSOC_MEMBERSHIP_REQUIRED') 
         && 'nonmember' == USystem::checkAssociationMembership($system, ASSOC_MEMBERSHIP_REQUIRED)){
-        
+
         $is_error = false;
         $message = file_get_contents(dirname(__FILE__).'/../../admin/verification/association_membership.html');
         if (preg_match('/<div id="content">(.*?)<\/div>/is', $message, $matches)) {
                 $message = $matches[0]; 
         }
-    
+
 }else{
     $invalid_access = false;
 }

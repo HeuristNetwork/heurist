@@ -218,7 +218,7 @@ class MapPresentationService
             'RT_SHP_SOURCE' => 'remote-geojson'
         );
         foreach($map as $constant=>$candidate){
-            
+
             if($this->layers->codeId($constant) === $rty){
                 $type = $candidate;
                 $sourceCode = $constant;
@@ -237,7 +237,7 @@ class MapPresentationService
                 'id' => intval($record['rec_ID'] ?? 0)
             );
         }
-        
+
         $file = $this->layers->value($record, 'DT_FILE_RESOURCE');        
 
         if($type=='remote-geojson'){
@@ -247,7 +247,7 @@ class MapPresentationService
                 .rawurlencode($this->runtime->databaseName).'/map/data/'
                 .intval($record['rec_ID']); //.'?format=geojson'; geojson is default output
         }elseif($type=='tile'){
-            
+
             $fileId = $this->layers->value($record, 'DT_SERVICE_URL');
             $fileinfo = $this->layers->getUploadedFile($fileId);
             $mbtiles = false;
@@ -266,7 +266,7 @@ class MapPresentationService
                     $url = $this->runtime->baseUrl.'mbtiles.php?'
                         .rawurlencode($this->runtime->databaseName).'/'.$tileset.'/{z}/{x}/{y}.'.$extension;
                 }
-                
+
                 if(!(strpos($url,'{q}')>0 || strpos($url,'{z}/{x}/{y}')>0)){
                     $url = rtrim($url,'/') . '/{z}/{x}/{y}.'.$fileinfo['ulf_MimeExt'];
                     /*
@@ -278,15 +278,15 @@ class MapPresentationService
                     }
                     */
                 }
-                
+
                 $source['url'] = $url;
             }
-            
+
             $source['bounds'] = $this->normaliseGeo($this->layers->value($record, 'DT_GEO_OBJECT'));
             // 
             $minZoom = $this->layers->value($record, 'DT_MINIMUM_ZOOM_LEVEL');
             $maxZoom = $this->layers->value($record, 'DT_MAXIMUM_ZOOM_LEVEL');
-            
+
             if($minZoom>0) { $source['minZoom'] = $minZoom; }
             $source['maxZoom'] = ($maxZoom>0)?$maxZoom :19; //mandatory
 
@@ -298,7 +298,7 @@ class MapPresentationService
             if(!$mbtiles && intval($schema) == $tmsSchema){
                 $source['tms'] = true;    
             }
-            
+
         }elseif($type=='image'){
 
             $fileinfo = $this->layers->getUploadedFile($file);
@@ -312,7 +312,7 @@ class MapPresentationService
             }
             $source['bounds'] = $this->normaliseGeo($this->layers->value($record, 'DT_GEO_OBJECT'));
             $source['url'] = $url;
-            
+
         }else{ //heurist-query
             $query = $this->layers->value($record, 'DT_QUERY_STRING');
             if($query !== null){ $source['query'] = $this->parseQuery($query); }
@@ -338,7 +338,7 @@ class MapPresentationService
             }
         }
         if($file !== null){ $source['fileId'] = intval($file); }
-        
+
         //$world = $this->layers->value($record, 'DT_MAP_IMAGE_WORLDFILE');
         //if($world !== null){ $source['worldFile'] = $this->scalar($world); }
         $crs = $this->layers->value($record, 'DT_CRS');
@@ -457,14 +457,14 @@ class MapPresentationService
     private function normaliseGeo($value)
     {
         if($value === null || $value === ''){ return null; }
-        
+
         $bbox = null;
         $geom = \geoPHP::load($value, 'wkt');
         if($geom!==null && !$geom->isEmpty()){
             $bbox = $geom->getBBox();
         }
         return $bbox;
-        
+
         //return array('raw'=>(string)$value);
     }
 

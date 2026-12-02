@@ -307,7 +307,7 @@ class DbIiifManifest extends DbRecordTypeEntity
             .'/api/'.$this->system->dbname()
             .'/iiif/manifest/'.intval($manifestRecID);
     }
-    
+
     private function dbCanvas(): DbIiifCanvas
     {
         static $dbCanvas = null;

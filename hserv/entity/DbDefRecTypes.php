@@ -33,7 +33,7 @@ class DbDefRecTypes extends DbEntityBase
     private $where_for_count = null;
     private $rty_counts = null;
 
-    
+
     public function setData($data){
         parent::setData($data);
         if($this->isvalid()){
@@ -45,7 +45,7 @@ class DbDefRecTypes extends DbEntityBase
            }
         }        
     }    
-    
+
     /**
      * Searches for Record Type definitions based on criteria in `$this->data`.
      *
@@ -103,10 +103,10 @@ class DbDefRecTypes extends DbEntityBase
         //find rectype belong to group
         $pred = $this->searchMgr->getPredicate('rty_RecTypeGroupID');
         if($pred!=null) {array_push($where, $pred);}
-        
+
         $pred = $this->searchMgr->getPredicate('rty_OriginatingDBID');
         if($pred!=null) {array_push($where, $pred);}
-        
+
 
         if(@$this->data['details']==null) {$this->data['details'] = 'full';}
 
@@ -130,10 +130,10 @@ class DbDefRecTypes extends DbEntityBase
             //$needCount = true;  //need count only for all groups
 
         }elseif(@$this->data['details']=='raw'){
-            
+
             $this->data['details'] = ['*'];
             $needCheck = false;
-            
+
         }elseif(@$this->data['details']=='full'){
 
             $this->data['details'] = 'rty_ID,rty_Name,rty_OrderInGroup,rty_Description,rty_TitleMask,'

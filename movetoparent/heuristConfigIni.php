@@ -97,7 +97,7 @@ switch ($cfgVersion) {
     $dbPort = 3307;
     $dbAdminUsername = 'heurist'; // required
     $dbAdminPassword = 'xxxx'; // required
-    
+
     $defaultRootFileUploadURL = "https://yourdomain/HEURIST/HEURIST_FILESTORE_HN/";
     $defaultRootFileUploadPath = "/var/www/html/HEURIST/HEURIST_FILESTORE_HN/";
     break;
@@ -107,13 +107,13 @@ switch ($cfgVersion) {
     //if (!@$dbHost) {$dbPort= null;}// Optional, default 3306
     if(!@$dbAdminUsername) {$dbAdminUsername = getenv("DB_ADMIN_USERNAME") ?getenv("DB_ADMIN_USERNAME") : "";}// required
     if(!@$dbAdminPassword) {$dbAdminPassword = getenv("DB_ADMIN_PASSWORD") ?getenv("DB_ADMIN_PASSWORD") : "";}// required
-    
+
     // [FOLDERS]
     // REQUIRED: defines URL of Heurist filestore (contains files associated with databases)
     if (!@$defaultRootFileUploadURL) {$defaultRootFileUploadURL = "http://yourdomain/HEURIST/HEURIST_FILESTORE/";}
     // REQUIRED: defines internal location of Heurist filestore
     if (!@$defaultRootFileUploadPath) {$defaultRootFileUploadPath = "/var/www/html/HEURIST/HEURIST_FILESTORE/";}
-    
+
     break;
 }
 
