@@ -1922,7 +1922,7 @@ class System {
 
         if(strpos($baseURLRewrite, "/HEURIST/") !== false){
             $parts = explode('/', $baseURLRewrite);
-            $baseURLRewrite = $parts[ count($parts) - 1 ] == 'HEURIST' ? $baseURLRewrite : str_replace('/HEURIST', '', $baseURLRewrite);
+            $baseURLRewrite = $parts[count($parts) - 1] == 'HEURIST' ? $baseURLRewrite : str_replace('/HEURIST', '', $baseURLRewrite);
         }
 
         $format = is_string($format) ? strtolower($format) : $format;

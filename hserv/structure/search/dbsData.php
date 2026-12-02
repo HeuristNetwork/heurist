@@ -908,9 +908,9 @@ function dbs_GetRectypeConstraint($system) {
     function getTermFullLabel($dtTerms, $term, $domain, $withVocab, $parents=null){
 
         $fi = $dtTerms['fieldNamesToIndex'];
-        $parent_id = $term[ $fi['trm_ParentTermID'] ];
+        $parent_id = $term[$fi['trm_ParentTermID']];
 
-        $term_label = $term[ $fi['trm_Label']];
+        $term_label = $term[$fi['trm_Label']];
 
         if(!isPositiveInt($parent_id)){
             return $term_label;
@@ -923,7 +923,7 @@ function dbs_GetRectypeConstraint($system) {
         $parent_label = '';
 
         if(!$withVocab){
-            $parent_id = $term_parent[ $fi['trm_ParentTermID'] ];
+            $parent_id = $term_parent[$fi['trm_ParentTermID']];
             if(!isPositiveInt($parent_id)){
                 return $term_label;
             }

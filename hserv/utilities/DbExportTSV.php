@@ -151,7 +151,7 @@ class DbExportTSV {
 
                 if($table_lc == 'defdetailtypes'){
 
-                    $field_types[ $row['dty_ID'] ] = [ 'type' => $row['dty_Type'] ];
+                    $field_types[$row['dty_ID']] = [ 'type' => $row['dty_Type'] ];
 
                 }elseif($table_lc == 'defrecstructure'){
 

@@ -624,7 +624,7 @@ class ReportRecord
             $detailType =  'relmarker';
         }elseif (@$this->dtyTypes[$dtKey]) {
             $dtname = 'f'.$dtKey;
-            $detailType =  $this->dtyTypes[ $dtKey ];
+            $detailType =  $this->dtyTypes[$dtKey];
         }else{
             return null;//name is not defined
         }
@@ -919,8 +919,8 @@ class ReportRecord
                 $term_desc = $this->getTranslation('trm', $value, 'trm_Description', $lang);
 
                 $res_id = $this->addTermValue($res_id, $value);
-                $res_cid = $this->addTermValue($res_cid, $term[ $fi['trm_ConceptID'] ]);
-                $res_code = $this->addTermValue($res_code, $term[ $fi['trm_Code'] ]);
+                $res_cid = $this->addTermValue($res_cid, $term[$fi['trm_ConceptID']]);
+                $res_code = $this->addTermValue($res_code, $term[$fi['trm_Code']]);
 
                 $res_label_full = $this->addTermValue($res_label_full, $term_full);
                 $res_label = $this->addTermValue($res_label, $term_label);//$term[ $fi['trm_Label'] ]);
@@ -929,10 +929,10 @@ class ReportRecord
                 //NOTE id and label are for backward
                 //original value
                 array_push($res, array("id"=>$value, "internalid"=>$value,
-                    "code"=>$term[ $fi['trm_Code'] ],
+                    "code"=>$term[$fi['trm_Code']],
                     "label"=>$term_label,
                     "term"=>$term_full,
-                    "conceptid"=>$term[ $fi['trm_ConceptID'] ],
+                    "conceptid"=>$term[$fi['trm_ConceptID']],
                     "desc"=>$term_desc
                 ));
                 array_push($origvalues, $value);
@@ -1350,7 +1350,7 @@ class ReportRecord
         if($dty_ID<1){
             $detailType =  'relmarker';
         }elseif (@$this->dtyTypes[$dty_ID]) {
-            $detailType =  @$this->dtyTypes[ $dty_ID ];
+            $detailType =  @$this->dtyTypes[$dty_ID];
         }
         return $detailType;
     }
