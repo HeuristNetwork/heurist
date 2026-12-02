@@ -60,7 +60,7 @@ $tabs0 = ''; // Initial tab value??
 if (isset($argv)) {
 	$ARGV = []; // Stores parsed command-line arguments
 	$i = 0;
-	
+
 	// Parse command-line arguments
 	while ($i < count($argv)) {
 		// Handle arguments starting with '-'
@@ -70,7 +70,7 @@ if (isset($argv)) {
 				$ARGV[$argv[$i]] = $argv[$i + 1];
 				++$i; // Skip the next value as it's already assigned
 			} 
-				
+
 			// Handle inline argument formats like -db=value
 			elseif (strpos($argv[$i], '-db=') === 0) {
 				$ARGV['-db'] = substr($argv[$i], 4);
@@ -81,7 +81,7 @@ if (isset($argv)) {
 		}
 		++$i;
 	}
-	
+
 	// Parse the database argument (-db)
 	if (isset($ARGV['-db'])) {
 		$arg_database = explode(',', $ARGV['-db']);
@@ -122,37 +122,37 @@ if (!$system->init(null, false, false)) {
 if (!defined('HEURIST_SERVER_NAME') && isset($serverName)) {
 	define('HEURIST_SERVER_NAME', $serverName); // 'heurist.huma-num.fr'
 }
-	
+
 // Validate server name
 if (!defined('HEURIST_SERVER_NAME') || empty(HEURIST_SERVER_NAME)) {
 	exit("The script was unable to determine the server's name, please define it within heuristConfigIni.php then re-run this script.\n");
 }
-	
+
 // Setup Base URL
 $base_url = '';
-	
+
 if (defined('HEURIST_BASE_URL_PRO')) {
 	$base_url = HEURIST_BASE_URL_PRO;
 } else {
 	$base_url = HTTPS_SCHEMA . HEURIST_SERVER_NAME . HEURIST_DEF_DIR; }
-		
+
 // Setup Base URL Root
 if (defined('HEURIST_SERVER_URL')) {
 	$base_url_root = HEURIST_SERVER_URL . '/';
 } else {
 	$base_url_root = HTTPS_SCHEMA . HEURIST_SERVER_NAME . '/';
 }
-	
+
 // Validate the base URL
 if (empty($base_url) || strcmp($base_url, 'http://') == 0 || strcmp($base_url, HTTPS_SCHEMA) == 0) {
 	exit("The script was unable to determine the base URL, please define it within heuristConfigIni.php then re-run this script.\n");
 }
-	
+
 // Ensure the base URL ends with a slash
 if (substr($base_url, -1) !== '/') {
 	$base_url .= '/';
 }
-	
+
 // Retrieve the list of databases
 $mysqli = $system->getMysqli();
 $databases = mysql__getdatabases4($mysqli, false);
@@ -196,7 +196,7 @@ $sitemap_page = XML_HEADER."\n".<<<EXP
 </urlset>
 EXP;
 
-                          
+
 
 //
 // File content for (db-html-pages/index.html)
@@ -492,7 +492,7 @@ foreach ($databases as $idx=>$db_name){
     $alt_url_base = $base_url.'?db='.$db_name.'&website=';
 
     $cms_links = [];
-    
+
     if($cms_home_id !== null && $page_content_id !== null){
 
         //Search only public websites
@@ -548,7 +548,7 @@ foreach ($databases as $idx=>$db_name){
 
                 $prime_url = $prime_url_base.$rec_ID;
                 $alt_url = $alt_url_base.$rec_ID;
-                
+
                 $cms_homes[] = "<a href='{$prime_url}' target='_blank' rel='noopener'>{$prime_url}</a> (<a href='{$alt_url}' target='_blank' rel='noopener'>alternative link</a>)";
                 $cms_links[] = [$prime_url, strstr($rec_Date,' ',true)];
             }
@@ -611,7 +611,7 @@ foreach ($databases as $idx=>$db_name){
     }
 
     $values[14] = $vals['cnt'];
-        
+
     //list of all rectype names
 
     // This currently sorts alphabetically within groups, but could later use rty_OrderInGroup if it is ever set
@@ -625,7 +625,7 @@ foreach ($databases as $idx=>$db_name){
 
     // Setup content
     $content = str_replace($value_to_replace, $values, $template_page);
-    
+
     $db_filename = $db_name.'.html';
 
     //Write to file
@@ -645,7 +645,7 @@ foreach ($databases as $idx=>$db_name){
 
         $sitemap_row = str_replace($sitemap_replace, [$db_filename, '', ''], $sitemap_row_info);
         array_push($sitemap_databases, $sitemap_row); //link to description
-        
+
         foreach ($cms_links as $cms_link){
             $sitemap_row = str_replace($sitemap_replace, ['', $cms_link[0], $cms_link[1]], $sitemap_row_web);
             array_push($sitemap_databases, $sitemap_row); //link to website
@@ -694,7 +694,7 @@ if(is_array($files)){ // iterate through files
         if(empty($filename) || $filename === '.' || $filename === 'index' || in_array($filename, $databases)){
             continue;
         }
-        
+
         // delete file
         fileDelete("$index_dir/$full_filename");
         echo $tabs0.' Removed old index for '.$filename.$eol;

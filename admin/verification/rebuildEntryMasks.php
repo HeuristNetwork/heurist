@@ -321,9 +321,9 @@ if(!$init_client || $session_id > 0){
             }
 
             if(!empty($results['invalid_masks'])){
-        
+
                 foreach($results['invalid_masks'] as $rtyID => $masks){
-        
+
                     $str = USanitize::sanitizeString(mysql__select_value($mysqli, "SELECT rty_Name FROM defRecTypes WHERE rty_ID = {$rtyID}")) . ':<div style="padding-left:15px;">';
                     foreach($masks as $dtyID => $mask){
                         $str .= USanitize::sanitizeString(mysql__select_value($mysqli, "SELECT rst_DisplayName FROM defRecStructure WHERE rst_DetailTypeID = {$dtyID} AND rst_RecTypeID = {$rtyID}")) . " => {$mask}<br>";

@@ -726,7 +726,7 @@ function recordSave($system, $record, $use_transaction=true, $suppress_parent_ch
         // Opted-in relationship calculations also run for imported source records.
         recordUpdateCalcFields($system, $recID, $rectype, null, 0, true);
     }
-    
+
     $newTitle = recordUpdateTitle($system, $recID, $rectype, @$record['Title']); //for main record on save
     $rty_counts = null;
 
@@ -847,7 +847,7 @@ function recordSave($system, $record, $use_transaction=true, $suppress_parent_ch
         }
     }
 
-    
+
     // Normal Heurist record-editor saves of IIIF annotation records make Heurist fields authoritative.
     // DbAnnotations::save() sets skip_iiif_annotation_state_update for import/Mirador API saves.
     if(empty($record['skip_iiif_annotation_state_update'])
@@ -869,7 +869,7 @@ function recordSave($system, $record, $use_transaction=true, $suppress_parent_ch
         $dbCanvas = new DbIiifCanvas($system);
         $dbCanvas->markSavedFromHeuristEditor(intval($recID));
     }
-    
+
     $rtn = [
         'status' => HEURIST_OK,
         'data' => intval($recID),
@@ -877,7 +877,7 @@ function recordSave($system, $record, $use_transaction=true, $suppress_parent_ch
         'affectedRty' =>$rectype,
         'issues' => []
     ];
-    
+
     if($msgSkippedCalcFields!=null){
         $rtn['issues']['skippedCalcFields'] = $msgSkippedCalcFields;
     }
@@ -892,7 +892,7 @@ function recordSave($system, $record, $use_transaction=true, $suppress_parent_ch
     }
     //clear cached record view page 
     ExportRecordsHTML::clearHtmlOutputCacheForRecord($system->getSysDir('html-output'), intval($recID));
-    
+
     return $rtn;
     //, 'counts'=>$rty_counts
     /*
@@ -914,9 +914,9 @@ function recordSave($system, $record, $use_transaction=true, $suppress_parent_ch
 * @param mixed $record
 */
 function recordUpdate($system, $record){
-    
+
     $mysqli = $system->getMysqli();
-    
+
     $recID = intval($record['ID']);
     $rectype = intval($record['RecTypeID']);
     $rec_mod = date(DATE_8601);
@@ -954,7 +954,7 @@ function recordUpdate($system, $record){
         return $system->addError(HEURIST_DB_ERROR, 'Cannot update record', $syserror);
     }
     $stmt->close();
-    
+
     $importIDOnly = count($record['details']) === 1 && array_key_exists('imp_id', $record['details']);
     if(!$importIDOnly){
         $detailValues = _prepareDetails($system, $rectype, $record, 0, $recID, 1);
@@ -967,9 +967,9 @@ function recordUpdate($system, $record){
     }else{
         return $system->addError(HEURIST_INVALID_REQUEST, 'No new record data has been provided, the record updating has been skipped.');
     }
-    
+
     $newTitle = '';
-    
+
     if(count($detailValues)>0){
         $dtyIDs = array_unique(array_column($detailValues, 'dtl_DetailTypeID'));
         //delete only affected details    
@@ -1141,7 +1141,7 @@ function recordDelete($system, $recids, $need_transaction=true,
                 $deleted = array_merge_unique($deleted, $stat['deleted']);
                 $rels_count += $stat['rels_count'];
                 $bkmk_count += $stat['bkmk_count'];
-                
+
                 //clear cached record view page 
                 ExportRecordsHTML::clearHtmlOutputCacheForRecord($system->getSysDir('html-output'), $recID);
 
@@ -1645,7 +1645,7 @@ function deleteOneRecord($system, $id, $rectype){
         $refs_res = $mysqli->query('SELECT DISTINCT rl_RelationID FROM recLinks '.
                 " WHERE (rl_SourceID={$id} OR rl_TargetID={$id}) ".
                 ' AND rl_RelationID IS NOT NULL AND rl_RelationID > 0');
-        
+
         if($refs_res){
             while ($row = $refs_res->fetch_assoc()) {
                 $res = deleteOneRecord($system, $row['rec_ID'], RT_RELATION);
@@ -1778,10 +1778,10 @@ function addReverseChildToParentPointer($mysqli, $child_id, $parent_id, $addedBy
 function removeReverseChildToParentPointer($system, $parent_id, $rectype){
 
     if($system->defineConstant('DT_PARENT_ENTITY')){
-        
+
         $parent_id = intval($parent_id);
         $rectype = intval($rectype);
-                
+
         //get list of valid children records - they still have valid parent records
         $query = 'SELECT dtl_Value FROM recDetails, defRecStructure '
         ." WHERE dtl_RecID=$parent_id AND dtl_DetailTypeID=rst_DetailTypeID AND rst_CreateChildIfRecPtr=1 AND rst_RecTypeID=$rectype";
@@ -1789,8 +1789,8 @@ function removeReverseChildToParentPointer($system, $parent_id, $rectype){
         $mysqli = $system->getMysqli();
 
         $recids = mysql__select_list2($mysqli, $query, 'intval');
-        
-        
+
+
         $query = "DELETE d FROM recDetails d
             INNER JOIN recLinks rl ON rl.rl_DetailID=d.dtl_ID
             WHERE rl.rl_DetailTypeID=".DT_PARENT_ENTITY."
@@ -2151,7 +2151,7 @@ function findAndUpdateAffectedCalcFields( $system, $rty_ID ){
     $query = 'SELECT cfn_ID FROM defCalcFunctions WHERE find_in_set('.$mysqli->real_escape_string($rty_ID).',cfn_RecTypeIDs) <> 0'
         ." AND LOCATE('$marker', cfn_FunctionSpecification)=0";
     $field_ids = mysql__select_list2($mysqli, $query);
-    
+
     $res = null;
 
     if(!isEmptyArray($field_ids)){
@@ -2276,7 +2276,7 @@ function recordUpdateCalcFields($system, $recID, $rty_ID=null, $progress_session
         }else{
             $rec_count = mysql__select_value($mysqli, 'SELECT count(rec_ID) FROM Records '
             .'WHERE (rec_RecTypeID IN ('.implode(',',$rty_ID).')) AND (NOT rec_FlagTemporary)');
-            
+
             if($limitOnUpdate>0 && $rec_count>$limitOnUpdate){
                 //
                 return ['skipped' => "There are {$rec_count} records that have dependent calculation fields based type of updated record. To avoid slowdown, please use Admin > Rebuild calculation fields."];
@@ -3561,7 +3561,7 @@ function recordDuplicate($system, $id, &$processedIds, $newPermissionValues=null
     }
 
     $currentUserId = $system->getUserId();
-    
+
     if(is_array($newPermissionValues))
     {
         $def_params = $newPermissionValues;
@@ -3571,10 +3571,10 @@ function recordDuplicate($system, $id, &$processedIds, $newPermissionValues=null
     $new_owner = $def_params['owner_grps'][0]??$currentUserId;
     $access = @$def_params['access'];
     $access_grps = @$def_params['access_grps'];
-    
+
 
     $processedIds[] = $id;
-    
+
     $row = mysql__select_row($mysqli, "SELECT rec_OwnerUGrpID, rec_RecTypeID FROM Records WHERE rec_ID = ".$id);
     //$owner = $row[0];
     $recTypeID = intval($row[1]);
@@ -3659,14 +3659,14 @@ function recordDuplicate($system, $id, &$processedIds, $newPermissionValues=null
                 }
             }//for
         }
-        
+
         //update field name DT_NAME and add $duplicatePrefix
         if(isset($namePrefix)){
             $query = 'UPDATE recDetails set dtl_Value=CONCAT(?," ",dtl_Value)'
             ." where dtl_RecID=$new_id and dtl_DetailTypeID=".DT_NAME;
 
             $res = mysql__exec_param_query($mysqli, $query, array('s', $namePrefix));
-            
+
             $query = 'UPDATE Records set rec_Title=CONCAT(?," ",rec_Title)'
             ." where rec_ID=$new_id";
 
@@ -3702,27 +3702,27 @@ function recordDuplicate($system, $id, &$processedIds, $newPermissionValues=null
             //add special kind of record - relationships
             $refs_res = mysql__select_list($mysqli, 'recLinks', 'rl_RelationID',
                 '(rl_RelationTypeID is not null) and  (rl_SourceID='.$id.' or rl_TargetID='.$id.')');
-    
+
             foreach ($refs_res as $rel_recid){
-    
+
                 if( in_array($rel_recid, $processedIds) ){
                     continue;    
                 }
-    
+
                 $res = recordDuplicate($system, $rel_recid, $processedIds);
-    
+
                 if($res && @$res['status']==HEURIST_OK){
-    
+
                     $new_rel_recid = intval(@$res['data']['added']);
-    
+
                     if($new_rel_recid>0){
-    
+
                         //change reference to old record id to new one
                         $query = 'UPDATE recDetails set dtl_Value='.$new_id
                         .' where dtl_RecID='.$new_rel_recid
                         .' and dtl_Value='.$id   //old record id
                         .' and (dtl_DetailTypeID='.DT_TARGET_RESOURCE.' or dtl_DetailTypeID='.DT_PRIMARY_RESOURCE.')';
-    
+
                         $res = $mysqli->query($query);
                         if(!$res){
                             $error = $prefixDbErrorMsg .$mysqli->error;
@@ -3736,8 +3736,8 @@ function recordDuplicate($system, $id, &$processedIds, $newPermissionValues=null
                 }
             } //foreach
         }
-        
-        
+
+
         if(!isset($likedRtyID) || !isPositiveInt($likedRtyID)){
             break;
         }
@@ -3745,7 +3745,7 @@ function recordDuplicate($system, $id, &$processedIds, $newPermissionValues=null
         //duplicate linked record of specified type
         $query = 'select rl_TargetId, rl_DetailTypeID from recLinks, Records where rl_SourceID='
         .$id.' and rl_RelationTypeID is null and rl_TargetId=rec_ID and rec_RecTypeID='.intval($likedRtyID);
-        
+
         $refs_res = mysql__select_assoc2($mysqli, $query);
 
         foreach ($refs_res as $linked_recid=>$dtyId){
@@ -3753,7 +3753,7 @@ function recordDuplicate($system, $id, &$processedIds, $newPermissionValues=null
             if( in_array($linked_recid, $processedIds) ){
                 continue;    
             }
-            
+
             $res = recordDuplicate($system, $linked_recid, $newPermissionValues, $likedRtyID, $namePrefix);
 
             if($res && @$res['status']==HEURIST_OK){
@@ -3780,8 +3780,8 @@ function recordDuplicate($system, $id, &$processedIds, $newPermissionValues=null
                 $error = @$res['message'];
             }
         } //foreach
-        
-        
+
+
         break;
     }//while
 
@@ -4168,31 +4168,31 @@ function recordWorkFlowStage($system, &$record, $new_value, $is_insert){
                 foreach($values as $value){
 
                     switch($type){
-    
+
                         case 'freetext':
                         case 'blocktext':
                         case 'float':
                         case 'integer':
                             $replace[] = $value;
                             break;
-    
+
                         case 'date':
                             $replace[] = Temporal::toHumanReadable($value, true, 1);
                             break;
-    
+
                         case 'enum':
                             $replace[] = mysql__select_value($mysqli, "SELECT trm_Label FROM defTerms WHERE trm_ID = ?", ['i', $value]);
                             break;
-    
+
                         case 'resource':
                             $replace[] = mysql__select_value($mysqli, "SELECT rec_Title FROM Records WHERE rec_ID = ?", ['i', $value]);
                             break;
-    
+
                         case 'file':
                             $file_details = mysql__select_row($mysqli, "SELECT ulf_OrigFileName, ulf_ExternalFileReference FROM recUploadedFiles WHERE ulf_ID = ?", ['i', $value]);
                             $replace[] = strpos($file_details[0], '_') === 0 && !empty($file_details[1]) ? $file_details[1] : $file_details[0];
                             break;
-    
+
                         default:
                             break;
                     }
@@ -4256,17 +4256,17 @@ function validateParentRecords($system, $child_record, &$new_child_details){
     }
 
     $has_parent_entity_fld = mysql__select_value($mysqli, "SELECT rst_ID FROM defRecStructure WHERE rst_RecTypeID = ? AND rst_DetailTypeID = ?", ['ii', $rectype_ID, $parent_entity]);
-    
+
     if(!$has_parent_entity_fld){
         return [];
     }
-    
+
     //this query causes mysql peek
     //$is_child_of = mysql__select_assoc2($mysqli, "SELECT dtl_RecID, dtl_DetailTypeID FROM recDetails WHERE dtl_Value = {$rec_ID} AND dtl_RecID != {$rec_ID}");
-    
+
     //find all potential parent record ids
     $is_child_of = mysql__select_assoc2($mysqli, "SELECT rl_SourceID, rl_DetailTypeID FROM recLinks WHERE rl_TargetID={$rec_ID} AND rl_SourceID!={$rec_ID}");
-    
+
 
     if(empty($is_child_of)){
         return [];
@@ -4798,7 +4798,7 @@ function bugreportUpdate($system, $recID){
 * @param mixed $modeImport
 */
 function detailsInsert($system, $recID, $rectype, $detailValues, $modeImport, $suppress_parent_child){    
-    
+
     $mysqli = $system->getMysqli();
     $addedByImport = ($modeImport?1:0);
 
@@ -4871,7 +4871,7 @@ function detailsInsert($system, $recID, $rectype, $detailValues, $modeImport, $s
         $system->addError(HEURIST_DB_ERROR, 'Cannot save details(3)', $mysqli->error);
         return false;
     }
-    
+
     return true;
 }//detailsInsert
 ?>

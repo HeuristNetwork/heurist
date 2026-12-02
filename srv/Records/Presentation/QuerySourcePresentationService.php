@@ -58,7 +58,7 @@ class QuerySourcePresentationService
         $timefields = $this->parseFields(
             $this->querySources->value($querySource, 'DT_TIMELINE_FIELDS')
         );
-        
+
                 $title = (string)($this->querySources->value($querySource, 'DT_NAME') ?? $querySource['rec_Title'] ?? '');
 
         return array(

@@ -985,7 +985,7 @@ if($is_def_query){
     }
 
 }elseif (@$requestUri[3]=='iiif') {
-    
+
     // IIIF Presentation API routes, for example:
     //   /api/{db}/iiif/manifest/{manifestRecID}
     //   /api/{db}/iiif/manifest/{ulf_ObfuscatedFileID}

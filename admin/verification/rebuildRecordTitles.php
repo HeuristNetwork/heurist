@@ -306,7 +306,7 @@ function doRecTitleUpdate( $system, $progress_session_id, $recTypeIDs ){
                 $mysqli->real_escape_string($new_title).'" where rec_ID='.$rec_id);
 
         }elseif (updateRaltionhipForBlankTitle($rec, $titleDT))  {
-            
+
                 ++$repair_count;
         }else{
                 array_push($blanks, $rec_id);
@@ -355,21 +355,21 @@ function doRecTitleUpdate( $system, $progress_session_id, $recTypeIDs ){
  * @return bool Returns true if the client has signaled to terminate the operation, false otherwise or if no session ID.
  */
 function progressSession($progress_session_id, $processed_count, $total_count){
-    
+
     if($progress_session_id>0 && $total_count>0){
-        
+
         if($processed_count=='REMOVE'){
             mysql__update_progress(null, $progress_session_id, false, 'REMOVE');    
-            
+
         }elseif($total_count>25 && ($processed_count % 25 == 0)){
-            
+
             $current_val = mysql__update_progress(null, $progress_session_id, false, $processed_count.','.$total_count);
             return $current_val=='terminate';
-            
+
         }elseif($processed_count==0){
 
             mysql__update_progress(null, $progress_session_id, true, '0,'.$total_count);
-            
+
         }
 
     }
@@ -386,11 +386,11 @@ function progressSession($progress_session_id, $processed_count, $total_count){
  * @return bool True if a title detail was successfully inserted or updated for the relationship record, false otherwise.
  */
 function updateRaltionhipForBlankTitle($rec, $titleDT){
-    
+
     global $mysqli;
-   
+
     if ( $rec['rec_RecTypeID'] == 1 && $rec['rec_Title']) {
-        
+
         $rec_id = intval($rec['rec_ID']);
 
         $has_detail_160 = mysql__select_value($mysqli,

@@ -46,7 +46,7 @@ namespace hserv\controller;
 final class RecordResolver
 {
     private static string $version;
-    
+
     /**
      * @param string $version  Version folder, e.g. "heurist" or "h7-alpha".
      * @param array  $params   Merged request params (query wins).
@@ -56,24 +56,24 @@ final class RecordResolver
      */
     public static function resolve(string $version, array $params, ?string $serverRoot=null): ?array
     {
-        
+
         self::$version = $version;
-        
+
         if(!defined('HEURIST_INVALID_REQUEST')){
             define('HEURIST_INVALID_REQUEST', 'invalid');
         }
-        
+
         // ---- Definitions (structure export)
         foreach (['rty','dty','trm','rst'] as $entity) {
             if (!empty($params[$entity])) {
-                
+
                 $params['fmt'] = 'xml';
                 list($remote, $recid, $error) = self::resolveRemoteDbUrl($params[$entity], $params['db']??null);
                 if($error){
                     self::renderResolverError($error, $params);
                     return ['error' => $error, 'status' => (int)($error['http_status'] ?? 502)];
                 }
-                
+
                 if($remote){
                     $sep = (strpos($remote, '?') === false) ? '?' : '&';
 
@@ -83,21 +83,21 @@ final class RecordResolver
 
                     return ['url' => $remote . $sep . http_build_query($qs), 'status' => 302];
                 }
-                
+
                 if(!self::isPositiveInt($params[$entity])){
                         $error = array('status'=>HEURIST_INVALID_REQUEST, 'message'=>'Resource Id is not defined');
                         self::renderResolverError($error, $params);
                         return null;
                 }
-                
+
                 $qs = http_build_query(['db' => $params['db'] ?? null, $entity => $params[$entity]]);
                 return ['url' => "/{$version}/hserv/structure/export/getDBStructureAsXML.php?{$qs}", 'status' => 302];
-                
+
             }
         }
-        
+
         $fields = $params['fields']??null;
-        
+
         // Determine fmt/action
         $fmt = $params['fmt'] ?? ($params['format'] ?? null);
         $fmt = ($fmt === null || $fmt === '') ? null : strtolower((string)$fmt);
@@ -109,12 +109,12 @@ final class RecordResolver
         } elseif ($action === 'edit' || ($params['edit']??null) == 1) {
             $fmt = 'edit';
         }
-        
+
         $query = null;
         if($fmt==='hml'){
             $query = $params['q'] ?? null;    
         }
-        
+
         // ---- Records
         $recToken = $params['recID'] ?? ($params['recid'] ?? ($params['id'] ?? null));
         if (($recToken === null || $recToken === '') && ($query === null || $query === '')) {
@@ -147,7 +147,7 @@ final class RecordResolver
                 $sep = (strpos($remote, '?') === false) ? '?' : '&';
                 return ['url' => $remote . $sep . http_build_query($q), 'status' => 302];
             }
-        
+
 
             // Local routes require db
             if (!$db) {
@@ -161,10 +161,10 @@ final class RecordResolver
                 self::renderResolverError($error, $params);
                 return null;
             }
-                
+
             // Build redirect to concrete script
             if ($fmt === 'html') {
-                
+
                 if (!empty($params['noheader'])) {
                     $q = self::pick($params, ['db','recID','recid','id','noheader']);
                     $q['db'] = $db;
@@ -196,11 +196,11 @@ final class RecordResolver
                 'db'   => $db,
                 'q'    => $query ?? ('ids:' . $recid),
             ];
-            
+
             if(isset($fields)){
                 $q['detail']='rec_ID,'.$fields;
             }
-            
+
             if (!empty($params['depth'])) $q['depth'] = (int)$params['depth'];
             return ['url' => "/{$version}/hserv/controller/record_output.php?" . http_build_query($q), 'status' => 302];
         }
@@ -214,8 +214,8 @@ final class RecordResolver
         if (!empty($params['depth'])) $q['depth'] = (int)$params['depth'];
         return ['url' => "/{$version}/export/xml/flathml.php?" . http_build_query($q), 'status' => 302];
     }
-    
-    
+
+
     private static function renderResolverError(array $error, array $params=array()){
         global $globalMessage;
         //$status = (int)($error['http_status'] ?? 502);
@@ -257,7 +257,7 @@ final class RecordResolver
             if(!defined('HEURIST_BASE_URL')){
                 define('HEURIST_BASE_URL', self::currentHeuristBaseUrl());
             }
-            
+
             header('Content-Type: text/html; charset=utf-8');
 
             $globalMessage = self::formatResolverErrorMessage($error);
@@ -276,7 +276,7 @@ final class RecordResolver
         }
         exit;
     }
-    
+
     private static function formatResolverErrorMessage(array $error): string{
 
         $message = '<h2>Request could not be resolved</h2>';
@@ -297,7 +297,7 @@ final class RecordResolver
                 .htmlspecialchars($sysmsg['transport_error'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')
                 .'</p>';
         }
-        
+
         if(!empty($sysmsg['code'])){
             $message .= '<p><b>Error code:</b> '
                 .htmlspecialchars($sysmsg['code'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')
@@ -307,7 +307,7 @@ final class RecordResolver
         return $message;
     }    
 
-    
+
 
     private static function pick(array $params, array $keys): array
     {
@@ -325,7 +325,7 @@ final class RecordResolver
         // Load just enough to call DbRegis. This request will end with a redirect.
         //$autoload = rtrim($serverRoot, '/\\') . "/{$version}/autoload.php";
         //$dbregis  = rtrim($serverRoot, '/\\') . "/{$version}/hserv/utilities/DbRegis.php";
-        
+
         // Concept ID? DBID-RECID
         $database_id = 0;
         $recid = $recToken;
@@ -340,19 +340,19 @@ final class RecordResolver
                 $database_id = (int)$dbParam;
             }
         }
-        
+
         if (!($database_id > 0)) {
             return array(null, $recid, null);                
         }
-        
+
         [$url, $error] = self::resolveRegisteredDatabaseUrl($database_id);
         return array($url ?: null, $recid, $error);
     }
-    
+
     private static function isPositiveInt($val){
         return isset($val) && (is_int($val) || ctype_digit((string)$val)) && (int)$val > 0;
     }
-    
+
     /**
      * Resolve a registered database ID to the current database URL.
      *
@@ -472,7 +472,7 @@ final class RecordResolver
         // Avoid localhost when SERVER_NAME is localhost but HTTP_HOST has the real vhost.
         // HTTP_HOST is preferred because Apache virtual hosting depends on it.
         $host = preg_replace('/[^A-Za-z0-9\.\-\:\[\]]/', '', $host);
-        
+
         /*        
         $path = realpath(dirname(__FILE__).'/../../');
         $path = trim(str_replace('\\', '/', $path),'/');
@@ -486,5 +486,5 @@ final class RecordResolver
 
         return ($https ? 'https://' : 'http://') . $host . '/' . trim(self::$version, '/') . '/';
     }
-    
+
 }

@@ -54,7 +54,7 @@ function checkVersionDatabase(){
     foreach ($databases as $db_name){
 
         mysql__usedatabase($mysqli, $db_name);
-        
+
         $current_db_version = getDbVersion($mysqli);
 
         if(!$current_db_version){

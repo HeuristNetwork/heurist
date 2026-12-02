@@ -87,9 +87,9 @@ final class SemanticGlobalHarvester
                 ];
             }
         }
-        
+
 //        $this->databaseRefs = [['server'=>'http://127.0.0.1/heurist','dbName'=>'osmak_1', 'registeredId'=>1750, 'title'=>'TEST!']];        
-        
+
         // Process lower registered IDs first. This increases the chance that
         // the origin database for a concept is encountered before derived copies
         // in later databases, while still keeping derived/fallback passes safe.

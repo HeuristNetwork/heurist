@@ -322,7 +322,7 @@ class DbEntitySearch
         if($this->data['details']==='*'){
             $this->data['details'] = ['*'];
         }else{
-        
+
             if(!is_array($this->data['details'])){ //specific list of fields
                 $this->data['details'] = explode(',', $this->data['details']);
             }

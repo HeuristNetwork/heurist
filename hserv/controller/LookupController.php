@@ -454,7 +454,7 @@ class LookupController{
     }
 
     private function performLookup() : bool{
-        
+
         $response = loadRemoteURLContentWithRange($this->lookupURL, null, true, $this->lookupTimeout, $this->lookupHeaders);
 
         if($response !== false){

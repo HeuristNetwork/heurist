@@ -275,7 +275,7 @@ function findMirador4DistAsset($distPath, $extension){
     //if(!is_dir($assetsDir)){
     //    return null;
     //}
-    
+
     if(!is_dir($distPath)){
         return null;    
     }
@@ -326,7 +326,7 @@ if($directManifestUrl !== ''){
     $url = $baseUrl.'api/'.rawurlencode($dbname)
         .'/iiif/manifest/'.rawurlencode($manifestParam)
         .'?omit_annotation_pages=1';
-        
+
 
     if(preg_match('/^[1-9][0-9]*$/', $manifestParam)){
         $manifestRecID = intval($manifestParam);

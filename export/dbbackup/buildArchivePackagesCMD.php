@@ -99,7 +99,7 @@ if (@$argv) {
     if (@$ARGV['-db']) {$arg_database = $ARGV['-db'];}
     if (@$ARGV['-nofiles']) {$arg_skip_files = true;}
     if (@$ARGV['-nodocs']) {$arg_include_docs = false;}
-    
+
     if (@$ARGV['-nosql']) {$arg_skip_sql = true;}
     if (@$ARGV['-nohml']) {$arg_skip_hml = true;}
     if (@$ARGV['-notsv']) {$arg_skip_tsv = true;}
@@ -272,10 +272,10 @@ foreach ($arg_database as $idx => $db_name) {
     // --- TSV Export ---
     if (!$arg_skip_tsv) {
         echo('tsv.. ');
-        
+
         $system->setDbnameFull($db_name); // Set current database context for the system object
         mysql__usedatabase($mysqli, $db_name); // Select database in mysqli connection
-        
+
         $dbExportTSV->setSession($system);
         $dbExportTSV->setBackupFolder($folder);
 
@@ -288,7 +288,7 @@ foreach ($arg_database as $idx => $db_name) {
     // --- HML Export ---
     if (!$arg_skip_hml) {
         echo('hml.. ');
-        
+
        $hmlscript = realpath(dirname(__FILE__).'/../xml/flathml.php');
        $cmd = escapeshellcmd('php -f '.$hmlscript);
        $cmd = $cmd." -- -db $db_name -backup 1"; // -backup 1 tells flathml to save to standard backup location
@@ -305,7 +305,7 @@ foreach ($arg_database as $idx => $db_name) {
             isActionInProgress($actionName, -1); // Release lock
             exit("Sorry, unable to generate HML database dump for $db_name_esc. $err \n");
        }
-       
+
        // The flathml.php script with -backup 1 saves the file to HEURIST_FILESTORE_ROOT/dbname/backup/dbname.xml
        $output_file_name = HEURIST_FILESTORE_ROOT.$db_name.'/'.DIR_BACKUP."$db_name.xml";
        $dumpfile = "$folder/$db_name.xml"; // Target location in the temporary archive folder
@@ -316,7 +316,7 @@ foreach ($arg_database as $idx => $db_name) {
             echo "WARNING: HML output file $output_file_name not found after generation. ";
        }
     }
-    
+
     // --- SQL Dump ---
     if (!$arg_skip_sql) {
         echo 'sql.. ';

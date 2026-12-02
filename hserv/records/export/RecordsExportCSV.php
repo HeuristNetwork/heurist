@@ -1056,7 +1056,7 @@ public static function output($data, $params){
                     $rows = self::sortCSVRows($rows, $sortColIndices[$recordTypeID], $sortOrders[$recordTypeID]);
                 }
 
-                
+
                 if($csv_enclosure){
                     foreach ($rows as $row) {
                         fputcsv($streams[$recordTypeID], $row, $csv_delimiter, $csv_enclosure, '\\');
@@ -1066,7 +1066,7 @@ public static function output($data, $params){
                         fputs($streams[$recordTypeID], implode($csv_delimiter, $row)."\n");
                     }
                 }
-                
+
             }
         }
     }//$has_advanced
@@ -1471,7 +1471,7 @@ private static function writeResults( $streams, $temp_name, $headers, $error_log
                 }
                 $csv_filename .= '-'.date('Y-m-d_H-i');
             }
-            
+
             $ext = pathinfo($csv_filename, PATHINFO_EXTENSION);
             if(!(strlen($ext)>0 && preg_match('/^[a-zA-Z0-9]+$/', $ext))){
                 $csv_filename .= '.csv';    

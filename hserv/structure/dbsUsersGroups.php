@@ -267,7 +267,7 @@
     function user_ResetPassword($system, $username, $password, $pin){
         return $system->passwordReset()->resetPassword((string)$username, (string)$password, (string)$pin);
     }
-    
+
     /**
      * Updates the user's password hash in the database.
      *
@@ -372,7 +372,7 @@
 
         return $result;
     }
-    
+
     function user_Count($mysqli, $mode=null){
         $query = 'SELECT COUNT(*) FROM sysUGrps';
         if($mode){
@@ -1378,18 +1378,18 @@
         //$pwd_peppered = hash_hmac("sha256", $passwd, $pepper);
         $options = ['cost' => 12];
         //new way return password_hash($passwd, PASSWORD_BCRYPT, $options); //PASSWORD_DEFAULT
-        
+
         /* old way */
         $s = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789./';
         $salt = $s[random_int(0, strlen($s)-1)] . $s[random_int(0, strlen($s)-1)];
         return crypt($passwd, $salt);
-        
+
     }
-    
+
     function passwordCheck ($passwd, $passwd_hashed, $mysqli=null, $ugr_ID=0) {
         //$passwd = hash_hmac("sha256", $passwd, $pepper);
         $res = password_verify($passwd, $passwd_hashed);
-        
+
         if(false && $res && $mysqli!=null && $ugr_ID>0){ //DISABLED TILL production version will be upgraded
             $algorithm = PASSWORD_BCRYPT;
             // bcrypt's cost parameter can change over time as hardware improves
@@ -1397,16 +1397,16 @@
             if (password_needs_rehash($passwd_hashed, $algorithm, $options)) {
                 // If so, create a new hash, and replace the old one
                 $passwd_hashed_new = password_hash($passwd, $algorithm, $options);        
-                
+
                 userUpdatePassword($mysqli, $ugr_ID, $passwd_hashed_new);
             }
         }
-        
+
         //old way hash_equals(crypt($passwd, $passwd_hashed), $passwd_hashed)
-        
+
         return $res;
     }
-    
+
 
     //==========================================================================
     //

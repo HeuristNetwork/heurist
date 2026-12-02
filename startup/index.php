@@ -26,8 +26,8 @@ if (!defined('PDIR')){
     } else {
         define('PDIR', '/');
     }
-    
-    
+
+
     $path = dirname(__FILE__, 2).'/autoload.php';
     require_once $path;
 }

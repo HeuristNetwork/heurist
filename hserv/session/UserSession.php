@@ -165,8 +165,8 @@ final class UserSession
             $pins['last_block'] = $now;
         });
     }
-    
-    
+
+
     public function recentDatabases(?array $currentUser): array
     {
         if (!$currentUser || empty($currentUser['ugr_ID'])) {

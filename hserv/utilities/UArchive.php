@@ -220,7 +220,7 @@ class UArchive {
         $totalSize = 0;
 
         $zip = new \ZipArchive();
-        
+
         $openResult = $zip->open($zipfile);
 
         if ($openResult !== true) {
@@ -330,7 +330,7 @@ class UArchive {
             }
         }
         $zip->close();
-    
+
 
         return $fileCount;
 

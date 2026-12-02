@@ -92,7 +92,7 @@ class DbUtils {
 
         self::$initialized = true;
     }
-    
+
     public static function prepareSessionId($session_id){
         // Normalize session_id to string
         if (is_int($session_id)) {
@@ -1105,7 +1105,7 @@ class DbUtils {
 
                 if(folderRecurseCopy( HEURIST_FILESTORE_DIR, $database_folder )){
                     self::databaseUpdateFilePaths(self::$system->dbname() , $database_name);
-                    
+
                     //drop defintions cache
                     $entityDir = self::$system->getSysDir('entity', $database_name);
                     fileDelete( $entityDir. 'dbdef_cache.json');
@@ -1117,13 +1117,13 @@ class DbUtils {
                 }
             }
             $dumpfile_from_archive = $database_folder.basename($dumpfile);
-          
+
             $res = self::databaseCreate($database_name, 1, $dumpfile_from_archive);//from archive
 
             self::setSessionVal(4);//database restored from dump
 
             fileDelete($dumpfile_from_archive);
-            
+
             if(!$res){
                 folderDelete($database_folder);
             }else{
@@ -1136,7 +1136,7 @@ class DbUtils {
             return $res;
         }
     }
-    
+
     /**
      * Stream-rewrite a MySQL dump:
      *  - DEFINER=`user`@`host`  => DEFINER=CURRENT_USER
@@ -1221,7 +1221,7 @@ class DbUtils {
 
         fclose($in);
         fclose($out);
-        
+
         // Replace original file
         @unlink($src);
         if (!rename($tmp, $src)) {
@@ -1229,7 +1229,7 @@ class DbUtils {
             throw new \RuntimeException("Failed to replace dump file: $src");
         }    
     }
-        
+
 
     /**
      * Creates a new Heurist database.
@@ -1256,7 +1256,7 @@ class DbUtils {
         }
 
         $database_folder = null;
-        
+
         $start = microtime(true);
 
         if($dumpfile==null){
@@ -1267,7 +1267,7 @@ class DbUtils {
             $upload_root = self::$system->getFileStoreRootFolder();
             $database_folder = $upload_root.$database_name.'/';
             $dump_name_full = $database_folder.$dumpfile;
-            
+
             try{
                 self::rewriteDump($dump_name_full, [
                     'dropCollation' => true,
@@ -1280,7 +1280,7 @@ class DbUtils {
                     self::$system->addErrorArr($error);
                     return false;
             }
-            
+
             $elapsed = microtime(true) - $start;
             error_log('rewriteDump '.$dumpfile.' execution time: '.number_format($elapsed, 3). 'seconds');
             $start = microtime(true);
@@ -1301,10 +1301,10 @@ class DbUtils {
 
         //restore data from sql dump
         $res = mysql__script($database_name_full, $dumpfile, $database_folder);//restore from dump
-        
+
         $elapsed = microtime(true) - $start;
         error_log('Restore '.$database_name_full.' from dump execution time: '.number_format($elapsed, 3). 'seconds');
-        
+
         if($res!==true){
             $res[1] = 'Cannot create database tables. '.$res[1];
             //error_log('Error :'.$res[1]);
@@ -1747,7 +1747,7 @@ class DbUtils {
                         if (!preg_match('/^[a-zA-Z0-9_]+$/', $table)) {//invalid tablename
                             continue;
                         }
-                        
+
 
                         if(strtolower($table)=='usrrecpermissions'){
                             $cnt = mysql__select_value($mysqli,'select count(*) from usrRecPermissions');

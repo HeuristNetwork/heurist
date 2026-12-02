@@ -579,7 +579,7 @@ function recordSearchFacets($system, $params){
         } else {
             $params['use_user_wss'] = false;
         }
-        
+
         $recIDs = null;
         if(is_array($params['q']) && array_key_exists('ids',$params['q'])){
             $recIDs = $params['q']['ids'];
@@ -633,10 +633,10 @@ function recordSearchFacets($system, $params){
         }elseif($fieldid=='recModified' || $fieldid=='modified'){
             $select_field = "r0.rec_Modified";
         }else{
-            
+
             $recHeader = false;
             $compare_field = '';
-            
+
             if(strpos($fieldid,',')>0 && getCommaSepIds($fieldid)!=null){
                 $compare_field = 'IN ('.$fieldid.')';
             }elseif(intval($fieldid)>0){
@@ -732,7 +732,7 @@ function recordSearchFacets($system, $params){
             $keep_count_query = $count_query;
 
             foreach ($terms as $vocab){
-                
+
                 $count_query = $keep_count_query;
 
                 if($params_enum!=null){ //new way
@@ -792,7 +792,7 @@ function recordSearchFacets($system, $params){
 
                 $select_field = 'SUBSTRING(trim('.$select_field.'), 1, 1)';//group by first charcter                }
             }
-            
+
             /*if($recIDs!=null && $dt_type=="enum"){
 
                 $select_clause = "SELECT $select_field as rng, count(DISTINCT dt0.rdi_RecID) as cnt ";
@@ -819,7 +819,7 @@ function recordSearchFacets($system, $params){
                     $tab = $tab.'_0';
                 }
                 $recordID_field = $tab.'.rec_ID';
-                
+
                 if( strpos($qclauses["from"], 'recLinks rl0x1')>0 ){
                     if(@$params['relation_direction']=='relatedfrom'){
                         $recordID_field = 'rl0x1.rl_SourceID';
@@ -832,7 +832,7 @@ function recordSearchFacets($system, $params){
                         $suppress_counts = true;
                     }
                 }
-                
+
                 $select_clause = "SELECT $select_field as rng, count(DISTINCT $recordID_field) as cnt ";
 
                 if($grouporder_clause==""){
@@ -871,14 +871,14 @@ $time_start = microtime(true);
 */
 
         $res = mysql__select($mysqli, $query);
-  
+
 /* performance test        
 $ru = getrusage();
 $time_end = microtime(true);
 $s = USystem::rutime($ru, $rustart, "utime");
 error_log(($time_end - $time_start)/60);
 */
-        
+
         if (!$res){
             $response = $system->addError(HEURIST_DB_ERROR, $savedSearchName
                 .'Facet query error(B). '.$query);// 'Parameters:'.print_r($params, true), $mysqli->error);
@@ -1989,7 +1989,7 @@ function recordSearchMenuItems($system, $menuitems, &$result, $find_root_menu=fa
 
     $menuitems = prepareIds($menuitems, true); // Ensure $menuitems is an array of unique positive integers
     $isRoot = (empty($result)); // Is this the initial call?
-    
+
     if($isRoot && $find_root_menu){
 
         //if root record is menu - we have to find parent cms home
@@ -2020,7 +2020,7 @@ function recordSearchMenuItems($system, $menuitems, &$result, $find_root_menu=fa
                 }
 
                 if($isWebPage){
-                    
+
                     $details = array(DT_NAME,DT_SHORT_SUMMARY,DT_CMS_TARGET,DT_CMS_CSS,
                             DT_CMS_PAGETITLE,DT_EXTENDED_DESCRIPTION,DT_CMS_TOP_MENU,DT_CMS_MENU,DT_THUMBNAIL);
                     if(defined('DT_CMS_TOPMENUSELECTABLE')){
@@ -2050,7 +2050,7 @@ function recordSearchMenuItems($system, $menuitems, &$result, $find_root_menu=fa
 
     $system->defineConstant('DT_CMS_MENU');
     $system->defineConstant('DT_CMS_TOP_MENU');
-    
+
     foreach ($menuitems as $rec_ID){
         if(!in_array($rec_ID, $result)){ //to avoid recursion
             array_push($result, $rec_ID);
@@ -2084,7 +2084,7 @@ function recordSearchMenuItems($system, $menuitems, &$result, $find_root_menu=fa
         if($ids_only){
             return $result;
         }else{
-            
+
             $details = array(DT_NAME,DT_SHORT_SUMMARY,DT_CMS_TARGET,DT_CMS_CSS,DT_CMS_PAGETITLE,DT_EXTENDED_DESCRIPTION,
                     DT_CMS_TOP_MENU,DT_CMS_MENU,DT_THUMBNAIL);
             if(defined('DT_CMS_TOPMENUSELECTABLE')){
@@ -2093,7 +2093,7 @@ function recordSearchMenuItems($system, $menuitems, &$result, $find_root_menu=fa
             if(defined('DT_CMS_MENU_HOME')){
                 $details[] = DT_CMS_MENU_HOME;    
             }
-            
+
             //return recordset
             return recordSearch($system, array('q'=>array('ids'=>$result),
                 'detail'=>$details, //'detail'
@@ -2122,7 +2122,7 @@ function recordSearchMenuItems($system, $menuitems, &$result, $find_root_menu=fa
 function recordSearchMenuItems2($system, $menuitems, &$resultIds, $isRoot){
 
     $resultTree = array(); // Used only if $isRoot is true, to build the final tree.
-    
+
     $current_level_ids_prepared = prepareIds($menuitems, true);
     $new_ids_for_this_level = array(); // IDs to process in this iteration
 
@@ -2130,13 +2130,13 @@ function recordSearchMenuItems2($system, $menuitems, &$resultIds, $isRoot){
         if(!in_array($rec_ID, $resultIds)){ // Avoid recursion and redundant processing
             array_push($resultIds, $rec_ID);
             array_push($new_ids_for_this_level, $rec_ID);
-            
+
             if($isRoot){ // Initialize a spot in the tree for root items
                 $resultTree[$rec_ID] = [];
             }
         }
     }
-    
+
     if(!empty($new_ids_for_this_level)){
         // Fetch sub-menu items linked via DT_CMS_MENU or DT_CMS_TOP_MENU
         $query = 'SELECT rl_TargetID FROM recLinks WHERE rl_SourceID IN ('
@@ -2159,15 +2159,15 @@ function recordSearchMenuItems2($system, $menuitems, &$resultIds, $isRoot){
             }
             //find details
             $all_menu_records_details = recordSearchDetailsForRecIds($system, $resultIds, $detailIds, false);
-            
+
         // Build the tree structure
         foreach($resultTree as $root_item_ID => $subs){ // Iterate only through initial root items
             recordSearchMenuItemsTree($root_item_ID, $resultTree[$root_item_ID], $all_menu_records_details);
         }
-            
+
         //on final step we assign full records info to $resultIds
         $resultIds = $all_menu_records_details;
-            
+
         return $resultTree; 
     }
     // Non-root calls modify $resultIds by reference and don't return a value.
@@ -2188,14 +2188,14 @@ function recordSearchMenuItems2($system, $menuitems, &$resultIds, $isRoot){
  * @return void Modifies `$resultTree` by reference.
  */
 function recordSearchMenuItemsTree($item_ID, &$resultTree, $all_records_details){
-    
+
     // Find the current item's details in the pre-fetched list
     $record_details = $all_records_details[$item_ID] ?? null;
     if (!$record_details) return;
 
     // Get sub-item IDs from either DT_CMS_TOP_MENU or DT_CMS_MENU details
     $subitems_ids = @$record_details[DT_CMS_TOP_MENU] ?? @$record_details[DT_CMS_MENU];
-    
+
     if(is_array($subitems_ids)){
         foreach($subitems_ids as $subitem_dtl_id => $subitem_rec_id){ // Details are [dtl_ID => rec_ID]
             // Ensure the subitem_rec_id is valid and not already processed in a way that causes loops (though primary check is in recordSearchMenuItems2)
@@ -2587,7 +2587,7 @@ function recordSearch($system, $params, $relation_query=null, $relation_query_co
             .',bkm_Rating ';
         }
     }
-    
+
     if($currentUser && @$currentUser['ugr_ID']>0){
         $currUserID = $currentUser['ugr_ID'];
     }else{
@@ -3897,12 +3897,12 @@ function recordSearchDetails($system, &$record, $detail_types, $expanded=true) {
     ST_asWKT(dtl_Geo) as dtl_Geo,
     dtl_UploadedFileID,
     dty_Type ';
-    
+
     if($expanded){
         $squery .= ', rec_ID,rec_Title,rec_RecTypeID,rec_Hash ';
     }
     $squery .= ' from recDetails left join defDetailTypes on dty_ID = dtl_DetailTypeID';
-    
+
     if($expanded){
         $squery .= " left join Records on rec_ID = dtl_Value and dty_Type = 'resource'";
     }
@@ -4398,7 +4398,7 @@ function recordSearchDetailsForRecIds($system, $recIDs, $dty_IDs, $expanded=true
     foreach($recIDs_prepared as $recid){
         $current_record_shell = array('rec_ID' => $recid);
         recordSearchDetails($system, $current_record_shell, $dty_IDs_prepared, $expanded);
-        
+
         // Even if $current_record_shell['details'] is empty, we add an entry for the recid
         $all_records_details[$recid] = $current_record_shell['details'] ?? array();
     }

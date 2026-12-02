@@ -133,7 +133,7 @@ if($response!=null){
 
     }
     elseif($entity_name=="recUploadedFiles"){
-        
+
         $options = array(
                 'upload_dir' => $scratchDir,
                 'upload_url' => $scratchUrl,
@@ -265,7 +265,7 @@ if($response!=null){
                     imagepng($img, $thumb_file);//save into file
                     imagedestroy($img);
                     $res['files'][$idx] ->thumbnailUrl = $scratchUrl.DIR_THUMBS.$temp_file_name;
-                    
+
                 }
 
             }

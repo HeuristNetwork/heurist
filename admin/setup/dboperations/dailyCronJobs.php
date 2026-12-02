@@ -12,7 +12,7 @@
 *               Databases listed in `HEURIST/databases_exclude_cronjobs.txt` are ignored.
 *               This script is intended to be run from the shell only.
 *               It may require `$serverName` to be defined in `heuristConfigIni.php`, e.g.:
-*               `if (!@$serverName && php_sapi_name() == 'cli') {$serverName = 'heuristref.net';}`
+*               `if (!@$serverName && php_sapi_name() == 'cli') {$serverName = 'heuristre.net';}`
 *
 * @project     Heurist academic knowledge management system
 * @package     Admin/dboperations
@@ -44,7 +44,7 @@ if (@$argv) {
 //  sudo php -f /var/www/html/heurist/admin/setup/dboperations/dailyCronJobs.php -- reminder report
 // sudo php -f /var/www/html/heurist/admin/setup/dboperations/dailyCronJobs.php -- url
 // php -f /var/www/html/heurist/admin/setup/dboperations/dailyCronJobs.php -- database osmak_1 report 
-                                                                                      
+
     $ARGV = array();
     $i=0;
     while ($i < count($argv)) {

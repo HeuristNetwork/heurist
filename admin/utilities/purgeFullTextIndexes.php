@@ -202,7 +202,7 @@ echo $tabs0.'finished'.$eol;
 function purgeFtsIndex($table, $index, &$report ){
 
      global $mysqli;
-     
+
             $res = false;
 
             $query = "SHOW INDEX FROM $table WHERE Key_name='$index'";

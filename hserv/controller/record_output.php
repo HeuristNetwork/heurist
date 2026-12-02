@@ -119,7 +119,7 @@
         if(!USystem::getPreparedParameters($system, $type, $params)){
             $system->errorExitApi();
         }
-        
+
         if(array_key_exists('prefs', $params)){
             $params['prefs'] = json_decode($params['prefs'], true);
         }
@@ -291,7 +291,7 @@
             }elseif(@$params['q']!=null){  //first request - save base filter
                 //remove all other "datatableXXX" keys from session
                 $system->userSession()->clearPreferencesByPrefix('datatable');
-                
+
                 //save int session and exit
                 user_setPreferences($system, array($dt_key=>$params['q']));
                 //returns OK
@@ -774,7 +774,7 @@ function downloadMapMarkers($system, $ids){
         }
 
         $row = [];
-        
+
         $fieldFilter = count($handledFields[$recTypeID]) === 1 ? "dtl_DetailTypeID = {$handledFields[$recTypeID][0]}" : 'dtl_DetailTypeID IN ('. implode(',', $handledFields[$recTypeID]) .')';
         $valueResults = $mysqli->query("SELECT rst_DisplayName, dtl_Value FROM recDetails WHERE dtl_RecID = {$recID} AND {$fieldFilter}");
 

@@ -75,12 +75,12 @@ if(!$system->init(@$req_params['db'], $action != 'create' && $action != 'connect
    {
         // return error before long-running operation
         $response = $system->getError();
-        
+
    }elseif(!($isNewUserRegistration || $system->hasAccess())){
         $response = $system->addError(HEURIST_REQUEST_DENIED, 'You must be logged in');
         //@todo !!!!!  check for $passwordForDatabaseCreation
    }else{
-       
+
         // IMPORTANT: allow concurrent progress.php calls from same browser session
         $system->session()->close();
 
@@ -443,24 +443,24 @@ $sErrorMsg = "Sorry, the database $db_source must be registered with an ID less 
                 $system->addError(HEURIST_REQUEST_DENIED,
 'To perform this action you must be logged in as Administrator of group \'Database Managers\' or as Database Owner');
             }else{
-                
+
                 $isHeuristReferenceIndex = (strcasecmp($system->dbname(), HEURIST_INDEX_DATABASE)==0);
                 $checker = new DbVerifyURLs($system, HEURIST_SERVER_URL, $isHeuristReferenceIndex);
-                
+
                 if(@$req_params['checksession']==1){
                     $res = $checker->getCurrentSessionInfo();
                 }elseif(@$req_params['getsession']==1){
-                    
+
                     $checker->outputSummaryInfoAsCSV();
                     exit;
-                    
+
                 }else{
                     $res = $checker->checkURLs(@$req_params['verbose']==1, false, @$req_params['limit'], @$req_params['mode'], $session_id, @$req_params['format'] ?? 'all');
                 }
-                
+
             }
-            
-            
+
+
         }        
         elseif($action=='verify')
         {

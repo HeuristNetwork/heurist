@@ -3473,7 +3473,7 @@ class RecordsBatch
             $mysqli->commit();
         }
         if($keep_autocommit===true) {$mysqli->autocommit(true);}
-        
+
         //update titles for both source and target records
         foreach ([0, 1] as $idx) {
             $titleMask = null;
@@ -3483,7 +3483,7 @@ class RecordsBatch
                     continue;
                 }
                 if(!$titleMask){
-                    
+
                     $titleMask = mysql__select_value(
                         $mysqli,
                         'SELECT rty_TitleMask
@@ -3491,7 +3491,7 @@ class RecordsBatch
                            JOIN defRecTypes ON rty_ID = rec_RecTypeID
                           WHERE rec_ID = '.$recID
                     );
-                    
+
                 }
                 recordUpdateTitle($system, $recID, $titleMask, null);
             }    
@@ -3500,7 +3500,7 @@ class RecordsBatch
         return $res?$this->result_data:false;
     }
 
-    
+
     /**
      * Converts newline characters (`\n`, `\r\n`) to HTML line breaks (`<br>`)
      * and sequences of multiple spaces to non-breaking spaces (`&nbsp;`)
@@ -3578,7 +3578,7 @@ class RecordsBatch
 
                 if($values[1] == strip_tags($values[1])){ // skip values with HTML
                     $value = nl2br(str_replace('  ', '&nbsp; ', $values[1]));
-                    
+
                     if($value==$values[1]){
                         array_push($skipped_recs, $recID);
                         continue;
@@ -3633,7 +3633,7 @@ class RecordsBatch
         return $this->result_data;
     }
 
-    
+
     /**
      * Returns the numeric increment suffix from a freetext value.
      *
@@ -3949,6 +3949,6 @@ class RecordsBatch
         return $this->result_data;
     }
 
-    
+
 }
 ?>

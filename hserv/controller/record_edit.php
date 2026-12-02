@@ -103,20 +103,20 @@
                 $response = recordGetIncrementedValue($system, $_REQUEST);
 
             } elseif($action=="clear_cache"){
-                
+
                 if(!userCheckAccess($system, 1)){ //admin level
                     $response = false;
                 }else{
                     $deleted = ExportRecordsHTML::clearHtmlOutputCache($system->getSysDir('html-output'));
                     $response = array('status'=>HEURIST_OK, 'deleted'=>$deleted);
                 }
-                
+
             } elseif($action=="duplicate" && isset($_REQUEST['id'])) {
 
 
                 $mysqli = $system->getMysqli();
                 $keep_autocommit = mysql__begin_transaction($mysqli);
-                
+
                 $processedIds = [];
                 $response = recordDuplicate($system, $_REQUEST['id'], $processedIds,
                     $_REQUEST['permissions']??null, $_REQUEST['likedRtyID']??null, $_REQUEST['namePrefix']??null,

@@ -96,7 +96,7 @@ class ReportRecord
             'dty' => []
         ];
         $this->rstFields = array(); //Cache for rty structure
-        
+
         //for backward capability
         if(!defined('HEURIST_DBNAME')){
             define('HEURIST_DBNAME', $this->system->dbname());
@@ -242,7 +242,7 @@ class ReportRecord
     public function getRecord($rec, $details=true, $smarty_obj = null)
     {
         $rec_ID = intval(is_array($rec) && $rec['recID'] ? $rec['recID'] : $rec);
-        
+
         if ($details===true && isset($this->recordsCache[$rec_ID])) {
             return $this->recordsCache[$rec_ID];
         }
@@ -253,7 +253,7 @@ class ReportRecord
             }
             $this->tickInterrupt('tick');
         }        
-        
+
         $rec = recordSearchByID($this->system, $rec_ID, $details);
         if ($details===true && $rec) {
             $rec['rec_Tags'] = recordSearchPersonalTags($this->system, $rec_ID);
@@ -262,7 +262,7 @@ class ReportRecord
             }
             $rec['rec_IsVisible'] = $this->recordIsVisible($rec);
         }
-        
+
         //converts to array suitable for smarty  r.title, r.fNNN
         $record = $this->getRecordForSmarty($rec);
         if($record){
@@ -271,8 +271,8 @@ class ReportRecord
         return $record;
 
     }
-    
-    
+
+
     /**
      * Returns the URL of the default thumbnail for a given record.
      *
@@ -283,19 +283,19 @@ class ReportRecord
      * @return string|null The URL of the thumbnail, or null if no thumbnail is found.
      */
     public function getRecordThumbnail($rec, $smarty_obj = null){
-        
+
         $rec_ID = is_array($rec) && $rec['recID'] ? $rec['recID'] : $rec;
-        
+
         $file_details = fileGetThumbnailURL($this->system, $rec_ID, false);
-        
+
         if(!empty($file_details) && !empty($file_details['url'])){
                 return $file_details['url'];
         }
 
         return null;
     }
-            
-            
+
+
 
     /**
      * Checks if a given record is visible to the current user based on its visibility settings and user's permissions.
@@ -470,15 +470,15 @@ class ReportRecord
             }
             $from_records = mysql__select_list2($mysqli, $to_query);
         }
-        
+
 
         return array('linkedto' => $to_records, 'linkedfrom' => $from_records);
     }
-    
+
     public function getLinkedFromRecords($rec, $rty_ID, $dty_ID, $smarty_obj = null)
     {
         $res = $this->getLinkedRecords($rec, $rty_ID, 'linkedfrom', $dty_ID, $smarty_obj);
-        
+
         return $res['linkedfrom'];
     }
 
@@ -651,7 +651,7 @@ class ReportRecord
         if(is_string($ar2) && strlen($ar2) === 2){ // preset temporal language
             Temporal::$language = $ar2;
         }
-        
+
         switch ($detailType) {
             case 'enum':
             case 'relationtype':
@@ -689,7 +689,7 @@ class ReportRecord
                 $file_url=null;
 
                 foreach ($dtValue as $value){
-                    
+
                     //keep reference to record id
                     $value['file']['rec_ID'] = $recordID;
 
@@ -700,7 +700,7 @@ class ReportRecord
                     array_push($preparedvalues, $link);
                     //original value keeps the whole 'file' array
                     array_push($origvalues, $value['file']);
-                    
+
                     if($file_url!=null){
                         continue;
                     }
@@ -715,7 +715,7 @@ class ReportRecord
                     }
                 }
                 //$res = implode(', ',$preparedvalues);
-                
+
                 if($file_url==null){
                     $res = null;
                 }else{
@@ -730,7 +730,7 @@ class ReportRecord
                 $arres = array();
                 $origvalues = array();
                 $preparedvalues = array();
-                
+
                 foreach ($dtValue as $key => $value){
 
                     //original value keeps whole geo array
@@ -743,10 +743,10 @@ class ReportRecord
                     if(!$geom->isEmpty()){
                         $geojson_adapter = new \GeoJSON();
                         $json = $geojson_adapter->write($geom, true);
-                        
+
                         //$geom->envelope();
                         $bbox = $geom->getBBox();
-                        
+
                         switch ($value['geo']['type']) {
                             case "p": $type = "Point"; break;
                             case "pl": $type = "Polygon"; break;
@@ -756,7 +756,7 @@ class ReportRecord
                             case "m": $type = "Collection"; break;
                             default: $type = "Collection";
                         }
-                        
+
                         if (class_exists('\Heurist\Utilities\GeoText')){
                             // the same readable text as the client and the srv engine
                             $link = htmlspecialchars(\Heurist\Utilities\GeoText::summary($value['geo']['wkt']));
@@ -770,12 +770,12 @@ class ReportRecord
                         $url = HEURIST_BASE_URL.'viewers/map/map.php?q=ids:'.$recordID
                             .'&db='.$this->system->dbname()
                             .'&notimeline=1&nocluster=1&basemap=OpenStreetMap&controls=none&published=true&popup=none';
-                        
+
                         $geoimage =
                         '<img class="geo-image" style="vertical-align:top;" src="'.HEURIST_BASE_URL
                             .'hclient/assets/geo.gif" onclick="{if(window.hWin && window.hWin.HEURIST4){window.hWin.HEURIST4.msg.showDialog(\''
                             .$url.'\')}}">&nbsp;';
-                        
+
                         array_push($preparedvalues, $geoimage.$link);
                     }
                     if(!$json) {$json = array();}
@@ -809,11 +809,11 @@ class ReportRecord
                 if(empty($dtValue)){
                    break;
                 }
-                
+
                 foreach ($dtValue as $value){
                     array_push($res, $value['id']);
                 }
-                
+
                 $res = array( $dtname =>$res[0], $dtname.'s' =>$res );
 
                 break;
@@ -827,35 +827,35 @@ class ReportRecord
                 if($detailType=='freetext' || $detailType=='blocktext'){
                     $lang = getLangCode3($lang);
                     $def = array();
-                
+
                     //get trnaslated values
                     foreach ($dtValue as $value){
-                        
+
                             list($lang_, $val) = extractLangPrefix($value);    
 
                             $val = USanitize::sanitizeString($val);
-                            
+
                             if ($lang_!=null && $lang_==$lang){
                                 array_push($preparedvalues, $val);
                             }elseif($lang_==null){
                                 //without prefix
                                 array_push($def, $val);
                             }
-                            
+
                             array_push($origvalues, $value); //all
                     }
-                    
+
                     if(count($preparedvalues)==0 && count($def)>0){
                         $preparedvalues = $def;
                     }
-                    
+
                     //USanitize::sanitizeString($rec_title,ALLOWED_TAGS)
-                    
+
                 }else{
                     $origvalues = array_values($dtValue);
                     $preparedvalues = $origvalues;
                 }
-                
+
                 if(count($preparedvalues)==0){ //no valid values
                     $res = null;
                 }else{
@@ -863,7 +863,7 @@ class ReportRecord
                     $res = array( $dtname=>$res, $dtname.'s'=>$preparedvalues, $dtname.RAW=>$origvalues);
                 }
 
-    
+
         }//end switch
 
         return $res;
@@ -1023,7 +1023,7 @@ class ReportRecord
         if(is_array($functions) && count($functions)==2 && !is_array($functions[0])){
             $functions = array($functions);
         }
-        
+
         if(count($functions)==1 && $functions[0]==0){
             return count($ids);
         }
@@ -1266,7 +1266,7 @@ class ReportRecord
 
         return count($results) == 1 ? $results[0] : $results;
     }
-    
+
     /*
     
     1) ordered fields for given rectype
@@ -1287,31 +1287,31 @@ class ReportRecord
      *                    or null if the record type is invalid or has no defined structure.
      */
     public function getRecordStructure($rec){
-        
+
         if(!($rec && @$rec['recTypeID']>0)){
             return null;
         }
 
         $rty_ID = @$rec['recTypeID'];
-        
+
         if(array_key_exists($rty_ID, $this->rstFields)){
             return $this->rstFields[$rty_ID];
         }
-        
+
         //find record type structure
         $defRecStructure = new DbDefRecStructure($this->system, array('details'=>'listshort','rst_RecTypeID'=>$rty_ID));
         $structure = $defRecStructure->search();
-        
+
         if(!$structure || @$structure['reccount']==0){ //not found
             return null;
         }
-        
+
         //'rst_ID,rst_RecTypeID,rst_DetailTypeID,rst_DisplayName,dty_Type
         $this->rstFields[$rty_ID] = array();
         foreach($structure['records'] as $rst){
             $this->rstFields[$rty_ID][$rst[2]] = $rst[3];
         }
-        
+
         return $this->rstFields[$rty_ID];
     }
 
@@ -1328,15 +1328,15 @@ class ReportRecord
     public function getFieldLabel($rec, $dty_ID){
 
         $rst = $this->getRecordStructure($rec);
-        
+
         if($rst==null || @$rst[$dty_ID]==null){
             //structure not found or field is not standard
             return 'Field '.$dty_ID;
         }
-        
+
         return @$rst[$dty_ID];
     }
-    
+
     /**
      * Retrieves the data type string (e.g., 'enum', 'freetext', 'date') for a given Detail Type ID.
      *
@@ -1344,9 +1344,9 @@ class ReportRecord
      * @return string|null The data type string, or 'relmarker' if $dty_ID < 1, or null if not found.
      */
     public function getFieldType($dty_ID){
-        
+
         $detailType = null;
-    
+
         if($dty_ID<1){
             $detailType =  'relmarker';
         }elseif (@$this->dtyTypes[$dty_ID]) {
@@ -1354,7 +1354,7 @@ class ReportRecord
         }
         return $detailType;
     }
-    
+
     /**
      * Prepares a record for display, primarily by identifying and flagging empty field groups (sections).
      *
@@ -1371,20 +1371,20 @@ class ReportRecord
      *               separator fields marked as 'empty'. Returns the original `$rec` if structure is not found.
      */
     public function prepareRecord($rec, $lang=null){
-        
+
         $rts = $this->getRecordStructure($rec);
-        
+
         $sepKey = '';
         $cntGroups = 0;
         $isEmpty = false;
 
         foreach ($rts as $dty_ID=>$label){
-  
+
             $dtyKey ='f'.$dty_ID;
             $dtyType = $this->getFieldType($dty_ID);
-            
+
             if ($dtyType=='separator'){
-                
+
                 if ($sepKey!=''){
                     if($isEmpty){
                         $rec[$sepKey]='empty';
@@ -1392,7 +1392,7 @@ class ReportRecord
                         $cntGroups++;
                     }
                 }
-                  
+
                 $sepKey = $dtyKey;
                 $isEmpty = true;
                 continue;
@@ -1410,12 +1410,12 @@ class ReportRecord
                 $cntGroups++;
             }
         }
-        
+
         $rec['recGroupCount'] = $cntGroups;
-        
+
         return $rec;
     }
-    
+
     //
     /**
      * Composes an HTML link to a Heurist record, optionally using a specified report template for display.
@@ -1432,24 +1432,24 @@ class ReportRecord
      *                Returns an empty string if the record is not found.
      */
     public function composeRecLink($rec_ID, $template_name){
-        
+
         $rec = recordSearchByID($this->system, $rec_ID, false);
-        
+
         if(!$rec){
             return ''; //not found
         }
-        
+
         $recTitle = USanitize::sanitizeString($rec['rec_Title'], ALLOWED_TAGS);
-        
+
         if($template_name==null || !$this->recordIsVisible($rec)){
             return $recTitle;
         }
-        
+
         $url = HEURIST_BASE_URL.'?db='.$this->system->dbname()."&template=$template_name&q=ids:$rec_ID";
-        
+
         print '<a href="'.$url.'" target="_popup" onclick="open_link(this)">'.$recTitle.'</a>';
     }
-    
+
     //
     /**
      * Composes an HTML link for a file, including an icon and file information.
@@ -1463,15 +1463,15 @@ class ReportRecord
      * @return string The generated HTML string for the file link.
      */
     public function composeFileLink($fileinfo){
-        
+
         $filepath = $fileinfo['fullPath'];
         $external_url = $fileinfo['ulf_ExternalFileReference'];
         $originalFileName = $fileinfo['ulf_OrigFileName'];
         $fileSize = $fileinfo['ulf_FileSizeKB'];
         $file_nonce = $fileinfo['ulf_ObfuscatedFileID'];
-                    
+
         $file_URL   = HEURIST_BASE_URL.'?db='.$this->system->dbname()."&file=$file_nonce"; //download
-        
+
         $link = '<a target="_surf" href="'.htmlspecialchars($external_url?$external_url:$file_URL).'">';
 
         $link .= '<span style="padding-left: 16px;background-image: url('  //class="external-link" 
@@ -1490,7 +1490,7 @@ class ReportRecord
                             ?$originalFileName
                             :($external_url?$external_url:$file_URL)).'</span></a> '
                 .($fileSize>0?'[' .htmlspecialchars($fileSize) . 'kB]':'');
-        
+
         return $link;
     }
 
@@ -1544,6 +1544,6 @@ protected function tickInterrupt($phase = 'tick') {
         throw new ReportTerminatedException('terminate');
     }
 }
-    
-    
+
+
 }

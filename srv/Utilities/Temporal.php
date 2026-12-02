@@ -951,7 +951,7 @@ class Temporal {
                 //replace slashes or dots "/." to dashes "-"
                 //reorder month and day
                 $value = Temporal::correctDMYorder($value, $month_day_order);
-                
+
                 $value = rtrim($value,'-');
 
                 //2. Create php datetime and parse it to array

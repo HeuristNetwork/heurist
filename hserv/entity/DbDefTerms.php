@@ -153,7 +153,7 @@ class DbDefTerms extends DbEntityBase
 
         $pred = $this->searchMgr->getPredicate('trm_OriginatingDBID');
         if($pred!=null) {array_push($where, $pred);}
-        
+
         $needCheck = false;
 
         //compose SELECT it depends on param 'details' ------------------------
@@ -172,9 +172,9 @@ class DbDefTerms extends DbEntityBase
             .',trm_VocabularyGroupID,trm_OrderInBranch,trm_Code,trm_Status';
 
         }elseif(@$this->data['details']=='raw'){
-            
+
             $this->data['details'] = ['*'];
-            
+
         }elseif(@$this->data['details']=='full'){
 
             $this->data['details'] = 'trm_ID,trm_Label,trm_Description,trm_InverseTermID,'
@@ -281,7 +281,7 @@ class DbDefTerms extends DbEntityBase
      * @return array An array of term IDs that have thumbnails.
      */
     public function getTermIcons(){
-        
+
         $res = [];
         $dir = $this->system->getSysDir() . 'entity/defTerms/thumbnail/';
         $all_files = scandir($dir);
@@ -291,7 +291,7 @@ class DbDefTerms extends DbEntityBase
                  $res[] = $filename;
              }
         }
-        
+
        return $res;
     }    
 
@@ -1398,15 +1398,15 @@ class DbDefTerms extends DbEntityBase
             $query_count = 'SELECT COUNT(DISTINCT dtl_RecID) FROM recDetails ';
 
             $where = 'WHERE (dtl_DetailTypeID IN ('.DT_RELATION_TYPE.','.implode(',',$check_dty_IDs).')) '.$s;
-            
+
         }else{
             $query = "SELECT DISTINCT dtl_RecID FROM recDetails, defDetailTypes ";
             $query_count = 'SELECT COUNT(DISTINCT dtl_RecID) FROM recDetails, defDetailTypes ';
-            
+
             $where = 'WHERE (dty_ID = dtl_DetailTypeID ) AND '
             ."(dty_Type='enum' or dty_Type='relationtype') $s";
         }
-        
+
         $query .=  $where;
         $query_count .=  $where;
 
@@ -1418,7 +1418,7 @@ class DbDefTerms extends DbEntityBase
         $records = array();
         $total_count_rows = (int)$count_row[0];
         if($total_count_rows>0 && ($total_count_rows<10000 || $total_count_rows*10<USystem::getConfigBytes('memory_limit'))){
-        
+
             $res = $mysqli->query($query);
             if ($res){
                     while ($row = $res->fetch_row())  {

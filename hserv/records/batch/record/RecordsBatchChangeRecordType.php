@@ -36,7 +36,7 @@ use TitleMask;
 
 class RecordsBatchChangeRecordType extends RecordsBatchAction
 {
-    
+
         public function execute(){
 
             $this->data['dtyID'] = '1';//dumb value to pass validation

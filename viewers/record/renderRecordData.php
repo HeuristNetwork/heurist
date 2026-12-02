@@ -65,18 +65,18 @@ $rec_id = intval($_REQUEST['recID']??0);
 $useCache = $rec_id > 0 
     && $_SERVER['REQUEST_METHOD'] === 'GET'
     && !($is_map_popup || $without_header);
-    
+
 if($useCache && !$forceCache){
     //@todo use sepcical cache for lang and hideImages
-    
+
     $cacheDir = rtrim($system->getSysDir('html-output'), '/').'/'.$lang.'/';
     $cachedPage = $cacheDir.$rec_id.'.html';
-    
+
     //check for cache    
     if(is_file($cachedPage)){
         $cachedPageUrl = $system->getSysUrl('html-output').$lang.'/'.$rec_id.'.html';
         header('Location: '.$cachedPageUrl, true, 302);
-        
+
         /* Another option - serve cached file directly
         header('Content-Type: text/html; charset=UTF-8');
         header('Cache-Control: public, max-age=300');
@@ -1261,12 +1261,12 @@ if ($bkm_ID>0 || $rec_id>0) {
             print 'Bookmark Id '.$rec_id.' not found'; 
             $writeToCacheRes = 1;
         }
-        
+
     } elseif($rec_id>0) {
         $bibInfo = mysql__select_row_assoc($system->getMysqli(),
         'select * from Records left join defRecTypes on rec_RecTypeID=rty_ID where rec_ID='
         .$rec_id.' and not rec_FlagTemporary');
-        
+
         if($bibInfo===null){
             print 'Record Id '.$rec_id.' not found'; 
             $writeToCacheRes = 1;
@@ -1276,9 +1276,9 @@ if ($bkm_ID>0 || $rec_id>0) {
     print 'Resource (record or bookmark) Id not defined'; 
     $writeToCacheRes = 1;
 }
-        
+
 if(is_array($bibInfo) && count($bibInfo) > 0){
-        
+
             $writeToCache = $useCache && $bibInfo['rec_NonOwnerVisibility']==='public' && $forceCache;
             if($bibInfo['rec_NonOwnerVisibility']!=='public'){
                 $writeToCacheRes = 2;
@@ -1287,7 +1287,7 @@ if(is_array($bibInfo) && count($bibInfo) > 0){
             print '<div data-recdata="'.intval($bibInfo['rec_ID']).'">';// style="font-size:0.8em"
             print_details($bibInfo);
             print DIV_E;
-            
+
             $opts = '';
             $list = '';
 
@@ -1342,7 +1342,7 @@ if(is_array($bibInfo) && count($bibInfo) > 0){
 
             }
         } 
-        
+
  if(!$noclutter && $is_map_popup || $without_header){
 //    print DIV_E;
  }else{
@@ -1350,7 +1350,7 @@ if(is_array($bibInfo) && count($bibInfo) > 0){
         $timestamp = new DateTime();
         print '<div style="font-size:8px">Cached at '.$timestamp->format('c').'<div>'; 
      }
-     
+
        ?>
         <div id=bottom><div></div>
 
@@ -1358,7 +1358,7 @@ if(is_array($bibInfo) && count($bibInfo) > 0){
 </html>
 <?php
  }
- 
+
 if($writeToCache){
 
     $cacheDir = rtrim($system->getSysDir('html-output'), '/').'/'.$lang.'/';
@@ -1765,7 +1765,7 @@ function recviewer_is_iiif_file($sourceType, $originalFileName): bool {
     $originalFileName = (string)$originalFileName;
 
     return $sourceType==='iiif' || (defined('ULF_IIIF') && $originalFileName===ULF_IIIF);
-    
+
     /*
     return strpos($sourceType, 'iiif') === 0
         || (defined('ULF_IIIF') && strpos($originalFileName, ULF_IIIF) === 0)
@@ -1901,9 +1901,9 @@ function print_public_details(array $bib) {
     $annotationCanvasUri = '';
     if(defined('RT_IIIF_ANNOTATION') && defined('DT_URL')
         && intval(@$bib['rec_RecTypeID']) === intval(RT_IIIF_ANNOTATION)){
-            
+
         $annotationCanvasUri = (new \hserv\entity\DbAnnotations($system))->getCanvasUrl( intval($recordID) );
-      
+
         if($annotationCanvasUri==null){
             $annotationCanvasUri = '';
         }
@@ -2401,9 +2401,9 @@ function print_public_details(array $bib) {
     if($is_map_popup && !$noclutter){
         //echo '<div class=detailRow><div class=detailType><a href="#" onClick="$(\'.fieldRow\').show();$(event.target).hide()">more</a></div><div class="detail"></div></div>';
     }else{
-        
+
         echo '<script>$(".fieldRow").css("display","");$(".moreRow").hide();</script>';
-        
+
         if(is_array($group_details) && !empty($group_details)){
             echo '<script>createRecordGroups(', $recordID,', ', json_encode($group_details, JSON_FORCE_OBJECT), ');handleCMSContent();</script>';
         }
@@ -2716,12 +2716,12 @@ function print_linked_details(array $bib, int $link_cnt)
 
     $mysqli = $system->getMysqli();
     $recordID = intval($bib['rec_ID']);
-        
+
     $isIiifManifest = defined('RT_IIIF_MANIFEST')
             && intval(@$bib['rec_RecTypeID']) === intval(RT_IIIF_MANIFEST);
-            
+
     $skipAnnotationBacklinks = $isIiifManifest && defined('RT_IIIF_ANNOTATION');
-    
+
     if($skipAnnotationBacklinks){
         $annotationCount = mysql__select_value(
             $mysqli,
@@ -2748,7 +2748,7 @@ function print_linked_details(array $bib, int $link_cnt)
         }
         return $annotationCount;
     }        
-        
+
     $ignored_ids = '';
     if(!empty($already_linked_ids[$recordID])){
         $ignored_ids = ' AND rl_SourceID NOT IN ('.implode(',', $already_linked_ids[$recordID]).')';

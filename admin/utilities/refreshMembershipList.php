@@ -47,18 +47,18 @@ function main(): int {
     umask(0077);
 
     try {
-        
+
         $db_name = 'Heurist_Contacts'; // Database names or paths??
         $system = new System();
         if (!$system->init($db_name, true, true)) {
             throw new Exception("Cannot establish connection to database $db_name\n");
         }
-        
+
         $system->setCurrentUser([
             'ugr_ID'=>2, 
             'ugr_Groups'=>user_getWorkgroups( $system->getMysqli(), 2 )
         ]);
-        
+
 
         $params = array(
             'template'=>'Members_as_CSV.tpl',
@@ -75,9 +75,9 @@ function main(): int {
 //error_log(.'  '.$system->getSysDir('generated-reports').OUT_FILE.'  => '.OUT_FOLDER.OUT_FILE);        
         $generated = $system->getSysDir('generated-reports').OUT_FILE; 
         if(file_exists($generated)){
-            
+
             $path = OUT_FOLDER.'association_members.txt';
-            
+
             copy($generated, $path);
             chown($path, 'apache');     // owner → apache
             chgrp($path, 'heurist');    // group → heurist
@@ -85,7 +85,7 @@ function main(): int {
             // Permissions: rw-r----- (owner rw, group r)
             chmod($path, 0640);
 
-            
+
         }
 
         return 0;

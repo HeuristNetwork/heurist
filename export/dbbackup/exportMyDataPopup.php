@@ -758,7 +758,7 @@ Use BZip format rather than Zip (BZip is more efficient for archiving, but Zip i
                 echo_flush2("<br><br>Exporting system folders<br>");
                 $rocrateFileDirectories = $folders_to_copy;
             }
-            
+
             // Include custom user media folders if defined in settings
             $user_media_folders_str = $system->settings->get('sys_MediaFolders');
             if (!empty($user_media_folders_str)) {
@@ -908,7 +908,7 @@ Use BZip format rather than Zip (BZip is more efficient for archiving, but Zip i
                 $res_dump = DbUtils::databaseDump($system->dbnameFull(), $database_dumpfile, $dump_options, false);
 
                 if (!$res_dump) {
-                    
+
                     print defined('DIV_E')?DIV_E:'</div>';
                     report_message("Sorry, unable to generate MySQL database dump. ".$system->getErrorMsg().'  '.$please_advise, true, true);
                 }

@@ -46,7 +46,7 @@ use hserv\entity\DbRecUploadedFiles;
  */
 class RecordsBatchUrlToFile extends RecordsBatchFileAction
 {
-    
+
     public function execute(){
 
         if(!$this->_validateParamsAndCounts()){

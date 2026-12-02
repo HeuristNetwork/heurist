@@ -886,7 +886,7 @@ EOD;
             // @$data['heurist']['database']['id']==HEURIST_DBID);
 
             $dbsource_is_registered = (@$data['heurist']['database']['id']>0);
-            
+
             if(defined('HEURIST_DBID') && HEURIST_DBID>0){ //target is registered
                 $dbsource_is_same = !$dbsource_is_registered || @$data['heurist']['database']['id']==HEURIST_DBID;
             }else{
@@ -1022,15 +1022,15 @@ EOD;
                 $target_RecID = 0;
 
                 if($dbsource_is_same){
-                    
+
                     if(@$record_src['rec_RecTypeConceptID'] && strpos($record_src['rec_RecTypeConceptID'],'0-')!==0){
                         $rtyid = $record_src['rec_RecTypeConceptID'];
                     }else{
                         $rtyid = $record_src['rec_RecTypeID'];
                     }
-                    
+
                     $recTypeID = DbsImport::getLocalCode('rectypes', $defs, $rtyid, false);
-                        
+
                 }elseif($mapping_defs!=null){
 
                     $recTypeID = @$mapping_defs[$record_src['rec_RecTypeID']]['rty_ID'];

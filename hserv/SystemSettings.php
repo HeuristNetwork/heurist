@@ -229,7 +229,7 @@ class SystemSettings {
             $this->system->addError(HEURIST_ACTION_BLOCKED, 'JSON ENCODE ERROR for ' . htmlspecialchars($setting_name) . ': ' . json_last_error_msg());
             return false;
         }
-        
+
         // fileSave is assumed to be a global helper function.
         // It should return bytes written or false/0 on failure.
         if(fileSave($final_settings_json, $setting_file) === 0){ // Check explicitly for 0 or false if fileSave can return that.
@@ -272,9 +272,9 @@ class SystemSettings {
 
             // Ensure $settingsURL ends with a slash if it's not empty.
             $actual_settings_url = !empty($settingsURL) ? rtrim($settingsURL, '/') . '/' : '';
-            
+
             $processed_src = str_replace("url('settings/", "url('" . $actual_settings_url, $src_value);
-            
+
             if(strpos($processed_src,'@import') === 0){
                 $font_styles_rules .= $processed_src . ';'; // Ensure statement terminator
             } else {

@@ -464,7 +464,7 @@ class UImage {
      * @return \GdImage|false A GD image resource on success, or false if loading fails or the image type is unsupported.
      */
     public static function safeLoadImage($filename, $mimeExt){
-        
+
         global $system;
 
         $img = null;
@@ -732,7 +732,7 @@ class UImage {
         return $new_img;
     }
 
-    
+
     //
     //
     //
@@ -763,7 +763,7 @@ class UImage {
         //https://fragmentarium.ms/metadata/iiif/F-hsd6/manifest.json  or info.json
         //https://purl.stanford.edu/sn904cj3429/iiif/manifest
         //https://fragmentarium.ms:443/loris/F-hsd6/fol_2r.jp2/full/full/0/default.jpg
-        
+
         //https://ids.lib.harvard.edu/ids/iiif/10908787/full/400,/0/default.jpg
 
         if(preg_match('~/full/(full|max)/~', $image_url)){
@@ -774,8 +774,8 @@ class UImage {
 
         return $thumb_url;
     }
-    
-    
+
+
     /**
      * The URL of a IIIF `thumbnail` value: a URL, an object with `@id` (v2) or `id` (v3), or a list of them
      * (the first); null when there is none.
@@ -809,7 +809,7 @@ class UImage {
     public static function getIiifThumbnail( $iiif_url, $iiif_manifest, $thumbnail_file ){
 
         $thumbUrl = null;
-        
+
         if($iiif_manifest==null){
             $iiif_manifest = loadRemoteURLContent($iiif_url);//check that json is iiif manifest
             $iiif_manifest = json_decode($iiif_manifest, true);
@@ -892,7 +892,7 @@ class UImage {
             }
 
         }
-        
+
         //download
         if($thumbUrl && $thumbnail_file){
             $temp_path = tempnam(HEURIST_SCRATCH_DIR, "_temp_");
@@ -903,7 +903,7 @@ class UImage {
         }
 
         return $thumbUrl;
-        
+
     }
 
     public static function getIiifThumbnailFromUrl( $iiif_url, $thumbnail_file ){
@@ -962,7 +962,7 @@ class UImage {
             ? $requestUrl
             : null;
     }
-    
+
     /**
      * Crop a Canvas selector region from a normal local or remote image and scale
      * it to the requested thumbnail bounds. Selector coordinates are rescaled

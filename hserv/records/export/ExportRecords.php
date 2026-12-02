@@ -253,7 +253,7 @@ abstract class ExportRecords {
 
         if (!empty($params['columns']) && is_array($params['columns'])) {
             $default_all_fields = false;
-            
+
             foreach ($params['columns'] as $col_name) {
                 if (is_array($col_name)) {
                     $col_name = $col_name['data'];
@@ -424,7 +424,7 @@ abstract class ExportRecords {
             // such as spaces after close php brackets 
 
             $output = gzencode(file_get_contents($this->tmp_destination), 6);
-            
+
             fclose($this->fd);
 
             header('Content-Encoding: gzip');

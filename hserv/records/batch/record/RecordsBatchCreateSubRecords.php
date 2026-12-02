@@ -40,7 +40,7 @@ use hserv\records\batch\RecordsBatchAction;
 
 class RecordsBatchCreateSubRecords extends RecordsBatchAction
 {
-    
+
         public function execute(){
 
             // Can only be used by an administrator

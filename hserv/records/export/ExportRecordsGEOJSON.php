@@ -39,7 +39,7 @@ class ExportRecordsGEOJSON extends ExportRecords {
 
     /** @var bool Indicates  */
     private $is_leaflet = false;
-    
+
     /** @var bool Indicates if the output should be mapping v1 Leaflet-compatible (includes separate timeline data). */
     private $is_full_envelope = false;
 
@@ -73,7 +73,7 @@ class ExportRecordsGEOJSON extends ExportRecords {
     private $detail_mode = 0;
     /** @var bool If true and a record has multiple geometries, create separate GeoJSON features for each. Otherwise, use GeometryCollection. */
     private $separate_entity = false;
-    
+
     private $totalRecords = 0;
     private $returnedRecords = 0;
     private $limit = 0;

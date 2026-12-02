@@ -34,7 +34,7 @@ require_once dirname(__FILE__).'/../../../hserv/structure/import/dbsImport.php';
     function updateDatabseTo_v1_3_19($system, $dbname=null){
 
         $mysqli = $system->getMysqli();
-        
+
         $currentSubSubVersion = 19;
 
         if($dbname){
@@ -291,7 +291,7 @@ EXP
                         $report[] = 'Field 2-1098 "IIIF Annonation" and 2-1080 "Workflow stages" are imported';
                     }
             }
-            
+
         return $report;
     }
 ?>

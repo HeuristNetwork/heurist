@@ -254,9 +254,9 @@ class RecordsBatchFieldIncrement extends RecordsBatchAction
         if(array_key_exists('prefix', $this->data)){
             $defaultPrefix = trim(strip_tags((string)$this->data['prefix']));
         }
-            
+
         if($defaultPrefix=='' && $dtyType==='freetext'){
-            
+
             $query = 'SELECT d.dtl_Value FROM Records r '
                 .'INNER JOIN recDetails d ON d.dtl_RecID=r.rec_ID '
                 .'WHERE r.rec_ID IN ('.implode(',', $this->recIDs).') '
@@ -264,7 +264,7 @@ class RecordsBatchFieldIncrement extends RecordsBatchAction
                 ."AND d.dtl_Value REGEXP '-[0-9]+$' "
                 .'ORDER BY r.rec_RecTypeID, r.rec_ID, d.dtl_ID LIMIT 1';
             $value = mysql__select_value($mysqli, $query);
-            
+
             if($value==null){
                 $query = 'SELECT d.dtl_Value FROM Records r '
                     .'INNER JOIN recDetails d ON d.dtl_RecID=r.rec_ID '
@@ -273,7 +273,7 @@ class RecordsBatchFieldIncrement extends RecordsBatchAction
                     .'ORDER BY r.rec_RecTypeID, r.rec_ID, d.dtl_ID LIMIT 1';
                 $value = mysql__select_value($mysqli, $query);
             }
-            
+
             if($mysqli->error){
                 $this->system->addError(
                     HEURIST_DB_ERROR,

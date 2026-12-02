@@ -50,7 +50,7 @@ use hserv\records\batch\RecordsBatchAction;
  */
 class RecordsBatchExtractPdf extends RecordsBatchAction
 {
-    
+
     public function execute(){
 
         //default value to pass validation

@@ -84,7 +84,7 @@ class DbSysBugreport extends DbEntityBase
     Priority is given to fixing critical bugs affecting many users and to tickets submitted by members<br>
     of the <em>Heurist Network</em> association. Please consider <a href="https://forms.gle/xdAhjcZaSxpzkAsh9" target=_blank>joining the association</a> to support Heurist.<br>
     MEMBERSHIP;
-    
+
     /** @var int The Heurist Record Type ID for bug reports/tasks (currently 56). */
     private const BUGREPORT_TYPE = 56;
 
@@ -886,7 +886,7 @@ class DbSysBugreport extends DbEntityBase
             if (!$this->system->captcha()->consumeCaptcha($fields['captcha'] ?? null)) {
                 return false;
             }
-            
+
         }else {
             $this->system->addError(HEURIST_ACTION_BLOCKED,
                     'Captcha is not defined. Please provide correct value');

@@ -486,7 +486,7 @@ $mysqli = $system->getMysqli();
     //check for non-registered files in mediafolders
     // $reg_info - global array to be filled in doHarvest
     $fileStore = new FilestoreHarvest($system);
-    
+
     $dirs_and_exts = $fileStore->getMediaFolders();
     $fileStore->doHarvest($dirs_and_exts, false, 1);
     $files_notreg = $fileStore->getRegInfoResult()['nonreg'];
