@@ -100,7 +100,7 @@ class TitleMask {
             global $system;
             self::$system = $system;
         }
-        
+
         self::$mysqli = self::$system->getMysqli();
         self::$db_regid = self::$system->settings->get('sys_dbRegisteredID');
         self::$initialized = true;
@@ -282,7 +282,7 @@ public static function execute($mask, $rt, $mode, $rec_id=null, $rep_mode=ERROR_
         */
 
         if(!trim($matches[3][$i])) {continue;} //empty []
-        
+
         $cnt++;
 
         $value = self::__fill_field($matches[3][$i], $rt, $mode, $rec_id);
@@ -711,7 +711,7 @@ private static function __get_record_value($rec_id, $reset=false) {
     if(!$reset && array_key_exists($rec_id, self::$records)){
         return self::$records[$rec_id];
     }
-    
+
     if ($reset || count(self::$records)>1000) {
         self::$records = array();
     }

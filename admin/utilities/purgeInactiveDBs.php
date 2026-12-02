@@ -240,12 +240,12 @@ foreach ($databases as $idx=>$db_name){  // iterate over all databases
     //find number of records and date of last update
     $query = 'SELECT count(rec_ID) as cnt, max(rec_Modified) as mdate FROM Records';
     $vals = mysql__select_row_assoc($mysqli, $query);
-    
+
     if($vals==null){
         echo $tabs0.$db_name.' cannot execute query for Records table'.$eol;
         continue;
     }
-    
+
     if(@$vals['cnt']==0){  // if there are no records, checks date when structure last modified
         // this only looks at record structure, could also look at fields amd terms added      
         $vals['mdate'] = mysql__select_value($mysqli, 'select max(rst_Modified) from defRecStructure');
@@ -271,7 +271,7 @@ foreach ($databases as $idx=>$db_name){  // iterate over all databases
     $val = mysql__select_value($mysqli, $query);
     if($d2<$val){ $d2 = $val; }
     */
-    
+
     $datetime2 = date_create($d2);
 
     if(!$datetime2){
@@ -290,7 +290,7 @@ foreach ($databases as $idx=>$db_name){  // iterate over all databases
     if($archive_db){ // check for structure updates
 
         $datetime3 = getDefinitionsModTime($mysqli); //see utils_db
-        
+
         //check user modification time also        
         $usr_mod = mysql__select_value($mysqli, 'SELECT CONVERT_TZ(MAX(ugr_Modified), @@session.time_zone, "+00:00") FROM sysUgrps');
         $usr_mod = date_create($usr_mod);
@@ -393,8 +393,8 @@ if($need_email){
 
 
         }
-        
-        
+
+
 // --- Purge old import tables (used by CSV importer)-------------------------------------------------
 
 /*
@@ -640,7 +640,7 @@ if($need_email){
     if($report!=''){
         echo $tabs0.$db_name.$tabs.htmlspecialchars($report).$eol; //htmlspecialchars for snyk
     }
-    
+
 }//for
 
 

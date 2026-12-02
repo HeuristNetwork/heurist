@@ -26,7 +26,7 @@ function entityExecute($system, $params){
     $entity = null;
 
     $entity_name = entityResolveName(@$params['entity']);
-    
+
 
     // Code by ChatGPT added 18 sep 26 for master-satellite synchronisation
     $structureEntities = [
@@ -45,8 +45,8 @@ function entityExecute($system, $params){
         return false;
     }
     // end of code added 18 sep 26 for master-satellite synchronisation
-    
-    
+
+
     if($entity_name!=null){
         $classname = 'hserv\entity\Db'.ucfirst($entity_name);
         if($classname=='hserv\entity\DbRecords'){

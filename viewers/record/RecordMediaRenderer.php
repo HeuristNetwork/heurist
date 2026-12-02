@@ -73,7 +73,7 @@ class RecordMediaRenderer
 
         $html[] = '<h4 class="record-media-header" style="margin: 5px 0px 2px; font-size: 1.1em; text-transform: uppercase;">MEDIA</h4>';
 
-        
+
         if ($showControls && $severalMedia) {
             $html[] = '<div class="record-media-controls">';
             $html[] = '<a href="#" class="record-media-toggle-images" data-state="shown">'
@@ -259,7 +259,7 @@ class RecordMediaRenderer
                 .'<span class="ui-icon ui-icon-popup" style="font-size:1.2em;display:inline-block;vertical-align:middle;"></span>&nbsp;popup</a>';
         }
 
-        
+
         if (!empty($thumb['external_url'])) {
             $html[] = '<a href="'.$this->h($this->openInNewTabUrl($thumb)).'" class="external-link" target="_blank" rel="noopener">open in new tab'.(!empty($thumb['linked']) ? '<br>(linked media)' : '').'</a>';
             if ($this->system->hasAccess()) {
@@ -347,7 +347,7 @@ class RecordMediaRenderer
         return (string)($thumb['thumb'] ?? '');
     }
 
-    
+
     private function renderMetaLinks(array $thumb): string
     {
         $html = '';

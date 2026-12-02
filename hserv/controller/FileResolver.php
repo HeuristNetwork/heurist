@@ -51,16 +51,16 @@ final class FileResolver
     private static function resolveAsset(string $version, array $params): ?array
     {
         $name = $params['asset']??'';
-        
+
         $part = strstr($name,'#');
         if($part){
              $name = strstr($name,'#');
         }
-        
+
         if($name===''){
             return ['url' => null, 'status' => 404];
         }
-        
+
         $asset_folder = 'documentation/context_help/';
 
         $name = basename($name);
@@ -112,7 +112,7 @@ final class FileResolver
                  $asset = $asset . ' ' . $part;
             }
         }
-        
+
         return ['url' => $asset, 'status' => $asset?302:404];
     }
 }

@@ -62,7 +62,7 @@ class BulkEmailController{
         $this->request = USanitize::sanitizeInputArray();
 
         $this->system = $system;
-        
+
         if(!$this->system->init(@$this->request['db'])){
             $this->response = $this->system->getError();
         }
@@ -196,7 +196,7 @@ class BulkEmailController{
             if(preg_match('/[^A-Za-z0-9_\$]/', $dbname)){ //invalid dbname
                 continue;
             }
-            
+
             // check version - use >=1.3.0
             $query = "SELECT sys_dbVersion, sys_dbSubVersion FROM {$dbname}.sysIdentification";
             $ver = mysql__select_row_assoc($mysqli, $query);
@@ -297,7 +297,7 @@ class BulkEmailController{
         foreach($dbList as $db){
 
             $db = preg_replace(REGEX_ALPHANUM, '', $db);//for snyk
-            
+
             $query = "SELECT ugr.ugr_FirstName, ugr.ugr_LastName, ugr.ugr_eMail FROM `{$db}`.sysUGrps AS ugr ";
             $needGroups = false;
             $whereClause = '';
@@ -513,7 +513,7 @@ class BulkEmailController{
         if($status === HEURIST_OK || $progress == 'terminate'){
             mysql__update_progress($mysqli, $this->request['session'], false, 'REMOVE');
         }
-        
+
         $this->response = ['status' => HEURIST_OK, 'message' => $progress];
     }
 
@@ -598,7 +598,7 @@ class BulkEmailController{
                 $count_res = mysql__select_value($mysqli, "select count(*) from {$db}.`Records` where (not rec_FlagTemporary)");
                 $isok =  intval($count_res) > $count;
             }
-            
+
             if($isok && $lastmod_unit != 'ALL'){
                 $cnt = mysql__select_value($mysqli, "select count(*) from {$db}.`Records` where (not rec_FlagTemporary) {$lastmod_where}");
                 $isok = $cnt > 0;

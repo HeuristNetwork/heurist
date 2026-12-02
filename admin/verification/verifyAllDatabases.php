@@ -50,7 +50,7 @@ if(isset($argv)){
 		}
 		++$i;
 	}
-	
+
 	// Parse the database argument (-db)
 	if(isset($ARGV['-db'])){
 		$requestedDatabases = explode(',', $ARGV['-db']);
@@ -92,7 +92,7 @@ if(!defined('HEURIST_SERVER_NAME') && isset($serverName)){
 if(!defined('HEURIST_FILESTORE_ROOT')){
     define('HEURIST_FILESTORE_ROOT', $system->getFileStoreRootFolder());
 }
-	
+
 // Validate server name
 if(!defined('HEURIST_SERVER_NAME') || empty(HEURIST_SERVER_NAME)){
 	exit("The script was unable to determine the server's name, please define it within heuristConfigIni.php then re-run this script.\n");

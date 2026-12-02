@@ -54,7 +54,7 @@
     //                      if filetime is later - returns definitions
     //                      otherwise file time
     // A missing cache must fall through to entityRefreshDefs(), including relevance checks.
-    
+
     if( @$req_params['a']=='structure'
         && (@$req_params['entity']=='all' || @$req_params['entity']=='relevance')
         && $dbdef_cache!=null && file_exists($dbdef_cache)

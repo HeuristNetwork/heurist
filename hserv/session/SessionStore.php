@@ -12,7 +12,7 @@ final class SessionStore
     {
         return session_status() === PHP_SESSION_ACTIVE;
     }
-    
+
     public function setCookieLifetime(int $seconds): void
     {
         $this->cookieLifetime = max(0, $seconds);

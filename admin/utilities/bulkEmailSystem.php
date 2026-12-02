@@ -710,7 +710,7 @@ class BulkEmailSystem {
         if($domain==='127.0.0.1' || $domain==='localhost'){
             $domain = 'heuristnetwork.org';
         }
-        
+
         $email_from = 'no-reply@'.$domain;
         $email_from_name = 'Heurist system ('.$domain.')';
 
@@ -1230,12 +1230,12 @@ class BulkEmailSystem {
      * @return void
      */
     private function printMessage($msg){
-        
+
         if($this->isCronJob){
             echo strip_tags($msg)."\n";
             return;
         }
-        
+
 
         if(!$this->sessionID || $this->isCSVExport){
             return;
@@ -1282,7 +1282,7 @@ class BulkEmailSystem {
             $this->system->init($this->system->dbname(), true, false);
             return;
         }
-        
+
         $res = true;
         try{
             $res = $mysqli->query('SELECT NULL'); // ->ping
@@ -1294,11 +1294,11 @@ class BulkEmailSystem {
             $this->system->init($this->system->dbname(), true, false);
         }
     }
-    
+
     public function processCronJob(string $templateFile, array $options = []): int
     {
         $this->isCronJob = true;
-        
+
         // 1) Load ALL databases
         $all = $this->getAllHeuristDatabases();          // you add this helper (below)
         $this->databases = $this->validateDatabases($all);
@@ -1308,7 +1308,7 @@ class BulkEmailSystem {
 
         // 3) Template from file
         [$subject, $body] = $this->loadTemplateFile($templateFile);  // you add this helper (below)
-        
+
         if (empty($body)) {
             $this->setError("Email body is not defined. Template: ".$templateFile);
             return -1;
@@ -1317,7 +1317,7 @@ class BulkEmailSystem {
             $this->setError("Email subject is not defined. Template: ".$templateFile);
             return -1;
         }
-        
+
         $this->email_subject = $subject;
         $this->email_body = $body;
 
@@ -1332,7 +1332,7 @@ class BulkEmailSystem {
 
         $this->user_details = [];
         $this->user_invalid_email = [];
-        
+
         // Run
         $rtn = $this->createUserList();
         if ($rtn !== 0) return $rtn;
@@ -1344,7 +1344,7 @@ class BulkEmailSystem {
 
         return $this->constructEmails( false );
     }
-    
+
     private function getAllHeuristDatabases(): array
     {
         $mysqli = $this->system->getMysqli();
@@ -1364,13 +1364,13 @@ class BulkEmailSystem {
         while ($row = $res->fetch_row()) {
             $dbs[] = $row[0];
         }
-        
+
         //TEST $dbs = array('hdb_osmak_1','hdb_osmak_2','hdb_ian_testdb');
-        
+
         $stmt->close();
         return $dbs;
     }
-    
+
     private function loadTemplateFile(string $path): array
     {
         if (!is_readable($path)) {
@@ -1402,7 +1402,7 @@ class BulkEmailSystem {
 
         $header = $parts[0] ?? "";
         $body   = $parts[1] ?? "";
-        
+
         $subject = null;
 
         /*
@@ -1423,7 +1423,7 @@ class BulkEmailSystem {
         return [$subject, $body];
     }
 
-    
+
 }
 
 /**

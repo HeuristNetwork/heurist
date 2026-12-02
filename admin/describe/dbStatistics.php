@@ -116,9 +116,9 @@ foreach ($dbs as $db){
 
       $broken_dbs[] = $db_name;
     }else{
-        
+
         $size = 0;
-       
+
         if($folder_size){
             $size = file_exists(HEURIST_FILESTORE_ROOT . $db_name) ? folderSize(HEURIST_FILESTORE_ROOT . $db_name) : 0;
 

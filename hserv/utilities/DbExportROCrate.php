@@ -696,7 +696,7 @@ class DbExportROCrate{
 
         $row = $results->fetch_assoc();
         $dbID = $this->databaseDetails['sys_dbRegisteredID'] ?? 0;
-        
+
         $row['rty_OriginatingDBID'] ??= $dbID;
         $row['rty_IDInOriginatingDB'] ??= $rtyID;
         $entity['identifier'] = ["{$row['rty_OriginatingDBID']}-{$row['rty_IDInOriginatingDB']}", $rtyID];

@@ -174,7 +174,7 @@ protected function _outputPrepareFields($params){
         if(array_key_exists('columns', $params) && is_array($params['columns'])){
 
             foreach($params['columns'] as $column){
-                
+
                 if(!array_key_exists('data', $column)){
                     continue;
                 }

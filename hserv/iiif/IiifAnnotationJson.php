@@ -306,7 +306,7 @@ class IiifAnnotationJson
         // Keep the canonical Heurist/source ids in recDetails; expose a stable,
         // recID-derived UUID only in the viewer JSON.
         $anno['id'] = $this->annotationUuidFromData($data);
-        
+
         return $anno;
     }
 

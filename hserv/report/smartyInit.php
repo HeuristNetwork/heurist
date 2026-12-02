@@ -65,7 +65,7 @@ class HeuristSecurityPolicy extends Security {
                     'translate','label','file_data',
                     'out','wrap',  
                     'upper','utf8_encode','wordwrap');
-                    
+
   /**
    * @var bool If true, allows access to superglobals like $_GET, $_POST, $_SERVER, etc., from templates. Default is true.
    */
@@ -138,10 +138,10 @@ function smartyInit($system, $smarty_templates_dir=null){
         $smarty->setCompileId('heurist-modifiers-v2');
         $smarty->setCacheDir($smarty_templates_dir.'cache');
         $smarty->setConfigDir($smarty_templates_dir.'configs');
-        
+
         // create security instance
         $heurist_security_policy = new HeuristSecurityPolicy($smarty);
-        
+
         //search custom plugins in   vendor/smarty/smarty/libs/customplugins/
         $plugins = folderContent('vendor/smarty/smarty/libs/customplugins/','php');
         foreach($plugins['records'] as $file){
@@ -153,7 +153,7 @@ function smartyInit($system, $smarty_templates_dir=null){
 
         // enable security
         $smarty->enableSecurity($heurist_security_policy);
-        
+
         //allowed php functions
         $php_functions = array( 'count', //'constant',
                     'sizeof', 'in_array', 'is_array', 'intval', 'implode', 'explode',
@@ -177,7 +177,7 @@ function smartyInit($system, $smarty_templates_dir=null){
         $smarty->registerPlugin(Smarty::PLUGIN_MODIFIER, 'utf8_encode', array(TextEncoding::class, 'latin1ToUtf8'));
 
         $smarty->registerPlugin(Smarty::PLUGIN_MODIFIER, 'constant', array($system, 'getConstant'));
-        
+
         $smarty->registerPlugin(Smarty::PLUGIN_MODIFIER, 'array_key_exists', 'heuristModifierArrayKeyExists');
         $smarty->registerPlugin(Smarty::PLUGIN_MODIFIER, 'array_count_values', 'heuristModifierArrayCountValues');
         $smarty->registerPlugin(Smarty::PLUGIN_MODIFIER, 'array_column', 'heuristModifierArrayColumn');
@@ -193,7 +193,7 @@ function smartyInit($system, $smarty_templates_dir=null){
             return getTranslation($input, $lang, $field, $smarty->getTemplateVars('heurist'));
         });
 
-        
+
         return $smarty;
 }
 

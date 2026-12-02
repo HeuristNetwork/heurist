@@ -56,7 +56,7 @@ function getMainServerUrl(): ?string
     $isMainServer = (defined('HEURIST_SERVER_NAME') && HEURIST_SERVER_NAME=='heuristref.net') ||
                     (isset($serverName) && $serverName=='heuristref.net') ||
                     (@$_SERVER["SERVER_NAME"]=='heuristref.net');
-    
+
     if($isMainServer){
         return null;    
     }
@@ -129,24 +129,24 @@ function checkMembershipInFile($dbowner_email, string $email, string $host = '',
 {
     $hits = [];
     $toCheck = 0;
-    
+
     $dbowner_email = strtolower(trim($dbowner_email));
     $email = strtolower(trim($email));
     $firstName = strtolower(trim($firstName));
     $lastName = strtolower(trim($lastName));
     if ($email !== '' || ($firstName!=='' && $lastName!=='')) $toCheck++;
-  
+
     $serverName = normalizeServerName($host);   // compare as case-insensitive server NAME
     $dbName     = normalizeDbName($database);
-  
+
     //check taht either email or host+database are defined
     if ($serverName !== '' && $dbName !== '') $toCheck++;
-    
+
     if($toCheck==0){
         //neither email nor db defined
         return 'nonmember';
     }
-      
+
     if (!is_file(HN_MEMBERS_FILE) || !is_readable(HN_MEMBERS_FILE)) {
         //checkMembershipLogNonmember($context, $email, $serverName, $dbName);
         return 'nonmember';
@@ -169,19 +169,19 @@ function checkMembershipInFile($dbowner_email, string $email, string $host = '',
         // Robust CSV parsing with quotes and escapes
         $parts = str_getcsv($line, ',', '"', '\\');
         if (!$parts || count($parts) < 3 || (@$parts[0] !== 'DATABASE' && count($parts) < 4)) { continue; }
-        
+
         $type = strtoupper(trim($parts[0]));
 
         if ($type === 'INDIVIDUAL'){
-            
+
             $email2 = strtolower(trim($parts[1]));
-            
+
             if($dbowner_email !== ''){
                 if ($email2 == $dbowner_email) {
                     $hits['viaowner'] = true;
                 }
             }
-            
+
             if($email !== '') {
                 // INDIVIDUAL,email,"last name","firstname"
                 if ($email2 == $email) {
@@ -196,7 +196,7 @@ function checkMembershipInFile($dbowner_email, string $email, string $host = '',
                     $hits['individual'] = true;
                 }
             }
-            
+
         } elseif ($type === 'DATABASE' && $serverName !== '' && $dbName !== '') {
             // DATABASE, contactEmail, ServerName, DbName
             $serverIdx = 1; //filter_var($parts[1], FILTER_VALIDATE_EMAIL) ? 2 : 1;
@@ -207,7 +207,7 @@ function checkMembershipInFile($dbowner_email, string $email, string $host = '',
                 $hits['database'] = true;
                 break;
             }*/
-            
+
             $dbs = array_slice($parts, $dbIdxStart); 
             foreach($dbs as $db){
                 $db = strtolower(trim($db));
@@ -217,7 +217,7 @@ function checkMembershipInFile($dbowner_email, string $email, string $host = '',
                 }
             }
         }
-        
+
         if(count($hits)==$toCheck){
             break;
         }
@@ -228,7 +228,7 @@ function checkMembershipInFile($dbowner_email, string $email, string $host = '',
     if ($result === 'nonmember') {
         checkMembershipLogNonmember($context, $dbName, $serverName, $email);
     } 
-    
+
     return $result;
 }
 
@@ -237,7 +237,7 @@ function checkMembershipInFile($dbowner_email, string $email, string $host = '',
 function checkMembershipLogNonmember(string $context, string $email, string $host='', string $database=''): void 
 {
     if (!$context || in_array($context, array('Initial sign-in', ''), true)) { return; }
-    
+
     $base = getMainServerUrl();
     if( $base!=null ){ 
 
@@ -251,7 +251,7 @@ function checkMembershipLogNonmember(string $context, string $email, string $hos
         httpGet($url);
         return;
     }
-    
+
 
     // Time (avoid Throwable / typed exceptions for max compatibility)
     try {

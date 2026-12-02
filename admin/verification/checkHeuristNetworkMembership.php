@@ -136,7 +136,7 @@ function hn_load_membership_cache(): array {
     }
     return $data;
 }
-    
+
 // --- log helper ---
 function hn_log_nonmember(string $result, string $database, string $name, string $email, string $context): void {
     if ($result !== 'nonmember') return;

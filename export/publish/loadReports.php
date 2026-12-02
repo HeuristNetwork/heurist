@@ -78,7 +78,7 @@ $mysqli = $system->getMysqli();
 if ($method == "searchreports") {
     // Handles searching for scheduled reports.
     // Expects optional 'name' parameter for filtering by title.
-    
+
     $f_name = $mysqli->real_escape_string(\hserv\utilities\USanitize::inputString($_REQUEST['name'] ?? ''));
     // $f_userid = @$_REQUEST['usrID']; // not currently used in query.
 
@@ -214,7 +214,7 @@ exit; // Ensure script terminates after handling the request.
             }
         }
         */
-            
+
         $dir = HEURIST_FILESTORE_DIR."generated-reports/"; // Default directory
 
         // Check if the output directory exists

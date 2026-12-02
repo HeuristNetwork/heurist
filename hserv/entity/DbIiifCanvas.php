@@ -110,7 +110,7 @@ class DbIiifCanvas extends DbRecordTypeEntity
         if($recordId>0 && $oldDetails == $details){
             return array('recID'=>$recordId, 'is_retained'=>true);
         }
-        
+
         $res = $this->saveCanvasRecordDetails($recordId, $details, 0);
         if(!is_array($res) || @$res['status']!=HEURIST_OK || intval(@$res['data'])<1){
             if(is_array($res) && @$res['message']){
@@ -366,7 +366,7 @@ class DbIiifCanvas extends DbRecordTypeEntity
         if($canvasRecID<1){
             return null;
         }
-        
+
         if(!$this->ensureDefinitionsReady(false)){
             return false;
         }
@@ -405,7 +405,7 @@ class DbIiifCanvas extends DbRecordTypeEntity
                 $annotationPageUrl = $this->annotationPageUrl($canvasUrl, intval($options['manifest_rec_id'] ?? 0));
             }
         }
-        
+
         $baseUrl = rtrim(defined('HEURIST_BASE_URL_PRO') ? HEURIST_BASE_URL_PRO : HEURIST_BASE_URL, '/');
 
         return IiifCanvasJson::composeCanvasFromFileInfo(

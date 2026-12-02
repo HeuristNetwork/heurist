@@ -22,6 +22,9 @@ return ECSConfig::configure()
     ])
     // include *.php files in the root directory
     ->withRootFiles()
+    ->withSkip([
+        __DIR__ . '/hclient/bundles'
+    ])
 
     // add a single rule
     // ->withRules([
@@ -39,7 +42,7 @@ return ECSConfig::configure()
     //)
 
     // ...but first: take it step by step
-    ->withSpacesLevel(1)
+    ->withSpacesLevel(2)
     ->withArrayLevel(0)
     ->withControlStructuresLevel(0)
     ->withDocblockLevel(6);

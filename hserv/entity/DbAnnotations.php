@@ -80,13 +80,13 @@ class DbAnnotations extends DbRecordTypeEntity
             'TRM_ANNOTATION_MOTIVATION_COMMENTING' => '2-10419',
             'TRM_SELECTOR_FRAGMENT' => '2-10433',
             'TRM_SELECTOR_SVG' => '2-10434',
-            
+
             'TRM_VOCAB_LANGUAGE' => '2-496'
         ];        
-        
+
     }
-    
-    
+
+
 
     /**
      * Returns either a single IIIF Annotation or an AnnotationPage for Mirador.
@@ -475,7 +475,7 @@ class DbAnnotations extends DbRecordTypeEntity
                 }
             }
         }
-        
+
         $recordId = $this->findRecIDbyIiifIdentifier($parsed['id'], $manifestRecID);
         $details = $recordId>0 ? $this->loadRecordDetails($recordId) : array();
         $isMiradorUpdate = ($recordId > 0 && strtolower((string)($fields['source'] ?? '')) === 'mirador');
@@ -578,13 +578,13 @@ class DbAnnotations extends DbRecordTypeEntity
             $this->annotationDataFromDetails($recID, $details)
         );
     }
-    
+
     public function getCanvasUrl(int $recID, ?array $details=null): string{
-        
+
         if(!defined('DT_IIIF_CANVAS')){
             $this->system->defineConstant('DT_IIIF_CANVAS');
         }
-        
+
         if($details==null){
             $details = $this->loadRecordDetails($recID, array('DT_IIIF_CANVAS','DT_URL'));
         }
@@ -595,7 +595,7 @@ class DbAnnotations extends DbRecordTypeEntity
             $dbCanvas = new DbIiifCanvas($this->system);
             $managedCanvasUrl = $dbCanvas->canonicalCanvasUrlForCanvasRecord($canvasRecID);
         }
-        
+
         return $managedCanvasUrl ?: $this->getFirstDetailValue($details, 'DT_URL');
     }
 
@@ -657,7 +657,7 @@ class DbAnnotations extends DbRecordTypeEntity
         }
         return null;
     }
-    
+
     private function annotationSelectorTermId($selectorType, array $termIds): ?int
     {
         $selectorType = trim((string)$selectorType);
@@ -675,9 +675,9 @@ class DbAnnotations extends DbRecordTypeEntity
 
         return $this->getTermId($selectorType);
     }
-    
+
     private function fillDetailsFromParsedAnnotation(&$details, $parsed, $manifestRecID=0, $manifestFileID=0, $canvasRecID=0, bool $preserveMissingSelector=false){
-        
+
         $changed = false;
         $text = trim(strip_tags((string)@$parsed['body_text']));
         $title = $text ? substr($text, 0, 50) : substr((string)$parsed['id'], 0, 50);

@@ -60,7 +60,7 @@ class DbRegis {
      */
     public static function initialize()
     {
-        
+
         if (self::$initialized){
             return true;
         }
@@ -68,7 +68,7 @@ class DbRegis {
         self::$isOutSideRequest = (strpos(strtolower(HEURIST_INDEX_BASE_URL), strtolower(HEURIST_SERVER_URL))===false);
 
         self::$system = new System();
-        
+
         if(!self::$isOutSideRequest){
             //connect
             if(self::$system->init(HEURIST_INDEX_DATABASE, true, false)){ //init without consts
@@ -125,7 +125,7 @@ class DbRegis {
             $error_code = (!empty($glb_curl_error)) ? $glb_curl_error : 'no error code provided (curl)';
 
             $serverType = ($stage==='registered_database_server_lookup')?'database':'reference';
-            
+
             $error = self::makeError(
                 HEURIST_NETWORK_ERROR,
                 'Unable to connect Heurist '.$serverType.' server, possibly due to timeout or proxy setting',
@@ -244,7 +244,7 @@ class DbRegis {
         self::setCachedDatabaseUrl($dbID, 'failure:'.$errorMsg);
         self::addError(HEURIST_NOT_FOUND, $errorMsg);
     }
-    
+
 
     private static function getLocalIndexFilePath(){
         return rtrim(HEURIST_FILESTORE_ROOT, '/\\').DIRECTORY_SEPARATOR.'_INDEX_OF_REGISTERED_DATABASES.txt';
@@ -493,7 +493,7 @@ class DbRegis {
         $rows[intval($dbID)] = array('url'=>$url, 'ts'=>$now);
         self::writeUrlCacheFile($rows);
     }
-    
+
     private static function checkDbId($params){
         $dbID = intval(is_array($params)?@$params['dbID']:$params);
         if($dbID<=0){
@@ -509,9 +509,9 @@ class DbRegis {
     * @param mixed $params
     */
     public static function getDatabaseUrlLocal($params){
-        
+
         if(!self::initialize()) {return false;} //can not connect to index database
-        
+
         $dbID = self::checkDbId($params);
         if(!$dbID){
             return false;
@@ -802,7 +802,7 @@ class DbRegis {
 
         return $dbID;
     }
-    
+
     /**
     * Get URL for registered database by its $dbID
     * 
@@ -824,7 +824,7 @@ class DbRegis {
             return false;
         }
         if(!self::initialize()) {return false;} //can not connect to index database
-        
+
         // checks local cache file
         $dburl = self::getCachedDatabaseUrl($dbID);
         if(is_string($dburl) && strpos($dburl ,'failure:')===0){ //this $dbID - is marked as failured
@@ -834,7 +834,7 @@ class DbRegis {
             //found in cache
             return $dburl;
         }
-        
+
         // is this db registered on this server
         $dburl = self::getDatabaseUrlLocal($dbID); //from _INDEX_OF_REGISTERED_DATABASES 
         if($dburl){
@@ -844,9 +844,9 @@ class DbRegis {
         }
         $dburl = false;
         $server = null;
-        
+
         if(@$params['action']!=='resolve_local'){
-            
+
             // Ask the central Heurist Reference Index which server is registered
             // for this database ID. The URL stored in the central index is used only
             // to identify the likely server. It is not treated as the final database URL,
@@ -860,22 +860,22 @@ class DbRegis {
                 $server = self::normalizeServerUrl($resServer);
             }
             if($server===null || $server===''){
-                
+
                 $err = self::getLastError();
                 $errorStatus = $err['status'] ?? null;
-                
+
                 if(is_array($err)){
                     $errorMsg = self::formatErrorMessage($err);
                 }else{
                     $errorMsg = 'Database server URL is not defined in central index database';    
                 }
-                
+
                 if($errorStatus===HEURIST_NOT_FOUND){
                     self::setCachedDatabaseUrl($dbID, 'failure:'.$errorMsg);
                 }elseif($errorStatus===null){
                     self::addErrorToCache($dbID, $errorMsg);    
                 }
-                
+
                 return false;
             }
 
@@ -884,7 +884,7 @@ class DbRegis {
             if($server === $localServer){ //if $server is current one 
                 //we already checked it on previos step - database missed on this server
                 self::addErrorToCache($dbID, 'Database with ID#'.$dbID.' is not found in Heurist Reference Index database');
-                
+
             }elseif(strpos($resServer, 'https://heurist-usyd.cloud.edu.au/heurist/?db=') === 0){
                 // special case, USYD server is out of date
                 $dburl = self::checkUSYDServer($resServer);
@@ -896,7 +896,7 @@ class DbRegis {
                 $dburl = self::registrationRemoteCall(array('action'=>'resolve_local', 'dbID'=>$dbID), $server, 'registered_database_server_lookup');
             }
         }
-        
+
         //keep url in cache - if dburl is false - it means failure
         if($dburl){
             self::setCachedDatabaseUrl($dbID, $dburl);
@@ -912,7 +912,7 @@ class DbRegis {
 
         return $dburl;
     } 
-    
+
     private static function formatErrorMessage(array $error): string{
 
         $message = ''; //'<h2>Request could not be resolved</h2>';
@@ -933,7 +933,7 @@ class DbRegis {
                 .htmlspecialchars($sysmsg['transport_error'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')
                 .'</p>';
         }
-        
+
         if(!empty($sysmsg['code'])){
             $message .= '<p><b>Error code:</b> '
                 .htmlspecialchars($sysmsg['code'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')
@@ -942,7 +942,7 @@ class DbRegis {
 
         return $message;
     }     
-        
+
     /**
      * Looks up the server registered for a database ID in the central
      * Heurist Reference Index.
@@ -960,10 +960,10 @@ class DbRegis {
         if(!$dbID){
             return false;
         }
-        
+
         if(!self::initialize()) {return false;} //can not connect to index database
 
-        
+
         if(self::$isOutSideRequest){ //request goes not from index server
             $params['action'] = 'central_index_lookup';
             return self::registrationRemoteCall($params, null, 'central_index_lookup'); //send request to index server
@@ -1216,7 +1216,7 @@ class DbRegis {
                     )
                 );
 
-                
+
                 //send email to administrator about new database registration
                 $email_text =
                 "There is a new Heurist database registration on the Heurist Reference Index\n\n".
@@ -1233,7 +1233,7 @@ class DbRegis {
                 $email_title = 'Database registration ID: '.$dbID.'. User ['.$indexdb_user_id.']';
 
                 sendEmail($dbowner_Email, $email_title, $email_text);
-            
+
                 //END email -----------------------------------
 
                 $res = array('dbID'=>$dbID, 'dbTitle'=>$params['dbTitle']);

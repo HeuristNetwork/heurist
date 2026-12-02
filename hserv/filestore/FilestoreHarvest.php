@@ -28,7 +28,7 @@ class FilestoreHarvest
 {
     /** @var \hserv\System The main Heurist system object. */
     private $system;
-    
+
     /** @var mixed Stores issues found during reporting (currently not fully utilized in provided code). */
     private $rep_issues;
     /** @var array Stores information about registered and non-registered files.
@@ -44,9 +44,9 @@ class FilestoreHarvest
      * @param \hserv\System $system The main Heurist system object.
      */
     public function __construct( $system ) {
-        
+
         $this->system = $system;
-        
+
         $this->rep_counter = null;
         $this->rep_issues = null;
         $this->reg_info = array('reg'=>array(),'nonreg'=>array());
@@ -66,7 +66,7 @@ class FilestoreHarvest
      *               and 'exts' (array of allowed extensions).
      */
     public function getMediaFolders() {
-        
+
         $mediaFolders = $this->system->settings->get('sys_MediaFolders');
         $mediaExts = $this->system->settings->get('sys_MediaExtensions'); //user define list - what is allowed to index
 
@@ -74,14 +74,14 @@ class FilestoreHarvest
             $mediaFolders = $this->system->getSysDir('uploaded_files');
             folderCreate( $mediaFolders, true );
         }
-       
+
         $mediaFolders = explode(';', $mediaFolders);// get an array of folders
 
         //always include file_uploads
         if(!in_array('file_uploads', $mediaFolders)){
                 $mediaFolders[] = 'file_uploads';
         }
-        
+
         //sanitize folder names
         $mediaFolders = array_map(array('hserv\utilities\USanitize', 'sanitizePath'), $mediaFolders);
 
@@ -99,7 +99,7 @@ class FilestoreHarvest
 
         return array('dirs'=>$mediaFolders, 'exts'=>$mediaExts);
     }
-    
+
     /**
      * Returns the currently stored registration information.
      *
@@ -110,8 +110,8 @@ class FilestoreHarvest
     public function getRegInfoResult(){
         return $this->reg_info;
     }
-    
-    
+
+
     //
     // fills reg_info array with registered and non-registered files
     // $imode
@@ -203,7 +203,7 @@ class FilestoreHarvest
     public function doHarvest($dirs_and_exts, $is_report, $imode, $allowed_system_folders=null) {
 
         $this->reg_info = array('reg'=>array(),'nonreg'=>array());
-        
+
         if($allowed_system_folders==null){
             $allowed_system_folders = ['file_uploads'];
         }
@@ -293,7 +293,7 @@ class FilestoreHarvest
             }
         }
     } //doHarvest    
-    
+
 
 
     //
@@ -305,5 +305,5 @@ class FilestoreHarvest
     */
 
 
-    
+
 }

@@ -242,7 +242,7 @@ class DbsImport {
             if(!$database_url){
                 $this->system->addErrorMsg("Registration of database #{$db_reg_id} not found in Heurist Reference Index, failed to retrieve database URL.");
             }
-            
+
             $this->url_from_reference = true;
 
         }else{
@@ -486,16 +486,16 @@ class DbsImport {
                 }
             }//for
 
-            
+
             $this->fields_not_found = array();
             //5. some field types may not belong to recordtypes, they should be imported too
             // {id: '1', name: 'Titre', code: '2-1'}
             $all_fieldtypes = @$data['fieldtypes'];//[$local_id]['name']
             if(!isEmptyArray($all_fieldtypes)){
                 foreach ($all_fieldtypes as $ftId => $field){
-                    
+
                     $local_src_ftId = $ftId; 
-                    
+
                     if(is_string($ftId) && strpos($ftId, '-')>0){ //concept code
                         $local_src_ftId = $this->_getLocalCode('detailtype', $this->source_defs, $ftId);
                     }
@@ -506,7 +506,7 @@ class DbsImport {
                         $this->fields_not_found[] = $ftId;
                         continue;
                     }
-                    
+
                     if(!(@$this->fields_correspondence[$ftId] || in_array($ftId, $this->imp_fieldtypes) )){
 
                             $ccode = $def_dts[$ftId]['commonFields'][$idx_ccode];
@@ -783,11 +783,11 @@ $columnNames = array("dtg_Name","dtg_Order","dtg_Description");
 $idx_dt_grp = $def_dts['fieldNamesToIndex']['dty_DetailTypeGroupID'];
 
 foreach ($this->imp_fieldtypes as $ftId){
-    
+
     if (!array_key_exists($ftId, $def_dts)) { 
             continue; 
     }
-    
+
     $src_group = [];
     $grp_id = $def_dts[$ftId]['commonFields'][$idx_dt_grp];//get from source
     $grp_name = "";
@@ -870,7 +870,7 @@ if($this->rename_target_entities){
 foreach ($this->imp_fieldtypes as $ftId){
 
     $def_field = $def_dts[$ftId]['commonFields'];
-    
+
     //replace group id
     $grp_id = $def_field[$idx_dt_grp];
     $def_field[$idx_dt_grp] = $group_ft_ids[$grp_id];
@@ -891,7 +891,7 @@ foreach ($this->imp_fieldtypes as $ftId){
     DbsImport::_setConceptValues($def_field, [$this->source_db_reg_id, $ftId, $def_field[$idx_name]], [$idx_ccode, $idx_origin_dbid, $idx_origin_id, $idx_origin_name]);
 
     // 1197-1015 Type of Ownership
-    
+
     $isUpdate = array_key_exists($ftId, $this->fields_correspondence);
     array_shift($def_field);//remove dty_ID    
     if($isUpdate){ //already exist
@@ -910,7 +910,7 @@ foreach ($this->imp_fieldtypes as $ftId){
             $this->detailtypes_added[] = $new_dtyID;
             $trg_detailtypes['names'][$new_dtyID] = $def_field[$idx_name-1]; //new name
         }
-        
+
 
         if(!array_key_exists($new_dtyID, $this->def_translations['detailtypes'])){
             $this->def_translations['detailtypes'][$new_dtyID] = array('trn_Source' => 'dty_', 'trn_Code' => $ftId);
@@ -954,13 +954,13 @@ foreach ($this->imp_recordtypes as $rtyID){
     $target_RtyID = @$this->rectypes_correspondence[$rtyID];
 
     if($target_RtyID>0){
-        
+
         if(@$trg_def_rts[$target_RtyID]['dtFields']){//this record type is already in destination need to sync structure
             $fields = $trg_def_rts[$target_RtyID]['dtFields'];
         }else{
             $fields = array();
         }
-        
+
         $isUpdated = false;
 
         //if field does not exists, assign values from source
@@ -972,7 +972,7 @@ foreach ($this->imp_recordtypes as $rtyID){
                 $isUpdated = true;
 
             }elseif($this->rename_target_entities){
-                
+
                 $isUpdated = true;
 
                 $fields[$trg_dty_id][$idx_name] = $def_field[$idx_name];
@@ -995,13 +995,13 @@ foreach ($this->imp_recordtypes as $rtyID){
                 }
             }
         }
-        
+
         $isAdded = in_array($target_RtyID, $this->rectypes_added);
-        
+
         if(!$isAdded && $isUpdated && !in_array($target_RtyID, $this->rectypes_updated)){
             $this->rectypes_updated[] = $target_RtyID;
         }
-        
+
         //clear term trees and resource constraints; assign default value for terms
         foreach ($fields as $ftId => $def_field){
 
@@ -1435,7 +1435,7 @@ $mysqli->commit();
      *                        If `$sall` is true, returns an array of all matching local IDs, or an empty array if none found.
      */
     public static function getLocalCode($defType, $database_defs, $conceptCode, $sall=false){
-        
+
         $defs2 = null;
 
         if($defType=='rectype' || $defType=='rt' || $defType == 'rectypes'){
@@ -1463,7 +1463,7 @@ $mysqli->commit();
             $defs2 = $database_defs['terms']['termsByDomainLookup']['relation'];
 
         }
-        
+
         if($sall){
             $res = array();
             foreach ($defs as $id => $def) {
@@ -1473,7 +1473,7 @@ $mysqli->commit();
             }
             return $res;
         }
-        
+
         $local_id = 0;
 
         if(strpos($conceptCode,'-')!==false){
@@ -1678,7 +1678,7 @@ $mysqli->commit();
         if($local_dtid>0){  //already exist
             $this->fields_correspondence[$field_id] = $local_dtid;
         }
-        
+
         array_push($this->imp_fieldtypes, $field_id);
 
         $res = array();
@@ -1752,7 +1752,7 @@ $mysqli->commit();
         array_push($this->imp_recordtypes, $rectype_id);
 
         $res = array('correspondence'=>$local_recid, 'dependence'=>array());
-        
+
         $fields = $def_rts[$rectype_id]['dtFields'];
 
         if(is_array($fields)){
@@ -2284,7 +2284,7 @@ $mysqli->commit();
                     if($trg_rectypes==null){
                         $trg_rectypes = dbs_GetRectypeStructures($this->system, null, 0);//only names
                     }
-                    
+
                     $row = "<tr><td>$imp_id</td><td>".$def_rts[$imp_id]['commonFields'][$idx_name]
                     .TD
                     .$def_rts[$imp_id]['commonFields'][$idx_ccode]
@@ -2295,16 +2295,16 @@ $mysqli->commit();
                     ."</tr>";
 
                     $isUpdated = in_array($trg_id, $this->rectypes_updated);
-                    
+
                     if(in_array($trg_id, $this->rectypes_added)){
                         $sRectypesAdded = $sRectypesAdded.$row; 
                     }elseif($isUpdated){
                         $sRectypesUpdated = $sRectypesUpdated.$row; 
                     }
-                    
+
                 }
             }
-            
+
             $sRectypes = '<tr><td colspan="5">Added:</td></tr>'.$sRectypesAdded.'<tr><td colspan="5">Updated:</td></tr>'.$sRectypesUpdated;
         }
 
@@ -2704,7 +2704,7 @@ $mysqli->commit();
 
         if(!ctype_digit($source_DBID) || intval($source_DBID) < 0
         || !ctype_digit($source_ID) || intval($source_ID) <= 0){
-         
+
 
             $missing_conceptID = empty($definition[$indexes[0]]);
             // Use the existing concept codes for source IDs
@@ -2715,7 +2715,7 @@ $mysqli->commit();
                     $source_ID = intval($parts[1]);
                 }
             }
-            
+
         }
 
         // Check if either original ID is missing
@@ -2736,7 +2736,7 @@ $mysqli->commit();
             $definition[$indexes[3]] = $source_Name;
         }
     }
-    
+
     //
     // Check and download missed record type 
     //
@@ -2752,7 +2752,7 @@ $mysqli->commit();
      * @return bool True if the record type exists or was successfully imported, false otherwise.
      */
     public function checkAndImportRty($rty_ID){
-        
+
         //import missed record type
         $isOK = false;
         if($this->doPrepare(  array(
@@ -2762,9 +2762,9 @@ $mysqli->commit();
         {
             $isOK = $this->doImport();
         }
-        
+
         return $isOK;
     }
-    
+
 }
 ?>

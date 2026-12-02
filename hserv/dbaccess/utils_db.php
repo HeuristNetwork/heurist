@@ -84,22 +84,22 @@ use hserv\structure\ConceptCode;
      *                       and message on failure.
      */
     function mysql__init($dbname=null){
-        
+
         //connecction parameter defined in heuristConfigIni.php
         $mysqli = mysql__connection(HEURIST_DBSERVER_NAME, ADMIN_DBUSERNAME, ADMIN_DBUSERPSWD, HEURIST_DB_PORT);
-        
+
         if (is_a($mysqli, 'mysqli') && $dbname){
-            
+
             $res = mysql__usedatabase($mysqli, $dbname);
             if ( $res!==true ){
                 //open of database failed
                 return $res;
             }
         }
-        
+
         return $mysqli;  
     }
-    
+
     /**
      * Establishes a connection to the MySQL database server.
      *
@@ -118,7 +118,7 @@ use hserv\structure\ConceptCode;
         if (!function_exists('mysqli_init')) {
           return array(HEURIST_SYSTEM_FATAL, "PHP extension 'mysqli' is not loaded. Install/enable it (php-mysql / php-mysqlnd) and restart your web server.");
         }
-        
+
         $res = true;
 
         try{
@@ -302,7 +302,7 @@ use hserv\structure\ConceptCode;
         if($db==null){
             return [null, null];
         }
-        
+
         if(strpos($db, HEURIST_DB_PREFIX)===0){
             $database_name_full = $db;
             $database_name = substr($db,strlen(HEURIST_DB_PREFIX));
@@ -310,7 +310,7 @@ use hserv\structure\ConceptCode;
             $database_name = $db;
             $database_name_full = HEURIST_DB_PREFIX.$db;
         }
-    
+
         return array($database_name_full, $database_name);
     }
 
@@ -455,7 +455,7 @@ $mysqli->kill($thread_id);
         return $matches;
     }
 
-    
+
     function mysql__select_assoc_grouped($mysqli, $query):array{
 
         $matches = array();
@@ -476,8 +476,8 @@ $mysqli->kill($thread_id);
         }
         return $matches;
     }
-    
-    
+
+
     /**
     * returns array  key_column(first filed)=>array(field=>val,....)
     *
@@ -1162,7 +1162,7 @@ $mysqli->kill($thread_id);
 
         return $res;
     }
-    
+
     /**
      * Returns the Heurist database schema version.
      *
@@ -1173,9 +1173,9 @@ $mysqli->kill($thread_id);
      * @return string|null The database version string (e.g., "6.5.0") or null if not found or on error.
      */
     function getDbVersion($mysqli){
-        
+
         $db_version = null;
-        
+
         if (is_a($mysqli, 'mysqli')){
 
             $system_settings = getSysValues($mysqli);
@@ -1186,11 +1186,11 @@ $mysqli->kill($thread_id);
                               .$system_settings['sys_dbSubSubVersion'];
             }
         }        
-        
+
         return $db_version;
-        
+
     }
-    
+
 
     /**
      * Returns all values from the `sysIdentification` table for the current database.
@@ -1400,7 +1400,7 @@ $mysqli->kill($thread_id);
                   KEY rdi_MaxDateKey (rdi_estMaxDate)
                 ) ENGINE=InnoDB COMMENT='A cache for date fields to speed access';");
         }
-        
+
         if(!$res){
             $system->addError(HEURIST_DB_ERROR, 'Cannot create recDetailsDateIndex', $mysqli->error);
             return false;
@@ -1894,7 +1894,7 @@ $mysqli->kill($thread_id);
             $operation='';
             $isNegate = true;
         }
-        
+
         $cnt = count($ids);
         if($cnt==0){
             return isEmptyStr($operation)?SQL_FALSE:''; // (1=0) none
@@ -2097,7 +2097,7 @@ $mysqli->kill($thread_id);
         if (!preg_match('/^\d{1,15}$/', $session_id)) {
             return null;
         }
-        
+
         if(!defined('HEURIST_SCRATCH_DIR')) {return null;}
 
         $res = null;

@@ -52,7 +52,7 @@ require_once dirname(__FILE__).'/../records/search/recordFile.php';
         //debug echo $dbFromRequest.'  '.$err;
         return;
     }
-    
+
     $system = new hserv\System();//without connection
     $fileid = \hserv\utilities\USanitize::inputString($req_params['thumb'] ?? '');
     if($fileid!=null){
@@ -80,9 +80,9 @@ require_once dirname(__FILE__).'/../records/search/recordFile.php';
                     }
 
                 }else{
-                    
+
                     checkForExternalServer( $req_params );
-                    
+
                     //recreate thumbnail and output it
 
                     fileCreateThumbnail( $system, $fileid, true );
@@ -92,10 +92,10 @@ require_once dirname(__FILE__).'/../records/search/recordFile.php';
         }
         return;
     }
-    
+
     //ulf_ID is obfuscation id here
     $fileid = $req_params['file'] ?? $req_params['ulf_ID'] ?? 0;
-    
+
     if(!$fileid) { 
         //file id not defined
         return;
@@ -150,7 +150,7 @@ require_once dirname(__FILE__).'/../records/search/recordFile.php';
 */
 
         $params = null;
-        
+
         if( @$req_params['mode']=='page')     //return full page with embed player
         {
             $mode_3d_viewer = detect3D_byExt($fileExt);
@@ -314,7 +314,7 @@ require_once dirname(__FILE__).'/../records/search/recordFile.php';
             }else{
                 //File not found
                 checkForExternalServer( $req_params );
-             
+
                 redirectURL('../../hclient/assets/200x200-missed2.png');
             }
         }

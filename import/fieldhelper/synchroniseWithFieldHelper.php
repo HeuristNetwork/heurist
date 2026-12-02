@@ -42,7 +42,7 @@ if(!defined('RT_MEDIA_RECORD')){
 
     $importDef = new DbsImport( $system );
     $isOK = $importDef->checkAndImportRty($rtDefines['RT_MEDIA_RECORD']);
-    
+
     if(!$isOK){
         $system->addErrorMsg('Cannot download record type "Digital Media item" required by the function you have requested. ');
         include_once ERROR_REDIR;

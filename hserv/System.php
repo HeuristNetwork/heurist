@@ -139,7 +139,7 @@ class System {
     public function init($db, $dbrequired=true, $init_session_and_constants=true){
 
         $this->isInited = false;
-        
+
         if( !$this->setDbnameFull($db, $dbrequired) ){
             return false;
         }
@@ -942,7 +942,7 @@ class System {
     public function dbname(){
         return $this->dbname;
     }
-    
+
     public function dbnameEnv(){
         global $envVersion;
         if( ($envVersion??'')!=='' ){
@@ -950,7 +950,7 @@ class System {
         }
         return $this->dbname;
     }
-    
+
 
     /**
      * Sets the full and short database names based on the provided database identifier.
@@ -1357,7 +1357,7 @@ class System {
 
         // Prepare language list (assuming getPreparedLanguageList is a global function)
         [$common_languages, $locale_files] = getPreparedLanguageList($this);
-        
+
         // Determine if rewrite rules are enabled (USystem::checkRewriteRuleEnabled might be static or global)
         $useRewriteRulesForRecordLink = $useRewriteRulesForRecordLink ?? USystem::checkRewriteRuleEnabled();
 
@@ -1402,7 +1402,7 @@ class System {
 
             // Get list of recently logged-in databases (USystem::sessionRecentDatabases might be static or global)
             $dbrecent = $this->userSession()->recentDatabases($this->currentUser);
-            
+
             // is current user or database is member of association
             $associationMembershipStatus = USystem::checkAssociationMembership($this);
 
@@ -1474,7 +1474,7 @@ class System {
                     'fair_score' => $this->getFairScoreSummary(),
                 ]
             ];
-            
+
             if(isset($matomoUrl) && isset($matomoSiteId)){
                 $res['sysinfo']['matomo_url'] = $matomoUrl;
                 $res['sysinfo']['matomo_siteid'] = $matomoSiteId;
@@ -1751,7 +1751,7 @@ class System {
      * @return void
      */
 
-    
+
     /**
      * Logs out the current user.
      * Clears relevant session data for the current database, expires the session cookie,
@@ -1763,7 +1763,7 @@ class System {
     {
         return $this->authSession()->doLogout();
     }
-    
+
     /**
      * Retrieves a specific user preference value from the current user's session data.
      * For 'search_detail_limit', it applies min/max clamping (500-5000).
@@ -1910,7 +1910,7 @@ class System {
             error_log("recordLink: Invalid rec_id_input format: " . print_r($recIDInput, true));
             return '';
         }
-        
+
         if ($rec_id_val <= 0) { // Ensure valid record ID
             error_log("recordLink: Invalid record ID: " . $rec_id_val);
             return '';
@@ -1972,14 +1972,14 @@ class System {
             $this->addError(HEURIST_ACTION_BLOCKED, 'Password is missing');
             return $is_NOT_allowed;
         }
-        
+
         // Password in configIni.php must be at least $min_length characters
         if($password_to_compare === null || strlen($password_to_compare) < $min_length) {
             $this->addError(HEURIST_ACTION_BLOCKED,
                 'This action is not allowed unless a challenge password of sufficient length is set - please consult system administrator');
             return $is_NOT_allowed;
         }
-        
+
         // Check password
         if(strcmp($password_entered, $password_to_compare) === 0) { // Correct password
             $is_NOT_allowed = false;

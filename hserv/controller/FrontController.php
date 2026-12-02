@@ -76,7 +76,7 @@ class FrontController
 
         ConceptCode::setSystem($system);
     }
-    
+
     public function isInited(): bool
     {
         return (isset($this->system) && $this->system->isInited());
@@ -94,7 +94,7 @@ class FrontController
     public function run()
     {
         global $jwt_Secret; 
-        
+
         if(!$this->isInited()){
             return;
         }
@@ -144,14 +144,14 @@ class FrontController
         }elseif(array_key_exists('website', $this->req_params)){
 
             $website = new WebSite($this->system, $this->req_params);
-            
+
             $website->execute();    
-            
+
         }elseif(@$this->req_params['controller'] == 'ImportAnnotations'){
-            
+
             $controller = new IiifManifestImporter($this->system, $this->req_params);
             $result = $controller->execute();
-            
+
             if (is_bool($result) && $result == false) {
                 $result = $this->system->getError();
             } else {
@@ -160,12 +160,12 @@ class FrontController
             dataOutput($result);            
         }
     }
-    
+
     public function getWebsiteVersion(){
-        
+
         $website = new WebSite($this->system, $this->req_params);
-        
+
         return $website->getWebSiteVersion();
     }
-    
+
 }

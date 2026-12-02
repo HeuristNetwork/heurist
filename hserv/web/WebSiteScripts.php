@@ -18,7 +18,7 @@ if(!defined('PDIR')){
     define('PDIR', HEURIST_BASE_URL);
 }
     includeJQuery(true);
-    
+
     $useOldCode = true;
 ?>
     <script>
@@ -172,7 +172,7 @@ echo $this->getWebSiteInfo();
             window.Hul = window.hWin.HEURIST4.util; //TBR: need only for consts in svs_list 
             
             <?php
-                
+
                 /* not used, it loads page content on client site in WebSite.#iniPage
                 $page_content = $this->getPageContent(false);
                 $page_content_json = json_decode($page_content, true);

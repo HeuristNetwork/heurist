@@ -146,7 +146,7 @@ class DbRecUploadedFiles extends DbEntityBase
         $value = @$this->data['fxm_MimeType'];
         $needMimeType = !($value==null || $value=='any');
         $detailsMode = $this->data['details'] ?? null;
-        
+
         if($needMimeType){
             array_push($where, "(fxm_MimeType like '$value%')");
         }
@@ -180,7 +180,7 @@ class DbRecUploadedFiles extends DbEntityBase
         $multiLanguage = false;
 
         //compose SELECT it depends on param 'details' ------------------------
-        
+
         if($detailsMode=='id'){
 
             $this->data['details'] = 'DISTINCT ulf_ID';
@@ -276,7 +276,7 @@ class DbRecUploadedFiles extends DbEntityBase
 
 
         }//end find related records
-        
+
         if($detailsMode=='mediaViewer'){
             $result = $this->_getMediaViewerData($result);
         }
@@ -284,14 +284,14 @@ class DbRecUploadedFiles extends DbEntityBase
         return $result;
 
     }
-    
+
     protected function _getMediaViewerData($records){
-        
+
         $info = $this->getRecords($records);
         $res = [];
-            
+
         foreach($info as $record){
-        
+
             if(strpos($record['ulf_OrigFileName'],ULF_TILED_IMAGE)===0) {continue;}
             $res[] = array('rec_ID'=>0,
                            'caption'=>htmlspecialchars($record['ulf_Caption']),
@@ -301,7 +301,7 @@ class DbRecUploadedFiles extends DbEntityBase
                            'filename'=>htmlspecialchars($record['ulf_OrigFileName']),
                            'external'=>htmlspecialchars($record['ulf_ExternalFileReference']));//important need restore on client side
         }    
-        
+
         return $res;
     }
 
@@ -363,7 +363,7 @@ class DbRecUploadedFiles extends DbEntityBase
             $mimetypeExt = strtolower($fieldvalues['ulf_MimeExt']);
             $mimeType = mysql__select_value($this->system->getMysqli(),
                     'select fxm_Mimetype from defFileExtToMimetype where fxm_Extension="'.addslashes($mimetypeExt).'"');
-                    
+
             if(!$mimeType && strpos($mimetypeExt, '/') > 0){ // check if extension is mimetype
 
                 $mimeType = mysql__select_value($this->system->getMysqli(), 'SELECT fxm_Extension FROM defFileExtToMimetype WHERE fxm_Mimetype = ?', ['s', $mimetypeExt]);
@@ -844,7 +844,7 @@ class DbRecUploadedFiles extends DbEntityBase
                         unlink($temp_path);
                     }
             }*/
-            
+
             if(@$this->records[$rec_idx]['ulf_TempFile']){ //if there is file to be copied
 
                 $ulf_ID = $this->records[$rec_idx]['ulf_ID'];
@@ -1224,7 +1224,7 @@ class DbRecUploadedFiles extends DbEntityBase
 
         }
         elseif(@$this->data['bulk_reg_filestore']){ // create new file entires from filestore subfolders
-        
+
             $ret = $this->bulkRegisterFiles();
 
         }
@@ -1699,7 +1699,7 @@ class DbRecUploadedFiles extends DbEntityBase
             $ulf_ID = $this->save();//copies temp from scratch to file_upload it returns ulf_ID
 
             if($ulf_ID && is_array($ulf_ID)) {$ulf_ID = $ulf_ID[0];}
-            
+
             return $ulf_ID;
        }else{
             return false;
@@ -2523,7 +2523,7 @@ class DbRecUploadedFiles extends DbEntityBase
 
             if($return_mode=='rec_full'){
                 $ret = mysql__select_assoc($mysqli, $query, 0);
-                
+
                 foreach ($ret as $row) {
                     $key = $row['recID'] . '-' . $row['targetID'];
                     $seen[$key] = true;
@@ -2566,7 +2566,7 @@ class DbRecUploadedFiles extends DbEntityBase
                     if($return_mode=='rec_full'){
                         $res = mysql__select_assoc($mysqli, $query, 0);
                         if(!empty($res)){
-                            
+
                             // Merge unique rows from $res into $ret
                             foreach ($res as $row) {
                                 $key = $row['recID'] . '-' . $row['targetID'];
@@ -2693,18 +2693,18 @@ class DbRecUploadedFiles extends DbEntityBase
      * @return string A summary string detailing counts of created, skipped, and errored files.
      */
     private function bulkRegisterFiles(){
-        
+
             $error = array();// file missing or other errors
             $skipped = array();// already registered
             $created = array();// total ulf records created
             $exists = 0; // count of files that already exists
 
             $files = array();
-            
+
             $fileStore = new FilestoreHarvest($this->system);
 
             $dirs_and_exts = $fileStore->getMediaFolders();
-            
+
             $folders = @$this->data['folders'];
             if($folders && $folders!='all'){ //limited set of folders
                 $dirs_and_exts['dirs'] = explode(';',$folders);                
@@ -2718,11 +2718,11 @@ class DbRecUploadedFiles extends DbEntityBase
                 $fileStore->doHarvest($dirs_and_exts, false, 1);
                 $files = $fileStore->getRegInfoResult()['nonreg'];
             }
-            
-            
+
+
             $filestoreDir = $this->system->getSysDir();
             $filestoreUrl = $this->system->getSysUrl();
-            
+
             // Add filestore path
             foreach ($dirs_and_exts['dirs'] as $idx => $dir){
                 if(strpos($dir, $filestoreDir) === false){
@@ -2809,9 +2809,9 @@ class DbRecUploadedFiles extends DbEntityBase
             if(!empty($error)){
                 $ret[] = 'Errors:<br>' . implode('<br>', $error);
             }
-            
+
             $ret = implode('<br><br>', $ret);
-            
+
             return $ret;
     }
 

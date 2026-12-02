@@ -357,7 +357,7 @@ function fileGetFullInfo($system, $file_ids, $language = 'def'){
  *                    'bg_color' will be the calculated color string or a default if not calculable/requested.
  */
 function fileGetThumbnailURL($system, $recID, $get_bgcolor, $check_linked_media = false){
-    
+
     if(!isPositiveInt($recID)){
         return null;
     }
@@ -908,7 +908,7 @@ EXP;
         $iiif_type = $params['var'][0]['ulf_OrigFileName'];//image or manifest
 
         $miradorViewer = HEURIST_BASE_URL.'hclient/widgets/viewers/miradorViewer.php?db='.$system->dbnameEnv();
-        
+
         /* PRE 2026-06-28 
         if(($iiif_type==ULF_IIIF_IMAGE || $params['var'][0]['ulf_PreferredSource']=='iiif_image')
             && @$params['var'][0]['rec_ID']>0){
@@ -1548,7 +1548,7 @@ function fileCreateThumbnail( $system, $fileid, $is_download ){
                     fileOutputPdfThumbnailOrPlaceholder($thumbnail_file);
                 }
                 return $created ? true : $pdfError;
-                
+
             }else if(($file['ulf_PreferredSource'] ?? '')==='iiif'){ //locally uploaded manifest json
 
                 $jsonContent = file_get_contents($filename);
@@ -1556,7 +1556,7 @@ function fileCreateThumbnail( $system, $fileid, $is_download ){
                 if($jsonContent){
                     UImage::getIiifThumbnail(null, $jsonContent, $thumbnail_file);                
                 }
-            
+
                 if($is_download){
                     if(file_exists($thumbnail_file)){
                         header('Content-type: image/png');
@@ -1566,9 +1566,9 @@ function fileCreateThumbnail( $system, $fileid, $is_download ){
                     }
                 }
                 return;            
-            
+
             }else{
-                
+
 
 
                 //get real image type from exif
@@ -1605,23 +1605,23 @@ function fileCreateThumbnail( $system, $fileid, $is_download ){
 
             // image placeholder
             $placeholder = '../../hclient/assets/200x200-warn.gif';
-        
+
             if(@$file['ulf_OrigFileName'] &&
                 (strpos($file['ulf_OrigFileName'],ULF_TILED_IMAGE)===0 || @$file['ulf_PreferredSource']=='tiled') )  {
 
                 $img = UImage::createFromString('tiled images stack');//from string
-                
+
             }else if( strpos((string)($file['ulf_PreferredSource'] ?? ''),'iiif')===0 || 
                       strpos((string)($file['ulf_OrigFileName'] ?? ''),ULF_IIIF)===0  ||
                       (strpos($file['ulf_ExternalFileReference'], '/iiif/')>0 && 
                        strpos($file['ulf_ExternalFileReference'], '/0/default.jpg')>0) ){
-                
+
                 if($file['ulf_MimeExt']!=='json'){
                     $thumbUrl = UImage::getIiifThumbnailFromUrl($file['ulf_ExternalFileReference'], $thumbnail_file);    
                 }else{
                     $thumbUrl = UImage::getIiifThumbnail($file['ulf_ExternalFileReference'], null, $thumbnail_file);
                 }
-                
+
                 if($is_download){
                     if(file_exists($thumbnail_file)){
                         header('Content-type: image/png');
@@ -1870,7 +1870,7 @@ function filestoreReplaceDuplicatesInDetails($mysqli, $ulf_id, $ulf_ids_replaced
 
 function checkForExternalServer( $req_params ){
     global $envVersion, $externalServer;
-         
+
     if(isset($envVersion) && ($externalServer ?? '') !== ''){
         // rebuild URL
         $req_params['db'] = $db;

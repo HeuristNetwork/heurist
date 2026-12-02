@@ -22,7 +22,7 @@ function postToEndpoint(array $payload, string $endpoint): string
     if($isMainServer){
         return checkMembershipInFile('', $payload['email'], $payload['host'], $payload['db'], '', $payload['firstName'], $payload['lastName']);
     }
-    
+
     $postFields = http_build_query($payload, '', '&');
 
     if (function_exists('curl_init')) {

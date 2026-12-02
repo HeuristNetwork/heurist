@@ -49,7 +49,7 @@
         if( $res>0 ){ //if logged id verify that session info (especially groups) is up to date
             //if exists file with userid it means need to reload system info
             $reloadUserFromDb = $system->userSession()->needsRefresh();
-            
+
             $db_full_name = $system->dbnameFull();
 
             $const_toinit = true;

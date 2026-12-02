@@ -25,7 +25,7 @@ require_once dirname(__FILE__).'/../../autoload.php';
     $req_params = USanitize::sanitizeInputArray();
 
     $res = false;
-    
+
     $error = null;
 
     $action = @$req_params['action'];
@@ -34,19 +34,19 @@ require_once dirname(__FILE__).'/../../autoload.php';
     $protected_actions = array('register', 'update', 'delete');
 
     $system = new System();//global system
-    
+
     if(@$req_params['db'] && strpos($req_params['db'],'-')>0){
-        
+
         $system->addError(HEURIST_ACTION_BLOCKED,
             'The registration database on remote host is disabled');
         $allow_action = false;
-        
+
     }elseif(@$req_params['db'] && in_array($action, $protected_actions, true)){
-    
+
         //if db parameter is defined this is initial request
         //1. checks permission - must be dbowner or sysadmin password provided
         //2. adds dbowner credentials to request
-    
+
 
         $allow_action = false;
         if($system->init($req_params['db'])){
@@ -81,7 +81,7 @@ require_once dirname(__FILE__).'/../../autoload.php';
     }
 
     if($allow_action){
-        
+
         try {
             if($action=='resolve'){
 
@@ -97,9 +97,9 @@ require_once dirname(__FILE__).'/../../autoload.php';
                 // Returns the current database URL, for example:
                 // https://example.org/heurist/?db=my_database
                 //$res = DbRegis::registrationGet($req_params);
-                
+
                 $res = DbRegis::registrationGet($req_params);
-                
+
             }elseif($action=='resolve_local'){
                 // Destination-server local lookup only.
                 //
@@ -110,14 +110,14 @@ require_once dirname(__FILE__).'/../../autoload.php';
                 $res = DbRegis::getDatabaseUrlLocal($req_params);
 
             }elseif($action=='central_index_lookup'){ 
-                
+
                 // Central Reference Index lookup only.
                 //
                 // Given a registered DB ID, return the registered server/base URL from
                 // Heurist_Reference_Index. This value identifies the server to ask next;
                 // it should not be treated as the final database URL.        
                 $res = DbRegis::registrationGetFromCentralIndexDb($req_params);
-                
+
             }elseif($action=='register'){
                 $res = DbRegis::registrationAdd($req_params);//returns ID or false
             }elseif($action=='update'){
@@ -130,11 +130,11 @@ require_once dirname(__FILE__).'/../../autoload.php';
                     'message' => 'Action parameter is missing or incorrect'
                 ];
             }
-            
+
             if(!$res && $error===null){
                 $error = DbRegis::getLastError();
             }
-            
+
         } catch (Throwable $e) {
             $error = [
                 'status' => HEURIST_SYSTEM_FATAL,

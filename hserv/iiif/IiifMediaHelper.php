@@ -122,7 +122,7 @@ class IiifMediaHelper
                 }
             }
         }
-        
+
         //last resort
         foreach(array('width', 'height', 'duration') as $key){
             if($out[$key]!==null) { continue; }

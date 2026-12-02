@@ -226,7 +226,7 @@ final class AuthSessionService
 
         return true;
     }
-    
+
     /**
      * Normalises legacy and current session type values.
      *
@@ -285,7 +285,7 @@ final class AuthSessionService
             $this->system->addError(HEURIST_INVALID_REQUEST, "Username / password not defined");
             return false;
         }
-        
+
         $session_type = $this->normaliseSessionType($session_type);
 
         $mysqli = $this->system->getMysqli();

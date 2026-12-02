@@ -34,7 +34,7 @@ $samples = [
   ['host' => 'example.com', 'uri' => '/heurist/?db=database_name&website=1'],
 
   //['host' => 'example.com', 'uri' => '/heurist/hserv/record_search.php?db=database_name&q=ids:123'],
-  
+
   // versionless db short
   ['host' => 'example.com', 'uri' => '/database_name'],
 
