@@ -22,6 +22,9 @@ return ECSConfig::configure()
     ])
     // include *.php files in the root directory
     ->withRootFiles()
+    ->withSkip([
+        __DIR__ . '/hclient/bundles'
+    ])
 
     // add a single rule
     // ->withRules([
