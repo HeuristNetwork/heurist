@@ -92,7 +92,8 @@ final class StoredText
                 .'section[aria-labelledby],article,aside,nav,header,footer,main,details[open],summary,'
                 .'*[id|class|title|lang|dir|data-heurist-rec|data-heurist-app-id|data-inited'
                 .'|data-h-node|data-h-instance|data-h-text|data-h-control|data-h-style|data-h-media|data-h-field|data-h-link|data-h-link-values|data-h-bg-video'
-                .'|data-h-orientation|data-h-item-style|data-h-multiple|data-h-first-open|data-h-reveal|data-h-name|data-h-colors|data-h-hidden]';
+                .'|data-h-orientation|data-h-item-style|data-h-multiple|data-h-first-open|data-h-reveal|data-h-name|data-h-colors|data-h-hidden'
+                .'|data-h-layers|data-h-overlay|data-h-anchor|data-h-collapse]';
             $config->set('HTML.SafeIframe', true);
             $config->set('URI.SafeIframeRegexp', '%^(https?:)?//(www\.youtube(?:-nocookie)?\.com/embed/|player\.vimeo\.com/video/|w\.soundcloud\.com/player/)%');
             $config->set('HTML.Allowed', $allowed);
@@ -158,6 +159,11 @@ final class StoredText
                 $def->addAttribute($element, 'data-h-reveal', 'Enum#fade,up,down,left,right,zoom');
                 // initially hidden (plan 27n §18.2b): shown by a Show / hide action, with its reveal effect
                 $def->addAttribute($element, 'data-h-hidden', 'Enum#true');
+                // multilevel layout (plan 27o, cmsLayers.js): a stage, an overlay over it, its place and the start state of a panel
+                $def->addAttribute($element, 'data-h-layers', 'Enum#section,window');
+                $def->addAttribute($element, 'data-h-overlay', 'Enum#panel,popup,popup-auto');
+                $def->addAttribute($element, 'data-h-anchor', 'Enum#button,top-left,top,top-right,left,center,right,bottom-left,bottom,bottom-right');
+                $def->addAttribute($element, 'data-h-collapse', 'Enum#open,closed');
             }
             $def->addAttribute('img', 'data-id', 'Number');
             $def->addAttribute('a', 'data-ref', 'Text');

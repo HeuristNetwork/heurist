@@ -15,6 +15,8 @@
 */
 use hserv\utilities\DbRegis;
 use hserv\structure\ConceptCode;
+use hserv\entity\DbDefCalcFunctions;
+use hserv\report\ReportTemplateMgr;
 
 require_once dirname(__FILE__).'/../search/dbsData.php';
 require_once dirname(__FILE__).'/../edit/saveStructureLib.php';
@@ -1082,7 +1084,7 @@ if(!isEmptyArray($cfn_tobeimported)){
 
 $cfn_entity = new DbDefCalcFunctions($this->system);
 
-$repAction = new ReportActions($this->system, null);
+$repAction = new ReportTemplateMgr($this->system, null);
 
 $cfn_names = mysql__select_list2($mysqli, 'SELECT cfn_Name FROM defCalcFunctions');
 
@@ -1795,7 +1797,9 @@ $mysqli->commit();
             //loop through all this->imp_terms
 
             //fills $this->vcg_correspondence
-            $this->_importVocabularyGroups($this->imp_terms[$domain]);
+            if(!$this->_importVocabularyGroups($this->imp_terms[$domain])){
+                return false;
+            }
 
             //top level import vocabularies
             foreach($this->imp_terms[$domain] as $term_id){
@@ -1980,12 +1984,14 @@ $mysqli->commit();
     //
     // check vocabulry group by name and import if missed
     // for older databases all imported vocab will be placed to group "Import"
+    // Return failures to doImport(), which owns rollback and connection cleanup.
     //
     private function _importVocabularyGroups($src_vocab_ids){
 
         $columnNames = array("vcg_Name","vcg_Domain","vcg_Order","vcg_Description");
         $idx_vcg_grp = @$this->source_defs['terms']['fieldNamesToIndex']['trm_VocabularyGroupID'];
         $idx_parent = $this->source_defs['terms']['fieldNamesToIndex']['trm_ParentTermID'];
+        $idx_label = $this->source_defs['terms']['fieldNamesToIndex']['trm_Label'];
 
         $mysqli = $this->system->getMysqli();
 
@@ -2009,6 +2015,24 @@ $mysqli->commit();
 
             $rt = $this->sourceTerms->getTerm($term_id);
 
+            if(!$rt){
+                $message = 'Cannot find source vocabulary #'.($term_id ?: '(missing ID)').' (name unavailable).';
+                // A broken inverse-term reference can put a null vocabulary ID in the import list.
+                if(!$term_id){
+                    foreach($this->inverse_term_pairs ?? array() as $source_id=>$inverse_id){
+                        if(!$this->sourceTerms->getTopMostTermParent($inverse_id, 'relation')){
+                            $source_term = $this->sourceTerms->getTerm($source_id, 'relation');
+                            $label = $source_term[$idx_label] ?? '(name unavailable)';
+                            $message .= " Source term #$source_id (\"$label\") references inverse term #$inverse_id,"
+                                .' whose vocabulary cannot be found. Check this inverse-term reference in the source database.';
+                        }
+                    }
+                }
+                $this->system->addError(HEURIST_ERROR, $message);
+                return false;
+            }
+
+            $vocabulary = 'vocabulary #'.$term_id.' ("'.($rt[$idx_label] ?? '(name unavailable)').'")';
             $parent_id = @$rt[$idx_parent];
             if($parent_id>0) {continue;} //this is not vocabulary
 
@@ -2019,7 +2043,7 @@ $mysqli->commit();
             $grp_id = @$rt[$idx_vcg_grp];
 
             if(!$grp_id){
-                $this->error_exit2("Vocabulary Group ID is not defined for vocabulary #'$term_id'. in source database");
+                $this->system->addError(HEURIST_ERROR, "Vocabulary Group ID is not defined for $vocabulary in the source database. Assign this vocabulary to a vocabulary group in the source database, then retry the import.");
                 return false;
             }
 
@@ -2033,12 +2057,12 @@ $mysqli->commit();
             $src_group = @$this->source_defs['terms']['groups'][$grp_id];
 
             if($src_group==null){
-                $this->error_exit2("Can't find vocabulary group #$grp_id for vocabulary #'$term_id'. in source database");
+                $this->system->addError(HEURIST_ERROR, "Can't find vocabulary group #$grp_id for $vocabulary in the source database.");
                 return false;
             }
             $grp_name = @$src_group['vcg_Name'];
             if(!$grp_name){
-                $this->error_exit2("Name of group is empty. Can't add group #$grp_id for vocabulary #'$term_id'. in source database");
+                $this->system->addError(HEURIST_ERROR, "Name of group is empty. Can't add group #$grp_id for $vocabulary in the source database.");
                 return false;
             }
 
@@ -2062,11 +2086,12 @@ $mysqli->commit();
                     $src_group['vcg_ID'] = $new_grp_id;
                     $this->target_defs['terms']['groups'][$new_grp_id] = $src_group;
                 }else{
-                    $this->error_exit2("Can't add vocabulary group '".$grp_name."'. ".$mysqli->error);
+                    $this->system->addError(HEURIST_ERROR, "Can't add vocabulary group #$grp_id (\"$grp_name\") for $vocabulary from the source database. ".$mysqli->error);
                     return false;
                 }
             }
         }
+        return true;
     }
 
 

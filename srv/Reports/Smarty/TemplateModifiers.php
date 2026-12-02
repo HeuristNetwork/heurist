@@ -76,6 +76,12 @@ final class TemplateModifiers
         return is_array($array) && (is_int($key) || is_string($key)) && array_key_exists($key, $array);
     }
 
+    /** |array_count_values - an unset optional field has no values. */
+    public static function arrayCountValues($array): array
+    {
+        return array_count_values($array ?? array());
+    }
+
     /** |array_column ('' for a non-array). */
     public static function arrayColumn($array, $column)
     {

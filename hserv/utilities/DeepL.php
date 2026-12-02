@@ -31,11 +31,11 @@ use DOMNode;
 
 use function defined;
 use function array_key_exists;
-use function intval;
 use function count;
 use function in_array;
 use function strlen;
 use function is_array;
+use function is_string;
 
 require_once __DIR__ . '/../../autoload.php';
 
@@ -48,13 +48,12 @@ class DeepL{
     private string $DeepLBaseURL = '';
     private array $DeepLLanguages = [];
 
-    /** @var \CurlHandle|resource|null $CurlHandle */
-    private $CurlHandle = null;
+    private ?\CurlHandle $CurlHandle;
     private array $CurlHandlers = [];
     private bool $returningHeaders = false;
 
-    /** @var mixed $DeepLResponse */
-    private $DeepLResponse = null;
+    /** @var string|array|false $DeepLResponse */
+    private $DeepLResponse;
     private array $DeepLHeaders = [];
 
     public function __construct(System $system, string $apiKey, ?string $serverURL){
@@ -66,8 +65,10 @@ class DeepL{
         }
         $this->DeepLKey = $apiKey;
 
-        $this->DeepLBaseURL = !empty($serverURL) ? $serverURL : 'https://api-free.deepl.com';
-        $this->DeepLBaseURL = rtrim($this->DeepLBaseURL, '/');
+        $this->DeepLBaseURL = !empty($serverURL) ? rtrim($serverURL, '/') : '';
+        if($this->DeepLBaseURL === '' || !filter_var($this->DeepLBaseURL, FILTER_VALIDATE_URL)){
+            $this->DeepLBaseURL = str_ends_with($apiKey, ':fx') ? 'https://api-free.deepl.com' : 'https://api.deepl.com';
+        }
 
         $serviceAvailable = $this->isServiceAvailable();
 
@@ -86,7 +87,6 @@ class DeepL{
 
         if(!array_key_exists('rateCheck', $this->CurlHandlers)){
             $this->CurlHandlers['rateCheck'] = $this->initCurlHandler(false, 'get');
-            $this->returningHeaders = false;
         }
         if(!$this->CurlHandlers['rateCheck']){
             return false;
@@ -130,7 +130,13 @@ class DeepL{
 
         $limits = $this->getRateLimits('translate');
 
-        return !$limits ? false : $limits['translate']['limit'] > $limits['translate']['usage'] + $offset;
+        $isAvailable = !$limits ? false : $limits['translate']['limit'] > $limits['translate']['usage'] + $offset;
+        if(!$isAvailable && $limits){
+
+            $this->system->addError(HEURIST_ACTION_BLOCKED, 'Heurist is unable to perform this translation as it will exceed DeepL\'s set limits.<br>We ');
+        }
+
+        return $isAvailable;
     }
 
     /**
@@ -144,7 +150,6 @@ class DeepL{
 
         if(!array_key_exists('languages', $this->CurlHandlers)){
             $this->CurlHandlers['languages'] = $this->initCurlHandler(false, 'get');
-            $this->returningHeaders = false;
         }
         if(!$this->CurlHandlers['languages']){
             return false;
@@ -252,23 +257,27 @@ class DeepL{
         }
 
         // Ensure both source and target are AR2
-        $defSourceLanguage = $this->system->userGetPreference('layout_language', 'fr');
+        $defSourceLanguage = $this->system->userGetPreference('layout_language', 'FR');
         if(strlen($sourceLanguage) == 3){
             $sourceLanguage = $glb_lang_codes_index[$sourceLanguage];
         }
         $sourceLanguage = strtoupper($sourceLanguage);
 
-        $isValidSourceLanguage = !in_array($sourceLanguage, $this->DeepLLanguages) || array_key_exists('source', $this->DeepLLanguages) && !in_array($sourceLanguage, $this->DeepLLanguages['source']);
+        $isValidSourceLanguage = in_array($sourceLanguage, $this->DeepLLanguages) || array_key_exists('source', $this->DeepLLanguages) && in_array($sourceLanguage, $this->DeepLLanguages['source']);
         $sourceLanguage = $isValidSourceLanguage ? $sourceLanguage : '';
-        $sourceLanguage = $sourceLanguage === '' && !empty($defSourceLanguage) ? $defSourceLanguage : $sourceLanguage;
+
+        if($sourceLanguage === '' && !empty($defSourceLanguage)){
+            $isValidSourceLanguage = in_array($defSourceLanguage, $this->DeepLLanguages) || array_key_exists('source', $this->DeepLLanguages) && in_array($defSourceLanguage, $this->DeepLLanguages['source']);
+            $sourceLanguage = $isValidSourceLanguage ? $defSourceLanguage : '';
+        }
 
         if(strlen($targetLanguage) == 3){
             $targetLanguage = $glb_lang_codes_index[$targetLanguage];
         }
         $targetLanguage = strtoupper($targetLanguage);
-        $isValidTargetLanguage = !in_array($targetLanguage, $this->DeepLLanguages) || array_key_exists('target', $this->DeepLLanguages) && !in_array($targetLanguage, $this->DeepLLanguages['target']);
+        $isValidTargetLanguage = in_array($targetLanguage, $this->DeepLLanguages) || array_key_exists('target', $this->DeepLLanguages) && in_array($targetLanguage, $this->DeepLLanguages['target']);
 
-        if($isValidTargetLanguage){
+        if(!$isValidTargetLanguage){
             $this->system->addError(HEURIST_INVALID_REQUEST, "The target language \"{$targetLanguage}\" is not supported by DeepL.");
             return false;
         }
@@ -287,7 +296,6 @@ class DeepL{
 
         if(!array_key_exists('translate', $this->CurlHandlers)){
             $this->CurlHandlers['translate'] = $this->initCurlHandler(true, 'post');
-            $this->returningHeaders = false;
             $this->DeepLResponse = null;
         }
         if(!$this->CurlHandlers['translate']){
@@ -302,8 +310,8 @@ class DeepL{
 
         if(mb_strlen($text) <= self::DEEPL_CHUNK_SIZE){
 
-            $parameters['text'] = $text;
-            curl_setopt($this->CurlHandle, CURLOPT_POSTFIELDS, http_build_query($parameters));
+            $parameters['text'] = [$text];
+            curl_setopt($this->CurlHandle, CURLOPT_POSTFIELDS, json_encode($parameters));
 
             $result = $this->performDeepLRequest();
 
@@ -335,8 +343,8 @@ class DeepL{
                 $text = mb_ereg_replace($placeholder, $value, $text);
             }else{
 
-                $parameters['text'] = $value;
-                curl_setopt($this->CurlHandle, CURLOPT_POSTFIELDS, http_build_query($parameters));
+                $parameters['text'] = [$value];
+                curl_setopt($this->CurlHandle, CURLOPT_POSTFIELDS, json_encode($parameters));
 
                 $result = $this->performDeepLRequest();
 
@@ -372,17 +380,16 @@ class DeepL{
 
         $DeepLResponse = curl_exec($this->CurlHandle);
 
-        $DeepLError = curl_error($this->CurlHandle);
+        if($DeepLResponse === false){
 
-        if($DeepLError){
-            $this->processError($DeepLError);
+            $errorCode = curl_errno($this->CurlHandle);
+            $errorMsg = curl_error($this->CurlHandle);
+
+            $this->system->addError(HEURIST_ERROR, "CURL Error ({$errorCode}): {$errorMsg}");
             return false;
         }
 
-        /*
         $headerSize = curl_getinfo($this->CurlHandle, CURLINFO_HEADER_SIZE);
-        $headers = [];
-
         if($this->returningHeaders && $headerSize > 0){
 
             $headers = substr($DeepLResponse, 0, $headerSize);
@@ -390,7 +397,26 @@ class DeepL{
 
             $DeepLResponse = substr($DeepLResponse, $headerSize);
         }
-        */
+
+        $status = (int) curl_getinfo($this->CurlHandle, CURLINFO_HTTP_CODE);
+        if($status >= 400){
+
+            $traceID = array_key_exists('x-trace-id', $this->DeepLHeaders) ? " (DeepL Trace ID: {$this->DeepLHeaders['x-trace-id']})" : '';
+            $error = "DeepL returned HTTP {$status}{$traceID}.<br>";
+
+            $details = json_decode($DeepLResponse, true);
+            $message = array_key_exists('error', $details) ? $details['error']['message'] : $details['message'];
+            $message ??= null;
+
+            if(is_string($message) && trim($message) !== ''){
+                $message = str_replace($this->DeepLKey, '[redacted]', $message);
+                $message = strpos($message, '"$"') > 0 ? 'Invalid parameter list sent.' : $message;
+                $error .= ' ' . htmlspecialchars($message, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+            }
+
+            $this->processError($error);
+            return false;
+        }
 
         $jsonData = json_decode($DeepLResponse, true);
 
@@ -399,7 +425,6 @@ class DeepL{
             return false;
         }
 
-        //$this->DeepLHeaders = $headers;
         $this->DeepLResponse = $jsonData;
 
         return true;
@@ -437,7 +462,7 @@ class DeepL{
 
         $hmsg = ''; // Heurist error message
         $herror = HEURIST_UNKNOWN_ERROR; // Heurist error status
-        $code = intval(curl_getinfo($this->CurlHandle, CURLINFO_HTTP_CODE));
+        $code = (int) curl_getinfo($this->CurlHandle, CURLINFO_HTTP_CODE);
 
         $retryMessage = "Please check the <a href='https://status.deepl.com/?tab=api' target='_blank'>DeepL API status page</a> before re-trying your request in a few minutes.";
 
@@ -530,11 +555,10 @@ class DeepL{
             CURLOPT_MAXREDIRS => 5, // no more than 5 redirections
 
             CURLOPT_USERAGENT => 'Mozilla/5.0 (Windows; U; Windows NT 6.0; en-US; rv:1.9.0.6) Gecko/2009011913 Firefox/3.0.6',
-            CURLOPT_FAILONERROR => true,
             CURLOPT_AUTOREFERER => true
         ];
 
-        $curlOptions[CURLOPT_HEADER] = false;//$allowHeaders;
+        $curlOptions[CURLOPT_HEADER] = $allowHeaders;
 
         if($httpMethod === 'post'){
             $curlOptions[CURLOPT_POST] = true;
@@ -552,9 +576,11 @@ class DeepL{
         }
 
         // add API key
-        $curlOptions[CURLOPT_HTTPHEADER] = ["Authorization: DeepL-Auth-Key {$this->DeepLKey}"];
+        $curlOptions[CURLOPT_HTTPHEADER] = ["Authorization: DeepL-Auth-Key {$this->DeepLKey}", 'Content-Type: application/json'];
 
         curl_setopt_array($curlHandle, $curlOptions);
+
+        $this->returningHeaders = $allowHeaders;
 
         return $curlHandle;
     }

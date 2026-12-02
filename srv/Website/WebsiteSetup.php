@@ -30,6 +30,11 @@ final class WebsiteSetup
     public const RECTYPES = array('99-51', '99-52');
     /** Record types the websites need without the fields: registered files (logo, banner in the record manager of files). */
     public const IMPORT_TYPES = array('2-1106');
+    /**
+     * Record types imported by the setup but not needed for "installed" (plan 27i1): Blog entry 2-7 of the page
+     * template Blog (the setup is asked again from its form when the database has no such type).
+     */
+    public const BLOG_TYPES = array('2-7');
     /** Fields made optional: a new v4 website has no logo (plan 27b, Q3); the legacy editor still asks for it. */
     public const OPTIONAL = array('99-51' => array('2-38'));
     /**
@@ -56,7 +61,7 @@ final class WebsiteSetup
         if(!$this->runtime->isAdmin){
             throw new WebsiteException(403, 'Only database managers can install the website definitions');
         }
-        return array_merge($this->definitions->install(self::FIELDS, self::RECTYPES, self::IMPORT_TYPES),
+        return array_merge($this->definitions->install(self::FIELDS, self::RECTYPES, array_merge(self::IMPORT_TYPES, self::BLOG_TYPES)),
             $this->definitions->install(self::PAGE_FIELDS, array('99-52')),
             $this->definitions->makeOptional(self::OPTIONAL));
     }

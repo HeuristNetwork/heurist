@@ -171,6 +171,7 @@ body.popup {
 }
 .ui-helper-slideout #content{
     padding-left: 20px;
+    padding-right: 10px;
 }
 
 .menu-text{

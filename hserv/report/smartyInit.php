@@ -134,8 +134,8 @@ function smartyInit($system, $smarty_templates_dir=null){
 
         $smarty->setTemplateDir($smarty_templates_dir);
         $smarty->setCompileDir($smarty_templates_dir.'compiled');
-        // Recompile templates that may have cached direct calls to native utf8_encode().
-        $smarty->setCompileId('heurist-latin1-v1');
+        // Recompile templates that cached direct calls to native compatibility modifiers.
+        $smarty->setCompileId('heurist-modifiers-v2');
         $smarty->setCacheDir($smarty_templates_dir.'cache');
         $smarty->setConfigDir($smarty_templates_dir.'configs');
         
@@ -158,7 +158,7 @@ function smartyInit($system, $smarty_templates_dir=null){
         $php_functions = array( 'count', //'constant',
                     'sizeof', 'in_array', 'is_array', 'intval', 'implode', 'explode',
                     //'array_key_exists', 'array_column',
-                    'array_count_values', 'array_keys',
+                    'array_keys',
                     'array_diff', 'array_merge', 'array_slice', 'array_unique',
                     //'array_multisort', 'asort', 'ksort', 'sort', - these function returns result by reference - it does not work in smarty5
                     'array_values',
@@ -179,6 +179,7 @@ function smartyInit($system, $smarty_templates_dir=null){
         $smarty->registerPlugin(Smarty::PLUGIN_MODIFIER, 'constant', array($system, 'getConstant'));
         
         $smarty->registerPlugin(Smarty::PLUGIN_MODIFIER, 'array_key_exists', 'heuristModifierArrayKeyExists');
+        $smarty->registerPlugin(Smarty::PLUGIN_MODIFIER, 'array_count_values', 'heuristModifierArrayCountValues');
         $smarty->registerPlugin(Smarty::PLUGIN_MODIFIER, 'array_column', 'heuristModifierArrayColumn');
         $smarty->registerPlugin(Smarty::PLUGIN_MODIFIER, 'arraysortby', 'heuristModifierArraySortByFields');
 
@@ -248,6 +249,11 @@ function heuristModifierArrayMultiSort(...$params){
  */
 function heuristModifierArrayKeyExists($key, $arr){
     return is_array($arr) && array_key_exists($key, $arr);
+}
+
+/** Count field values; an unset optional field has no values. */
+function heuristModifierArrayCountValues($arr){
+    return array_count_values($arr ?? array());
 }
 
 /**

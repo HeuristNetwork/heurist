@@ -30,8 +30,8 @@ final class CrosstabSettings
     public const MAX_RANGES = 20;
     public const DISPLAY_FLAGS = array('values', 'totals', 'percentRow', 'percentColumn', 'blankZero', 'showBlanks');
     public const SHOW = array('table', 'chart', 'both');
-    /** Chart.js types (a heatmap needs a plugin: later, plan 27q2 §7). */
-    public const CHARTS = array('bar', 'stackedBar', 'horizontalBar', 'line', 'pie', 'doughnut');
+    /** Chart.js types; heatmap by the plugin chartjs-chart-matrix (plan 41 §4). */
+    public const CHARTS = array('bar', 'stackedBar', 'horizontalBar', 'line', 'pie', 'doughnut', 'heatmap');
     public const LEVELS = array('view', 'display', 'pivot');
     public const EXPORTS = array('csv', 'xlsx', 'pdf', 'png', 'print');
     public const MAX_DECIMALS = 6;

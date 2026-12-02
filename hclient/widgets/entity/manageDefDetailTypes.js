@@ -1270,12 +1270,17 @@ $.widget( "heurist.manageDefDetailTypes", $.heurist.manageEntity, {
                 aUsage = null;
             }
             
-            let entered = input_name.val().toLowerCase();
-                            
+            let entered = input_name.val()
+                .normalize('NFD')
+                .replace(/\p{Diacritic}/gu, '') // [\u0300-\u036f]
+                .toLowerCase();
+
             //find among fields that are not in current record type
             $Db.dty().each(function(dty_ID, rec){
 
                 field_name = $Db.dty(dty_ID, 'dty_Name');
+                let comparison = field_name.normalize('NFD').replace(/\p{Diacritic}/gu, ''); // [\u0300-\u036f]
+
                 field_type  = $Db.dty(dty_ID, 'dty_Type');
                 let sub_rec_check = !that.options.create_sub_record || (field_type == 'resource' && !window.hWin.HEURIST4.util.isempty($Db.dty(dty_ID, 'dty_PtrTargetRectypeIDs')));
                 let connector_check = !that.options.create_connector || field_type == 'resource' || field_type == 'relmarker';
@@ -1284,14 +1289,13 @@ $.widget( "heurist.manageDefDetailTypes", $.heurist.manageEntity, {
                     && field_type!='separator'
                     && !(that.options.excludedFieldTypes || []).includes(field_type)
                     && (!aUsage || !aUsage.getById(dty_ID))
-                    && (field_name.toLowerCase().indexOf( entered )>=0)
-                    && (field_name.toLowerCase().indexOf( entered )>=0)
+                    && (comparison.toLowerCase().indexOf( entered ) >= 0)
                     && sub_rec_check
                     && connector_check )
                 {
 
                     let ele;
-                    if(field_name.toLowerCase()==entered.toLowerCase()){
+                    if(comparison.toLowerCase() == entered){
                         ele = first_ele;
                     }else{
                         ele = $('<div class="truncate">').appendTo(that.fields_list_div);

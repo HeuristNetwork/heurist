@@ -45,10 +45,35 @@ final class ReportTemplateStore
 
     private string $directory;
 
-    /** @param string $directory Absolute path of the smarty-templates folder. */
-    public function __construct(string $directory)
+    /** The folder of the sample templates of Heurist (copied into a new database); '' none. */
+    private string $samples;
+
+    /**
+     * @param string $directory Absolute path of the smarty-templates folder.
+     * @param string|null $samples Folder of the sample templates; null: admin/setup/dbcreate/smarty-templates.
+     */
+    public function __construct(string $directory, ?string $samples = null)
     {
         $this->directory = $directory === '' ? '' : rtrim($directory, '/\\').'/';
+        // from this folder: HEURIST_DIR is not the Heurist folder in CLI scripts
+        $samples = $samples ?? dirname(__DIR__, 2).'/admin/setup/dbcreate/smarty-templates';
+        $this->samples = $samples === '' ? '' : rtrim($samples, '/\\').'/';
+    }
+
+    /**
+     * The body of the sample template of this file name (plan 27i1: Blog post format, Team member ...); null when
+     * Heurist has none. A new report of such a name gets the sample instead of an empty file.
+     */
+    public function sample(string $file): ?string
+    {
+        try{
+            $file = $this->normalize($file);
+        }catch(InvalidArgumentException $error){
+            return null;
+        }
+        if($this->samples === '' || !is_file($this->samples.$file)){ return null; }
+        $body = file_get_contents($this->samples.$file);
+        return $body === false ? null : $body;
     }
 
     /**

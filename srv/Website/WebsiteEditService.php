@@ -71,7 +71,7 @@ final class WebsiteEditService
      * 99-51 / 99-52, the logo of a website optional), and the local ids of the record types,
      * fields and terms the entities use (WebsiteRepository::CONCEPTS names).
      *
-     * @return array{installed:bool,missing:array<int,string>,canSetup:bool,canCreate:bool,codes:array<string,int>}
+     * @return array{installed:bool,missing:array<int,string>,canSetup:bool,canCreate:bool,codes:array<string,int>,pageLanguage:bool,blog:bool}
      */
     public function status(): array
     {
@@ -95,8 +95,10 @@ final class WebsiteEditService
         // a standalone page has a language of its own (WebsiteSetup::PAGE_FIELDS, 27q3 review 8; the setup adds it)
         $pageLanguage = $codes['page'] > 0 && $codes['languages'] > 0
             && isset($definitions->structureRows($codes['page'])[$codes['languages']]);
+        // the record type of the page template Blog (WebsiteSetup::BLOG_TYPES, plan 27i1)
+        $blog = $definitions->localId('rty', WebsiteSetup::BLOG_TYPES[0]) > 0;
         return array('installed' => empty($missing), 'missing' => $missing, 'canSetup' => $this->runtime->isAdmin,
-            'canCreate' => $this->runtime->isAdmin, 'codes' => $codes, 'pageLanguage' => $pageLanguage);
+            'canCreate' => $this->runtime->isAdmin, 'codes' => $codes, 'pageLanguage' => $pageLanguage, 'blog' => $blog);
     }
 
     /**

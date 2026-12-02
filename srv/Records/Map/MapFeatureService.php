@@ -26,6 +26,7 @@ use Heurist\Records\Query\RecordSearchService;
 use Heurist\Records\Query\SearchRequest;
 use Heurist\Records\Query\QueryExecutor;
 use Heurist\Records\Query\Compiler\QueryBuilder;
+use Heurist\Records\Time\TimeDataService;
 
 /** Coordinates search, requested expansion, geometry retrieval and presentation. */
 final class MapFeatureService
@@ -45,6 +46,8 @@ final class MapFeatureService
     /** @var GeoJsonGeometryConverter */
     private $converter;
     private RuntimeContext $runtime;
+    /** Time spans of the records for `when=1` (plan 41 §4: map filter by the timeline range). */
+    private ?TimeDataService $time;
 
     public function __construct(
         DatabaseInterface $database,
@@ -53,8 +56,10 @@ final class MapFeatureService
         ?RecordDataService $data = null,
         ?ExpansionEngine $expansion = null,
         ?MapFieldSelector $selector = null,
-        ?GeoJsonGeometryConverter $converter = null
+        ?GeoJsonGeometryConverter $converter = null,
+        ?TimeDataService $time = null
     ) {
+        $this->time = $time;
         $executor = new QueryExecutor($database);
         $this->runtime = $runtime;
         $this->builder = new QueryBuilder($database);
@@ -102,7 +107,9 @@ final class MapFeatureService
         $features = $this->featuresForIds($searchResult->ids, $selection, array(
             'mode'=>$mode,
             'simplify'=>$this->boolean($params['simplify'] ?? false),
-            'extent'=>$extent
+            'extent'=>$extent,
+            'properties'=>$this->time !== null && $this->boolean($params['when'] ?? false)
+                ? function(array $topIds): array { return $this->whenProperties($topIds); } : null
         ), $state);
 
         $meta = function() use ($searchResult, $mode, $extent, &$state): array {
@@ -292,6 +299,33 @@ final class MapFeatureService
                 call_user_func($onBatch, $done);
             }
         }
+    }
+
+    /**
+     * `when` of each record: [[start, end], ...] from all its date / year fields, the same spans the timeline shows
+     * without chosen time fields (end = start for a single date). Records without dates get no `when`.
+     *
+     * @param int[] $topIds
+     * @return array<int,array{when:array}>
+     */
+    private function whenProperties(array $topIds): array
+    {
+        $envelope = array('records'=>array_map(static function($id){
+            return array('rec_ID'=>$id);
+        }, $topIds));
+        $this->time->attachWhen($envelope);
+        $result = array();
+        foreach($envelope['records'] as $record){
+            $spans = array();
+            foreach($record['when'] ?? array() as $span){
+                $start = $span[0] ?? null;
+                if($start === null || $start === ''){ continue; }
+                $end = $span[3] ?? null;
+                $spans[] = array((string)$start, (string)($end === null || $end === '' ? $start : $end));
+            }
+            if(!empty($spans)){ $result[intval($record['rec_ID'])] = array('when'=>$spans); }
+        }
+        return $result;
     }
 
     private function validateGeoFields(array $fields): void

@@ -35,7 +35,7 @@ final class SmartyEngineFactory
 {
     /** PHP functions templates may use as modifiers. */
     private const PHP_MODIFIERS = array('count', 'sizeof', 'in_array', 'is_array', 'intval', 'implode', 'explode',
-        'array_count_values', 'array_keys', 'array_diff', 'array_merge', 'array_slice', 'array_unique',
+        'array_keys', 'array_diff', 'array_merge', 'array_slice', 'array_unique',
         'array_values', 'floatval', 'is_numeric', 'json_encode', 'nl2br', 'preg_match_all', 'print_r', 'printf',
         'range', 'round', 'setlocale', 'strcmp', 'strpos', 'strstr', 'substr', 'strlen', 'time');
 
@@ -76,8 +76,8 @@ final class SmartyEngineFactory
         $smarty = new Smarty();
         $smarty->setTemplateDir($templates);
         $smarty->setCompileDir($compiled);
-        // Recompile templates that may have cached direct calls to native utf8_encode().
-        $smarty->setCompileId('heurist-latin1-v1');
+        // Recompile templates that cached direct calls to native compatibility modifiers.
+        $smarty->setCompileId('heurist-modifiers-v2');
         $smarty->setCacheDir($templates.'cache/');
         $smarty->setConfigDir($templates.'configs/');
 
@@ -93,6 +93,7 @@ final class SmartyEngineFactory
         $smarty->registerPlugin(Smarty::PLUGIN_MODIFIER, 'utf8_encode', array(TextEncoding::class, 'latin1ToUtf8'));
         $smarty->registerPlugin(Smarty::PLUGIN_MODIFIER, 'constant', array($api, 'constant'));
         $smarty->registerPlugin(Smarty::PLUGIN_MODIFIER, 'array_key_exists', array(TemplateModifiers::class, 'arrayKeyExists'));
+        $smarty->registerPlugin(Smarty::PLUGIN_MODIFIER, 'array_count_values', array(TemplateModifiers::class, 'arrayCountValues'));
         $smarty->registerPlugin(Smarty::PLUGIN_MODIFIER, 'array_column', array(TemplateModifiers::class, 'arrayColumn'));
         $smarty->registerPlugin(Smarty::PLUGIN_MODIFIER, 'arraysortby', array(TemplateModifiers::class, 'arraySortBy'));
         $smarty->registerPlugin(Smarty::PLUGIN_MODIFIER, 'array_multisort', array(TemplateModifiers::class, 'arrayMultisort'));

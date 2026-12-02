@@ -231,24 +231,43 @@ Not all icons appear beside each field, as the actions they trigger isn't always
 
 **Numeric (integer or decimal)** A positive or negative number, with or without decimals. Non-numeric characters other than minus or decimal point are ignored.
 
-**Text (single line)** A single line of plain text, typically used for names, titles and short descriptions. Use multi-line text for longer descriptions. Max 250 characters. If a text value starts with http:// or https:// it is treated as a URL.
+**Text (single line)** A single line of plain text, typically used for names, titles and short descriptions. Use multi-line text for longer descriptions. Max 250 characters. If a text value starts with http:// or https:// it is treated as a URL and an *open in new window* icon will appear after the field in data entry mode, while it will appear as a hyperlink on the standard record viewer.
 
-**Memo Text (multi-line or html)** A plain text field which can accomodate multiple lines of text. Use for longer textual content (drag and drop the bottom-right corner to expand the editor). Offers three editors :
+**Memo Text (multi-line or html)** A plain text field which can accomodate multiple lines of text. Use for longer textual content (drag and drop the bottom-right corner to expand the editor).
 
-- **text**: write in plain text
-- **wysiwyg**: What You See Is What You Get, interface with several button to format your text so you don't have to know html to do so  
-    [![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-10/scaled-1680-/BYyimage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-10/BYyimage.png)
-- **codeeditor**: a code editor, it makes it easier to write directly in a structured language such as xml or html or to correct it.
-
-![](https://heurist-doc.huma-num.fr/uploads/7889a098-43a9-4d57-90e7-d59b48c06cef.png)
-
-As this type of field deals with html, you can integrate to your text other elements, such as :
+As this type of field deals with html, you can integrate other elements into your text, such as :
 
 - Multimedia elements (pictures, videos, etc.). It will propose you to caption it.
 - Hyperlink to be open in the current or a new window
 - Link towards another record.
 
-**Dropdown (Terms)** A flat or hierarchical list of categories, where the terms are drawn from a predefined vocabulary (the vocabulary can include terms from otehr vocabularies by reference). Generally from a single one eg. countries, languages, source, condition, material, colour. Using dropdown terms ensures referential integrity standardizing entries (e.g., avoiding inconsistencies likes "Yes" vs "yes"). Use dropdown when the list is relatively static and the categories do not exist as separate records in the database (in which case use record pointers).
+Offers four editors :
+
+- **text**: write in plain text without formatting. If a wysiwyg field (next) is switched to plain text you will see the html tags embdded in the text.
+- **wysiwyg**: What You See Is What You Get, interface with several button to format your text so you don't have to know html to create formatted text.   
+      
+    
+    - We encourage you to explore the formatting options in the initial dropdown which provide both levevls of heading and specific formatting such as heading levels or bold font which are applied to highlighted pragraphs / characters.
+    - Media files such as images can only be inserted through the use of the Media icon, as this ensures the image is stored somewhere (in the Heurist database or a remote repository)   
+          
+        [![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-12/scaled-1680-/y9Fimage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-12/y9Fimage.png)
+
+<p class="callout info">In order to link to another record in Heurist, you can simply enter the Heurist ID of the target record using the Record link in the toolbar; Heurist knows to recognise this as a link to the given record.</p>
+
+- **codeeditor**: lays out the code with line breaks and coloured formatting designed to make code more readable. This makes it easier to write directly in a structured language such as xml or html, or to correct it.
+- **table:** a simple tabular spreadsheet format. This does not have the capabilities of a full spreadsheet program, but allows simple tablular results to be stored, such as pollen data or categorised census data.
+
+**Terms (Dropdown):** A flat or hierarchical list of categories, where the terms are drawn from a predefined vocabulary. Each field is based on a single vocabulary eg. countries, languages, source, condition, material, colour. A large number of widely used vocabularies are pre-populated. Terms can include a longer description, a standardised code, a semantic URI and an image for easy identification. Vocabularies can reference terms in another vocabulry to save duplication.
+
+Using dropdown terms ensures standardisation of entries (e.g., avoiding inconsistencies like "BC" vs "BCE") and vague descriptions (e.g. brown, dark brown, deep brown, red-brown, brownish, ...). New values can be added during data entry either through icons which appear at the end of the field when the cursor is over it (the + sign for immediate addition of a new term at the end of the vocabulary, or the gearwheel which opens the vacabulary editor for full control of position, hierarchy and other attributes).
+
+Terms are used when the list is relatively static and there is no need to provide more detailed information such as spatial location, personal details, relationships other than hierarchichal or reflexive relationships. So team members,for which you simple need names, might be selected from a list of terms, whereas a database of historical figures will require attributes such as gender, birth and death dates and relationships, requiring individual data records.
+
+### 3.1 Language translation
+
+Multi-value text and term fields can contain values in different languages. For text fields the value is preceded by a language term (eg. FRE: ENG:) if it is in a language other than the default for the database. The languages offered are determined in Design &gt; Database properties in the Translation dropdown. Websites will fall back to the default language if no term or translation has been provided for a term or text.
+
+[![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-12/scaled-1680-/dg0image.png)](https://docs.heuristref.net/uploads/images/gallery/2026-12/dg0image.png)
 
 ### 3.2. Special type fields
 
@@ -345,13 +364,19 @@ In both cases the link will appear in the network view (see chapter 8b) and if t
 
 #### **Child record pointers**
 
-@TODO
+@TODO - needs a great deal more explanation
 
 <span style="color: rgb(0, 0, 0);">Child record pointer fields will be displayed with a quick search ‘dropdown’.</span>
 
 [![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-10/scaled-1680-/vFvimage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-10/vFvimage.png)
 
 [![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-10/scaled-1680-/u7Wimage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-10/u7Wimage.png)
+
+#### Calculated fields
+
+Any field can be made a calculated field by defining a formula to be used. The result can be made read-only, so that the result of the calculation is retaiend, or it can be editable, allowing the user to change the result after it has been calculated.
+
+@TODO - needs a full explanation
 
 ## 4. Optimising Forms for Usability
 

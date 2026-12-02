@@ -2900,3 +2900,8 @@ li.edit-form-tab > a{
 .calendars-extended-header .calendars-month-header{
     height: 3.5em;
 }
+
+.ui-helper-popup.ui-helper-slideout{
+    .snippet { color: #666666; }
+    .snippet b { color: black; }
+}
