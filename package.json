@@ -20,7 +20,7 @@
   },
   "homepage": "https://github.com/HeuristNetwork/heurist#readme",
   "dependencies": {
-    "jquery": "^4.1.0",
+    "jquery": "3.7.1",
     "jquery-ui": "1.14.2",
     "jquery1": "npm:jquery@1.12.4"
   },
