@@ -233,7 +233,7 @@ class ActionHandler {
              draggable: false,
              position: dialog_options.position || null,
              maximize: true,
-             context_help: action.data.help || dialog_options.context_help || null,
+             context_help: adata?.help || dialog_options.context_help || null,
              ...dialog_options
          };
 
