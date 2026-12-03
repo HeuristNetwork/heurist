@@ -69,7 +69,7 @@ function hAPI(_db, _oninit, _baseURL) { //, _currentUser
         _is_callserver_in_progress = false,
         _last_check_dbcache_relevance = 0,
 
-        _use_debug = true,
+        _use_debug = false,
         
        
         actionHandler = null;
