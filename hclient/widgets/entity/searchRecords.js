@@ -92,7 +92,7 @@ $.widget( "heurist.searchRecords", $.heurist.searchEntity, {
             if(!Array.isArray(rt_list)){
                 rt_list = rt_list.split(',');
             }
-            is_expand_rt_list = (rt_list.length>1 && rt_list.length<20);
+            is_expand_rt_list = rt_list.length > 1 && rt_list.length < 20;
             is_only_rt = (rt_list.length==1);
         }else{
             rt_list = [];
@@ -109,11 +109,16 @@ $.widget( "heurist.searchRecords", $.heurist.searchEntity, {
         }
 
         this.selectRectype.empty();
-        window.hWin.HEURIST4.ui.createRectypeSelect(this.selectRectype.get(0), 
-            this.options.rectype_set, 
-            recType_topOption, 
-            false);
-            
+        window.hWin.HEURIST4.ui.createRectypeSelect(
+            this.selectRectype.get(0),
+            this.options.rectype_set,
+            recType_topOption,
+            false
+        );
+
+        const firstValue = this.selectRectype.find('option:first-child').val();
+        this.selectRectype.val(firstValue);
+
         this.btn_add_record = this.element.find('.btn_AddRecord');    
         this.btn_select_rt = this.element.find( "#btn_select_rt").hide();
         
@@ -240,9 +245,11 @@ $.widget( "heurist.searchRecords", $.heurist.searchEntity, {
             let groupTabHeader = $('<ul>').appendTo(cont);
             
             if(rt_list.length > 1){
-                    $('<li>').html('<a href="#rty'+ rt_list.join(',') +'"><span style="font-weight:bold">All valid types</span></a>')
-                        .appendTo(groupTabHeader);
-                    $('<div id="rty'+ rt_list.join(',') +'">').appendTo(cont);
+
+                $('<li>').html('<a href="#rty'+ rt_list.join(',') +'"><span style="font-weight:bold">All valid types</span></a>')
+                    .appendTo(groupTabHeader);
+
+                $('<div id="rty'+ rt_list.join(',') +'">').appendTo(cont);
             }
 
             for(let idx=0; idx<rt_list.length; idx++){
@@ -269,7 +276,6 @@ $.widget( "heurist.searchRecords", $.heurist.searchEntity, {
                 that.selectRectype.trigger('change');
             }});
             groupTabHeader.css('background','none');
-            
         }else{
 
             //adjust position of dropdown    
@@ -579,7 +585,6 @@ $.widget( "heurist.searchRecords", $.heurist.searchEntity, {
                 detail: 'ids',
                 links_count: links_count,
                 id: window.hWin.HEURIST4.util.random()}
-           
 
             let that = this;                                                
            
@@ -587,7 +592,7 @@ $.widget( "heurist.searchRecords", $.heurist.searchEntity, {
             window.hWin.HAPI4.RecordMgr.search(request, function( response ){
                
                 if(response.status == window.hWin.ResponseStatus.OK){
-                    
+
                     if(response.data.links_count){
                         that._trigger( "onlinkscount", null, 
                             {links_count: response.data.links_count,
