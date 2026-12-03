@@ -154,6 +154,55 @@ if(!defined('PDIR')){
         error_log("flathml.php: Cannot connect to database specified by 'db' parameter: " . base64_encode($dbname));
         exit;
     }
+
+    // Limit direct HTTP XML exports to 30 requests per database per minute.
+    if (PHP_SAPI !== 'cli') {
+        $counterPath = '/data/HEURIST_FILESTORE/_EXPORT_RATE_COUNTER.d/'
+            . hash('sha256', $system->dbname()) . '.txt';
+        $counter = fopen($counterPath, 'c+');
+
+        if ($counter === false || !flock($counter, LOCK_EX)) {
+            http_response_code(503);
+            exit('Export temporarily unavailable.');
+        }
+
+        $contents = stream_get_contents($counter);
+        if ($contents === false) {
+            fclose($counter);
+            http_response_code(503);
+            exit('Export temporarily unavailable.');
+        }
+
+        $now = microtime(true);
+        $recent = [];
+        foreach (explode("\n", $contents) as $entry) {
+            if (is_numeric($entry) && (float) $entry > $now - 60) {
+                $recent[] = (float) $entry;
+            }
+        }
+
+        if (count($recent) >= 30) {
+            $retryAfter = max(1, (int) ceil(min($recent) + 60 - $now));
+            fclose($counter);
+
+            http_response_code(429);
+            header('Retry-After: ' . $retryAfter);
+            header('Content-Type: text/plain; charset=UTF-8');
+            exit('XML export limit reached for this database. Please retry later.');
+        }
+
+        $recent[] = $now;
+        $data = implode("\n", $recent) . "\n";
+        $saved = rewind($counter) && ftruncate($counter, 0)
+            && fwrite($counter, $data) === strlen($data)
+            && fflush($counter);
+        fclose($counter);
+
+        if (!$saved) {
+            http_response_code(503);
+            exit('Export temporarily unavailable.');
+        }
+    }
 }
 
 //write the output into single file
