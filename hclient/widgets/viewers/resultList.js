@@ -5111,10 +5111,24 @@ $.widget( "heurist.resultList", {
             return;
         }
 
+        // Dynamic sorting resends all matching IDs in a single search.
+        const maxDynamicSortRecords = 200000;
+        const recordset = this._currentRecordset;
+        if (Math.max(recordset.length(), recordset.count_total()) > maxDynamicSortRecords) {
+            this._resultSorter.val('default').hSelect('refresh');
+            window.hWin.HEURIST4.msg.showMsgDlg('Sorry, you have too many records in your results to be able to sort them dynamically. Please add the desired sort to your filter or else filter to a smaller subset before sorting');
+            return;
+        }
+
         window.hWin.HEURIST4.util.setDisabled(this._resultSorter, true);
         $parentEle.attr('title', 'Performing sort');
 
-        window.hWin.HAPI4.RecordSearch.doSearchWithCallback({q: [{ids: this._currentRecordset.getIds()}, {'sortby': sortby}], details: 'id'}, (response) => {
+        const request = {
+            q: [{ids: recordset.getIds()}, {sortby: sortby}],
+            detail: 'ids',
+            needall: 1
+        };
+        window.hWin.HAPI4.RecordSearch.doSearchWithCallback(request, (response) => {
 
             if(this._sortInterrupted){
                 this._sortInterrupted = false;
