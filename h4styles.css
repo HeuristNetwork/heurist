@@ -189,7 +189,7 @@ input.Temporal, .list_div {
 }
 
 .entity_selector {
-    cursor: hand;
+    cursor: pointer;
     border: 1px solid rgba(0, 0, 0, 0.2);
     padding: 0px 10px 0px 30px;
     overflow-y: auto;
