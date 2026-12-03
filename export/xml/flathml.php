@@ -182,7 +182,7 @@ if(!defined('PDIR')){
 
         $statePath = $counterDirectory . '/requests.json';
         $lock = @fopen($counterDirectory . '/requests.lock', 'c');
-        if ($lock === false || !flock($lock, LOCK_EX)) {
+        if ($lock === false || !flock($lock, LOCK_EX | LOCK_NB)) {
             http_response_code(503);
             exit('Export temporarily unavailable.');
         }
