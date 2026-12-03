@@ -155,48 +155,109 @@ if(!defined('PDIR')){
         exit;
     }
 
-    // Limit direct HTTP XML exports to 30 requests per database per minute.
+    // Count direct HTTP exports across all PHP workers and databases.
     if (PHP_SAPI !== 'cli') {
-        $counterPath = '/data/HEURIST_FILESTORE/_EXPORT_RATE_COUNTER.d/'
-            . hash('sha256', $system->dbname()) . '.txt';
-        $counter = fopen($counterPath, 'c+');
+        $limitOptions = ['options' => ['min_range' => 1]];
+        $perDatabaseLimit = filter_var(
+            defined('HEURIST_XML_EXPORT_RATE_PER_DATABASE') ? HEURIST_XML_EXPORT_RATE_PER_DATABASE : 30,
+            FILTER_VALIDATE_INT,
+            $limitOptions
+        ) ?: 30;
+        $overallLimit = filter_var(
+            defined('HEURIST_XML_EXPORT_RATE_OVERALL') ? HEURIST_XML_EXPORT_RATE_OVERALL : 100,
+            FILTER_VALIDATE_INT,
+            $limitOptions
+        ) ?: 100;
 
-        if ($counter === false || !flock($counter, LOCK_EX)) {
+        $counterDirectory = '/data/HEURIST_FILESTORE/_EXPORT_RATE_COUNTER.d';
+        // Another PHP worker may create the directory at the same time.
+        if (!is_dir($counterDirectory) && !@mkdir($counterDirectory, 0700)) {
+            clearstatcache(true, $counterDirectory);
+            if (!is_dir($counterDirectory)) {
+                error_log('flathml.php: Cannot create the export rate counter directory.');
+                http_response_code(503);
+                exit('Export temporarily unavailable.');
+            }
+        }
+
+        $statePath = $counterDirectory . '/requests.json';
+        $lock = @fopen($counterDirectory . '/requests.lock', 'c');
+        if ($lock === false || !flock($lock, LOCK_EX)) {
             http_response_code(503);
             exit('Export temporarily unavailable.');
         }
 
-        $contents = stream_get_contents($counter);
-        if ($contents === false) {
-            fclose($counter);
+        // Protect new and previously created counter directories from direct HTTP access.
+        $accessFile = $counterDirectory . '/.htaccess';
+        clearstatcache(true, $accessFile);
+        if (!is_file($accessFile)) {
+            $denyAccess = "Require all denied\n";
+            $temporaryAccessFile = @tempnam($counterDirectory, 'access-');
+            $accessFileInstalled = $temporaryAccessFile !== false
+                && @file_put_contents($temporaryAccessFile, $denyAccess) === strlen($denyAccess)
+                && @chmod($temporaryAccessFile, 0644)
+                && @rename($temporaryAccessFile, $accessFile);
+
+            if (!$accessFileInstalled) {
+                if ($temporaryAccessFile !== false) {
+                    @unlink($temporaryAccessFile);
+                }
+                fclose($lock);
+                error_log('flathml.php: Cannot install .htaccess in the export rate counter directory.');
+                http_response_code(503);
+                exit('Export temporarily unavailable.');
+            }
+        }
+
+        // Keep a separate lock file so replacing the state does not replace the lock.
+        $state = file_exists($statePath) ? @file_get_contents($statePath) : '[]';
+        $entries = $state === false ? null : json_decode($state, true);
+        if (!is_array($entries)) {
+            fclose($lock);
             http_response_code(503);
             exit('Export temporarily unavailable.');
         }
 
         $now = microtime(true);
+        $databaseKey = hash('sha256', $system->dbname());
         $recent = [];
-        foreach (explode("\n", $contents) as $entry) {
-            if (is_numeric($entry) && (float) $entry > $now - 60) {
-                $recent[] = (float) $entry;
+        $overallTimes = [];
+        $databaseTimes = [];
+        foreach ($entries as [$time, $key]) {
+            if ($time > $now - 60) {
+                $recent[] = [$time, $key];
+                $overallTimes[] = $time;
+                if ($key === $databaseKey) {
+                    $databaseTimes[] = $time;
+                }
             }
         }
 
-        if (count($recent) >= 30) {
-            $retryAfter = max(1, (int) ceil(min($recent) + 60 - $now));
-            fclose($counter);
-
+        $retryAt = 0;
+        foreach ([[$databaseTimes, $perDatabaseLimit], [$overallTimes, $overallLimit]] as [$times, $limit]) {
+            if (count($times) >= $limit) {
+                sort($times, SORT_NUMERIC);
+                $retryAt = max($retryAt, $times[count($times) - $limit] + 60);
+            }
+        }
+        if ($retryAt > 0) {
+            fclose($lock);
             http_response_code(429);
-            header('Retry-After: ' . $retryAfter);
+            header('Retry-After: ' . max(1, (int) ceil($retryAt - $now)));
             header('Content-Type: text/plain; charset=UTF-8');
-            exit('XML export limit reached for this database. Please retry later.');
+            exit('XML export rate limit reached. Please retry later.');
         }
 
-        $recent[] = $now;
-        $data = implode("\n", $recent) . "\n";
-        $saved = rewind($counter) && ftruncate($counter, 0)
-            && fwrite($counter, $data) === strlen($data)
-            && fflush($counter);
-        fclose($counter);
+        $recent[] = [$now, $databaseKey];
+        $data = json_encode($recent);
+        $temporaryPath = $data === false ? false : @tempnam($counterDirectory, 'requests-');
+        $saved = $temporaryPath !== false
+            && @file_put_contents($temporaryPath, $data) === strlen($data)
+            && @rename($temporaryPath, $statePath);
+        if (!$saved && $temporaryPath !== false) {
+            @unlink($temporaryPath);
+        }
+        fclose($lock);
 
         if (!$saved) {
             http_response_code(503);
