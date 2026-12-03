@@ -960,7 +960,7 @@ if(!$system->hasAccess()){
                     $login_icon.hide();
                 }
 
-                if(connectedRecIDs.length > 0){
+                if(typeof connectedRecIDs !== 'undefined' && connectedRecIDs.length > 0){
 
                     connectedRecIDs = typeof connectedRecIDs === 'string' ? JSON.parse(connectedRecIDs) : connectedRecIDs;
 
