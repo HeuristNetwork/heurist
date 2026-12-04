@@ -2249,39 +2249,80 @@ background: #8ea9b9
     filter: invert(100%) sepia(0%) saturate(5734%) hue-rotate(100deg) brightness(78%) contrast(89%);
 }
 
-.ui-icon-eye-explore {
-    background-image: url(hclient/assets/eye_explore.svg) !important; 
+/* SVG Icons, hclient/assets/ */
+.ui-icon-eye-explore, .ui-icon-date-range, .ui-icon-clear-formatting, .ui-icon-opacity, .ui-icon-network, .ui-icon-cell-merge,
+.ui-icon-border-full, .ui-icon-border-bottom, .ui-icon-border-clear, .ui-icon-border-top, .ui-icon-border-left, .ui-icon-border-right,
+.ui-icon-border-inner, .ui-icon-border-outer, .ui-icon-border-horizontal, .ui-icon-border-vertical,
+.ui-icon-align-top, .ui-icon-align-middle, .ui-icon-align-bottom{
+
     width: 18px;
     height: 18px;
     background-size: contain;
+}
+
+.ui-icon-eye-explore {
+    background-image: url(hclient/assets/eye_explore.svg) !important;
 }
 
 .ui-icon-date-range { 
-    background-image: url(hclient/assets/date_range.svg) !important; 
-    width: 18px;
-    height: 18px;
-    background-size: contain;
+    background-image: url(hclient/assets/date_range.svg) !important;
 }
 
 .ui-icon-clear-formatting { 
-    background-image: url(hclient/assets/clear_formatting.svg) !important; 
-    width: 18px;
-    height: 18px;
-    background-size: contain;
+    background-image: url(hclient/assets/clear_formatting.svg) !important;
 }
 
 .ui-icon-opacity { 
-    background-image: url(hclient/assets/opacity.svg) !important; 
-    width: 18px;
-    height: 18px;
-    background-size: contain;
+    background-image: url(hclient/assets/opacity.svg) !important;
 }
 
 .ui-icon-network{
-    background-image: url(hclient/assets/network.svg) !important; 
-    width: 18px;
-    height: 18px;
-    background-size: contain;
+    background-image: url(hclient/assets/network.svg) !important;
+}
+
+.ui-icon-cell-merge{
+    background-image: url(hclient/assets/cell-merge.svg) !important;
+}
+
+.ui-icon-border-full{
+    background-image: url(hclient/assets/border-full.svg) !important;
+}
+.ui-icon-border-outer{
+    background-image: url(hclient/assets/border-outer.svg) !important;
+}
+.ui-icon-border-inner{
+    background-image: url(hclient/assets/border-inner.svg) !important;
+}
+.ui-icon-border-horizontal{
+    background-image: url(hclient/assets/border-horizontal.svg) !important;
+}
+.ui-icon-border-vertical{
+    background-image: url(hclient/assets/border-vertical.svg) !important;
+}
+.ui-icon-border-left{
+    background-image: url(hclient/assets/border-left.svg) !important;
+}
+.ui-icon-border-top{
+    background-image: url(hclient/assets/border-top.svg) !important;
+}
+.ui-icon-border-right{
+    background-image: url(hclient/assets/border-right.svg) !important;
+}
+.ui-icon-border-bottom{
+    background-image: url(hclient/assets/border-bottom.svg) !important;
+}
+.ui-icon-border-clear{
+    background-image: url(hclient/assets/border-clear.svg) !important;
+}
+
+.ui-icon-align-top{
+    background-image: url(hclient/assets/align-top.svg) !important;
+}
+.ui-icon-align-middle{
+    background-image: url(hclient/assets/align-middle.svg) !important;
+}
+.ui-icon-align-bottom{
+    background-image: url(hclient/assets/align-bottom.svg) !important;
 }
 
 .ui-icon-aa { 
