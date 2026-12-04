@@ -12,7 +12,7 @@
 *               Databases listed in `HEURIST/databases_exclude_cronjobs.txt` are ignored.
 *               This script is intended to be run from the shell only.
 *               It may require `$serverName` to be defined in `heuristConfigIni.php`, e.g.:
-*               `if (!@$serverName && php_sapi_name() == 'cli') {$serverName = 'heuristre.net';}`
+*               `if (!@$serverName && php_sapi_name() == 'cli') {$serverName = 'heuristref.net';}`
 *
 * @project     Heurist academic knowledge management system
 * @package     Admin/dboperations

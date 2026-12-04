@@ -966,9 +966,9 @@ foreach ($this->imp_recordtypes as $rtyID){
         //if field does not exists, assign values from source
         foreach ($def_rts[$rtyID]['dtFields'] as $ftId => $def_field){ //loop by source
             $trg_dty_id = $this->fields_correspondence[$ftId];
-            if(!@$fields[ $trg_dty_id ]){
+            if(!@$fields[$trg_dty_id]){
                 //add
-                $fields[ $trg_dty_id ] = $def_field;
+                $fields[$trg_dty_id] = $def_field;
                 $isUpdated = true;
 
             }elseif($this->rename_target_entities){

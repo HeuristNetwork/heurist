@@ -64,7 +64,7 @@ final class RecordResolver
         }
 
         // ---- Definitions (structure export)
-        foreach (['rty','dty','trm','rst'] as $entity) {
+        foreach (['rty', 'dty', 'trm', 'rst'] as $entity) {
             if (!empty($params[$entity])) {
 
                 $params['fmt'] = 'xml';
@@ -166,13 +166,13 @@ final class RecordResolver
             if ($fmt === 'html') {
 
                 if (!empty($params['noheader'])) {
-                    $q = self::pick($params, ['db','recID','recid','id','noheader']);
+                    $q = self::pick($params, ['db', 'recID', 'recid', 'id', 'noheader']);
                     $q['db'] = $db;
                     $q['recID'] = $recid;
                     $q['noheader'] = 1;
                     return ['url' => "/{$version}/viewers/record/renderRecordData.php?" . http_build_query($q), 'status' => 302];
                 }
-                $q = self::pick($params, ['db','recID','recid','id']);
+                $q = self::pick($params, ['db', 'recID', 'recid', 'id']);
                 $q['db'] = $db;
                 $q['recID'] = $recid;
                 return ['url' => "/{$version}/viewers/record/viewRecord.php?" . http_build_query($q), 'status' => 302];
@@ -189,7 +189,7 @@ final class RecordResolver
         }
 
         // Export
-        if (in_array($fmt, ['xml','json','rdf','gephi','geojson','iiif','nodexl','pajek', 'rocrate'], true)) {
+        if (in_array($fmt, ['xml', 'json', 'rdf', 'gephi', 'geojson', 'iiif', 'nodexl', 'pajek', 'rocrate'], true)) {
             $q = [
                 'vers' => 2,
                 'fmt'  => $fmt,
@@ -283,7 +283,7 @@ final class RecordResolver
         $sysmsg = isset($error['sysmsg']) && is_array($error['sysmsg']) ?$error['sysmsg'] :[];
 
         if(!empty($error['message'])){
-            $message .= '<p>'.strip_tags($error['message'],['p','b','br','strong']).'</p>';
+            $message .= '<p>'.strip_tags($error['message'],['p', 'b', 'br', 'strong']).'</p>';
         }
 
         if(!empty($sysmsg['remote_url'])){

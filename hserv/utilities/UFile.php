@@ -1677,7 +1677,7 @@ function autoDetectSeparators($filename, $csv_linebreak = 'auto', $csv_enclosure
     setlocale(LC_ALL, 'en_US.utf8');
 
 
-    $delimiters = ["\t" => 0,',' => 0,';' => 0,':' => 0,'|' => 0,'-' => 0];
+    $delimiters = ["\t" => 0, ',' => 0, ';' => 0, ':' => 0, '|' => 0, '-' => 0];
     $force_tabs = false; // if the first line contains tab separators, default to tabs
 
     foreach ($delimiters as $csv_delimiter => $val) {

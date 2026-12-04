@@ -286,7 +286,7 @@ $mysqli = $system->getMysqli();
                         if ($file_a['size'] == $f_size && $file_a['md5'] == $f_md5){
                             //files are the same
                             $is_unique = false;
-                            $dups_files[$id]['dupes'][ $res4['ulf_ID'] ] = $res_fullpath;
+                            $dups_files[$id]['dupes'][$res4['ulf_ID']] = $res_fullpath;
 
                             break;
                         }

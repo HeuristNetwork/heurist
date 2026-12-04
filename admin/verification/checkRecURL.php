@@ -60,7 +60,7 @@ if(@$_REQUEST['download']==1){
     header('Content-Disposition: attachment; filename="'.$fname.'"');
 
     // TSV header
-    $cols = ["scope","rec_ID","detailTypeID","href","link_text","resolved_url","error"];
+    $cols = ["scope", "rec_ID", "detailTypeID", "href", "link_text", "resolved_url", "error"];
     print implode("\t",$cols)."\n";
 
     // Records.rec_URL
@@ -70,13 +70,13 @@ if(@$_REQUEST['download']==1){
             $err = $results['record_error'][$recId] ?? 'Invalid';
             $text = $results['record_text'][$recId] ?? $href;
             $row = ["record", $recId, "", $href, $text, $resolved, $err];
-            $row = array_map(function($v){ $v=strval($v); $v=str_replace(["\t","\r","\n"]," ",$v); return $v; }, $row);
+            $row = array_map(function($v){ $v=strval($v); $v=str_replace(["\t", "\r", "\n"]," ",$v); return $v; }, $row);
             print implode("\t",$row)."\n";
         }
     }
 
     // Field-based (text / file)
-    foreach(['text','file'] as $scope){
+    foreach(['text', 'file'] as $scope){
         if(isset($results[$scope]) && is_array($results[$scope])){
             foreach($results[$scope] as $recId=>$fields){
                 foreach($fields as $dty=>$hrefs){
@@ -85,7 +85,7 @@ if(@$_REQUEST['download']==1){
                         $resolved = $results[$scope.'_resolved'][$recId][$dty][$href] ?? $href;
                         $err = $results[$scope.'_error'][$recId][$dty][$href] ?? 'Invalid';
                         $row = [$scope, $recId, $dty, $href, $text, $resolved, $err];
-                        $row = array_map(function($v){ $v=strval($v); $v=str_replace(["\t","\r","\n"]," ",$v); return $v; }, $row);
+                        $row = array_map(function($v){ $v=strval($v); $v=str_replace(["\t", "\r", "\n"]," ",$v); return $v; }, $row);
                         print implode("\t",$row)."\n";
                     }
                 }

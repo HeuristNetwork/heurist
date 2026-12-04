@@ -92,7 +92,7 @@ final class FileIDRemapper
             }
             if(!preg_match('/^(\d+)-(\d+)$/',(string)($row['masterConceptID']??''),$match)){
                 $this->system->addError(HEURIST_INVALID_REQUEST,'A file mapping has an invalid Master concept identity.');return false;}
-            $oldSeen[$old]=true;$newSeen[$new]=true;$rows[]=['old'=>$old,'new'=>$new,'masterConcept'=>[(int)$match[1],(int)$match[2]]];
+            $oldSeen[$old]=true;$newSeen[$new]=true;$rows[]=['old'=>$old, 'new'=>$new, 'masterConcept'=>[(int)$match[1], (int)$match[2]]];
         }
         return $rows;
     }

@@ -71,7 +71,7 @@ class RecordsBatchResetThumbnails extends RecordsBatchAction
                 $fileCount++;
                 $obfuscation_id = preg_replace('/[^a-z0-9]/', "", $row[0]);//for snyk
                 $thumbnail_file = HEURIST_THUMB_DIR.'ulf_'.$obfuscation_id.'.png';//'ulf_ObfuscatedFileID'
-                if(in_array(strtolower($row[1] ?? ''), ['pdf','application/pdf'])
+                if(in_array(strtolower($row[1] ?? ''), ['pdf', 'application/pdf'])
                         || strtolower(pathinfo($row[4] ?? '', PATHINFO_EXTENSION))==='pdf'){
                     $pdfMatched++;
                     if(!array_key_exists($obfuscation_id, $pdfResults)){
