@@ -633,7 +633,7 @@ class ActionHandler {
             }
             case "menu-help-acknowledgements":
                 contentURL = window.hWin.HRes('acknowledgementsHeurist');
-                window.hWin.HEURIST4.msg.showMsgDlgUrl(contentURL, null, 'Acknowledgements', {isPopupDlg:true, width:500, height:550});
+                window.hWin.HEURIST4.msg.showMsgDlgUrl(contentURL, null, 'Acknowledgements', {isPopupDlg:true, width:500, height:600, default_palette_class: 'ui-heurist-admin'});
                 break;
             case "menu-help-about":
                 contentURL = window.hWin.HRes('aboutHeurist');
