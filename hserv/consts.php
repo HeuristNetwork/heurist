@@ -379,6 +379,9 @@ define('ICON_PLACEHOLDER', HEURIST_BASE_URL.'hclient/assets/16x16.gif');
 define('ICON_EXTLINK', HEURIST_BASE_URL.'hclient/assets/external_link_16x16.gif');
 define('ASSETS_URL', HEURIST_BASE_URL.'hclient/assets/');
 
+// Ticket record type concept code. The local record type ID is database-specific.
+const TICKET_CONCEPT_CODE = '8-23';
+
 /**
  * Record Type Definitions (`$rtDefines`)
  * Maps human-readable "magic strings" (e.g., 'RT_PERSON') to their original concept codes.
@@ -455,7 +458,7 @@ $rtDefines = array(
     'RT_CMS_PAGE' => array(99, 52),
     'RT_CMS_MENU' => array(99, 52), // deprecated alias of RT_CMS_PAGE (kept for custom website scripts)
 
-    'RT_BUG_REPORT' => array(8, 23),
+    'RT_BUG_REPORT' => array_map('intval', explode('-', TICKET_CONCEPT_CODE)),
 
     'RT_IIIF_ANNOTATION' => array(2, 109),
     'RT_IIIF_MANIFEST' => array(2, 110),

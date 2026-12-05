@@ -47,7 +47,7 @@ $.widget( "heurist.manageSysBugreport", $.heurist.manageEntity, {
 
     _program_area: null,
 
-    _editorPasteEvent: false,
+    _filePasteHandlingReady: false,
 
     /**
      * @brief Initializes the widget.
@@ -80,6 +80,13 @@ $.widget( "heurist.manageSysBugreport", $.heurist.manageEntity, {
     _initControls: function() {
 
         this.options.default_palette_class = 'ui-heurist-admin';
+
+        // bug_Description is a virtual field in the ticket submission form.
+        const description = this.options.entity.fields[this.getEntityFieldIdx('bug_Description')];
+        if(description){
+            description.openWysiwyg = true;
+            description.onEditorImagePaste = clipboard => this._pasteScreenshots(clipboard);
+        }
 
         if(!this.options.guestUser){
 
@@ -173,14 +180,18 @@ $.widget( "heurist.manageSysBugreport", $.heurist.manageEntity, {
             return null;
         }
 
-        res['bug_Image'] = [];
-        let $img_div = this._editing.getFieldByName('bug_Image');
-        $img_div.find('img').each((idx, img) => {
-            let matches = img.src.match(/~\d{10}(?:%20%28\d+%29)?\.(?:png|gif|jpg)/);
-            if(matches?.length == 1){
-                res['bug_Image'].push(matches[0]);
-            }
-        });
+        const screenshots = this._editing.getFieldByName('bug_Image');
+        const uploader = screenshots?.find('.hidden_image_uploader');
+        if(uploader?.length && uploader.fileupload('active') > 0){
+            window.hWin.HEURIST4.msg.showMsgFlash('Please wait for the screenshots to finish uploading.', 3000);
+            return null;
+        }
+
+        // Submit current field values, including only screenshots still in the form.
+        const files = screenshots?.editing_input('getValues') ?? [];
+        res['bug_Image'] = [...new Set(files.map(url => url.match(
+            /(?:^|\/)(~\d{10}(?:(?:%20| )(?:%28|\()\d+(?:%29|\)))?\.(?:png|gif|jpe?g))(?=[?#]|$)/i
+        )?.[1]).filter(Boolean))];
 
         res['bug_GuestUser'] = this.options.guestUser ? 1 : 0;
 
@@ -204,8 +215,7 @@ $.widget( "heurist.manageSysBugreport", $.heurist.manageEntity, {
      * @brief Performs actions after the edit form is initialized.
      * @override
      * @memberof heurist.manageSysBugreport
-     * Calls the parent's `_afterInitEditForm`. Then, it sets up the file uploader's paste zone
-     * to cover the entire dialog for easy screenshot pasting.
+     * Enables screenshot paste handling for this ticket form.
      * It pre-fills the `bug_URL` field with the current page URL.
      * Adds introductory help text and formats the `bug_Type` and `bug_Image` fields.
      * Finally, it calls `_setupProgramArea` to initialize the program area dropdown.
@@ -213,13 +223,6 @@ $.widget( "heurist.manageSysBugreport", $.heurist.manageEntity, {
     _afterInitEditForm: function(){
 
         this._super();
-
-        //find file uploader and make entire dialogue as a paste zone - to catch Ctrl+V globally
-        let ele = this.element.find('input[type=file]');
-
-        if(ele.length>0){
-            ele.fileupload('option', 'pasteZone', this.element);
-        }
 
         this.element.find('fieldset').addClass('sysBugReport');
 
@@ -491,7 +494,7 @@ $.widget( "heurist.manageSysBugreport", $.heurist.manageEntity, {
 
         this._super(changed_element);
 
-        if(changed_element?.enum_buttons !== null){
+        if(changed_element?.enum_buttons != null){
             this._formatBugTypeField();
         }else if(changed_element?.detailType === 'file'){
             this._formatBugImageField();
@@ -515,74 +518,47 @@ $.widget( "heurist.manageSysBugreport", $.heurist.manageEntity, {
 
     _setupFilePasteHandling: function(){
 
-        if(this._editorPasteEvent){
+        if(this._filePasteHandlingReady){
             return;
         }
+        this._filePasteHandlingReady = true;
 
         this._on(this.element, {
-            paste: (event) => {
-
-                let clipboardData = event.originalEvent.clipboardData || window.clipboardData;
-
-                if(!clipboardData || !clipboardData.items){
-                    return;
-                }
-
-                let files = clipboardData.files; //clipboardData.items
-                let filesToUpload = [];
-                for(let file of files){
-
-                    let fileDetails = file;
-                    if(file?.kind === 'file'){
-                        fileDetails = file[0].getAsFile();
-                    }
-
-                    filesToUpload.push(fileDetails);
-                }
-
-                if(filesToUpload.length > 0){
-
-                    window.hWin.HEURIST4.util.stopEvent(event);
+            paste: event => {
+                if(this._pasteScreenshots(event.originalEvent?.clipboardData)){
+                    event.preventDefault();
                     event.stopPropagation();
-
-                    let $input = this._editing.getFieldByName('bug_Image');console.log($input);
-                    if(!$input || $input.length === 0){
-                        return;
-                    }
-
-                    $input.editing_input('addPastedFiles', filesToUpload);
                 }
             },
-            dragover: (event) => {
-                window.hWin.HEURIST4.util.stopEvent(event);
-                event.preventDefault();
-            },
-            drop: (event) => {
-
-                window.hWin.HEURIST4.util.stopEvent(event);
-                event.preventDefault();
-
-                // Retrieve data from original event
-                event = event.originalEvent;
-                if(!event.dataTransfer || event.dataTransfer.files.length === 0){
-                    return;
+            dragover: event => event.preventDefault(),
+            drop: event => {
+                const files = Array.from(event.originalEvent?.dataTransfer?.files ?? []);
+                if(this._uploadScreenshots(files)){
+                    event.preventDefault();
+                    event.stopPropagation();
                 }
-
-                // Setup paste event
-                const pasteEvent = new ClipboardEvent('paste', {
-                    bubbles: true,
-                    cancelable: true
-                });
-
-                Object.defineProperty(pasteEvent, 'clipboardData', {
-                    value: event.dataTransfer,
-                    writable: false
-                });
-
-                // Trigger paste event
-                event.target.dispatchEvent(pasteEvent);
             }
         });
+    },
+
+    _pasteScreenshots: function(clipboard){
+
+        let files = Array.from(clipboard?.files ?? []).filter(file => file.type.startsWith('image/'));
+        if(!files.length){
+            files = Array.from(clipboard?.items ?? [])
+                .filter(item => item.kind === 'file' && item.type.startsWith('image/'))
+                .map(item => item.getAsFile()).filter(Boolean);
+        }
+        return this._uploadScreenshots(files);
+    },
+
+    _uploadScreenshots: function(files){
+
+        const screenshots = this._editing.getFieldByName('bug_Image');
+        if(!files.length || !screenshots?.length){
+            return false;
+        }
+        screenshots.editing_input('addPastedFiles', files);
+        return true;
     }
-    
 });
