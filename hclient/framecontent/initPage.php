@@ -235,6 +235,15 @@ if (!$invalid_access && (defined('CREATE_RECORDS') || defined('DELETE_RECORDS'))
 
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<?php if (defined('IS_INDEX_PAGE')) { ?>
+<script>
+    // Fit the desktop-width workspace to phones so the panel beside the menus has room.
+    if (Math.min(window.screen.width, window.screen.height) <= 600
+        && window.matchMedia('(pointer: coarse)').matches) {
+        document.querySelector('meta[name="viewport"]').content = 'width=1100';
+    }
+</script>
+<?php } ?>
 
 <!--
 <meta http-equiv="Content-Security-Policy" content="frame-ancestors 'self'; frame-src 'self' https://test-idp.federation.renater.fr;" />
