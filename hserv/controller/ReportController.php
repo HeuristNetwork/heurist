@@ -30,6 +30,9 @@ use hserv\utilities\USanitize;
  */
 class ReportController
 {
+    public const LONG_REPORT_THRESHOLD_SECS = 60;
+    public const REPORT_TIMEOUT_SECS = 5 * self::LONG_REPORT_THRESHOLD_SECS;
+
     /**
      * @var System The system instance for managing core functionalities.
      */
@@ -117,11 +120,11 @@ class ReportController
             if (in_array($action, ['get', 'export', 'save', 'delete', 'rename'], true)) {
                 $this->repAction->requireTemplateRights($template_file, !in_array($action, ['get', 'export'], true));
             }
-
+            
             if ($template_file && $action == null) {
                 $action = 'execute'; //by default
             }
-
+            
             switch ($action) {
                 case 'execute':
                     if (!$this->isExecutionAllowed()) {
@@ -297,13 +300,13 @@ class ReportController
     private function getTemplateFileName($action)
     {
         if (array_key_exists('template', $this->req_params)) {
-
+            
             $templateName = USanitize::sanitizeFileName(basename(urldecode($this->req_params['template'])), false);
 
             if($action==='get' &&  strpos($this->req_params['template'],'def/')===0){
                 $templateName = 'def/'.$templateName;
             }
-
+            
             return $templateName;
         }
 
@@ -325,7 +328,7 @@ class ReportController
      *
      * @return array The result of the update operation including error, created, and updated counts.
      */
-    public function updateTemplate()
+    public function updateTemplate($enforceTimeout = false)
     {
         $result_report = [0, 0, 0, 0, [], []];
         $is_void = false;
@@ -370,7 +373,7 @@ class ReportController
                     'template' => $row['rps_Template'],
                     'rps_id' => $row['rps_ID'],
                     'void' => $is_void
-
+                     
                 ];
 
 
@@ -395,14 +398,23 @@ class ReportController
                 if ($result != 3) {
                     $proc_start = time();
 
-                    if (!$repExec->execute()) {
+                    $reportKey = $row['rps_ID'] . ' ' . basename($row['rps_Template']);
+                    if ($enforceTimeout) {
+                        [$completed, $error, $timedOut] = $this->executeScheduledReport($params);
+                    } else {
+                        $completed = $repExec->execute();
+                        $error = $repExec->getError();
+                        $timedOut = false;
+                    }
+
+                    if (!$completed) {
                         $result = 0;
-                        $result_report[5][$row['rps_ID'] . ' ' . basename($row['rps_Template'])] = $repExec->getError();
+                        $result_report[5][$reportKey] = $error;
                     }
 
                     $proc_length = time() - $proc_start;
-                    if ($proc_length > 10) {
-                        $result_report[4][$row['rps_ID'] . ' ' . basename($row['rps_Template'])] = $proc_length;
+                    if ($timedOut || $proc_length > self::LONG_REPORT_THRESHOLD_SECS) {
+                        $result_report[4][$reportKey] = $proc_length;
                     }
                 }
 
@@ -413,4 +425,56 @@ class ReportController
 
         return $result_report;
     }
+    /**
+     * Run one scheduled report in a separate process with a wall-clock deadline.
+     *
+     * @return array{bool, ?string, bool} Completion status, error, and timeout status.
+     */
+    private function executeScheduledReport(array $params): array
+    {
+        $timeoutCommand = '/usr/bin/timeout';
+        if (!function_exists('proc_open') || !is_executable($timeoutCommand)) {
+            return [false, 'Scheduled report execution requires PHP proc_open and /usr/bin/timeout.', false];
+        }
+
+        $request = json_encode(['db' => $this->system->dbname(), 'params' => $params], JSON_INVALID_UTF8_SUBSTITUTE);
+        $input = tmpfile();
+        if ($input === false) {
+            return [false, 'Cannot open temporary input for the scheduled report worker.', false];
+        }
+
+        try {
+            if ($request === false || fwrite($input, $request) !== strlen($request) || !rewind($input)) {
+                return [false, 'Cannot prepare input for the scheduled report worker.', false];
+            }
+
+            $command = [
+                $timeoutCommand, '--kill-after=1s', self::REPORT_TIMEOUT_SECS . 's',
+                PHP_BINARY, dirname(__DIR__, 2) . '/admin/setup/dboperations/runLegacyScheduledReport.php'
+            ];
+            $process = proc_open($command, [0 => $input, 3 => ['pipe', 'w']], $pipes);
+            if (!is_resource($process)) {
+                return [false, 'Cannot start the scheduled report worker.', false];
+            }
+            $response = stream_get_contents($pipes[3]);
+            fclose($pipes[3]);
+            $exitCode = proc_close($process);
+        } finally {
+            fclose($input);
+        }
+
+        if ($exitCode === 124) {
+            return [false, 'Report exceeded the ' . self::REPORT_TIMEOUT_SECS . '-second time limit.', true];
+        }
+        if ($exitCode === 137) {
+            return [false, 'Report worker was killed (time limit: ' . self::REPORT_TIMEOUT_SECS . ' seconds).', true];
+        }
+
+        $result = is_string($response) ? json_decode($response, true) : null;
+        if ($exitCode !== 0 || !is_bool($result['completed'] ?? null)) {
+            return [false, 'Scheduled report worker exited without a result (status ' . $exitCode . ').', false];
+        }
+        return [$result['completed'], $result['error'] ?? null, false];
+    }
+
 }
