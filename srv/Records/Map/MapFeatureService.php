@@ -151,7 +151,7 @@ final class MapFeatureService
         $mode = (string)($options['mode'] ?? 'records');
         $simplify = !empty($options['simplify']);
         $extent = $options['extent'] ?? null;
-        $properties = is_callable($options['properties'] ?? null) ? $options['properties'] : null;
+        $extraProperties = is_callable($options['properties'] ?? null) ? $options['properties'] : null;
         $onBatch = is_callable($options['onBatch'] ?? null) ? $options['onBatch'] : null;
         $done = 0;
         $state = array(
@@ -171,7 +171,7 @@ final class MapFeatureService
 
         foreach(array_chunk($ids, self::BATCH_SIZE) as $topIds){
             $topRecords = $this->data->loadRecords($topIds, array('rec_Title'), array());
-            $extra = $properties !== null ? (array)call_user_func($properties, $topIds) : array();
+            $extra = $extraProperties !== null ? (array)call_user_func($extraProperties, $topIds) : array();
             $topById = array();
             foreach($topRecords as $record){
                 $id = intval($record['rec_ID']);
