@@ -239,11 +239,11 @@ class DeepL{
     /**
      * Prepares languages (source and target) before use in the translation request.
      *
-     * @param string $sourceLanguage Source/original language in AR2 or AR3 language code format
+     * @param ?string $sourceLanguage Source/original language in AR2 or AR3 language code format
      * @param string $targetLanguage Target language in AR2 or AR3 language code format
      * @return bool Whether the process was successful or not
      */
-    private function prepareTranslateText(string &$sourceLanguage, string &$targetLanguage) : bool{
+    private function prepareTranslateText(?string &$sourceLanguage, string &$targetLanguage) : bool{
 
         global $glb_lang_codes_index;
 
@@ -256,19 +256,21 @@ class DeepL{
             return false;
         }
 
-        // Ensure both source and target are AR2
-        $defSourceLanguage = $this->system->userGetPreference('layout_language', 'FR');
-        if(strlen($sourceLanguage) == 3){
-            $sourceLanguage = $glb_lang_codes_index[$sourceLanguage];
-        }
-        $sourceLanguage = strtoupper($sourceLanguage);
-
-        $isValidSourceLanguage = in_array($sourceLanguage, $this->DeepLLanguages) || array_key_exists('source', $this->DeepLLanguages) && in_array($sourceLanguage, $this->DeepLLanguages['source']);
-        $sourceLanguage = $isValidSourceLanguage ? $sourceLanguage : '';
-
-        if($sourceLanguage === '' && !empty($defSourceLanguage)){
-            $isValidSourceLanguage = in_array($defSourceLanguage, $this->DeepLLanguages) || array_key_exists('source', $this->DeepLLanguages) && in_array($defSourceLanguage, $this->DeepLLanguages['source']);
-            $sourceLanguage = $isValidSourceLanguage ? $defSourceLanguage : '';
+        // Keep an explicit source language even if the cached list is out of date.
+        // DeepL validates the supplied source code when it processes the request.
+        if($sourceLanguage !== null && $sourceLanguage !== ''){
+            $sourceLanguage = strtoupper($sourceLanguage);
+            if(strlen($sourceLanguage) === 3){
+                $sourceLanguage = $glb_lang_codes_index[$sourceLanguage] ?? '';
+            }
+            if($sourceLanguage === ''){
+                $this->system->addError(HEURIST_INVALID_REQUEST, 'The source language code is not recognised.');
+                return false;
+            }
+        }else{
+            $defaultSource = $this->system->userGetPreference('layout_language', 'FR');
+            $sourceLanguages = $this->DeepLLanguages['source'] ?? $this->DeepLLanguages;
+            $sourceLanguage = in_array($defaultSource, $sourceLanguages, true) ? $defaultSource : '';
         }
 
         if(strlen($targetLanguage) == 3){
