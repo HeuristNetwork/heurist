@@ -245,10 +245,6 @@ class DeepL{
      */
     private function prepareTranslateText(?string &$sourceLanguage, string &$targetLanguage) : bool{
 
-        global $glb_lang_codes_index;
-
-        initLangCodes();
-
         $this->getCachedLanguages();
 
         if(empty($targetLanguage)){
@@ -256,33 +252,29 @@ class DeepL{
             return false;
         }
 
-        // Keep an explicit source language even if the cached list is out of date.
-        // DeepL validates the supplied source code when it processes the request.
-        if($sourceLanguage !== null && $sourceLanguage !== ''){
-            $sourceLanguage = strtoupper($sourceLanguage);
-            if(strlen($sourceLanguage) === 3){
-                $sourceLanguage = $glb_lang_codes_index[$sourceLanguage] ?? '';
-            }
-            if($sourceLanguage === ''){
-                $this->system->addError(HEURIST_INVALID_REQUEST, 'The source language code is not recognised.');
-                return false;
-            }
-        }else{
-            $defaultSource = $this->system->userGetPreference('layout_language', 'FR');
-            $sourceLanguages = $this->DeepLLanguages['source'] ?? $this->DeepLLanguages;
-            $sourceLanguage = in_array($defaultSource, $sourceLanguages, true) ? $defaultSource : '';
-        }
+        // Validate source language.
+        // If invalid, attempt to use the default language.
+        // If the default is also invalid, change to empty string for DeepL auto detect.
+        $defaultSource = $this->getDefaultLanguage();
+        $sourceLanguage = strtoupper($sourceLanguage);
+        $sourceLanguage = getLangCode2($sourceLanguage) ?? '';
 
-        if(strlen($targetLanguage) == 3){
-            $targetLanguage = $glb_lang_codes_index[$targetLanguage];
-        }
-        $targetLanguage = strtoupper($targetLanguage);
-        $isValidTargetLanguage = in_array($targetLanguage, $this->DeepLLanguages) || array_key_exists('target', $this->DeepLLanguages) && in_array($targetLanguage, $this->DeepLLanguages['target']);
+        $sourceLanguages = $this->DeepLLanguages['source'] ?? $this->DeepLLanguages;
+        $sourceLanguage = in_array($sourceLanguage, $sourceLanguages) ? $sourceLanguage : '';
+        $sourceLanguage = $defaultSource !== '' && in_array($defaultSource, $sourceLanguages) ? $defaultSource : $sourceLanguage;
 
-        if(!$isValidTargetLanguage){
+        // Validate target language, required.
+        $newTargetLanguage = strtoupper($targetLanguage);
+        $newTargetLanguage = getLangCode2($newTargetLanguage) ?? '';
+
+        $targetLanguages = $this->DeepLLanguages['target'] ?? $this->DeepLLanguages;
+        $newTargetLanguage = in_array($newTargetLanguage, $targetLanguages) ? $newTargetLanguage : '';
+
+        if($newTargetLanguage === ''){ // Required
             $this->system->addError(HEURIST_INVALID_REQUEST, "The target language \"{$targetLanguage}\" is not supported by DeepL.");
             return false;
         }
+        $targetLanguage = $newTargetLanguage; // update target language
 
         return true;
     }
@@ -817,6 +809,23 @@ class DeepL{
         }
 
         return $text;
+    }
+
+    private function getDefaultLanguage() : string{
+
+        global $commonLanguagesForTranslation;
+
+        $defaultLanguage = $this->system->userGetPreference('layout_language', ''); // get user's preferred language
+
+        [$commonLanguages] = getPreparedLanguageList($this->system);
+        $commonLanguages = array_values($commonLanguages);
+
+        // use first language in list of allowed languages, if edited
+        if($commonLanguages !== $commonLanguagesForTranslation){
+            $defaultLanguage = array_shift($commonLanguages);
+        }
+
+        return getLangCode2($defaultLanguage) ?? '';
     }
 
     public function __destruct(){
