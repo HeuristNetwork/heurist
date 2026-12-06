@@ -109,7 +109,8 @@ final class MapFeatureService
             'simplify'=>$this->boolean($params['simplify'] ?? false),
             'extent'=>$extent,
             'properties'=>$this->time !== null && $this->boolean($params['when'] ?? false)
-                ? function(array $topIds): array { return $this->whenProperties($topIds); } : null
+                ? function(array $topIds): array { return $this->whenProperties($topIds); } : null,
+            'story'=>$this->boolean($params['story'] ?? false) ? $this->storyDefinitions() : null
         ), $state);
 
         $meta = function() use ($searchResult, $mode, $extent, &$state): array {
@@ -141,7 +142,8 @@ final class MapFeatureService
      * @param array $selection MapFieldSelector::parse() result (native and linked geo fields).
      * @param array $options mode ("records"|"features"), simplify (bool), extent (array|null),
      *        properties (callable fn(array $topIds): array<int,array> - extra feature
-     *        properties per record id), onBatch (callable fn(int $done) - after each batch).
+     *        properties per record id), onBatch (callable fn(int $done) - after each batch),
+     *        story (storyDefinitions() or null - places by role of story elements, plan 27q4 §12).
      * @param array $state Filled while iterating: returnedRecords, returnedFeatures,
      *        records and paths of linked geometry (for the metadata).
      * @return \Generator<array> Features.
@@ -153,6 +155,7 @@ final class MapFeatureService
         $extent = $options['extent'] ?? null;
         $extraProperties = is_callable($options['properties'] ?? null) ? $options['properties'] : null;
         $onBatch = is_callable($options['onBatch'] ?? null) ? $options['onBatch'] : null;
+        $story = is_array($options['story'] ?? null) ? $options['story'] : null;
         $done = 0;
         $state = array(
             'returnedRecords'=>count($ids),
@@ -178,6 +181,11 @@ final class MapFeatureService
                 $topById[$id] = isset($extra[$id]) ? array_merge($record, $extra[$id]) : $record;
             }
             $geometries = array_fill_keys($topIds, array());
+            // story elements: their places by role and their Animation and Styles; one feature per element
+            $stories = $story !== null ? $this->storyProperties($topRecords, $story, $simplify) : array();
+            foreach($stories as $storyId=>$storyValue){
+                if(isset($topById[$storyId])){ $topById[$storyId]['story'] = $storyValue; }
+            }
 
             $nativeFields = $selection['native'];
             if($selection['allNative']){
@@ -283,6 +291,16 @@ final class MapFeatureService
                 }
             }
 
+            // a story element (story=1) is one feature in both modes: all its places, `story` with them by role
+            foreach($stories as $storyId=>$storyValue){
+                if(!isset($topById[$storyId])){ continue; }
+                $all = array_merge($geometries[$storyId] ?? array(), $storyValue['begin'], $storyValue['transition'], $storyValue['end']);
+                unset($geometries[$storyId]);
+                if(empty($all)){ continue; }
+                $state['returnedFeatures']++;
+                yield $this->feature((string)$storyId, $topById[$storyId], $this->combine($all));
+            }
+
             if($mode === 'records'){
                 foreach($topIds as $topId){
                     if(empty($geometries[$topId])){ continue; }
@@ -324,6 +342,80 @@ final class MapFeatureService
                 $spans[] = array((string)$start, (string)($end === null || $end === '' ? $start : $end));
             }
             if(!empty($spans)){ $result[intval($record['rec_ID'])] = array('when'=>$spans); }
+        }
+        return $result;
+    }
+
+    /**
+     * Definitions of the story elements for `story=1` (plan 27q4 §12): the record type Story element (1414-100), the
+     * traversal to the places of each role (the default places of the story map: Start place 1414-1092, Transition
+     * places 1414-1090, End place 2-864 → Place 3-1009), the geo field 2-28 and the field Animation and Styles 2-1090.
+     * Null when the database has no Story element type.
+     */
+    private function storyDefinitions(): ?array
+    {
+        $lookup = $this->data->definitions();
+        $type = $lookup->localId('rty', '1414-100');
+        $place = $lookup->localId('rty', '3-1009');
+        $geo = $lookup->localId('dty', '2-28');
+        if($type < 1 || $place < 1 || $geo < 1){ return null; }
+        $roles = array();
+        foreach(array('begin'=>'1414-1092', 'transition'=>'1414-1090', 'end'=>'2-864') as $role=>$code){
+            $field = $lookup->localId('dty', $code);
+            if($field > 0){ $roles[$role] = $type.':lt'.$field.':'.$place; }
+        }
+        return array('type'=>$type, 'roles'=>$roles, 'geo'=>$geo, 'settings'=>$lookup->localId('dty', '2-1090'));
+    }
+
+    /**
+     * Places by role and the Animation and Styles text of the story elements of a batch.
+     *
+     * @param array $topRecords loadRecords() of the batch (rec_RecTypeID).
+     * @param array $story storyDefinitions().
+     * @return array<int,array{begin:array,transition:array,end:array,settings:?string}> By story element id.
+     */
+    private function storyProperties(array $topRecords, array $story, bool $simplify): array
+    {
+        $ids = array();
+        foreach($topRecords as $record){
+            if(intval($record['rec_RecTypeID'] ?? 0) === $story['type']){ $ids[] = intval($record['rec_ID']); }
+        }
+        if(empty($ids)){ return array(); }
+        $result = array();
+        foreach($ids as $id){
+            $result[$id] = array('begin'=>array(), 'transition'=>array(), 'end'=>array(), 'settings'=>null);
+        }
+        foreach($story['roles'] as $role=>$traversal){
+            // the expansion engine: only the places the user may see, in the order of the pointer values
+            $graph = $this->expansion->expand(new ExpansionRequest($ids, $traversal, array('includeHeaders'=>false)));
+            $pathId = null;
+            foreach($graph->getPaths() as $key=>$code){
+                if($code === $traversal){ $pathId = (string)$key; }
+            }
+            if($pathId === null){ continue; }
+            $occurrences = $graph->getOccurrences($pathId);
+            $owners = array();
+            foreach($occurrences as $occurrence){
+                $chain = $occurrence['recordIds'] ?? array();
+                if(!empty($chain)){ $owners[intval(end($chain))] = intval(end($chain)); }
+            }
+            $values = $this->data->loadFieldValues(array_values($owners), array($story['geo']));
+            foreach($occurrences as $occurrence){
+                $topId = intval($occurrence['top'] ?? 0);
+                $chain = $occurrence['recordIds'] ?? array();
+                if(!isset($result[$topId]) || empty($chain)){ continue; }
+                foreach($values[intval(end($chain))][$story['geo']] ?? array() as $value){
+                    $geometry = $this->geometry($value, $simplify);
+                    if($geometry !== null){ $result[$topId][$role][] = $geometry; }
+                }
+            }
+        }
+        if($story['settings'] > 0){
+            foreach($this->data->loadFieldValues($ids, array($story['settings'])) as $id=>$fields){
+                $value = $fields[$story['settings']][0] ?? null;
+                if(is_array($value)){ $value = $value['value'] ?? null; }
+                if(isset($result[$id]) && $value !== null && trim((string)$value) !== ''){ $result[$id]['settings'] = (string)$value; }
+            }
         }
         return $result;
     }
