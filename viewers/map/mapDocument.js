@@ -936,7 +936,7 @@ console.log(treedata);
         //
         // show/hide entire map document
         //
-        setMapDocumentVisibility: function( mapdoc_id, is_visibile ){
+        setMapDocumentVisibility: function( mapdoc_id, is_visible ){
             //loop trough all 
             if(!_isDocumentLoaded(mapdoc_id)) return;
             
@@ -948,12 +948,12 @@ console.log(treedata);
                     let record = records[idx];
                     let rtype = resdata.fld(record, 'rec_RecTypeID');
                     if( (rtype==RT_MAP_LAYER || rtype==RT_TLCMAP_DATASET) && record['layer']){
-                        (record['layer']).setVisibility( is_visibile ); //set all layers visible
+                        (record['layer']).setVisibility( is_visible ); //set all layers visible
                     }
                 }
             }
             
-            if(is_visibile){
+            if(is_visible){
                 if (_defineCRS( mapdoc_id )){
                     //not simple
                     _loadBaseMap( mapdoc_id );
