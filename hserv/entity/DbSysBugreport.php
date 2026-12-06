@@ -568,7 +568,13 @@ class DbSysBugreport extends DbEntityBase
             return false;
         }
 
-        $record['RecTypeID'] = $this->system->defineConstant('RT_BUG_REPORT');
+        global $rtDefines;
+        [$originDatabase, $originType] = $rtDefines['RT_BUG_REPORT'];
+        $record['RecTypeID'] = mysql__select_value(
+            $report_system->getMysqli(),
+            'SELECT rty_ID FROM defRecTypes WHERE rty_OriginatingDBID = ? AND rty_IDInOriginatingDB = ?',
+            ['ii', $originDatabase, $originType]
+        );
         if(!$record['RecTypeID']){
             $this->system->addError(HEURIST_ACTION_BLOCKED, 'The Ticket record type is missing from the Job Tracker.');
             return false;
