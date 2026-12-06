@@ -239,15 +239,11 @@ class DeepL{
     /**
      * Prepares languages (source and target) before use in the translation request.
      *
-     * @param string $sourceLanguage Source/original language in AR2 or AR3 language code format
+     * @param ?string $sourceLanguage Source/original language in AR2 or AR3 language code format
      * @param string $targetLanguage Target language in AR2 or AR3 language code format
      * @return bool Whether the process was successful or not
      */
-    private function prepareTranslateText(string &$sourceLanguage, string &$targetLanguage) : bool{
-
-        global $glb_lang_codes_index;
-
-        initLangCodes();
+    private function prepareTranslateText(?string &$sourceLanguage, string &$targetLanguage) : bool{
 
         $this->getCachedLanguages();
 
@@ -256,31 +252,29 @@ class DeepL{
             return false;
         }
 
-        // Ensure both source and target are AR2
-        $defSourceLanguage = $this->system->userGetPreference('layout_language', 'FR');
-        if(strlen($sourceLanguage) == 3){
-            $sourceLanguage = $glb_lang_codes_index[$sourceLanguage];
-        }
+        // Validate source language.
+        // If invalid, attempt to use the default language.
+        // If the default is also invalid, change to empty string for DeepL auto detect.
+        $defaultSource = $this->getDefaultLanguage();
         $sourceLanguage = strtoupper($sourceLanguage);
+        $sourceLanguage = getLangCode2($sourceLanguage) ?? '';
 
-        $isValidSourceLanguage = in_array($sourceLanguage, $this->DeepLLanguages) || array_key_exists('source', $this->DeepLLanguages) && in_array($sourceLanguage, $this->DeepLLanguages['source']);
-        $sourceLanguage = $isValidSourceLanguage ? $sourceLanguage : '';
+        $sourceLanguages = $this->DeepLLanguages['source'] ?? $this->DeepLLanguages;
+        $sourceLanguage = in_array($sourceLanguage, $sourceLanguages) ? $sourceLanguage : '';
+        $sourceLanguage = $defaultSource !== '' && in_array($defaultSource, $sourceLanguages) ? $defaultSource : $sourceLanguage;
 
-        if($sourceLanguage === '' && !empty($defSourceLanguage)){
-            $isValidSourceLanguage = in_array($defSourceLanguage, $this->DeepLLanguages) || array_key_exists('source', $this->DeepLLanguages) && in_array($defSourceLanguage, $this->DeepLLanguages['source']);
-            $sourceLanguage = $isValidSourceLanguage ? $defSourceLanguage : '';
-        }
+        // Validate target language, required.
+        $newTargetLanguage = strtoupper($targetLanguage);
+        $newTargetLanguage = getLangCode2($newTargetLanguage) ?? '';
 
-        if(strlen($targetLanguage) == 3){
-            $targetLanguage = $glb_lang_codes_index[$targetLanguage];
-        }
-        $targetLanguage = strtoupper($targetLanguage);
-        $isValidTargetLanguage = in_array($targetLanguage, $this->DeepLLanguages) || array_key_exists('target', $this->DeepLLanguages) && in_array($targetLanguage, $this->DeepLLanguages['target']);
+        $targetLanguages = $this->DeepLLanguages['target'] ?? $this->DeepLLanguages;
+        $newTargetLanguage = in_array($newTargetLanguage, $targetLanguages) ? $newTargetLanguage : '';
 
-        if(!$isValidTargetLanguage){
+        if($newTargetLanguage === ''){ // Required
             $this->system->addError(HEURIST_INVALID_REQUEST, "The target language \"{$targetLanguage}\" is not supported by DeepL.");
             return false;
         }
+        $targetLanguage = $newTargetLanguage; // update target language
 
         return true;
     }
@@ -815,6 +809,23 @@ class DeepL{
         }
 
         return $text;
+    }
+
+    private function getDefaultLanguage() : string{
+
+        global $commonLanguagesForTranslation;
+
+        $defaultLanguage = $this->system->userGetPreference('layout_language', ''); // get user's preferred language
+
+        [$commonLanguages] = getPreparedLanguageList($this->system);
+        $commonLanguages = array_values($commonLanguages);
+
+        // use first language in list of allowed languages, if edited
+        if($commonLanguages !== $commonLanguagesForTranslation){
+            $defaultLanguage = array_shift($commonLanguages);
+        }
+
+        return getLangCode2($defaultLanguage) ?? '';
     }
 
     public function __destruct(){

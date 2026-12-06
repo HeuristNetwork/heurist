@@ -32,7 +32,7 @@ require_once dirname(__FILE__).'/../records/search/recordFile.php';
 * Handles bug reports and contact form submissions.
 *
 * This class has two main functionalities:
-* 1. Creating ticket/bug report records: It can create new task records (Type 56, e.g., "Features, Bug, Issue")
+* 1. Creating ticket/bug report records: It creates records of the Ticket type
 *    in a designated Heurist bug tracker database (often `HEURIST_BUGREPORT_DATABASE` on `HEURIST_MAIN_SERVER`).
 *    This may involve remote communication if the current Heurist instance is not the main server.
 *    It also handles sending email notifications about the ticket/bug report.
@@ -84,9 +84,6 @@ class DbSysBugreport extends DbEntityBase
     Priority is given to fixing critical bugs affecting many users and to tickets submitted by members<br>
     of the <em>Heurist Network</em> association. Please consider <a href="https://forms.gle/xdAhjcZaSxpzkAsh9" target=_blank>joining the association</a> to support Heurist.<br>
     MEMBERSHIP;
-
-    /** @var int The Heurist Record Type ID for bug reports/tasks (currently 56). */
-    private const BUGREPORT_TYPE = 56;
 
     /** @var int The Heurist Group ID for Database Administrators (defaults to 2). */
     private const DB_ADMIN_ID = 2;
@@ -279,7 +276,6 @@ class DbSysBugreport extends DbEntityBase
         // NOTE: 'details' keys are DetailType IDs (dty_ID) in the Job Tracker schema.
         $new_record = [
             'ID' => 0,// New record
-            'RecTypeID' => self::BUGREPORT_TYPE,// Task (Feature, Bug, Issue) rectype on Heurist_Job_Tracker
             'NonOwnerVisibility' => 'public',// Force visibility to public
             'NonOwnerVisibilityGroups' => 0,// Force group visibility to everyone
             'OwnerUGrpID' => 0,// Force ownership to DB admins later
@@ -363,9 +359,9 @@ class DbSysBugreport extends DbEntityBase
             $reportDetails[self::DTY_FIELD_MAPPING['bug_Image']] = ['Image URLs' => []];
             foreach ($attachment_temp_name as $file) {
 
-                // Temp file naming normalisation: undo some URL encoding and strip '.png'.
-                // replace encoded space, brackets and remove extension
-                $file = str_replace(['%20', '%28', '%29', '.png'], [' ', '(', ')', ''], $file);
+                // Resolve the original temporary upload by its stem and supported extension.
+                $file = rawurldecode($file);
+                $file = preg_replace('/\.(?:png|gif|jpe?g)$/i', '', $file);
 
                 $info = parent::getTempEntityFile($file);
 
@@ -538,7 +534,7 @@ class DbSysBugreport extends DbEntityBase
      * After successfully creating the record, it sends an email notification.
      *
      * @param array $record The ticket data, structured as a Heurist record array
-     *                      (including 'RecTypeID', 'details', etc.).
+     *                      The receiving tracker resolves the record type before saving.
      * @return array|false An associative array `['status' => HEURIST_OK, 'data' => ['recID' => ..., 'email_sent' => ...]]`
      *                     on success, or false on failure. Errors are added to `$this->system`.
      */
@@ -569,6 +565,18 @@ class DbSysBugreport extends DbEntityBase
         if($using_db !== true || !$report_system_ready){
             $action = $report_system && !$report_system->hasAccess() ? 'access' : 'connect to';
             $this->system->addError(HEURIST_ACTION_BLOCKED, "Heurist was unable to $action the Job tracker database");
+            return false;
+        }
+
+        global $rtDefines;
+        [$originDatabase, $originType] = $rtDefines['RT_BUG_REPORT'];
+        $record['RecTypeID'] = mysql__select_value(
+            $report_system->getMysqli(),
+            'SELECT rty_ID FROM defRecTypes WHERE rty_OriginatingDBID = ? AND rty_IDInOriginatingDB = ?',
+            ['ii', $originDatabase, $originType]
+        );
+        if(!$record['RecTypeID']){
+            $this->system->addError(HEURIST_ACTION_BLOCKED, 'The Ticket record type is missing from the Job Tracker.');
             return false;
         }
 
@@ -997,7 +1005,7 @@ class DbSysBugreport extends DbEntityBase
     private function addDefaultValues($system, &$record){
 
         // Fetch defaults for the tracker record type (rst_DefaultValue can be scalar or encoded).
-        $bugReportType = self::BUGREPORT_TYPE;
+        $bugReportType = (int)$record['RecTypeID'];
         $def_values = mysql__select_assoc2($system->getMysqli(), "SELECT rst_DetailTypeID, rst_DefaultValue FROM defRecStructure WHERE rst_RecTypeID = {$bugReportType}");
 
         foreach($def_values as $dty_ID => $def_value){

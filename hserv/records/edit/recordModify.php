@@ -808,8 +808,7 @@ function recordSave($system, $record, $use_transaction=true, $suppress_parent_ch
     }
 
     //send notification email
-    $bugreportRecType = ConceptCode::getRecTypeLocalID('8-23');
-    if($bugreportRecType && $bugreportRecType == $rectype){
+    if($system->defineConstant('RT_BUG_REPORT') && $rectype == RT_BUG_REPORT){
         bugreportUpdate($system, $recID);
     }elseif($swf_emails!=null && !$block_swf_email){
 
@@ -4693,7 +4692,7 @@ function recordCheckLanguages($system, $recID, $recTypeID){
 /**
  * Sends an email notification when a ticket record's status is updated to 'DONE' or a child term of 'DONE'.
  *
- * This function checks if the updated record is a ticket (identified by `ConceptCode::getRecTypeLocalID('8-23')`).
+ * The caller checks the updated record type against `RT_BUG_REPORT` before invoking this function.
  * If the status field (identified by `ConceptCode::getDetailTypeLocalID('2-810')`) is set to a term that is 'DONE'
  * (identified by `ConceptCode::getTermLocalID('1037-3246')`) or one of its child terms, an email is sent to the
  * reporter (email from field `ConceptCode::getDetailTypeLocalID('1317-242')`).
@@ -4769,10 +4768,12 @@ function bugreportUpdate($system, $recID){
 
     $url = HEURIST_MAIN_SERVER . "/" . HEURIST_BUGREPORT_DATABASE . "/view/$recID";
 
+    $emailContent = bugreportEmailImageUrls($resolution.$desc, HEURIST_BASE_URL_PRO);
+
     $updateEmail = <<<EMAIL
     <div>The status of the following ticket has been updated to: <strong>$status</strong>.</div>
     <hr style="margin: 12px 0;">
-    <div>$resolution$desc</div>
+    <div>$emailContent</div>
     <hr style="margin: 16px 0 10px;">
     <div style="margin-bottom: 14px;"><i>Changes normally appear in the alpha version (/hx-alpha/, x = current version) overnight (UTC/western Europe) on any server with automated daily update (including HeuristAU.net &amp; Heurist.Huma-Num.fr). The production version (/heurist/) receives these changes at irregular intervals (generally 1 - 3 months). Clear cache (ctrl-shift-delete: clear cached images and files only, not cookies) then reload the page before testing.</i></div>
     <div>Reporter: $reportersName<br>$database</div>
@@ -4788,6 +4789,36 @@ function bugreportUpdate($system, $recID){
     }
 
     sendPHPMailer(null, 'Heurist Tickets updater', ['to' => $to, 'bcc' => $bcc], "H#{$recID}: {$title}", $updateEmail, null, true);
+}
+
+/**
+ * Resolves editor-relative Heurist image sources for ticket emails.
+ */
+function bugreportEmailImageUrls(string $html, string $baseUrl): string
+{
+    // Match complete attributes before src so quoted text and data-src are skipped.
+    $pattern = <<<'REGEX'
+~(<img\b(?:\s+(?!src\s*=)[^\s"'=<>/]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>`]+))?)*\s+src\s*=\s*)(?:"([^"]*)"|'([^']*)'|([^\s"'<>`]+))~i
+REGEX;
+
+    return preg_replace_callback($pattern, static function (array $image) use ($baseUrl): string {
+        $src = html_entity_decode($image[2] ?? $image[3] ?? $image[4], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        if (!str_starts_with($src, '?')) {
+            return $image[0];
+        }
+
+        parse_str(substr($src, 1), $query);
+        $db = $query['db'] ?? null;
+        $file = $query['file'] ?? null;
+        if (!is_string($db) || $db === '' || !is_string($file) || !preg_match('/^[a-z0-9]+$/D', $file) || is_numeric($file)) {
+            return $image[0];
+        }
+
+        $url = rtrim($baseUrl, '/').'/hserv/controller/fileDownload.php?'
+            .http_build_query(['db' => $db, 'file' => $file, 'embedplayer' => 1], '', '&', PHP_QUERY_RFC3986);
+
+        return $image[1].'"'.htmlspecialchars($url, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8').'"';
+    }, $html, -1, $count, PREG_UNMATCHED_AS_NULL) ?? $html;
 }
 
 /**

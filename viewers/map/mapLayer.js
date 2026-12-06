@@ -1306,7 +1306,7 @@ function HMapLayer( _options ) {
             /* it works
             return is_inited
                  && _nativelayer_id>0 && 
-                 options.mapwidget.mapping('isLayerVisibile', _nativelayer_id);
+                 options.mapwidget.mapping('isLayerVisible', _nativelayer_id);
             */                 
         },
         
