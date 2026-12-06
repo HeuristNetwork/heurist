@@ -808,7 +808,7 @@ function recordSave($system, $record, $use_transaction=true, $suppress_parent_ch
     }
 
     //send notification email
-    $bugreportRecType = ConceptCode::getRecTypeLocalID(TICKET_CONCEPT_CODE);
+    $bugreportRecType = $system->defineConstant('RT_BUG_REPORT');
     if($bugreportRecType && $bugreportRecType == $rectype){
         bugreportUpdate($system, $recID);
     }elseif($swf_emails!=null && !$block_swf_email){
@@ -4693,7 +4693,7 @@ function recordCheckLanguages($system, $recID, $recTypeID){
 /**
  * Sends an email notification when a ticket record's status is updated to 'DONE' or a child term of 'DONE'.
  *
- * This function checks if the updated record is a ticket (identified by `ConceptCode::getRecTypeLocalID(TICKET_CONCEPT_CODE)`).
+ * This function checks if the updated record is a ticket (identified by `$system->defineConstant('RT_BUG_REPORT')`).
  * If the status field (identified by `ConceptCode::getDetailTypeLocalID('2-810')`) is set to a term that is 'DONE'
  * (identified by `ConceptCode::getTermLocalID('1037-3246')`) or one of its child terms, an email is sent to the
  * reporter (email from field `ConceptCode::getDetailTypeLocalID('1317-242')`).
