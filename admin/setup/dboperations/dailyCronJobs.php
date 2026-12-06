@@ -6,7 +6,7 @@
 * @fileOverview This script is designed to be run by a daily cron job. It can perform several actions:
 *               1. `reminder`: Sends record reminders as specified in `usrReminders`.
 *               2. `report`: Updates reports based on schedules in `usrReportSchedule`.
-*               3. `url`: Checks if `rec_URL` and URL-like values are valid 
+*               3. `url`: Checks if `rec_URL` and URL-like values are valid
 *                   (database is skipped if `sys_URLCheckFlag` is false).
 *
 *               Databases listed in `HEURIST/databases_exclude_cronjobs.txt` are ignored.
@@ -43,8 +43,8 @@ if (@$argv) {
 // example:
 //  sudo php -f /var/www/html/heurist/admin/setup/dboperations/dailyCronJobs.php -- reminder report
 // sudo php -f /var/www/html/heurist/admin/setup/dboperations/dailyCronJobs.php -- url
-// php -f /var/www/html/heurist/admin/setup/dboperations/dailyCronJobs.php -- database osmak_1 report 
-                                                                                      
+// php -f /var/www/html/heurist/admin/setup/dboperations/dailyCronJobs.php -- database osmak_1 report
+
     $ARGV = array();
     $i=0;
     while ($i < count($argv)) {
