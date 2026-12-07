@@ -75,11 +75,13 @@ of the codebase and rename it to index.html
 // ---------------------------------------------------------------------------------
 // *** DO NOT CHANGE VERSION NUMBER, THIS IS SET BY THE HEURIST DEVELOPMENT TEAM ***
 
-$version = "7.3.2";// sets current program version number, determined by Heurist development lead
+$version = "7.4.0";// sets current program version number, determined by Heurist development lead
 
 $experimental = false; // do not change, false blocks execution of untested experimental code
 
 // ---------------------------------------------------------------------------------
+// 7.4.0  07 Dec 2026 Significant reorgnisation of server scripts and very extensive revisions 
+//                    far too numerous to list, including new Explore interface since september
 // 7.3.2  11 Nov 2026
 // 7.3.1  25 Oct 2026 Improve strucute refresh, OSD for PDFs, better human date interpretation
 // 7.3.0  06 Oct 2026 Improve metadata/DOI handling, API, mapping, Zotero, draft H8 Explorer
