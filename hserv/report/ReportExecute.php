@@ -1701,7 +1701,7 @@ Javascript wrap:<br>
 
         if(!is_array($values) || !array_key_exists(0,$values)) {$values = array($values);}
 
-        $allowedInfoTypes = ['caption','copyright','copyowner','description'];
+        $allowedInfoTypes = ['caption', 'copyright', 'copyowner', 'description'];
 
         foreach ($values as $idx => $fileinfo){
 

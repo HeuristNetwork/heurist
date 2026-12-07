@@ -678,7 +678,7 @@ $skip_auth_processing =
     ($resource === 'logout') ||
     $is_public_annotation_read ||
     ($resource === 'iiif') ||
-    in_array($resource, ['dbs','databases'], true);
+    in_array($resource, ['dbs', 'databases'], true);
 
 // Routes that may be used anonymously, but should still use
 // current session/JWT if provided

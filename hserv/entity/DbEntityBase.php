@@ -1129,7 +1129,7 @@ abstract class DbEntityBase
                 if(@$field['dtFields']['dty_Role']!='virtual'){
                     $this->fieldNames[] = $field['dtID'];
                 }
-                $this->fields[ $field['dtID'] ] = $field['dtFields'];
+                $this->fields[$field['dtID']] = $field['dtFields'];
 
                 if(@$field['dtFields']['dty_Role']=='primary'){
                     $this->primaryField = $field['dtID'];

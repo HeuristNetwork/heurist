@@ -94,7 +94,7 @@ function zoteroFailedRecordsReport($records) {
         .(!$syncingStep ? '<th>Action</th>' : '').'</tr></thead><tbody>';
     foreach ($actionable as $entry) {
         $html .= '<tr>';
-        foreach (['zotero_key','heurist_record_id','title','error','last_attempt'] as $field) {
+        foreach (['zotero_key', 'heurist_record_id', 'title', 'error', 'last_attempt'] as $field) {
             $html .= '<td>'.htmlspecialchars((string)($entry[$field] ?? ''), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8').'</td>';
         }
         if (!$syncingStep) {

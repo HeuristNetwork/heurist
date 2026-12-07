@@ -1436,7 +1436,7 @@ function fileGetMetadata($fileinfo){
     }
 
     // Populate common metadata
-    $isPdf = $mimeType==='application/pdf' || in_array(strtolower($fileinfo['ulf_MimeExt'] ?? ''), ['pdf','application/pdf']);
+    $isPdf = $mimeType==='application/pdf' || in_array(strtolower($fileinfo['ulf_MimeExt'] ?? ''), ['pdf', 'application/pdf']);
     $res['has_thumbnail'] = $isPdf;
     $res['mimetype'] = $isPdf ? 'application/pdf' : $mimeType;
     $res['original_name'] = $originalFileName;

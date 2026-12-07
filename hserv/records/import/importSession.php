@@ -226,7 +226,7 @@ public static function getMatchingSamples($imp_ID, $rty_ID){
             foreach($imp_session['sequence'] as $seq){
 
                 if($seq['rectype']==$rty_ID && !isEmptyArray(@$seq['mapping_flds'])){
-                    $matching[ $imp_session['import_name'] ] = $seq['mapping_flds'];
+                    $matching[$imp_session['import_name']] = $seq['mapping_flds'];
                     break;
                 }
             }

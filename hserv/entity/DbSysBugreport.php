@@ -275,10 +275,10 @@ class DbSysBugreport extends DbEntityBase
         // Build the Heurist record payload that will be created in the Job Tracker database.
         // NOTE: 'details' keys are DetailType IDs (dty_ID) in the Job Tracker schema.
         $new_record = [
-            'ID' => 0,// New record
-            'NonOwnerVisibility' => 'public',// Force visibility to public
-            'NonOwnerVisibilityGroups' => 0,// Force group visibility to everyone
-            'OwnerUGrpID' => 0,// Force ownership to DB admins later
+            'ID' => 0, // New record
+            'NonOwnerVisibility' => 'public', // Force visibility to public
+            'NonOwnerVisibilityGroups' => 0, // Force group visibility to everyone
+            'OwnerUGrpID' => 0, // Force ownership to DB admins later
             'details' => []
         ];
 

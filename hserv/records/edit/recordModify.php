@@ -4379,7 +4379,7 @@ function recordUpdateMaskFields($system, $recID, $rtyID = 0, $verbose = false){
         // Number range
         $range = count($matches) > 2 && is_string($matches[2]) && $matches[2][0] == '(' ? $matches[2] : [];
         $range = count($matches) > 3 && is_string($matches[3]) && $matches[3][0] == '(' ? $matches[3] : $range;
-        $range = empty($range) ? [] : explode(',', str_replace(['(',')'], '', $range));
+        $range = empty($range) ? [] : explode(',', str_replace(['(', ')'], '', $range));
 
         if(count($range) !== 2){ // only one number was provided
             $range = null;

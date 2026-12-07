@@ -538,12 +538,12 @@ if( is_empty($group_ID) && is_empty($user_ID) || is_empty($api_Key) ){
 }
 
 // Language values use the immutable base field, including non-standard fields.
-foreach (['2-965'=>'detailtype','2-496'=>'term'] as $concept=>$definitionType) {
+foreach (['2-965'=>'detailtype', '2-496'=>'term'] as $concept=>$definitionType) {
     $localID = $definitionType==='term' ? ConceptCode::getTermLocalID($concept) : ConceptCode::getDetailTypeLocalID($concept);
     if (!$localID) {
         if (!$syncingStep) { print '<p>Importing missing Language definition '.htmlspecialchars($concept).' automatically...</p>'; }
         $import = new DbsImport($system);
-        if (!$import->doPrepare(['defType'=>$definitionType,'conceptCode'=>$concept]) || !$import->doImport()) {
+        if (!$import->doPrepare(['defType'=>$definitionType, 'conceptCode'=>$concept]) || !$import->doImport()) {
             $message = 'Cannot import Language definition '.$concept.': '.$system->getErrorMsg();
             if ($syncingStep) { exitServerCall($message, HEURIST_ERROR); }
             print '<p>'.htmlspecialchars($message).'</p>'; exit;
@@ -552,7 +552,7 @@ foreach (['2-965'=>'detailtype','2-496'=>'term'] as $concept=>$definitionType) {
 }
 $collectionSetupMessages = [];
 $missingCollectionDefinitions = [];
-foreach (['1774-1189','1774-1190','1774-1191'] as $concept) {
+foreach (['1774-1189', '1774-1190', '1774-1191'] as $concept) {
     if (!ConceptCode::getDetailTypeLocalID($concept)) { $missingCollectionDefinitions[] = $concept; }
 }
 if ($missingCollectionDefinitions && !$syncingStep) {
@@ -1832,8 +1832,8 @@ function zoteroCountUnassigned($recordType, $sourceField) {
 /** Find the single vocabulary shared by every member of an explicit term list. */
 /** Preserve month precision for French Zotero publication dates. */
 function zoteroPublicationDate($value) {
-    $months=['janvier'=>1,'février'=>2,'fevrier'=>2,'mars'=>3,'avril'=>4,'mai'=>5,'juin'=>6,
-        'juillet'=>7,'août'=>8,'aout'=>8,'septembre'=>9,'octobre'=>10,'novembre'=>11,'décembre'=>12,'decembre'=>12];
+    $months=['janvier'=>1, 'février'=>2, 'fevrier'=>2, 'mars'=>3, 'avril'=>4, 'mai'=>5, 'juin'=>6,
+        'juillet'=>7, 'août'=>8, 'aout'=>8, 'septembre'=>9, 'octobre'=>10, 'novembre'=>11, 'décembre'=>12, 'decembre'=>12];
     $text=trim((string)$value);
     if (preg_match('/^([\p{L}]+)\s+(\d{4})$/u', $text, $match)) {
         $month=function_exists('mb_strtolower') ? mb_strtolower($match[1],'UTF-8') : strtolower($match[1]);
@@ -1897,7 +1897,7 @@ function resolveTermValue($fieldID, $dt_type, $value, $recordType = null) {
     $filtered = $structure[$structIndexes['rst_FilteredJsonTermIDTree'] ?? -1] ?? null;
     if ($filtered) { $allowed = array_intersect($allowed, $expand($filtered)); }
     $excluded = $getIDs($nonselectable);
-    foreach (['rst_TermIDTreeNonSelectableIDs','dty_TermIDTreeNonSelectableIDs'] as $key) {
+    foreach (['rst_TermIDTreeNonSelectableIDs', 'dty_TermIDTreeNonSelectableIDs'] as $key) {
         if (isset($structIndexes[$key])) { $excluded = array_merge($excluded, $getIDs($structure[$structIndexes[$key]] ?? '')); }
     }
     $allowed = array_diff($allowed, $excluded);
@@ -1930,25 +1930,25 @@ function resolveTermValue($fieldID, $dt_type, $value, $recordType = null) {
     if (!$isLanguage && $filtered && is_numeric($filtered)) { $parent = intval($filtered); }
     if (!$id) {
         $entity = new \hserv\entity\DbDefTerms($system);
-        $entity->setData(['isfull'=>1,'fields'=>[['trm_Label'=>trim((string)$value),
-            'trm_ParentTermID'=>$parent,'trm_Domain'=>'enum']]]);
+        $entity->setData(['isfull'=>1, 'fields'=>[['trm_Label'=>trim((string)$value),
+            'trm_ParentTermID'=>$parent, 'trm_Domain'=>'enum']]]);
         $ids = $entity->save();
         if ($ids===false || empty($ids)) { throw new RuntimeException('Cannot add term "'.trim((string)$value).'" to vocabulary Concept ID '.ConceptCode::getTermConceptID($parent).': '.$system->getErrorMsg()); }
         // Verify the stored row rather than trusting/casting a save response.
         $id = intval(mysql__select_value($system->getMysqli(),
             'SELECT trm_ID FROM defTerms WHERE trm_ParentTermID=? AND trm_Label=? AND trm_Domain="enum"',
-            ['is',$parent,trim((string)$value)]));
+            ['is', $parent, trim((string)$value)]));
         if ($id<=0) { throw new RuntimeException('No valid stored term ID for "'.trim((string)$value).'" in vocabulary Concept ID '.ConceptCode::getTermConceptID($parent).'.'); }
     }
     // Explicit allowed term sets must also include the new term; otherwise it
     // would be stored outside the selectable field constraint on the next run.
-    foreach ([['defDetailTypes','dty_', 'dty_ID', $fieldID,'dty_JsonTermIDTree',$tree],
-              ['defRecStructure','rst_', 'rst_ID', $structure[$structIndexes['rst_ID'] ?? -1] ?? 0,'rst_FilteredJsonTermIDTree',$filtered]] as $constraint) {
+    foreach ([['defDetailTypes', 'dty_', 'dty_ID', $fieldID, 'dty_JsonTermIDTree', $tree],
+              ['defRecStructure', 'rst_', 'rst_ID', $structure[$structIndexes['rst_ID'] ?? -1] ?? 0, 'rst_FilteredJsonTermIDTree', $filtered]] as $constraint) {
         [$table,$prefixName,$idColumn,$rowID,$column,$format] = $constraint;
         if ($format && !is_numeric($format)) {
             $updated = $getIDs($format); $updated[]=$id;
             if (!$rowID && $table==='defRecStructure') { $rowID=mysql__select_value($system->getMysqli(),'SELECT rst_ID FROM defRecStructure WHERE rst_RecTypeID='.intval($recordType).' AND rst_DetailTypeID='.intval($fieldID)); }
-            if (!$rowID || !mysql__insertupdate($system->getMysqli(),$table,$prefixName,[$idColumn=>intval($rowID),$column=>json_encode(array_values(array_unique($updated)))])) {
+            if (!$rowID || !mysql__insertupdate($system->getMysqli(),$table,$prefixName,[$idColumn=>intval($rowID), $column=>json_encode(array_values(array_unique($updated)))])) {
                 throw new RuntimeException('Cannot include new term in the selectable list for field Concept ID '.ConceptCode::getDetailTypeConceptID($fieldID).'.');
             }
         }

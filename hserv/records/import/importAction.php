@@ -3030,7 +3030,7 @@ public static function performImport($params, $mode_output){
     //indexes
     $recStruc = dbs_GetRectypeStructures(self::$system, array($recordType), 2);
     $recStruc = $recStruc['typedefs'];
-    $recTypeName = $recStruc[$recordType]['commonFields'][ $recStruc['commonNamesToIndex']['rty_Name'] ];
+    $recTypeName = $recStruc[$recordType]['commonFields'][$recStruc['commonNamesToIndex']['rty_Name']];
     $idx_name = $recStruc['dtFieldNamesToIndex']['rst_DisplayName'];
 
     $idx_fieldtype = $recStruc['dtFieldNamesToIndex']['dty_Type'];

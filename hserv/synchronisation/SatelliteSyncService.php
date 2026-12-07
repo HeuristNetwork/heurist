@@ -20,7 +20,7 @@ final class SatelliteSyncService
     {
         if(!SyncSchema::ensure($this->mysqli))return $this->system->addError(HEURIST_DB_ERROR,'Unable to initialise synchronisation support tables.');
         $lock='heurist-manifest-sync-'.$this->system->dbname();
-        if((int)mysql__select_value($this->mysqli,'SELECT GET_LOCK(?,0)',['s',$lock])!==1)
+        if((int)mysql__select_value($this->mysqli,'SELECT GET_LOCK(?,0)',['s', $lock])!==1)
             return $this->system->addError(HEURIST_ACTION_BLOCKED,'Another synchronisation is already running.');
         $progress=new SyncProgress($this->system);$progress->begin(0,0);
         try{
@@ -45,7 +45,7 @@ final class SatelliteSyncService
             foreach($masterTerms as $row){$have=$localIndex[$row['conceptID']]??null;
                 if(!$have||$have['label']!==$row['label']||($have['parentConceptID']??null)!==($row['parentConceptID']??null))$need[]=$row['conceptID'];}
             $progress->update('TERMS_FROM_MASTER','Master advertises '.count($masterTerms).' terms; requesting '.count($need).' missing or different terms.');
-            $termResult=['inserted'=>0,'updated'=>0];
+            $termResult=['inserted'=>0, 'updated'=>0];
             if($need){$fetched=$this->ok($client->termFetch($need));if($fetched===false)return $this->system->getError();$termResult=$local->applyMasterTerms($fetched['terms']??[]);}
             $progress->update('TERMS_COMPLETE','Terms complete: '.$termResult['inserted'].' added and '.$termResult['updated'].' labels/positions updated from Master.');
 
@@ -79,14 +79,14 @@ final class SatelliteSyncService
             }
             $message='Term and file synchronisation completed. Records were not synchronised because record transfer is the next separately specified stage.';
             $progress->complete($message,0,0);
-            return ['status'=>HEURIST_OK,'data'=>['state'=>'TERMS_AND_FILES_COMPLETE','satelliteTermConcepts'=>count($satTerms),
-                'termsAddedToMaster'=>count($termPayload),'masterTermConcepts'=>count($masterTerms),
-                'termsAddedToSatellite'=>$termResult['inserted'],'termsUpdatedOnSatellite'=>$termResult['updated'],
-                'satelliteFileConcepts'=>count($satFiles),'filesSentToMaster'=>$sent,
-                'masterFileConcepts'=>count($masterFiles),'filesReceivedBySatellite'=>$received,
-                'checksumsCalculated'=>$integrity['checksumsCalculated'],'missingPhysicalFiles'=>$integrity['missingPhysicalFiles']]];
+            return ['status'=>HEURIST_OK, 'data'=>['state'=>'TERMS_AND_FILES_COMPLETE', 'satelliteTermConcepts'=>count($satTerms),
+                'termsAddedToMaster'=>count($termPayload), 'masterTermConcepts'=>count($masterTerms),
+                'termsAddedToSatellite'=>$termResult['inserted'], 'termsUpdatedOnSatellite'=>$termResult['updated'],
+                'satelliteFileConcepts'=>count($satFiles), 'filesSentToMaster'=>$sent,
+                'masterFileConcepts'=>count($masterFiles), 'filesReceivedBySatellite'=>$received,
+                'checksumsCalculated'=>$integrity['checksumsCalculated'], 'missingPhysicalFiles'=>$integrity['missingPhysicalFiles']]];
         }catch(\Throwable $e){$this->system->addError(HEURIST_ACTION_BLOCKED,$e->getMessage(),get_class($e));$progress->fail($e->getMessage());return $this->system->getError();}
-        finally{mysql__select_value($this->mysqli,'SELECT RELEASE_LOCK(?)',['s',$lock]);}
+        finally{mysql__select_value($this->mysqli,'SELECT RELEASE_LOCK(?)',['s', $lock]);}
     }
 
     private function ok(array $response)

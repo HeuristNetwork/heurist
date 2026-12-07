@@ -324,7 +324,7 @@ class ImportHeurist {
 
                         }elseif($xml_det->geo){
 
-                            $geotype = @$GEO_TYPES[ ''.$xml_det->geo->type ];
+                            $geotype = @$GEO_TYPES[''.$xml_det->geo->type];
                             if(!$geotype) {$geotype = ''.$xml_det->geo->type;}
 
                             $detail = array('geo'=>array(

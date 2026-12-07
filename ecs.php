@@ -42,7 +42,7 @@ return ECSConfig::configure()
     //)
 
     // ...but first: take it step by step
-    ->withSpacesLevel(2)
-    ->withArrayLevel(0)
+    ->withSpacesLevel(3)
+    ->withArrayLevel(1)
     ->withControlStructuresLevel(0)
     ->withDocblockLevel(6);

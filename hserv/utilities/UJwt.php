@@ -69,7 +69,7 @@ class UJwt {
     }
 
     public static function jwt_create(array $claims, string $secret): string {
-        $header = ['alg'=>'HS256','typ'=>'JWT'];
+        $header = ['alg'=>'HS256', 'typ'=>'JWT'];
         $h = self::b64url_encode(json_encode($header, JSON_UNESCAPED_SLASHES));
         $p = self::b64url_encode(json_encode($claims, JSON_UNESCAPED_SLASHES));
         $sig = hash_hmac('sha256', "$h.$p", $secret, true);

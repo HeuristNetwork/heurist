@@ -24,10 +24,10 @@ final class SyncHttpClient
         $canonical=$satelliteID."\n".$timestamp."\n".$nonce."\n".$action."\n".hash('sha256',$body);
         $signature=hash_hmac('sha256',$canonical,$key);
         $url=rtrim((string)$master['url'],'/').'/hserv/controller/synchronisationController.php?db='.rawurlencode((string)$master['database']);
-        $curl=curl_init($url);curl_setopt_array($curl,[CURLOPT_POST=>true,CURLOPT_POSTFIELDS=>$body,CURLOPT_RETURNTRANSFER=>true,
-            CURLOPT_CONNECTTIMEOUT=>15,CURLOPT_TIMEOUT=>300,CURLOPT_HTTPHEADER=>['Content-Type: application/json',
-            'X-Heurist-Satellite-ID: '.$satelliteID,'X-Heurist-Sync-Timestamp: '.$timestamp,
-            'X-Heurist-Sync-Nonce: '.$nonce,'X-Heurist-Sync-Signature: '.$signature]]);
+        $curl=curl_init($url);curl_setopt_array($curl,[CURLOPT_POST=>true, CURLOPT_POSTFIELDS=>$body, CURLOPT_RETURNTRANSFER=>true,
+            CURLOPT_CONNECTTIMEOUT=>15, CURLOPT_TIMEOUT=>300, CURLOPT_HTTPHEADER=>['Content-Type: application/json',
+            'X-Heurist-Satellite-ID: '.$satelliteID, 'X-Heurist-Sync-Timestamp: '.$timestamp,
+            'X-Heurist-Sync-Nonce: '.$nonce, 'X-Heurist-Sync-Signature: '.$signature]]);
         $raw=curl_exec($curl);$status=(int)curl_getinfo($curl,CURLINFO_HTTP_CODE);$error=curl_error($curl);curl_close($curl);
         if($raw===false)return $this->diagnostic('connection_failed','The satellite could not connect to the Master.',$error.' Endpoint: '.$url);
         $response=json_decode($raw,true);
@@ -36,5 +36,5 @@ final class SyncHttpClient
         return $response;
     }
     private function diagnostic(string $code,string $message,string $detail):array
-    {return ['status'=>HEURIST_ACTION_BLOCKED,'message'=>$message,'sysmsg'=>$detail,'diagnosticCode'=>$code];}
+    {return ['status'=>HEURIST_ACTION_BLOCKED, 'message'=>$message, 'sysmsg'=>$detail, 'diagnosticCode'=>$code];}
 }

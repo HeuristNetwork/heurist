@@ -391,7 +391,7 @@ class DbVerifyURLs {
 
         $href = trim($href ?? '');
         if($href===''){
-            return ['type'=>'skip','original'=>$href,'url'=>null,'recId'=>null];
+            return ['type'=>'skip', 'original'=>$href, 'url'=>null, 'recId'=>null];
         }
 
         // decode common HTML entities
@@ -405,25 +405,25 @@ class DbVerifyURLs {
            strpos($l,'mailto:')===0 || strpos($l,'tel:')===0 ||
            strpos($l,'javascript:')===0)
         {
-            return ['type'=>'skip','original'=>$href,'url'=>null,'recId'=>null];
+            return ['type'=>'skip', 'original'=>$href, 'url'=>null, 'recId'=>null];
         }
 
         // Pure numeric -> internal record link
         if(preg_match('/^\d+$/', $href_decoded)){
             $rid = intval($href_decoded);
-            return ['type'=>'internal_recid','original'=>$href,'url'=>null,'recId'=>$rid];
+            return ['type'=>'internal_recid', 'original'=>$href, 'url'=>null, 'recId'=>$rid];
         }
 
         // Scheme-relative URL
         if(strpos($href_decoded,'//')===0){
             $base = parse_url($this->heuristDomain);
             $scheme = $base['scheme'] ?? 'https';
-            return ['type'=>'remote','original'=>$href,'url'=>$scheme.':'.$href_decoded,'recId'=>null];
+            return ['type'=>'remote', 'original'=>$href, 'url'=>$scheme.':'.$href_decoded, 'recId'=>null];
         }
 
         // Absolute http(s)
         if(preg_match('/^https?:\/\//i', $href_decoded)){
-            return ['type'=>'remote','original'=>$href,'url'=>$href_decoded,'recId'=>null];
+            return ['type'=>'remote', 'original'=>$href, 'url'=>$href_decoded, 'recId'=>null];
         }
 
         // Resolve relative links against this server (heuristDomain is scheme://host)
@@ -438,7 +438,7 @@ class DbVerifyURLs {
             $rel = '/'.$rel;
         }
 
-        return ['type'=>'remote','original'=>$href,'url'=>$this->heuristDomain.$rel,'recId'=>null];
+        return ['type'=>'remote', 'original'=>$href, 'url'=>$this->heuristDomain.$rel, 'recId'=>null];
     }
 
     /**
