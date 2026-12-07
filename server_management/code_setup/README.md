@@ -7,8 +7,11 @@ Overview:	Scripts for processing isntallation and updates on remote servers
 
 Location:   Place these scripts in /srv/scripts and make them executable
             If placed elsewhere the model crontab will require modification
+            
+Hint:       You will find it useful to ask ChatGPT or another AI for help particuarly if setting up
+            specific domains which point to your server and require redirecting
              
-Created: 	July 2025
+Created: 	July 2025, revised Dec 2026
 
 ---------------------------------------------------------------------
 

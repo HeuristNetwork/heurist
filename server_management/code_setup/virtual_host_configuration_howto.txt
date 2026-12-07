@@ -50,6 +50,7 @@ With the help of certbot your webserver will be configured and https version of 
 
 -----------------
 For more details please refer Apache documentation
+We also advise asking an AI for help if you are not familiar with virtual hosts
 
 https://httpd.apache.org/docs/2.4/vhosts/
 https://httpd.apache.org/docs/2.4/vhosts/examples.html
