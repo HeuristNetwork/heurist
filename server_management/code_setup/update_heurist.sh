@@ -1,10 +1,8 @@
-#! /bin/sh
-
-# update_heurist.sh: update script for Heurist, creates new copy. codeonly does not update the support packages.
+#!/bin/sh
 
 # @package     Heurist academic knowledge management system
 # @link        http://HeuristNetwork.org
-# @copyright   (C) 2005-2023 University of Sydney  2024 onwards Heurist Network
+# @copyright   (C) 2005-2024 University of Sydney (C) 2025 - Ian Johnson and Heurist Network
 # @author      Ian Johnson     <ian.johnson.heurist@gmail.com>
 # @license     http://www.gnu.org/licenses/gpl-3.0.txt GNU License 3.0
 # @version     7
@@ -15,135 +13,200 @@
 # distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied
 # See the License for the specific language governing permissions and limitations under the License.
 
-# Download and check everything before changing the installed code. Keep this
-# block self-contained: these scripts are also run directly through curl | sh.
+# Refresh one installed Heurist release using the reference server archives.
+# Examples
+#   ./update_heurist.sh h7-alpha sudo
+#   ./update_heurist.sh h7-alpha dummy codeonly   # root cron, no sudo or TTY
+#   ./update_heurist.sh heurist dummy codeonly    # production directory
+#
+# The second argument is the legacy privilege slot. Only "sudo" invokes
+# sudo. "codeonly" in either optional slot skips the shared support bundles.
+# This script also accepts its arguments when run with sh -s.
+#
+# The version directory is replaced as a unit. The update leaves the site
+# configuration, filestore and web aliases alone. Full updates overlay the
+# three support bundles, preserving files absent from the incoming archives.
+
+# Parse the complete update before running it, including when piped into
+# sh. An interrupted download cannot execute a partial script.
+{
 set -eu
-ref_server=https://heuristref.net
-base_dir="/var/www/html"
+
+distribution=https://heuristref.net/HEURIST/DISTRIBUTION
+install_root=/var/www/html/HEURIST
+support_dir="$install_root/HEURIST_SUPPORT"
 version=${1:-}
 privilege=
-codeonly=false
-for argument in "${2:-}" "${3:-}"; do
-    case "$argument" in
-        sudo) privilege=sudo ;;
-        codeonly) codeonly=true ;;
-        "") ;;
-        *) echo "Unknown argument: $argument" >&2; exit 2 ;;
-    esac
-done
+codeonly=no
+
+fail() { printf 'ERROR: %s\n' "$*" >&2; exit 1; }
+
+# Use sudo only for privileged commands. This works from a file or stdin.
+run() {
+    if [ "$privilege" = sudo ]; then sudo -- "$@"; else "$@"; fi
+}
+
+[ "$#" -le 3 ] || fail "Usage: update_heurist.sh <version> [sudo|dummy] [codeonly]"
 case "$version" in
-    h[0-9]*) ;;
-    *) echo "Usage: $0 <version, e.g. h7-alpha> [sudo] [codeonly]" >&2; exit 2 ;;
+    heurist|h[0-9]*) ;;
+    *) fail "Supply a version such as h7-alpha or heurist." ;;
 esac
 case "$version" in
-    *[!a-zA-Z0-9._-]*|*..*) echo "Invalid version: $version" >&2; exit 2 ;;
+    *[!A-Za-z0-9._-]*|*..*|*.tar.bz2) fail "Invalid archive name: $version" ;;
 esac
-run() { $privilege "$@"; }
-fail() { echo "ERROR: $*" >&2; exit 1; }
-install_root="$base_dir/HEURIST"
-run mkdir -p "$install_root"
-# Serialize installation and updates, including support packages shared by versions.
+[ "${2:-}" != sudo ] || privilege=sudo
+case "${2:-}:${3:-}" in
+    codeonly:*|*:codeonly) codeonly=yes ;;
+esac
+case "${3:-}" in ''|codeonly) ;; *) fail "The third argument must be codeonly." ;; esac
+
+[ "$(run id -u)" = 0 ] || fail "Run as root or supply sudo as the second argument."
+run test -d "$install_root" || fail "Install Heurist before running this updater."
+run test ! -L "$install_root/$version" ||
+    fail "$install_root/$version is a symlink. Update its actual version directory."
+if run test -e "$install_root/$version"; then
+    run test -d "$install_root/$version" || fail "Version path is not a directory: $version"
+fi
+run test -d "$support_dir" && run test ! -L "$support_dir" ||
+    fail "Expected an existing HEURIST_SUPPORT directory."
+
+# Apply the same root:heurist policy as the installer's setPermissions.sh
+# when the group is configured. Retain the legacy web-account ownership on
+# older installations without the group. Only the staged update is scanned.
+if getent group heurist >/dev/null; then
+    owner=root:heurist
+else
+    owner=
+    for account in apache nginx www-data; do
+        if id "$account" >/dev/null 2>&1; then owner=$account; break; fi
+    done
+    [ -n "$owner" ] || fail "Create the heurist group or configure a web service account."
+    printf 'Using legacy ownership %s because the heurist group is absent.\n' "$owner" >&2
+fi
+
+# All versions share the support bundles. Use the same lock directory as
+# the h7dev updater so only one update can publish at a time.
 lock="$install_root/.heurist-install.lock"
-run mkdir "$lock" 2>/dev/null || fail "Another installation may be running ($lock)."
 stage=
-backup=
 published=
-committed=false
+committed=no
+run mkdir -- "$lock" || fail "Could not acquire the update lock at $lock."
+
+# Restore any paths already put aside if publication fails. Keep staging
+# intact if restoration itself fails, so the old files can be recovered.
 cleanup() {
     status=$?
     trap - EXIT HUP INT TERM
-    if [ "$committed" = false ]; then
-        for relative in $published; do
-            run rm -rf "$install_root/$relative"
-            if [ -e "$backup/$relative" ] || [ -L "$backup/$relative" ]; then
-                run mv "$backup/$relative" "$install_root/$relative" ||
-                    echo "Restore $backup/$relative manually" >&2
+    recovered=yes
+    if [ "$committed" = no ]; then
+        for path in $published; do
+            if run test -e "$stage/backup/$path"; then
+                if ! run rm -rf -- "$install_root/$path" ||
+                   ! run mv -T -- "$stage/backup/$path" "$install_root/$path"; then
+                    recovered=no
+                fi
+            elif ! run test -e "$stage/ready/$path"; then
+                run rm -rf -- "$install_root/$path" || recovered=no
             fi
         done
     fi
-    [ -z "$stage" ] || run rm -rf "$stage"
-    run rmdir "$lock" || true
+    if [ "$recovered" = yes ]; then
+        [ -z "$stage" ] || run rm -rf -- "$stage" || status=1
+    else
+        printf 'Restore the previous files from %s/backup before retrying.\n' "$stage" >&2
+        status=1
+    fi
+    run rmdir -- "$lock" || status=1
     exit "$status"
 }
 trap cleanup EXIT
 trap 'exit 129' HUP
 trap 'exit 130' INT
 trap 'exit 143' TERM
-stage=$(run mktemp -d "$install_root/.heurist-stage.XXXXXXXX")
-run chmod 755 "$stage"
+stage=$(run mktemp -d "$install_root/.heurist-update.XXXXXXXX")
+run mkdir -p -- "$stage/unpacked" "$stage/ready/HEURIST_SUPPORT" "$stage/backup/HEURIST_SUPPORT"
+
+# Download once over HTTPS and unpack privately. GNU tar checks the stream
+# during extraction. The caller checks the files needed by each package.
+# Show progress on a terminal and keep cron output free of progress bars.
 fetch() {
     package=$1
-    destination=$2
-    archive="$stage/$package.tar.bz2"
-    run curl --fail --location --show-error --silent \
-        --connect-timeout 30 --max-time 1800 \
-        "$ref_server/HEURIST/DISTRIBUTION/$destination$package.tar.bz2" \
-        --output "$archive" || fail "Download failed: $package"
-    # Listing checks the complete compressed archive; reject unexpected roots
-    # and traversal before extraction, including accidentally returned HTML.
-    members=$(run tar -tjf "$archive") || fail "Invalid archive: $package"
-    printf '%s\n' "$members" | awk -v root="$package" '
-        { p=$0; sub(/^\.\//,"",p)
-          if (p !~ ("^" root "(/|$)") || p ~ /(^|\/)\.\.(\/|$)/) bad=1; n++ }
-        END { exit (bad || !n) }
-    ' || fail "Unexpected archive contents: $package"
-    run mkdir -p "$stage/unpacked"
-    run tar -xjf "$archive" -C "$stage/unpacked" || fail "Extraction failed: $package"
-    [ -d "$stage/unpacked/$package" ] && [ ! -L "$stage/unpacked/$package" ] ||
+    url=$2
+    printf 'Fetching %s\n' "$url"
+    if [ -t 2 ]; then set -- --progress-bar; else set -- --silent; fi
+    run curl "$@" --fail --show-error --location --proto '=https' --proto-redir '=https' \
+        --connect-timeout 20 --max-time 1800 --retry 2 \
+        --output "$stage/package.tar.bz2" "$url"
+    run tar --no-same-owner --no-same-permissions -xjf "$stage/package.tar.bz2" -C "$stage/unpacked"
+    run rm -- "$stage/package.tar.bz2"
+    run test -d "$stage/unpacked/$package" && run test ! -L "$stage/unpacked/$package" ||
         fail "Missing package directory: $package"
 }
-fetch "$version" ""
-# Reject empty/partial builds, even when they are valid tarballs.
+
+# Match the permissions policy on new code and support files only. Preserve
+# the legacy writable modes where the host has no heurist group.
+set_code_permissions() {
+    tree=$1
+    run chown -hR -- "$owner" "$tree"
+    if [ "$owner" = root:heurist ]; then
+        run find -P "$tree" -type d -exec chmod 2750 -- {} +
+        run find -P "$tree" -type f -exec chmod 0640 -- {} +
+    else
+        run chmod -R ug+rwX -- "$tree"
+    fi
+}
+
+fetch "$version" "$distribution/$version.tar.bz2"
 for required in index.php configIni.php autoload.php hserv/controller/index.php; do
-    [ -s "$stage/unpacked/$version/$required" ] || fail "Incomplete build: missing $required"
+    run test -s "$stage/unpacked/$version/$required" || fail "Incomplete build: missing $required"
 done
 for required in admin hclient hserv; do
-    [ -d "$stage/unpacked/$version/$required" ] || fail "Incomplete build: missing $required"
+    run test -d "$stage/unpacked/$version/$required" || fail "Incomplete build: missing $required"
 done
-if [ "$codeonly" = false ]; then
-    for support in external_h5 vendor help; do
-        fetch "$support" "HEURIST_SUPPORT/"
-        [ -n "$(run ls -A "$stage/unpacked/$support")" ] || fail "Empty support package: $support"
-    done
-    [ -s "$stage/unpacked/vendor/autoload.php" ] || fail "Missing vendor/autoload.php"
-fi
-for support in external_h5 vendor help; do
-    case "$support" in external_h5) link=external ;; *) link=$support ;; esac
-    run rm -rf "$stage/unpacked/$version/$link"
-    run ln -s "../HEURIST_SUPPORT/$support" "$stage/unpacked/$version/$link"
-done
-# Finish permissions before publishing. Missing platform-specific accounts are OK.
-for package in "$version" external_h5 vendor help; do
-    [ -d "$stage/unpacked/$package" ] || continue
-    for account in apache nginx www-data; do
-        if id "$account" >/dev/null 2>&1; then
-            run chown -R "$account" "$stage/unpacked/$package"
-            break
+run mv -T -- "$stage/unpacked/$version" "$stage/ready/$version"
+
+for bundle in external_h5 vendor help; do
+    if [ "$codeonly" = no ]; then
+        fetch "$bundle" "$distribution/HEURIST_SUPPORT/$bundle.tar.bz2"
+        [ -n "$(run ls -A -- "$stage/unpacked/$bundle")" ] || fail "Empty support package: $bundle"
+        if [ "$bundle" = vendor ]; then
+            run test -s "$stage/unpacked/vendor/autoload.php" || fail "Missing vendor/autoload.php"
         fi
-    done
-    if getent group heurist >/dev/null 2>&1; then
-        run chgrp -R heurist "$stage/unpacked/$package"
+        # Overlay the incoming files on a staged copy, as the old updater
+        # did on the live tree. Replace an existing file or link as a unit.
+        run test ! -L "$support_dir/$bundle" || fail "Support bundle is a symlink: $bundle"
+        if run test -d "$support_dir/$bundle"; then
+            run cp -a -- "$support_dir/$bundle" "$stage/ready/HEURIST_SUPPORT/$bundle"
+            run cp -a --remove-destination -- "$stage/unpacked/$bundle/." "$stage/ready/HEURIST_SUPPORT/$bundle/"
+        else
+            run mv -T -- "$stage/unpacked/$bundle" "$stage/ready/HEURIST_SUPPORT/$bundle"
+        fi
+        set_code_permissions "$stage/ready/HEURIST_SUPPORT/$bundle"
+    else
+        run test -d "$support_dir/$bundle" || fail "Missing installed support bundle: $bundle. Run a full update."
     fi
-    run chmod -R ug+rwX "$stage/unpacked/$package"
+
+    case "$bundle" in external_h5) link=external ;; *) link=$bundle ;; esac
+    run ln -sfnT -- "../HEURIST_SUPPORT/$bundle" "$stage/ready/$version/$link"
 done
-backup=$(run mktemp -d "$install_root/.heurist-backup.XXXXXXXX")
-run chmod 755 "$backup"
+set_code_permissions "$stage/ready/$version"
+
+# Renaming within the existing tree keeps each directory intact. Keep old paths in the
+# private staging area until the entire update succeeds. A full update
+# publishes the shared bundles before the new application version.
 publish() {
-    relative=$1
-    source=$2
-    run mkdir -p "$(dirname "$backup/$relative")"
-    if [ -e "$install_root/$relative" ] || [ -L "$install_root/$relative" ]; then
-        run mv "$install_root/$relative" "$backup/$relative"
+    path=$1
+    published="$path $published"
+    if run test -e "$install_root/$path"; then
+        run mv -T -- "$install_root/$path" "$stage/backup/$path"
     fi
-    published="$relative $published"
-    run mv "$source" "$install_root/$relative"
+    run mv -T -- "$stage/ready/$path" "$install_root/$path"
 }
-run mkdir -p "$install_root/HEURIST_SUPPORT"
-if [ "$codeonly" = false ]; then
-    for support in external_h5 vendor help; do
-        publish "HEURIST_SUPPORT/$support" "$stage/unpacked/$support"
-    done
+
+if [ "$codeonly" = no ]; then
+    for bundle in external_h5 vendor help; do publish "HEURIST_SUPPORT/$bundle"; done
 fi
-publish "$version" "$stage/unpacked/$version"
-committed=true
-echo "Installed $install_root/$version; previous files retained in $backup"
+publish "$version"
+committed=yes
+printf 'Heurist update installed in %s/%s\n' "$install_root" "$version"
+}
