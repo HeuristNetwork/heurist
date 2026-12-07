@@ -455,7 +455,7 @@ $rtDefines = array(
     'RT_CMS_PAGE' => array(99, 52),
     'RT_CMS_MENU' => array(99, 52), // deprecated alias of RT_CMS_PAGE (kept for custom website scripts)
 
-    'RT_BUG_REPORT' => [8, 23],
+    'RT_TICKET' => array(8, 23), // User Support Ticket/Bug Report
 
     'RT_IIIF_ANNOTATION' => array(2, 109),
     'RT_IIIF_MANIFEST' => array(2, 110),

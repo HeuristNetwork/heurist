@@ -808,7 +808,7 @@ function recordSave($system, $record, $use_transaction=true, $suppress_parent_ch
     }
 
     //send notification email
-    if($system->defineConstant('RT_BUG_REPORT') && $rectype == RT_BUG_REPORT){
+    if($system->defineConstant('RT_TICKET') && $rectype == RT_TICKET){
         bugreportUpdate($system, $recID);
     }elseif($swf_emails!=null && !$block_swf_email){
 
@@ -4692,7 +4692,7 @@ function recordCheckLanguages($system, $recID, $recTypeID){
 /**
  * Sends an email notification when a ticket record's status is updated to 'DONE' or a child term of 'DONE'.
  *
- * The caller checks the updated record type against `RT_BUG_REPORT` before invoking this function.
+ * The caller checks the updated record type against `RT_TICKET` before invoking this function.
  * If the status field (identified by `ConceptCode::getDetailTypeLocalID('2-810')`) is set to a term that is 'DONE'
  * (identified by `ConceptCode::getTermLocalID('1037-3246')`) or one of its child terms, an email is sent to the
  * reporter (email from field `ConceptCode::getDetailTypeLocalID('1317-242')`).
@@ -4708,7 +4708,7 @@ function bugreportUpdate($system, $recID){
     $recRecTypeID = mysql__select_value($mysqli, 'SELECT rec_RecTypeID FROM Records WHERE rec_ID = ?', ['i', $recID]);
 
     // Get local IDs for ticket fields
-    $system->defineConstant('RT_BUG_REPORT');
+    $system->defineConstant('RT_TICKET');
     $doneTrmID = ConceptCode::getTermLocalID('1037-3246');
     $statusDtyID = ConceptCode::getDetailTypeLocalID('2-810');
     $titleDtyID = ConceptCode::getDetailTypeLocalID('2-1');
@@ -4722,7 +4722,7 @@ function bugreportUpdate($system, $recID){
     $record = ['rec_ID' => $recID];
     recordSearchDetails($system, $record, ['freetext', 'blocktext', 'enum']);
 
-    if(!RT_BUG_REPORT || !isset($recRecTypeID, $doneTrmID, $statusDtyID, $titleDtyID, $descDtyID, $reporterEmailDtyID, $reporterNameDtyID, $databaseDtyID) || empty($record['details']) || RT_BUG_REPORT != $recRecTypeID){
+    if(!RT_TICKET || !isset($recRecTypeID, $doneTrmID, $statusDtyID, $titleDtyID, $descDtyID, $reporterEmailDtyID, $reporterNameDtyID, $databaseDtyID) || empty($record['details']) || RT_TICKET != $recRecTypeID){
         return;
     }
 
