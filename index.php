@@ -660,5 +660,6 @@ if(@$_SERVER['REQUEST_METHOD']=='POST'){
     <div id="heurist-dialog">
     </div>
 
+<?php require __DIR__ . '/hclient/framecontent/messageOfTheDay.php'; ?>
 </body>
 </html>

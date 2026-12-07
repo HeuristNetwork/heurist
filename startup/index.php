@@ -1350,5 +1350,6 @@ div.coverall-div {
 
     <div class="list_div ui-heurist-header"
         style="z-index:999999999; height:auto; max-height:200px; padding:4px;cursor:pointer;display:none;overflow-y: auto"></div>
+<?php require dirname(__DIR__) . '/hclient/framecontent/messageOfTheDay.php'; ?>
 </body>
 </html>
