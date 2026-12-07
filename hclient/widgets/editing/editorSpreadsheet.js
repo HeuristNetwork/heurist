@@ -43,7 +43,7 @@ class EditorSpreadsheet{
     static #highlightClasses = ['highlight-selected', 'highlight', 'highlight-top', 'highlight-bottom', 'highlight-left', 'highlight-right'];
 
     static #reversedAttributes = ['data-x', 'data-y']; // ignore these attributes, as JSS uses them
-    static #dataAttributes = new Set(['id', 'class', 'title', 'style', 'alt', 'width', 'height', 'dir', 'lang', 'rel', 'target', 'role']);
+    static #dataAttributes = new Set(['id', 'class', 'title', 'style', 'alt', 'width', 'height', 'dir', 'lang', 'rel', 'target', 'role', 'comment']);
 
     #DEBUG = false;
 
@@ -449,7 +449,7 @@ class EditorSpreadsheet{
         this.#createEditorContainer();
 
         // Init editor
-        this.#jspreadsheet = new jspreadsheet(this.#editorContainer, config);
+        this.#jspreadsheet = jspreadsheet(this.#editorContainer, config);
         this.#editor = this.#inputDiv.querySelector('.jss_spreadsheet');
         this.#initialInput = this.#input.value;
         this.#initialTableValue = this.#serialiseData() ?? '';
@@ -803,6 +803,14 @@ class EditorSpreadsheet{
 
             row.forEach(cell => {
 
+                if(typeof cell === 'boolean' || typeof cell === 'number'){
+                    cell = String(cell);
+                }
+                if(cell.indexOf('type="checkbox"') > 0){ // get boolean value
+                    cell = this.#jspreadsheet.getValueFromCoords(x, y);
+                    cell = String(cell);
+                }
+
                 const attributes = this.#options.export.styling ? this.#getCellAttributes(x, y) : '';
                 x ++;
 
@@ -832,6 +840,15 @@ class EditorSpreadsheet{
             let x = 0;
 
             return row.map(cell => {
+
+                if(typeof cell === 'boolean' || typeof cell === 'number'){
+                    cell = String(cell);
+                }
+
+                if(cell.indexOf('type="checkbox"') > 0){ // get boolean value
+                    cell = this.#jspreadsheet.getValueFromCoords(x, y);
+                    cell = String(cell);
+                }
 
                 const attributes = this.#options.export.styling ? ` ${this.#getCellAttributes(x, y)}` : '';
                 x ++;

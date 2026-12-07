@@ -261,7 +261,7 @@ class DeepL{
 
         $sourceLanguages = $this->DeepLLanguages['source'] ?? $this->DeepLLanguages;
         $sourceLanguage = in_array($sourceLanguage, $sourceLanguages) ? $sourceLanguage : '';
-        $sourceLanguage = $defaultSource !== '' && in_array($defaultSource, $sourceLanguages) ? $defaultSource : $sourceLanguage;
+        $sourceLanguage = $sourceLanguage === '' && $defaultSource !== '' && in_array($defaultSource, $sourceLanguages) ? $defaultSource : $sourceLanguage;
 
         // Validate target language, required.
         $newTargetLanguage = strtoupper($targetLanguage);

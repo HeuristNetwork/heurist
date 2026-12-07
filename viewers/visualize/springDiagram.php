@@ -563,7 +563,7 @@ function addNewConnections(recordIDs, data){
             if(callbackFunctions === null && typeof visualiserCallbackFunctions === 'object' && Object.keys(visualiserCallbackFunctions).length > 0){
                 callbackFunctions = visualiserCallbackFunctions;
             }
-            if(typeof nodeSettings === 'object' && Object.keys(nodeSettings).length > 0){
+            if(nodeSettings && typeof nodeSettings === 'object' && Object.keys(nodeSettings).length > 0){
                 nodeSettings = visualiserNodeSettings;
             }
 
