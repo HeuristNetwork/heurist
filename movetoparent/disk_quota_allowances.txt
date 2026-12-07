@@ -5,7 +5,7 @@
 // multipart upload of files of any size and specifies disk space quota 
 // for file_uploads and uploaded_tilestacks folders for each database specified
 // 
-// If it is not set the default quota is 1GB and max upload file size is limited by upload_max_filesize in php.ini
+// If it is not set the default quota is 10GB and max upload file size is limited by upload_max_filesize in php.ini
 
 // List one database name per line (exclude hdb_ prefix) followed by quota in either G, M or bytes. Order is unimportant.
 // For example:  ExpertNation 2G    

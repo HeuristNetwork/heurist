@@ -1,44 +1,29 @@
+# This is the suggested robots.txt file for a Heurist server
+
+# Allow crawling of published Heurist content only.
 User-agent: *
-Disallow: /HEURIST_FILESTORE/
-Disallow: /heurist/
-Disallow: /heurist/admin/
-Disallow: /heurist/export/
-Disallow: /heurist/hclient/
-Disallow: /heurist/hserv/
-Disallow: /heurist/import/
-Disallow: /heurist/movetoparent/
-Disallow: /heurist/redirects/
-Disallow: /heurist/server_management/
-Disallow: /heurist/startup/
-Disallow: /heurist/viewers/
-Disallow: /h6-alpha/
-Disallow: /h6-beta/
-Disallow: /h6-ij/
-Disallow: /h6-ao/
-Disallow: /h6-bm/
-Disallow: /h7-alpha/
-Disallow: /h7-beta/
-Disallow: /h7-ij/
-Disallow: /h7-ao/
-Disallow: /h7-bm/
-Disallow: /h8-alpha/
-Disallow: /h8-beta/
-Disallow: /h8-ij/
-Disallow: /h8-ao/
-Disallow: /h8-bm/
-Disallow: /h9-alpha/
-Disallow: /h9-beta/
-Disallow: /h9-ij/
-Disallow: /h9-ao/
-Disallow: /h9-bm/
-Disallow: /h10-alpha/
-Disallow: /h10-beta/
-Disallow: /h10-ij/
-Disallow: /h10-ao/
-Disallow: /h10-bm/
-Disallow: /h11-alpha/
-Disallow: /h11-beta/
-Disallow: /h11-ij/
-Disallow: /h11-ao/
-Disallow: /h11-bm/
-Sitemap: [enter your domain here]/sitemap.xml
+Disallow: /
+Allow: /HEURIST/HarvestableDatabaseDescriptions/
+Allow: /sitemap.xml$
+
+# Add Allow rules for the actual public URL paths of generated pages:
+
+# Open a published page on this server and copy its public URL from the
+# browser's address bar. Use the URL visitors see after any redirects.
+#
+# If the URL is https://heurist.example.org/my-project/about,
+# and all pages under /my-project/ should be crawlable, add this line:
+#     Allow: /my-project/
+#
+# Use only the path, starting with "/", and keep the trailing "/" when allowing
+# a whole directory. Repeat for each published site on this hostname.
+#
+# If the public URL includes a "?" and uses a shared Heurist script,
+# use the public URL path and query string for the page. Ask the server
+# administrator for a site-specific rule if there are many such pages.
+#
+# If you have a sitemap, check that every page listed in it is covered
+# by an Allow rule. For the Sitemap: line, use the full URL of the
+# sitemap itself, including https:// and the real hostname. If the
+# sitemap is at a different path, update its Allow rule too. If there
+# is no sitemap, omit the Sitemap: line.
