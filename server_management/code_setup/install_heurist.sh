@@ -18,7 +18,7 @@
 # Usage
 #   bash install_heurist.sh h7-alpha sudo       # as a user with sudo access
 #   bash install_heurist.sh h7-alpha            # as root
-#   bash install_heurist.sh heurist sudo         # use the published production archive
+#   bash install_heurist.sh heurist sudo        # use the published production archive
 #
 # Before running
 #   Configure Apache, PHP/PHP-FPM and the database for the selected Heurist
@@ -50,11 +50,10 @@ distribution=https://heuristref.net/HEURIST/DISTRIBUTION
 base_dir=/var/www/html
 heurist_dir="$base_dir/HEURIST"
 
-# Older packages lack the helper. Pin the fallback to the reviewed h7dev
-# revision so the same package does not pick up a moving copy of the script.
+# Use the independently maintained distribution copy first. If it is
+# absent, use the helper shipped with the selected application package.
 permissions_path=server_management/setPermissions.sh
-permissions_revision=92c233be8c886246edc96043770f69a139a6da01
-permissions_url="https://raw.githubusercontent.com/HeuristNetwork/heurist/$permissions_revision/$permissions_path"
+permissions_url="$distribution/setPermissions.sh"
 
 # Explain a failed check and stop before proceeding.
 fail() {
@@ -82,7 +81,7 @@ cleanup() {
 download_archive() {
     local url=$1 destination=$2
     printf 'Downloading %s\n' "$url"
-    curl --fail --show-error --silent --location --proto '=https' --proto-redir '=https' \
+    curl --fail --show-error --progress-bar --location --proto '=https' --proto-redir '=https' \
         --connect-timeout 20 --retry 2 --output "$work_dir/package.tar.bz2" "$url"
     tar --no-same-owner --no-same-permissions -xjf "$work_dir/package.tar.bz2" -C "$destination"
     rm -- "$work_dir/package.tar.bz2"
@@ -150,16 +149,37 @@ for bundle in external_h5 vendor help; do
         fail "The support archive must contain the $bundle directory."
 done
 
-# Prefer the package's helper. Install the pinned fallback into the same
-# code directory so it is available for future maintenance as well.
-if [[ ! -f "$source_dir/$permissions_path" ]]; then
-    printf 'Fetching the permissions helper from the reviewed h7dev revision.\n'
-    mkdir -p -- "$source_dir/server_management"
-    curl --fail --show-error --silent --location --proto '=https' --proto-redir '=https' \
-        --connect-timeout 20 --retry 2 --output "$source_dir/$permissions_path" "$permissions_url"
-fi
-[[ -s "$source_dir/$permissions_path" ]] || fail "The permissions helper is empty."
-bash -n "$source_dir/$permissions_path"
+# Fetch the distribution helper into private staging so we can inspect
+# the HTTP status before installing it. A missing file (404 or 410)
+# permits the package fallback. Network errors, other HTTP errors and
+# invalid helper files stop the install before it writes to the web root.
+printf 'Checking for the independently maintained permissions helper.\n'
+permissions_status=$(curl --show-error --silent --location --proto '=https' --proto-redir '=https' \
+    --connect-timeout 20 --retry 2 --output "$work_dir/setPermissions.sh" --write-out '%{http_code}' \
+    "$permissions_url") || fail "Could not download $permissions_url."
+
+case "$permissions_status" in
+    200)
+        printf 'Using the permissions helper from HeuristRef.net DISTRIBUTION.\n'
+        [[ ! -L "$source_dir/server_management" ]] || fail "Unexpected server_management symlink in the package."
+        mkdir -p -- "$source_dir/server_management"
+        cp --remove-destination -T -- "$work_dir/setPermissions.sh" "$source_dir/$permissions_path"
+        ;;
+    404|410)
+        printf 'Distribution helper is absent. Looking for the package helper at %s.\n' "$permissions_path"
+        ;;
+    *)
+        fail "HeuristRef.net returned HTTP $permissions_status for $permissions_url."
+        ;;
+esac
+permissions_file="$source_dir/$permissions_path"
+[[ ! -L "${permissions_file%/*}" && -f "$permissions_file" && ! -L "$permissions_file" && -s "$permissions_file" ]] ||
+    fail "Missing or empty permissions helper: $permissions_path"
+IFS= read -r permissions_header < "$permissions_file" ||
+    fail "Cannot read the permissions helper header."
+[[ "$permissions_header" == '#!/usr/bin/env bash' || "$permissions_header" == '#!/bin/bash' ]] ||
+    fail "The permissions helper must start with a Bash shebang."
+bash -n "$permissions_file"
 
 # Some packages already include the support symlinks. Set the expected
 # relative targets explicitly. GNU ln -T treats the destination as a link

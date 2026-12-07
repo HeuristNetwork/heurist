@@ -1,5 +1,9 @@
 #!/usr/bin/env bash
 
+# NOTE: a copy of this script is included in the HeuristRef.net DISTRIBUTION directory as a 
+# precaution agaist a sneaky code change in the repository which might pass unnoticed.
+# If the permissions are to be changed, update the file there.
+
 # setPermisisons.sh : traverse the HEURIST  and HEURIST_FIELSTORE directories 
 # setting permissions on all files and directories. Called by install and update
 # scripts and nightly to ensure any permission errors are fixed.
