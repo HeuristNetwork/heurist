@@ -576,7 +576,7 @@ class DbSysBugreport extends DbEntityBase
             'SELECT rty_ID FROM defRecTypes WHERE rty_OriginatingDBID = ? AND rty_IDInOriginatingDB = ?',
             ['ii', $originDatabase, $originType]
         );
-        
+
         if(!$record['RecTypeID']){
             $this->system->addError(HEURIST_ACTION_BLOCKED, 'The Ticket record type is missing from the Job Tracker.');
             return false;
