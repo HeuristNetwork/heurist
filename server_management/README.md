@@ -5,15 +5,16 @@ Overview:
 
 Scripts for installation, update and verification of instances and management of databases on a server.
 
-Includes functions for backing up databases locally allowing instant restoration from the web interface without using system backups, and for summarising content across databases.
+Critical monitoring and managemetn scripts are directly in this directory, otehrs in subdirectories
 
-Copy all the scripts in /server_management/move_to_scripts_directory to /srv/scripts on the server and edit as required.
+See model_configuration_files subdirectory for a suitable crontab to run necessary scripts
+
+Includes functions for backing up databases locally allowing instant restoration from the web interface without using system backups, and for summarising content across databases.
 
 The /server_management/model_configuration_files directory provides examples for setting up apache redirects, crontab, robots file etc.
 
-The files in /movetoparent should be moved to the installation directory of Heurist
-(the directory containing all the instances of the code, the filestore symlink, 
-and various configuration files), normally /var/www/html/HEURIST
+The files in /movetoparent should be moved to the installation directory of Heurist (the directory containing all the 
+instances of the code, the filestore symlink, and various configuration files), normally /var/www/html/HEURIST
 
 * @package     Heurist academic knowledge management system
 * @link        https://HeuristNetwork.org
