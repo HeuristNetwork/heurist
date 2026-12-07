@@ -807,7 +807,7 @@ class EditorSpreadsheet{
                     cell = String(cell);
                 }
                 if(cell.indexOf('type="checkbox"') > 0){ // get boolean value
-                    cell = this.#jspreadsheet.getValueFromCoords(x, y);
+                    cell = this.#jspreadsheet[0].getValueFromCoords(x, y);
                     cell = String(cell);
                 }
 
@@ -846,7 +846,7 @@ class EditorSpreadsheet{
                 }
 
                 if(cell.indexOf('type="checkbox"') > 0){ // get boolean value
-                    cell = this.#jspreadsheet.getValueFromCoords(x, y);
+                    cell = this.#jspreadsheet[0].getValueFromCoords(x, y);
                     cell = String(cell);
                 }
 
