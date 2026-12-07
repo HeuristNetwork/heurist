@@ -1,14 +1,11 @@
-#! /bin/sh
-
-# install_heurist.sh: installation script for Heurist on any flavour of Linux
-# Note: run install_prerequisities_ubuntu.sh first to install php packages, MySQL, SpatialLite etc.
+#!/usr/bin/env bash
 
 # @package     Heurist academic knowledge management system
 # @link        http://HeuristNetwork.org
 # @copyright   (C) 2005-2023 University of Sydney, (C) 2024 onwards Heurist Network
 # @author      Ian Johnson     <ian.johnson.heurist@gmail.com>
 # @license     http://www.gnu.org/licenses/gpl-3.0.txt GNU License 3.0
-# @version     6
+# @version     7
 
 # Licensed under the GNU License, Version 3.0 (the "License"); you may not use this file except in compliance
 # with the License. You may obtain a copy of the License at http://www.gnu.org/licenses/gpl-3.0.txt
@@ -16,176 +13,218 @@
 # distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied
 # See the License for the specific language governing permissions and limitations under the License.
 
-# installation source: Heurist reference server
+# Install a fresh Heurist instance from the Heurist Reference Server.
+#
+# Usage
+#   bash install_heurist.sh h7-alpha sudo       # as a user with sudo access
+#   bash install_heurist.sh h7-alpha            # as root
+#   bash install_heurist.sh heurist sudo         # use the published production archive
+#
+# Before running
+#   Configure Apache, PHP/PHP-FPM and the database for the selected Heurist
+#   release. The separate server_management/code_setup/check_heurist_prereqs.sh
+#   can help check packages. Check the PHP version and extensions used by the
+#   web server and connectivity to the intended database from that runtime.
+#
+#   Create the "heurist" group and add the Apache and PHP-FPM service
+#   accounts that need access, as well as trusted administrators as needed.
+#   Restart affected services after changing group membership so workers
+#   pick up the new groups. Check the actual service and pool accounts on
+#   this host. The installer checks that the group exists.
+#
+#   Use /var/www/html as the web root, or configure Apache to expose the
+#   paths below. The permissions helper currently uses this fixed path.
+#   Configure Apache to follow the installer symlinks, serve index.html at
+#   the switchboard, and honour the package's .htaccess files. The published
+#   filestore template uses Options -Indexes and the legacy Deny directive.
+#   On an SELinux-enforcing host, configure the appropriate file contexts
+#   for PHP to read the application and write to the filestore.
+#
+# This installer is for a new instance. Use the existing update/deployment
+# procedure for an installed server. It refuses to overwrite an existing
+# HEURIST tree or any of the public paths it needs, including broken links.
 
-ref_server=http://heuristref.net
-base_dir="/var/www/html"
+set -Eeuo pipefail
 
-# -------------PRELIMINARIES ---------------------------------------------------------------------------------------------
+distribution=https://heuristref.net/HEURIST/DISTRIBUTION
+base_dir=/var/www/html
+heurist_dir="$base_dir/HEURIST"
 
-echo -e "\n\n\n\n\n\n\n\n\n\n\n\n"
-echo Checking parameters and availability ...
-echo
-echo
+# Older packages lack the helper. Pin the fallback to the reviewed h7dev
+# revision so the same package does not pick up a moving copy of the script.
+permissions_path=server_management/setPermissions.sh
+permissions_revision=92c233be8c886246edc96043770f69a139a6da01
+permissions_url="https://raw.githubusercontent.com/HeuristNetwork/heurist/$permissions_revision/$permissions_path"
 
-if [ -z $1 ]
-   then
-      echo -e "\n\n"
-      echo "Please supply version eg. h5.x.x.alpha (this MUST exist as a tar.bz2 file "
-      echo "on $ref_server/HEURIST/DISTRIBUTION or script will not download the Heurist code package)."
-      echo "If you are not the root user, supply 'sudo' as the second argument eg.  "
-      echo
-      echo "       ./install_heurist.sh h6.1.1 sudo"
-      exit
-   fi
+# Explain a failed check and stop before proceeding.
+fail() {
+    printf 'ERROR: %s\n' "$*" >&2
+    exit 1
+}
 
-# Test download package is valid before we get half way and can't find it ...
-curl --range 0-100 $ref_server/HEURIST/DISTRIBUTION/$1.tar.bz2 > /dev/null 2>&1
+# Remove only the private staging area. A failure during installation may
+# leave a partial tree. Report its location so it can be inspected safely.
+cleanup() {
+    local status=$?
+    rm -rf -- "$work_dir" || printf 'Could not remove %s\n' "$work_dir" >&2
+    if (( status != 0 )); then
+        printf 'Installation stopped during %s.\n' "$stage" >&2
+        if [[ "$installation_started" == yes ]]; then
+            printf 'Inspect the partial installation at %s and any new web-root links before retrying.\n' "$heurist_dir" >&2
+        fi
+    fi
+}
 
-rc=$?
-if [ $rc -ne 0 ]
-     then
-        echo -e "\n\n"
-        echo "The version parameter you supplied does not point to a Heurist installation package"
-        echo "Please check for the latest version at HeuristNetwork.org/installation"
-        echo "The parameter should be eg. h5.2.1.beta as given - DO NOT include the url path or .tar.bz2"
-        exit
-     fi
+# Fetch an archive over HTTPS and unpack it into the specified staging
+# directory. The GET itself checks whether the file is available. Tar must
+# complete successfully before any part of the archive can be installed.
+# Use the local umask and ownership while staging the archive.
+download_archive() {
+    local url=$1 destination=$2
+    printf 'Downloading %s\n' "$url"
+    curl --fail --show-error --silent --location --proto '=https' --proto-redir '=https' \
+        --connect-timeout 20 --retry 2 --output "$work_dir/package.tar.bz2" "$url"
+    tar --no-same-owner --no-same-permissions -xjf "$work_dir/package.tar.bz2" -C "$destination"
+    rm -- "$work_dir/package.tar.bz2"
+}
 
-echo
-echo
-echo "----------------------- Installing Heurist  ---------------------------"
-echo
-echo
+# 1. Check the arguments, required tools and destination.
+# A version is a single directory name, such as h7-alpha or h7.3.2.
+# "heurist" is also accepted because the reference server publishes it.
+if [[ ${1:-} == -h || ${1:-} == --help ]]; then
+    printf 'Usage: bash %s <archive-name-without-.tar.bz2> [sudo]\n' "${0##*/}"
+    exit 0
+fi
+if (( $# < 1 || $# > 2 )) || [[ $# == 2 && $2 != sudo ]]; then
+    fail "Usage: bash ${0##*/} <archive-name-without-.tar.bz2> [sudo]"
+fi
+version=$1
+[[ "$version" != *.tar.bz2 && ( "$version" == heurist || "$version" =~ ^h[0-9][A-Za-z0-9._-]*$ ) ]] ||
+    fail "Supply the archive name without a path or .tar.bz2, for example h7-alpha."
 
+# Run the whole installer as root when requested. This also lets the
+# permissions helper assign root:heurist ownership consistently.
+if (( EUID != 0 )); then
+    [[ ${2:-} == sudo ]] || fail "Run as root or add 'sudo' as the second argument."
+    command -v sudo >/dev/null || fail "sudo was requested but is unavailable."
+    exec sudo -- bash "$0" "$version"
+fi
 
-# Everything lives in $root/HEURIST with appropriate simlinks
-echo "Changing to ${base_dir} and creating HEURIST directory"
+for utility in bash curl tar bzip2 getent mktemp mkdir rm cp ln realpath find chown chmod; do
+    command -v "$utility" >/dev/null || fail "Required command is missing: $utility"
+done
+getent group heurist >/dev/null ||
+    fail "Create the heurist group and add the web service accounts before installing."
+[[ -d "$base_dir" && -w "$base_dir" ]] || fail "Cannot write to $base_dir."
 
-# Ensure $root directory exists.
-# If this is not apache web root, Heurist will be installed but
-# not accessible at the web root address so we make simlinks.
+# Check both -e and -L so that a broken symlink also counts as occupied.
+for path in "$heurist_dir" "$base_dir/heurist" "$base_dir/heurist_switchboard" "$base_dir/$version"; do
+    [[ ! -e "$path" && ! -L "$path" ]] || fail "Already exists: $path. Use the update procedure for an existing installation."
+done
 
-# mkdirs will do nothing if directory already exists
-$2 mkdir -p "${base_dir}/HEURIST"
-$2 mkdir "${base_dir}/HEURIST/HEURIST_SUPPORT"
+# 2. Download and check the package and support bundles in a private
+# directory. Each archive contains one named top-level directory.
+stage='package preparation'
+installation_started=no
+umask 027
+work_dir=$(mktemp -d)
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+mkdir -- "$work_dir/code" "$work_dir/support"
+download_archive "$distribution/$version.tar.bz2" "$work_dir/code"
+source_dir="$work_dir/code/$version"
 
-# download source to $root/HEURIST/temp directory
-cd "${base_dir}/HEURIST"
-$2 mkdir temp
-cd "${base_dir}/HEURIST/temp"
-echo -e "Fetching Heurist code from $ref_server"
-$2 wget $ref_server/HEURIST/DISTRIBUTION/$1.tar.bz2
-$2 tar -xjf $1.tar.bz2
-$2 rm -f $1.tar.bz2
+[[ -d "$source_dir" && ! -L "$source_dir" && -f "$source_dir/index.php" ]] ||
+    fail "The package must contain $version/index.php."
+shared_files=(disk_quota_allowances.txt js_in_database_authorised.txt heuristConfigIni.php index.html)
+for name in "${shared_files[@]}"; do
+    [[ -f "$source_dir/movetoparent/$name" ]] || fail "Missing package file: movetoparent/$name"
+done
+filestore_template="$source_dir/admin/setup/.htaccess_for_filestore"
+[[ -s "$filestore_template" ]] || fail "Missing or empty filestore .htaccess template."
 
-# move what was downloaded to $root/HEURIST/hx.x.x.xxx
-# this will fail if hx.x.x.xxx already exists, use update script in this case
-# Ian 22/3/24: surely this should set permissions on code, surprising this oversight has not beeen experienced
-$2 mkdir ../$1
-$2 cp -R $1/* ../$1/
+for bundle in external_h5 vendor help; do
+    download_archive "$distribution/HEURIST_SUPPORT/$bundle.tar.bz2" "$work_dir/support"
+    [[ -d "$work_dir/support/$bundle" && ! -L "$work_dir/support/$bundle" ]] ||
+        fail "The support archive must contain the $bundle directory."
+done
 
-# One of these should fail harmlessly
-$2 chgrp -R apache ../$1
-$2 chgrp -R nginx ../$1
+# Prefer the package's helper. Install the pinned fallback into the same
+# code directory so it is available for future maintenance as well.
+if [[ ! -f "$source_dir/$permissions_path" ]]; then
+    printf 'Fetching the permissions helper from the reviewed h7dev revision.\n'
+    mkdir -p -- "$source_dir/server_management"
+    curl --fail --show-error --silent --location --proto '=https' --proto-redir '=https' \
+        --connect-timeout 20 --retry 2 --output "$source_dir/$permissions_path" "$permissions_url"
+fi
+[[ -s "$source_dir/$permissions_path" ]] || fail "The permissions helper is empty."
+bash -n "$source_dir/$permissions_path"
 
-$2 chmod -R g+rwx ../$1
+# Some packages already include the support symlinks. Set the expected
+# relative targets explicitly. GNU ln -T treats the destination as a link
+# name and fails if a real directory already occupies that name.
+ln -sfnT -- ../HEURIST_SUPPORT/external_h5 "$source_dir/external"
+ln -sfnT -- ../HEURIST_SUPPORT/vendor "$source_dir/vendor"
+ln -sfnT -- ../HEURIST_SUPPORT/help "$source_dir/help"
 
-$2 rm -rf $1
-# TODO?: cd .. ; rmdir temp   (temp is empty from now on)
+# 3. Create the permanent tree. A plain mkdir reserves the new HEURIST
+# directory so a second installer cannot merge into it. Start with a private
+# directory and let the permissions helper set the application access.
+stage='installation of code and site defaults'
+printf 'Installing Heurist in %s\n' "$heurist_dir"
+mkdir -m 0700 -- "$heurist_dir"
+installation_started=yes
+cp -R -- "$source_dir" "$heurist_dir/$version"
+cp -R -- "$work_dir/support" "$heurist_dir/HEURIST_SUPPORT"
+mkdir -- "$heurist_dir/HEURIST_FILESTORE"
+cp -- "$filestore_template" "$heurist_dir/HEURIST_FILESTORE/.htaccess"
 
-cd "${base_dir}/HEURIST/HEURIST_SUPPORT"
+# Copy the four shared defaults installed by the original installer.
+# Keep the package copies as templates. Other movetoparent files, such as
+# the domain router, robots policy and error pages, are site choices.
+for name in "${shared_files[@]}"; do
+    cp -- "$source_dir/movetoparent/$name" "$heurist_dir/$name"
+done
 
-$2 wget $ref_server/HEURIST/DISTRIBUTION/HEURIST_SUPPORT/external_h5.tar.bz2
-$2 tar -xjf external_h5.tar.bz2
-$2 rm -f external_h5.tar.bz2
+# 4. Set permissions using the maintained helper. It checks that
+# HEURIST/heurist resolves, so create the internal alias before running it.
+# With the "heurist" package, the application already occupies that path.
+# The helper gives the heurist group read access to application files and
+# write access to the filestore. Bash also works after the helper removes
+# execute bits from files in the application tree.
+stage='permission setup'
+if [[ "$version" != heurist ]]; then
+    ln -sT -- "$version" "$heurist_dir/heurist"
+fi
+printf 'Applying Heurist permissions.\n'
+bash "$heurist_dir/$version/$permissions_path"
 
-$2 wget $ref_server/HEURIST/DISTRIBUTION/HEURIST_SUPPORT/vendor.tar.bz2
-$2 tar -xjf vendor.tar.bz2
-$2 rm -f vendor.tar.bz2
+# 5. Publish the web-root links after setup succeeds. Never replace a
+# destination that appeared since the initial checks. Point the switchboard
+# at HEURIST so Apache serves the shared index.html.
+stage='publication of web-root links'
+if [[ "$version" != heurist ]]; then
+    ln -sT -- "HEURIST/$version" "$base_dir/$version"
+fi
+ln -sT -- HEURIST "$base_dir/heurist_switchboard"
+ln -sT -- HEURIST/heurist "$base_dir/heurist"
 
-$2 wget $ref_server/HEURIST/DISTRIBUTION/HEURIST_SUPPORT/help.tar.bz2
-$2 tar -xjf help.tar.bz2
-$2 rm -f help.tar.bz2
+cat <<MESSAGE
 
-cd "${base_dir}/HEURIST/$1"
-#ln -s ../HEURIST_SUPPORT/external external
-$2 ln -s ../HEURIST_SUPPORT/external_h5 external
-$2 ln -s ../HEURIST_SUPPORT/help help
-$2 ln -s ../HEURIST_SUPPORT/vendor vendor
+Heurist files installed at $heurist_dir/heurist.
 
-# simlink in web root to this version of heurist
-cd "${base_dir}"
-$2 ln -s HEURIST/$1 $1
+Edit the shared configuration before using the application.
+    sudo nano $heurist_dir/heuristConfigIni.php
+Set the database connection and local settings as described in that file.
 
-echo "Heurist unpacked"
+Open https://<server>/heurist/ to start Heurist.
+The switchboard is at https://<server>/HEURIST/ or https://<server>/heurist_switchboard/.
+Confirm that PHP can write to the filestore and that Apache blocks direct
+access to protected filestore contents before opening the site to users.
 
-echo -e "\n\n"
-echo "Creating directories and setting permissions"
-
-# set up the filestore, copy .htaccess to block direct web access to contents (overridden for rectype icons/thumbs)
-$2 mkdir "${base_dir}/HEURIST/HEURIST_FILESTORE"
-$2 cp "${base_dir}/HEURIST/$1/admin/setup/.htaccess_for_filestore" "${base_dir}/HEURIST/HEURIST_FILESTORE/.htaccess"
-
-# set up override configIni files
-$2 mv "${base_dir}/HEURIST/$1/movetoparent/disk_quota_allowances.txt" "${base_dir}/HEURIST/disk_quota_allowances.txt"
-$2 mv "${base_dir}/HEURIST/$1/movetoparent/js_in_database_authorised.txt" "${base_dir}/HEURIST/js_in_database_authorised.txt"
-$2 mv "${base_dir}/HEURIST/$1/movetoparent/heuristConfigIni.php" "${base_dir}/HEURIST/heuristConfigIni.php"
-$2 mv "${base_dir}/HEURIST/$1/movetoparent/index.html" "${base_dir}/HEURIST/index.html"
-
-# one or other of these may fail harmlessly. 
-# on a two tier system you may need to map apache to nobody.
-echo "Trying both www-data (Debian) and apache (Redhat) as owner and group for data directories, one will succeed"
-
-$2 chown -R apache "${base_dir}/HEURIST/"
-$2 chown -R nginx "${base_dir}/HEURIST/"
-$2 chown -R www-data "${base_dir}/HEURIST/"
-
-$2 chgrp -R apache "${base_dir}/HEURIST/"
-$2 chgrp -R nginx "${base_dir}/HEURIST/"
-$2 chgrp -R www-data "${base_dir}/HEURIST/"
-
-$2 chmod -R 775  "${base_dir}/HEURIST/"
-$2 chmod -R 775  "${base_dir}/HEURIST/HEURIST_FILESTORE/"
-
-# Simlink codebase as heurist from the root web directory
-# heurist goes to index.php, nothing goes to the index.html switchboard
-
-cd "${base_dir}"
-$2 rm h4
-$2 rm h5
-$2 rm heurist
-$2 rm heurist_switchboard
-$2 ln -s HEURIST/$1 heurist
-$2 ln -s HEURIST/$1 heurist_switchboard
-
-cd "${base_dir}/HEURIST"
-$2 rm h4
-$2 rm h5
-$2 rm heurist
-$2 ln -s $1 heurist
-
-# ------------------------------------------------------------------------------------------
-
-echo -e "\n\n\n\n\n\n"
-
-echo "---- Heurist installed in ${base_dir}/HEURIST/heurist -------------------------------------------"
-echo
-echo "If there is limited space on your partition, you may wish to move HEURIST_FILESTORE from"
-echo "its current location - ${base_dir}/HEURIST/HEURIST_FILESTORE - to a location with plenty "
-echo "of space allocated, such as /srv or /data, and add a simlink to this location in ${base_dir}/HEURIST "
-echo
-echo "Heurist program is accessible at https://serveraddress/heurist"
-echo "Heurist switchboard is accessible at https://serveraddress/HEURIST or http://serveraddress/heurist_switchboard"
-echo "Replace https with http where appropriate"
-echo
-echo "CONFIGURATION:"
-echo
-echo "Edit ${base_dir}/HEURIST/heuristConfigIni.php to set your MySQL root user password -documentation is in file comments"
-echo
-echo "You can do this by pasting the following at the command line - you may need to change nano to pico on some systems:"
-echo
-echo "           sudo nano ${base_dir}/HEURIST/heuristConfigIni.php"
-echo
-echo "Then run Heurist by navigating to Heurist on your web site at https://serveraddress/heurist_switchboard for switchboard or https://serveraddress/heurist for direct access to databases"
-echo
+If the filestore needs more space, it can live on another volume with a
+symlink at $heurist_dir/HEURIST_FILESTORE. Keep HEURIST_FILESTORE as
+the final component of the real directory path and re-run the permissions
+helper after moving it. Apply the server's Apache and SELinux rules to the new location.
+MESSAGE
