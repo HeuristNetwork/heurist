@@ -6,7 +6,7 @@
 * @fileOverview This script is designed to be run by a daily cron job. It can perform several actions:
 *               1. `reminder`: Sends record reminders as specified in `usrReminders`.
 *               2. `report`: Updates reports based on schedules in `usrReportSchedule`.
-*               3. `url`: Checks if `rec_URL` and URL-like values are valid 
+*               3. `url`: Checks if `rec_URL` and URL-like values are valid
 *                   (database is skipped if `sys_URLCheckFlag` is false).
 *
 *               Databases listed in `HEURIST/databases_exclude_cronjobs.txt` are ignored.
@@ -43,7 +43,7 @@ if (@$argv) {
 // example:
 //  sudo php -f /var/www/html/heurist/admin/setup/dboperations/dailyCronJobs.php -- reminder report
 // sudo php -f /var/www/html/heurist/admin/setup/dboperations/dailyCronJobs.php -- url
-// php -f /var/www/html/heurist/admin/setup/dboperations/dailyCronJobs.php -- database osmak_1 report 
+// php -f /var/www/html/heurist/admin/setup/dboperations/dailyCronJobs.php -- database osmak_1 report
 
     $ARGV = array();
     $i=0;
@@ -145,7 +145,7 @@ print 'HEURIST_MAIL_TO_INFO='.HEURIST_MAIL_TO_INFO."\n";
 // HEURIST_SMARTY_TEMPLATES_DIR  $system->getSysDir('smarty-templates')
 // HEURIST_SCRATCHSPACE_DIR      $system->getSysDir('scratch')
 
-// For sending an email to the sysadmin about reports that take longer than 10 seconds to generate
+// Collect slow reports for the administrator email.
 $long_reports = array();
 $long_reports_count = 0;
 
@@ -175,7 +175,7 @@ foreach ($databases as $idx=>$db_name){
 
     if($do_reports){
 
-        $report = $reports->updateTemplate(); //update all templates for database
+        $report = $reports->updateTemplate(true); //update all templates for database
 
         if(@$report[5]['fatal']){
             echo 'Fatal error for database '.htmlspecialchars($db_name).'  '.$report[5]['fatal'].$eol;
@@ -364,19 +364,27 @@ if(!empty($email_list) || !empty($report_list) || !empty($url_list)){
 // Send list of long report generation to system admin
 if($long_reports_count > 0){
 
-    $email_body = "The following report" . ($long_reports_count > 1 ? "s have" : " has") . " taken longer than 10 seconds to regenerate:\n";
+    $email_body = "The following report" . ($long_reports_count > 1 ? "s have" : " has")
+        . " taken longer than " . ReportController::LONG_REPORT_THRESHOLD_SECS . " seconds to regenerate:<br>\n";
 
     // $report_dtls
     foreach($long_reports as $dbname => $report_dtls){
         foreach($report_dtls as $id=>$time){
-            $email_body .= "DB: $dbname, Report name: " . $id . " takes " . $time . " seconds to regenerate\n";
+            $email_body .= 'DB: ' . htmlspecialchars($dbname) . ', Report name: ' . htmlspecialchars($id);
+            if (array_key_exists($id, $report_list[$dbname][5])) {
+                $email_body .= " stopped after $time seconds. "
+                    . '<strong style="color:#ff0000">THIS REPORT WAS NOT COMPLETED</strong>';
+            } else {
+                $email_body .= " took $time seconds to regenerate.";
+            }
+            $email_body .= "<br>\n";
         }
     }
 
-    $email_body .= "\nWe recommend either increasing the time between regenerations for these reports, "
+    $email_body .= "<br>\nWe recommend either increasing the time between regenerations for these reports, "
                 . "or setting the regeneration time to zero and requesting the owner to manually regenerate the report as needed.";
 
-    sendEmail(HEURIST_MAIL_TO_ADMIN, "Slow report generation on " . HEURIST_SERVER_NAME, $email_body);
+    sendEmail(HEURIST_MAIL_TO_ADMIN, "Slow report generation on " . HEURIST_SERVER_NAME, $email_body, true);
 }
 
 if($errors>0){

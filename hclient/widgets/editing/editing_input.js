@@ -189,6 +189,8 @@ $.widget( "heurist.editing_input", {
          * @default null
          */
         onrecreate: null, //onrefresh callback
+        openWysiwyg: false, // start an opted-in blocktext field in the rich-text editor
+        onEditorImagePaste: null, // optional handler for clipboard images
         /**
          * If true, indicates that the form is in insert mode (creating a new record).
          * This can affect whether default values are applied.
@@ -1393,7 +1395,7 @@ $.widget( "heurist.editing_input", {
              && this.options.dtID != window.hWin.HAPI4.sysinfo['dbconst']['DT_TIMELINE_FIELDS']
              && this.options.dtID != window.hWin.HAPI4.sysinfo['dbconst']['DT_QUERY_STRING']
             //&& this.options.dtID != window.hWin.HAPI4.sysinfo['dbconst']['DT_MAP_IMAGE_WORLDFILE']
-             && this.options.dtID > 0 || this.options.dtID === 'bug_Description')
+             && this.options.dtID > 0 || this.options.openWysiwyg)
             {
 
                 const isCMS_record = 
@@ -1809,6 +1811,33 @@ $.widget( "heurist.editing_input", {
                             });
                         },
                         init_instance_callback: function(editor){
+                            if(typeof that.options.onEditorImagePaste === 'function'){
+                                // Capture image paste before the editor processes it.
+                                editor.getWin().addEventListener('paste', event => {
+                                    const clipboard = event.clipboardData;
+                                    if(!that.options.onEditorImagePaste?.(clipboard)){
+                                        return;
+                                    }
+
+                                    event.preventDefault();
+                                    event.stopImmediatePropagation();
+
+                                    // Give TinyMCE the accompanying text through its normal paste pipeline.
+                                    const text = clipboard.getData('text/plain');
+                                    const html = editor.getDoc().createElement('template');
+                                    html.innerHTML = clipboard.getData('text/html');
+                                    html.content.querySelectorAll('img, picture').forEach(image => image.remove());
+                                    if(text || html.content.textContent.trim()){
+                                        const editorWindow = editor.getWin();
+                                        const data = new editorWindow.DataTransfer();
+                                        if(text) data.setData('text/plain', text);
+                                        if(html.content.textContent.trim()) data.setData('text/html', html.innerHTML);
+                                        event.target.dispatchEvent(new editorWindow.ClipboardEvent('paste', {
+                                            clipboardData: data, bubbles: true, cancelable: true
+                                        }));
+                                    }
+                                }, true);
+                            }
                             let html = '<span class="tox-tbtn__select-label">URL</span>';
                             $(editor.container).find('.tox-tbtn[title="Insert/edit link"]').append(html);
 
@@ -1986,8 +2015,7 @@ $.widget( "heurist.editing_input", {
                     });
                 }
 
-                // Open new ticket descriptions in the rich-text editor, even when empty.
-                if(this.options.dtID === 'bug_Description'){
+                if(this.options.openWysiwyg){
                     __showEditor();
                 }else if( !isCMS_content && this.options.dtID != window.hWin.HAPI4.sysinfo['dbconst']['DT_KML'] ) {
                     let nodes = $.parseHTML(value);
@@ -3206,9 +3234,10 @@ $.widget( "heurist.editing_input", {
                         if(this.configMode.entity === 'sysBugreport'
                             && !window.hWin.HEURIST4.util.isempty(value)
                             && value.indexOf(this.configMode.entity) > 0
-                            && value.match(/~\d{10}(?:%20%28\d+%29)?\.(?:png|gif|jpg)/)){
+                            && value.match(/~\d{10}(?:(?:%20| )(?:%28|\()\d+(?:%29|\)))?\.(?:png|gif|jpe?g)(?=[?#]|$)/i)){
 
                             urlThumb = value;
+                            that.newvalues[$input.attr('id')] = value;
                             using_temp_file = true;
                         }else{
 
@@ -3232,6 +3261,9 @@ $.widget( "heurist.editing_input", {
                         let $input_img = this.input_img = $('<div tabindex="0" contenteditable class="image_input ui-widget-content ui-corner-all" style="border:dashed blue 2px;">'
                             + '<img src="'+urlThumb+'" class="image_input" style="'+(sz>0?('width:'+sz+'px;'):'')+'">'
                             + '</div>').appendTo( $inputdiv );                
+                        if(this.configMode.entity === 'sysBugreport'){
+                            $input_img.removeAttr('contenteditable');
+                        }
                         if(this.configMode.entity=='recUploadedFiles'){
                            this.input_img.css({'min-height':'320px','min-width':'320px'});
                            this.input_img.find('img').css({'max-height':'320px','max-width':'320px'});
@@ -4543,7 +4575,11 @@ $.widget( "heurist.editing_input", {
                         if(that.is_disabled) return;
 
                         //if empty
-                        if(that.getValues()[0] == '') { 
+                        const isTicketScreenshot = that.configMode?.entity === 'sysBugreport';
+                        const isEmpty = isTicketScreenshot
+                            ? !that._getValue($input)
+                            : that.getValues()[0] == '';
+                        if(isEmpty) {
 
                             let delete_images = that.configMode && that.configMode.entity == 'defTerms' && that.input_img && // only for defTerms for now
                                                     !window.hWin.HEURIST4.util.isempty(that.input_img.find('img').attr('src'));
@@ -5781,7 +5817,14 @@ $.widget( "heurist.editing_input", {
                 $input.removeAttr('data-value');
                 
                 if(that.detailType=='file'){
-                    that.input_cell.find('img.image_input').prop('src','');
+                    if(that.configMode?.entity === 'sysBugreport'){
+                        const placeholder = window.hWin.HAPI4.getImageUrl(
+                            'sysBugreport', that.options.recID, that.configMode.version, 1
+                        );
+                        $input.closest('.input-div').find('img.image_input').attr('src', placeholder);
+                    }else{
+                        that.input_cell.find('img.image_input').prop('src','');
+                    }
 
                     if(that.linkedImgInput !== null){
                         that.linkedImgInput.val('');
@@ -8526,31 +8569,19 @@ $.widget( "heurist.editing_input", {
             dataType: 'json',
 
             start: () => {
-                uploadedFiles = new Set([...this.getValues()]); // get current values
+                uploadedFiles = new Set(isBugReporter ? [] : this.getValues());
             },
 
             stop: () => {
 
-                if(!isBugReporter){
+                if(!isBugReporter || !uploadedFiles.size || !this.element.editing_input('instance')){
                     return;
                 }
 
-                // Bug reporter has special handling, all values at once (some can be missed if set within done event) and update newvalues
-                const cleanedFiles = [...uploadedFiles].filter(file => !window.hWin.HEURIST4.util.isempty(file));
-                this.setValue(cleanedFiles);
-
-                $.each(this.inputs, (idx, input) => {
-
-                    input = $(input);
-
-                    const inputID = input.attr('id');
-                    const thumbURL = input.parent().find('img.image_input').attr('src');
-
-                    if(!Object.hasOwn(this.newvalues, inputID) || this.newvalues[inputID] != thumbURL){
-                        this.newvalues[inputID] = thumbURL;
-                    }
-
-                });
+                // Merge into the live field so an image removed during upload stays removed.
+                const current = this.getValues().filter(Boolean);
+                this.setValue([...new Set([...current, ...uploadedFiles])]);
+                this.onChange();
             },
 
             done: (e, response) => {
@@ -8571,7 +8602,12 @@ $.widget( "heurist.editing_input", {
                 let hasNewFiles = false;
                 for(let idx = 0; idx < response.data.files.length; idx ++){
 
-                    let file = registerAtOnce ? response.data.files[idx].ulf_ID : response.data.files[idx].url;
+                    const uploaded = response.data.files[idx];
+                    if(isBugReporter && uploaded.error){
+                        window.hWin.HEURIST4.msg.showMsgErr({message: uploaded.error, error_title: 'File upload error'});
+                        continue;
+                    }
+                    const file = registerAtOnce ? uploaded.ulf_ID : uploaded.url;
                     if(window.hWin.HEURIST4.util.isPositiveInt(file) || !window.hWin.HEURIST4.util.isempty(file)){
                         uploadedFiles.add(file);
                         hasNewFiles = true;

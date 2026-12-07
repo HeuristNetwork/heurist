@@ -539,7 +539,7 @@ $.widget( "heurist.profilePreferences", $.heurist.baseAction, {
                 rst_DisplayHelpText: '', 
                 rst_FieldConfig: { entity: 'DefRecTypes', csv: true }
             },
-            values: allowedRTYIDs.length > 0 ? allowedRTYIDs : null,
+            values: allowedRTYIDs.length > 0 ? [allowedRTYIDs.join(',')] : null,
             filters: {ids: [...filteredRecTypes]},
             change: function() { that._saveInlineImageSettings('allowed', this.getValues()[0]) }
         };
@@ -558,7 +558,7 @@ $.widget( "heurist.profilePreferences", $.heurist.baseAction, {
                 rst_DisplayHelpText: '', 
                 rst_FieldConfig: { entity: 'DefRecTypes', csv: true }
             },
-            values: blockedRTYIDs.length > 0 ? blockedRTYIDs : null,
+            values: blockedRTYIDs.length > 0 ? [blockedRTYIDs.join(',')] : null,
             filters: {ids: [...filteredRecTypes]},
             change: function() { that._saveInlineImageSettings('blocked', this.getValues()[0]) }
         };

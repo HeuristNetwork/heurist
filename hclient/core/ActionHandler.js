@@ -233,7 +233,7 @@ class ActionHandler {
              draggable: false,
              position: dialog_options.position || null,
              maximize: true,
-             context_help: action.data.help || dialog_options.context_help || null,
+             context_help: adata?.help || dialog_options.context_help || null,
              ...dialog_options
          };
 
@@ -633,7 +633,7 @@ class ActionHandler {
             }
             case "menu-help-acknowledgements":
                 contentURL = window.hWin.HRes('acknowledgementsHeurist');
-                window.hWin.HEURIST4.msg.showMsgDlgUrl(contentURL, null, 'Acknowledgements', {isPopupDlg:true, width:500, height:550});
+                window.hWin.HEURIST4.msg.showMsgDlgUrl(contentURL, null, 'Acknowledgements', {isPopupDlg:true, width:500, height:600, default_palette_class: 'ui-heurist-admin'});
                 break;
             case "menu-help-about":
                 contentURL = window.hWin.HRes('aboutHeurist');

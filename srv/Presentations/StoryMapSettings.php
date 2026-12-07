@@ -38,7 +38,7 @@ final class StoryMapSettings
     public const ANIMATION_ACTIONS = array('fly', 'fade_in', 'fade_out', 'style', 'draw_line', 'follow_path', 'morph');
     public const ANIMATION_SCOPES = array('begin', 'transition', 'end', 'line', 'all');
     /** Most story elements read for one topic. */
-    public const MAX_LIMIT = 500;
+    public const MAX_LIMIT = 1000;
 
     /**
      * Problems of the settings, empty when they are fine.

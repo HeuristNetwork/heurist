@@ -69,7 +69,7 @@ function hAPI(_db, _oninit, _baseURL) { //, _currentUser
         _is_callserver_in_progress = false,
         _last_check_dbcache_relevance = 0,
 
-        _use_debug = true,
+        _use_debug = false,
         
        
         actionHandler = null;
@@ -685,7 +685,9 @@ function hAPI(_db, _oninit, _baseURL) { //, _currentUser
                 }
 
 
-                window.hWin.HEURIST4.util.encodeRequest(request, ['q']);
+                // Send structured queries as one form field regardless of server settings.
+                const queryEncoding = Array.isArray(request.q) || $.isPlainObject(request.q) ? 3 : undefined;
+                window.hWin.HEURIST4.util.encodeRequest(request, ['q'], queryEncoding);
 
                 // start search
                 return _callserver('record_search', request, callback);    //standard search

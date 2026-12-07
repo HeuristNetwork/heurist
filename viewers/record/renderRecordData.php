@@ -960,7 +960,7 @@ if(!$system->hasAccess()){
                     $login_icon.hide();
                 }
 
-                if(connectedRecIDs.length > 0){
+                if(typeof connectedRecIDs !== 'undefined' && connectedRecIDs.length > 0){
 
                     connectedRecIDs = typeof connectedRecIDs === 'string' ? JSON.parse(connectedRecIDs) : connectedRecIDs;
 
@@ -2881,11 +2881,10 @@ function composeRecLink(int $rec_ID, string $rec_Title){
     $viewerLink = $system->recordLink($rec_ID);
     $editLink = $system->recordLink($rec_ID, 'edit');
 
-    $rec_Link = "<a target='_popup' style='display: inline-block;max-width: 90%;min-width: unset;' href='$viewerLink' onclick='return (typeof link_open === \'function\')?link_open(this, true):true;'>"
+    $rec_Link = "<a target='_popup' style='display: inline-block;max-width: 90%;min-width: unset;' href='$viewerLink' onclick='return (typeof link_open === \"function\")?link_open(this, true):true;'>"
                             .USanitize::sanitizeString($rec_Title,ALLOWED_TAGS).'</a>';
 
-    $rec_Edit = !$system->hasAccess() ? '' : "<a target='_popup' style='display: inline-block;width: 1.5em;min-width: 1.5em; margin-left: 0.5em; vertical-align: top;' href='$editLink'
-        onclick='return (typeof link_open === \'function\')?link_open(this, true):true;'>
+    $rec_Edit = !$system->hasAccess() ? '' : "<a target='_new' style='display: inline-block;width: 1.5em;min-width: 1.5em; margin-left: 0.5em; vertical-align: top;' href='$editLink'>
             <img class='rv-editpencil' src='".HEURIST_BASE_URL."hclient/assets/edit-pencil.png' alt='Edit record' title='Edit record' style='vertical-align: top'>
         </a>";
 

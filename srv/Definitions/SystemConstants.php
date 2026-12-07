@@ -83,7 +83,7 @@ final class SystemConstants
         'RT_CMS_HOME' => array('rty', '99-51'),
         'RT_CMS_PAGE' => array('rty', '99-52'),
         'RT_CMS_MENU' => array('rty', '99-52'), // deprecated alias of RT_CMS_PAGE (kept for custom website scripts)
-        'RT_BUG_REPORT' => array('rty', '8-23'),
+        'RT_TICKET' => array('rty', '8-23'),
         'RT_IIIF_ANNOTATION' => array('rty', '2-109'),
         'RT_IIIF_MANIFEST' => array('rty', '2-110'),
         'RT_IIIF_CANVAS' => array('rty', '2-111'),

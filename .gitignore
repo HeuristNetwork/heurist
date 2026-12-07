@@ -257,3 +257,7 @@ data/filestore/
 #Ignore vscode AI rules
 .github/instructions/codacy.instructions.md
 
+##### Tests ######
+tests/
+!tests/unit/
+

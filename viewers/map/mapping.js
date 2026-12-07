@@ -1884,7 +1884,7 @@ $.widget( "heurist.mapping", {
     //
     //
     //
-    isLayerVisibile: function(nativelayer_id){
+    isLayerVisible: function(nativelayer_id){
         let affected_layer = this.all_layers[nativelayer_id];
         if(affected_layer){
             return this.nativemap.hasLayer(affected_layer);

@@ -39,7 +39,7 @@ if(!file_exists($log_file)){
     exit;
 }
 
-function processJsonLog($json){
+function processJsonLog(array $json) : ?array{
 
     global $mysqli;
 
@@ -87,7 +87,7 @@ function processJsonLog($json){
     return $line;
 }
 
-function processStringLog($string){
+function processStringLog(string $string) : ?array{
 
     global $mysqli;
 
@@ -202,7 +202,7 @@ if(@$_REQUEST['actionType']){ // filter and download interaction log as CSV file
             $fileprefix = 'export';
             break;
 
-        case 'search';
+        case 'search':
             $action_filter = ['search'];
             $fileprefix = 'search';
             break;
@@ -261,11 +261,7 @@ if(@$_REQUEST['actionType']){ // filter and download interaction log as CSV file
 
         $jsonFormat = json_decode($line, true);
 
-        if(json_last_error() === JSON_ERROR_NONE){
-            $line = processJsonLog($jsonFormat);
-        }else{
-            $line = processStringLog($line);
-        }
+        $line = json_last_error() === JSON_ERROR_NONE ? processJsonLog($jsonFormat) : processStringLog($line);
 
         // Apply action filter
         if(!$is_all_actions){
@@ -316,8 +312,8 @@ if(@$_REQUEST['actionType']){ // filter and download interaction log as CSV file
             }
         }
 
-        $date = new DateTime($line_chunks[2]);
-        $line_chunks[2] = $date->format('Y-m-d H:i:s');
+        $date = new DateTime($line[2]);
+        $line[2] = $date->format('Y-m-d H:i:s');
 
         if(count($line) < 10){
             $line = array_pad($line, 10, '');

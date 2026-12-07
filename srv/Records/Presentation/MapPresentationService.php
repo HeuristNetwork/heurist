@@ -30,6 +30,9 @@ use Heurist\Runtime\RuntimeContext;
  */
 class MapPresentationService
 {
+    /** Concept code of the field Animation and Styles (story elements, plan 27q4 §12). */
+    private const STORY_STYLES_FIELD = '2-1090';
+
     private RuntimeContext $runtime;
     private PresentationRecordRepository $documents;
     private PresentationRecordRepository $layers;
@@ -148,6 +151,10 @@ class MapPresentationService
         }
 
         $style = $this->buildStyle($this->layers->value($layer, 'DT_SYMBOLOGY'));
+        // Animation and Styles (2-1090) of the layer: connection and styles of its story elements (plan 27q4 §12);
+        // the text as stored, the client reads it as the field of a story element
+        $storyField = $this->definitions->localId('dty', self::STORY_STYLES_FIELD);
+        $storyStyles = $storyField > 0 ? $this->scalar($this->layers->value($layer, $storyField)) : null;
 
         return array(
             'format' => 'heurist-map-layer',
@@ -159,6 +166,7 @@ class MapPresentationService
             'selectable' => true,
             'source' => $this->buildSource($sourceRecord),
             'style' => $style,
+            'storyStyles' => $storyStyles !== null && trim($storyStyles) !== '' ? $storyStyles : null,
             'timeline' => array(
                 'enabled' => !empty($timelineFields),
                 'fields' => array_values($timelineFields)
