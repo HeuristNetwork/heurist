@@ -1,23 +1,107 @@
 # CRONTAB FILE FOR SATELLITE SERVER (single server installation, CET time zone)
 
-# Last revised (Huma-Num server): 4 July 2025
+# Last revised (Huma-Num server): 7 Dec 2026
 
-#   ******** THIS FILE NEEDS UPDATING FROM RECENT CHANGES MADE ON HEURISTAU.NET
-#            Scripts no longer need to be moved to /srv/scripts, they can run in situ in the heurist code
+#  Scripts no longer need to be moved to /srv/scripts, they can run in situ in the heurist code
+#  Dec 2026: MOST FUNCTIONS BEING MOVED TO A SINGLENIGHTLY PHP SCRIPT FOR EASIER MAINTENANCE
 
-# Set the address for mailign results and warnings. Comma delimit multiple addresses
-MAILTO=<email address(es)>
+# Set the address for mailing results and warnings. Comma delimit multiple addresses
+MAILTO=<email address(es), comma delimited>
 
 # minute, hour, day of month, month, day of week 0=sun, 1=mon etc.
 
-# Monitor server metrics every 5 mins and report hourly if over limit
-5 * * * * /var/www/html/HEURIST/heurist/server_management/alert_server.sh >/dev/null 2>&1
+
+# ==============================================================================
+# SERVER MONITORING
+
+# Monitor server metrics every 5 minutes and warn if exceeding specified load average.
+# This also checks the application is responding and creates a cumulative log of memory allocation.
+
+HEURIST_URL=https://heurist.huma-num.fr/heurist/
+
+*/5 * * * * /var/www/html/HEURIST/heurist/alert_server.sh >/dev/null 2>&1
+
+*/5 * * * * /bin/bash /var/www/html/HEURIST/server-config-report.sh 0
+
+
+# ==============================================================================
+# HEURIST CODE UPDATES
+
+# Update h7-alpha from reference server
+
+45 01 * * * curl -fsSL https://heuristref.net/HEURIST/DISTRIBUTION/update_heurist.sh | bash -s h7-alpha >/dev/null
+
+# Also synchronise h7-test to allow testing small changes before committing
+
+55 01 * * * curl -fsSL https://heuristref.net/HEURIST/DISTRIBUTION/update_heurist.sh | bash -s h7-test >/dev/null
+
+# Protective reset of permissions on the HEURIST and HEURIST_FILESTORE directories
+# This takes upwards of an hour but does not generate much server load
+
+00 02 * * * /var/www/html/heurist/server_management/setPermissions.sh  >/dev/null
 
 # Puts a copy of the support directory files on the server as a backup against the HeuristRef.net server going down
 20 0 * * * /var/www/html/HEURIST/heurist/server_management/code_synchronisation/sync_HEURIST_SUPPORT_from_HeuristRefNet.sh
 
-# Update h7-alpha at 1am from reference server - build runs daily at 8am or later Sydney time
-30 00 * * * curl -lk https://HeuristRef.Net/HEURIST/DISTRIBUTION/update_heurist.sh | bash -s h7-alpha
+
+
+# ******************************************************************************
+
+# Dec 2026: the plan is to move everything below into
+# .../heurist/server_management/nightly_procudures.php
+# to make it easier to maintain/update across servers
+# rather than many small scripts.
+
+# ******************************************************************************
+
+
+
+# Run all the backup and reporting functions
+00 01 * * * /var/www/html/HEURIST/heurist/server_management/nightly_procedures.php
+
+
+# ==============================================================================
+# SEARCH ENGINE HARVESTABLE REFERENCES
+
+# Update harvestable static HTML descriptive pages for each database
+# Runs daily at midnight; very quick
+00 00 * * * php -f /var/www/html/HEURIST/heurist/admin/utilities/writeIndexablePagePerDB.php -- -db=
+
+# Output directory: /var/www/html/HEURIST/HarvestableDatabaseDescriptions
+# This directory should be symlinked into /var/www/html to allow short-path access
+
+
+# ==============================================================================
+# DATABASE MONITORING
+
+# LOCAL BACKUPS
+
+# Local backups for all databases
+# Runs on the database server; slower than single-tier backups
+# Scheduled wee hours Europe = early mornign Australia, afternoon America
+# If run from the web server these scripts will be SLOW compared with running on single tier or directly on the DB server
+
+00 01 * * * /srv/scripts/backup_all_dbs.sh >/dev/null
+
+# Archive database dumps when their bz2 files have changed
+# Runs daily at 03:00
+00 03 * * * /srv/scripts/archive_bzip_dbs.sh >/dev/null
+
+
+# ==============================================================================
+# DAILY DATABASE OPERATIONS
+
+# Email reminders and update scheduled Smarty reports
+# Runs daily at 04:00
+00 04 * * * php -f /var/www/html/heurist/admin/setup/dboperations/dailyCronJobs.php >/dev/null
+
+# Cleanup database folders (root, backup and scratch)
+# Runs Monday at 04:30
+30 04 * * 1 php -f /var/www/html/heurist/admin/utilities/cleanupFoldersDBs.php -- -purge >/dev/null
+
+# Removes redundant older bz2 files of SQL database dumps
+15 03 * * * /srv/scripts/purge_ARCHIVE.sh >/dev/null 2>&1
+
 
 # *********************
 
@@ -32,68 +116,15 @@ MAILTO=<email address(es)>
 
 # --------------------------------------------------------------
 
-# SEARCH ENGINE HARVESTABLE REFERENCES
+# Check all database tables
+10 05 * * 0 /srv/scripts/check_for_required_tables.sh
 
-# Update harvestable static HTML descriptive pages for each database on the server - very quick
-00 00 * * * php -f /var/www/html/heurist/admin/utilities/writeIndexablePagePerDB.php -- -db=
-
-# Note: this writes to .../HEURIST/HarvestableDatabaseDescriptions
-#       This directory should be simlinked in /var/www/html to allow short path access
-
-# ------------------------------------------------------------------------------------------
-
-# precautionary fix of group ownership and permissions
-50 23 * * * chown -R apache:heurist /var/www/html/HEURIST
-55 23 * * * chmod -R g+rwx /var/www/html/HEURIST
-50 23 * * * chown -R apache:heurist /data/HEURIST_FILESTORE
-55 23 * * * chmod -R g+rwx /data/HEURIST_FILESTORE
-
-# Remove orphaned html files in HarvestableDatabaseDescriptions
-# late 2024: php script now rewrites all files so this is no logner needed
-# 0 01 * * 0 /srv/scripts/remove_orphaned_harvestable_html.sh
-
-# -------------------------------------------------------------------------------------------
-
-# LOCAL BACKUPS
-
-# mins hour  day  month  weekday  command   * indicates any, weekdays 0 - 6
-
-# Run all the backup and reporting fucntions (developed 7/12/25)
-00 01 * * * /var/www/html/HEURIST/heurist/server_management/nightly_procedures.php
-
-//Replaces all the rest
-
-    # BACKUPS - early morning = late evening in Europe, afternoon in USA
-    # Runs on the database server. 
-    # If run from the web server these scripts will be SLOW compared with running on single tier or directly on the DB server
-
-    #Ansible: Local backups for all databases
-    00 01 * * * /srv/scripts/backup_all_dbs.sh
-
-    # Creates archive copy of database dumps when bz2 files change
-    30 02 * * * /srv/scripts/archive_bzip_dbs.sh >/dev/null 2>&1
-
-    # Removes redundant older bz2 files of SQL database dumps
-    15 03 * * * /srv/scripts/purge_ARCHIVE.sh >/dev/null 2>&1
-
-    # AUTOMATED REPORT_ARCHIVEING ON USERS AND SETUP OF THE DATABASES
-
-    # Email lists to support
-    # set last item to * for daily, 0 for sunday, 1 for Monday mailout
-    00 04 * * 0 /srv/scripts/run_checks_and_email_lists_to_support.sh >/dev/null 2>&1
-    
-    # Cleanup database folders (root, backup and scratch) 4:30am on Monday
-    00 05 * * 0  php -f /var/www/html/HEURIST/h6-alpha/admin/utilities/cleanupFoldersDBs.php -- -purge
-
-    #Ansible: Check all database tables
-    10 05 * * 0 /srv/scripts/check_for_required_tables.sh
-
-    # Purge inactive databases, import and sysArchive tables
-    30 05 * * 0  php -f /var/www/html/HEURIST/heurist/admin/utilities/purgeInactiveDBs.php -- -purge
+# Purge inactive databases, import and sysArchive tables
+30 05 * * 0  php -f /var/www/html/HEURIST/heurist/admin/utilities/purgeInactiveDBs.php -- -purge
 
 
-    # Create list of all users for all databases (Sunday)
-    19 10 * * 0 /srv/scripts/list_all_users_with_dbs.sh
+# Create list of all users for all databases (Sunday)
+19 10 * * 0 /srv/scripts/list_all_users_with_dbs.sh
 
 # ----------------------------------------------------
     
@@ -104,10 +135,10 @@ MAILTO=<email address(es)>
 # Email reminders and update scheduled smarty reports
 00 05 * * * php -f /var/www/html/HEURIST/heurist/admin/setup/dboperations/dailyCronJobs.php
 
-#Ansible: Email PHP errors logs
+# Email PHP errors logs
 15 03 * * * /usr/bin/php -f /srv/scripts/php_error_log_sender.php
 
-#Ansible: Send Apache 404 errors
+# Send Apache 404 errors
 45 02 * * 1 /srv/scripts/apache_error_log.sh
 
 
@@ -116,7 +147,6 @@ MAILTO=<email address(es)>
 #Ansible: Apply security patches
 @daily yum -y -q -e 0 update --security
 0 21 * * * nice -n 10 /opt/snow/snowagent -w /opt/snow/ >/dev/null 2>&1
-
 
 
 # AUTOMATED REPORTING ON USERS AND SETUP OF THE DATABASES
@@ -128,13 +158,8 @@ MAILTO=<email address(es)>
 
 # SUMMARISATION AND MAILING OF ERRORS
 
-MAILTO=ian.johnson.heurist@gmail.com,abed@mq.edu.au
-
-#Ansible: Email PHP errors logs
+#Ansible: Email PHP errors logs - SCRIPT NO LONGER SEEMS TO EXIST
 15 03 * * * /usr/bin/php -f /srv/scripts/php_error_log_sender.php
-
-#Ansible: Send Apache 404 errors
-45 02 * * 1 /srv/scripts/apache_error_log.sh
 
 
 # ----------------------------------------------------------------------------------
@@ -145,6 +170,7 @@ MAILTO=ian.johnson.heurist@gmail.com,abed@mq.edu.au
 
 # The following creates a distribution h6-beta-in-wating on Monday morning, and the following week moves this to h6-beta
 # Update h6-beta from h6-beta-in-waiting weekly at 5am Monday Sydney time
+
 57 04 * * 1 cd /var/www/html/HEURIST/DISTRIBUTION/;rm h6-beta.tar.bz2;mv h6-beta-in-waiting.tar.bz2  h6-beta.tar.bz2
 # Update h6-beta-in-waiting from Artem's development directory: build runs weekly at 7.30am Monday Sydney time
 0 05 * * 1 cd /var/www/html/HEURIST/h6-ao/;./copy_distribution_files.sh h6-beta-in-waiting
