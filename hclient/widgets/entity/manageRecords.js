@@ -2231,19 +2231,20 @@ $.widget( "heurist.manageRecords", $.heurist.manageEntity, {
         let __editReminder = (remID) => {
 
             let request = {
-                
-            };
-
-            window.hWin.HEURIST4.ui.showEntityDialog('usrReminders', {
                 edit_mode: 'editonly',
                 rem_ID: remID,
-                rem_RecID: this._currentEditID,
                 height: 500,
                 default_palette_class: this.options.default_palette_class,
                 onClose:() => {
                     this._renderSummaryReminders(null, panel);
                 }
-            });
+            };
+
+            if(remID > 0){
+                request['rem_RecID'] = this._currentEditID;
+            }
+
+            window.hWin.HEURIST4.ui.showEntityDialog('usrReminders', request);
         };
 
         let __removeReminder = (remID) => {
