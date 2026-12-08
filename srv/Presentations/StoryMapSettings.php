@@ -32,8 +32,10 @@ final class StoryMapSettings
     /** Roles of the symbology of a story map (plan 27q4 §11; SYMBOLOGY_ROLES of storyMapPatterns.js). */
     public const SYMBOLOGY_ROLES = array('begin', 'transition', 'end', 'mover', 'line');
 
-    /** Patterns of the places of an element and animation (plan 27q4 §4, §5; storyMapPatterns.js). */
-    public const CONNECTS = array('none', 'auto', 'path', 'arc', 'star', 'pairs', 'change');
+    /** Patterns of the places of an element and animation (plan 27q4 §4, §5, §14; storyMapPatterns.js). Since
+     *  review 6 (2026-12-08) the client writes none / path / arc / path_noarrow / arc_noarrow; the older values
+     *  (auto, star, pairs, change) are still accepted: stored story maps convert them when read. */
+    public const CONNECTS = array('none', 'path', 'arc', 'path_noarrow', 'arc_noarrow', 'auto', 'star', 'pairs', 'change');
     public const ANIMATION_PRESETS = array('none', 'fly', 'fly_fade', 'draw_path', 'follow_path', 'morph', 'custom');
     public const ANIMATION_ACTIONS = array('fly', 'fade_in', 'fade_out', 'style', 'draw_line', 'follow_path', 'morph');
     public const ANIMATION_SCOPES = array('begin', 'transition', 'end', 'line', 'all');
