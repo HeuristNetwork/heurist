@@ -36,6 +36,8 @@ final class StoryMapSettings
      *  review 6 (2026-12-08) the client writes none / path / arc / path_noarrow / arc_noarrow; the older values
      *  (auto, star, pairs, change) are still accepted: stored story maps convert them when read. */
     public const CONNECTS = array('none', 'path', 'arc', 'path_noarrow', 'arc_noarrow', 'auto', 'star', 'pairs', 'change');
+    /** Places kept on the map (storyMapModel.STORY_KEEPS). */
+    public const KEEPS = array('none', 'past', 'all');
     public const ANIMATION_PRESETS = array('none', 'fly', 'fly_fade', 'draw_path', 'follow_path', 'morph', 'custom');
     public const ANIMATION_ACTIONS = array('fly', 'fade_in', 'fade_out', 'style', 'draw_line', 'follow_path', 'morph');
     public const ANIMATION_SCOPES = array('begin', 'transition', 'end', 'line', 'all');
@@ -199,8 +201,9 @@ final class StoryMapSettings
             }
         }
         self::number('map.duration', $map['duration'] ?? null, $problems);
-        if(isset($map['keep']) && !is_bool($map['keep'])){
-            $problems[] = 'map.keep must be true or false';
+        // none / past (the elements before the current one) / all (27q4 §15, 2026-12-08); the older boolean is read too
+        if(isset($map['keep']) && !is_bool($map['keep']) && !in_array($map['keep'], self::KEEPS, true)){
+            $problems[] = 'map.keep must be one of '.implode(', ', self::KEEPS).' (or true / false)';
         }
     }
 
