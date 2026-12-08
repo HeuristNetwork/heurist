@@ -1454,6 +1454,11 @@ function getWikimediaFileType($url)
         $results['url'] = $imageInfo['url'];
 
         $results['copyright'] = '';
+
+        if(!is_array($metadata) || empty($metadata)){ // check for extra metadata
+            break;
+        }
+
         $ccLicense = array_key_exists('LicenseUrl', $metadata) ? $metadata['LicenseUrl']['value'] : '';
         $ccType = array_key_exists('LicenseShortName', $metadata) ? $metadata['LicenseShortName']['value'] : '';
 
