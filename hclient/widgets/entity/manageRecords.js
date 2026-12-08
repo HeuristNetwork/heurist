@@ -2204,76 +2204,112 @@ $.widget( "heurist.manageRecords", $.heurist.manageEntity, {
      * to manage them (opening the `usrReminders` dialog).
      */
     _renderSummaryReminders: function(recordset, panel){
-        
-            let that = this, sContent = '',
-                pnl = panel.find('.reminders');
-                
-            pnl.empty().css({'font-size': '0.9em'});
-        
-            if(recordset==null){
-                
-                let request = {};
-                request['rem_RecID']  = this._currentEditID;
-                request['a']          = 'search'; //action
-                request['entity']     = 'usrReminders';
-                request['details']    = 'name';
-                request['request_id'] = window.hWin.HEURIST4.util.random();
-                                                             
-                window.hWin.HAPI4.EntityMgr.doRequest(request, 
-                    function(response){
-                        if(response.status == window.hWin.ResponseStatus.OK){
-                            let recordset = new HRecordSet(response.data);
-                            that._renderSummaryReminders(recordset, panel);
-                        }
-                    });        
-      
-                return;
-            }
-        
-            if(recordset.length()==0){
-                sContent = '<i>no reminders</i>';
-            }else{
-                
-                let rec = recordset.getFirstRecord();
-                let val = recordset.fld(rec, 'rem_ToWorkgroupID');
-                if(val){
-                    sContent = val;
-                }else{
-                    val = recordset.fld(rec, 'rem_ToUserID');    
-                    if(val) {
-                        sContent = val;
-                    } else{
-                        sContent = recordset.fld(rec, 'rem_ToEmail');    
-                    }
-                }
-                val = recordset.fld(rec, 'rem_Message');
-                if(val.length>150){
-                    val = val.substring(0,150)+'...';
-                }
-                sContent = 'Reminder to: '+sContent+' '+val;
-               
-            }
-            pnl.append(sContent);
 
-            //append/manage button
-            $('<div>').button({label:window.hWin.HR('Manage reminders'), showLabel:false,
-                icon:'ui-icon-pencil'})  //ui-icon-mail
-                .css({position:'absolute',right:'13px', height: '18px'})
-                .addClass('non-owner-disable')
-                .on('click', function(){
-                        window.hWin.HEURIST4.ui.showEntityDialog('usrReminders', {
-                                edit_mode: 'editonly',
-                                rem_RecID: that._currentEditID,
-                                height: 500,
-                                default_palette_class: that.options.default_palette_class,
-                                onClose:function(){
-                                    //refresh
-                                    that._renderSummaryReminders(null, panel);
-                                }
-                        });
-                })
-             .appendTo(pnl);        
-            
+        let that = this, pnl = panel.find('.reminders');
+
+        pnl.empty().css({'font-size': '1em'});
+
+        if(recordset==null){
+
+            let request = {};
+            request['rem_RecID']  = this._currentEditID;
+            request['a']          = 'search'; //action
+            request['entity']     = 'usrReminders';
+            request['details']    = 'name';
+            request['request_id'] = window.hWin.HEURIST4.util.random();
+
+            window.hWin.HAPI4.EntityMgr.doRequest(request, function(response){
+                if(response.status == window.hWin.ResponseStatus.OK){
+                    let recordset = new HRecordSet(response.data);
+                    that._renderSummaryReminders(recordset, panel);
+                }
+            });
+
+            return;
+        }
+
+        let __editReminder = (remID) => {
+
+            let request = {
+                
+            };
+
+            window.hWin.HEURIST4.ui.showEntityDialog('usrReminders', {
+                edit_mode: 'editonly',
+                rem_ID: remID,
+                rem_RecID: this._currentEditID,
+                height: 500,
+                default_palette_class: this.options.default_palette_class,
+                onClose:() => {
+                    this._renderSummaryReminders(null, panel);
+                }
+            });
+        };
+
+        let __removeReminder = (remID) => {
+
+            let request = {
+                a: 'delete',
+                entity: 'usrReminders',
+                request_id: window.hWin.HEURIST4.util.random(),
+                recID: remID
+            };
+
+            window.hWin.HAPI4.EntityMgr.doRequest(request, (response) => {
+
+                if(response.status != window.hWin.ResponseStatus.OK){
+                    window.hWin.HEURIST4.msg.showMsgErr(response);
+                    return;
+                }
+
+                window.hWin.HEURIST4.msg.showMsgFlash('Record reminder deleted', 3000);
+                this._renderSummaryReminders(null, panel);
+            });
+        };
+
+        if(recordset.length()==0){
+            pnl.append('<div class="reminder-header">no reminders</div>');
+        }else{
+
+            let editButton = `<button class="editReminder non-owner-disable" style="position: absolute; right: 32px;">${window.hWin.HR('Edit reminder')}</button>`;
+            let removeButton = `<button class="removeReminder non-owner-disable" style="position: absolute; right: 13px;">${window.hWin.HR('Remove reminder')}</button>`;
+
+            pnl.append('<div class="reminder-header" style="padding-bottom: 0.75em;">Reminders:</div>');
+
+            recordset.each2((id, reminder) => {
+
+                let recipient = reminder['rem_ToWorkgroupID'] ? reminder['rem_ToWorkgroupID'] : reminder['rem_ToUserID'] ?? reminder['rem_ToEmail'];
+
+                let message = `<span class="truncate" style="display: inline-block; max-width: 75%; padding-left: 1em;">${reminder['rem_Message']}</span>`;
+
+                const reminderID = reminder['rem_ID'];
+                let $row = $('<div>', {
+                    class: 'reminder-row',
+                    style: 'display: flex; align-items: center; height: 18px;',
+                    html: `<em style="width: 3ch;">${recipient}</em> - ${message}${editButton}${removeButton}`,
+                    remID: reminderID
+                }).appendTo(pnl);
+
+                $row.find('.editReminder').button({showLabel: false, icon: 'ui-icon-pencil'});
+                this._on($row.find('.editReminder'), {
+                    click: () => __editReminder(reminderID)
+                });
+
+                $row.find('.removeReminder').button({showLabel: false, icon: 'ui-icon-close'});
+                this._on($row.find('.removeReminder'), {
+                    click: () => __removeReminder(reminderID)
+                });
+            });
+        }
+
+        //append/manage button
+        $('<div>', {
+            style: 'position: absolute; right: 13px; height: 18px;',
+            class: 'non-owner-disable'
+        })
+        .button({label:window.hWin.HR('Create reminder'), showLabel:false, icon:'ui-icon-plus'})
+        .on('click', () => __editReminder(null))
+        .appendTo(pnl.find('.reminder-header'));
     },
     
     //

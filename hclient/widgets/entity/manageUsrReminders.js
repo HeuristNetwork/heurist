@@ -35,7 +35,8 @@
  * @property {number} height Default height of the widget, conditionally set (e.g., to 600 if 'editonly' and not otherwise specified).
  * @property {?function} beforeClose Custom function to call before closing the dialog, conditionally set to an empty function in 'editonly' mode.
  * @property {boolean} [list_header=false] If true, shows a header for the record list (when not in 'editonly' mode).
- * @property {?number} rem_RecID The ID of the Heurist record that this reminder is associated with. Used to load or create the correct reminder in 'editonly' mode.
+ * @property {?number} rem_RecID The ID of the Heurist record that this reminder is associated with. Needed to create the correct reminder in 'editonly' mode.
+ * @property {?number} rem_ID The ID of the Heurist reminder record. Used to load or create the correct reminder in 'editonly' mode.
  */
 $.widget( "heurist.manageUsrReminders", $.heurist.manageEntity, {
    
@@ -80,7 +81,7 @@ $.widget( "heurist.manageUsrReminders", $.heurist.manageEntity, {
      * @override
      * @memberof heurist.manageUsrReminders
      * @returns {boolean} False if the parent `_initControls` fails, otherwise true.
-     * If `edit_mode` is 'editonly', it loads a specific reminder based on `options.rem_RecID`
+     * If `edit_mode` is 'editonly', it loads a specific reminder based on `options.rem_ID`
      * or prepares a new reminder form.
      * Otherwise (for list modes), it initializes the search form (`searchUsrReminders`)
      * and configures the record list display.
@@ -93,34 +94,37 @@ $.widget( "heurist.manageUsrReminders", $.heurist.manageEntity, {
       
         if(this.options.edit_mode=='editonly'){
             //load reminder for given record id
-            if(this.options.rem_RecID>0){
-                    let request = {};
-                    request['rem_RecID']  = this.options.rem_RecID;
-                    request['a']          = 'search'; //action
-                    request['entity']     = this.options.entity.entityName;
-                    request['details']    = 'full';
-                    request['request_id'] = window.hWin.HEURIST4.util.random();
-                    
-                    let that = this;                                                
-                    
-                    window.hWin.HAPI4.EntityMgr.doRequest(request, 
-                        function(response){
-                            if(response.status == window.hWin.ResponseStatus.OK){
-                                let recset = new HRecordSet(response.data);
-                                if(recset.length()>0){
-                                    that.updateRecordList(null, {recordset:recset});
-                                    that.addEditRecord( recset.getOrder()[0] );
-                                }
-                                else {
-                                    //nothing found - add new reminder
-                                    that.addEditRecord(-1);
-                                }                            
+            if(window.hWin.HEURIST4.util.isPositiveInt(this.options.rem_ID)){
+
+                let request = {};
+                request['rem_ID']     = this.options.rem_ID;
+                request['a']          = 'search'; //action
+                request['entity']     = this.options.entity.entityName;
+                request['details']    = 'full';
+                request['request_id'] = window.hWin.HEURIST4.util.random();
+                
+                let that = this;                                                
+                
+                window.hWin.HAPI4.EntityMgr.doRequest(request, 
+                    function(response){
+
+                        if(response.status == window.hWin.ResponseStatus.OK){
+
+                            let recset = new HRecordSet(response.data);
+                            if(recset.length()>0){
+                                that.updateRecordList(null, {recordset:recset});
+                                that.addEditRecord( recset.getOrder()[0] );
                             }else{
-                                window.hWin.HEURIST4.msg.showMsgErr(response);
-                                that.closeEditDialog();
-                            }
-                        });        
-                        
+                                //nothing found - add new reminder
+                                that.addEditRecord(-1);
+                            }                            
+                        }else{
+
+                            window.hWin.HEURIST4.msg.showMsgErr(response);
+                            that.closeEditDialog();
+                        }
+                    });
+
             }else{
                 this.addEditRecord(-1);
             }
@@ -185,7 +189,7 @@ $.widget( "heurist.manageUsrReminders", $.heurist.manageEntity, {
     _saveEditAndClose: function( fields, afteraction ){
 
         //assign record id    
-        if(this.options.edit_mode=='editonly' && this.options.rem_RecID>0){
+        if(this.options.edit_mode=='editonly' && window.hWin.HEURIST4.util.isPositiveInt(this.options.rem_RecID)){
             let ele2 = this._editing.getFieldByName('rem_RecID');
             ele2.editing_input('setValue', this.options.rem_RecID );
         }

@@ -206,12 +206,7 @@ $.widget( "heurist.manageUsrSavedSearches", $.heurist.manageEntity, {
             return '<div class="truncate" style="display:inline-block;'+swidth+'">'
                     +fld(fldname)+'</div>';
         }
-        
-        //rem_ID,rem_RecID,rem_OwnerUGrpID,rem_ToWorkgroupID,rem_ToUserID,rem_ToEmail,rem_Message,rem_StartDate,rem_Freq,rem_RecTitle
-        //rem_ToWorkgroupName
-        //rem_ToUserName        
-        
-        
+
         let recID   = fld('svs_ID');
         
         let qsearch = recordset.fld(record, 'svs_Query');

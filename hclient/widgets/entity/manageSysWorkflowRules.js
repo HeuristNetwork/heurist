@@ -155,7 +155,7 @@ $.widget( "heurist.manageSysWorkflowRules", $.heurist.manageEntity, {
             //load rules
             if(this.options.swf_ID>0){
                     let request = {};
-                    request['swf_ID']  = this.options.rem_RecID; // Should likely be this.options.swf_ID
+                    request['swf_ID']  = this.options.swf_ID;
                     request['a']          = 'search'; //action
                     request['entity']     = this.options.entity.entityName;
                     request['details']    = 'full';
@@ -773,11 +773,6 @@ $.widget( "heurist.manageSysWorkflowRules", $.heurist.manageEntity, {
             let title = val.replaceAll('<br>', "\n");
             return `<div class="truncate" style="display:inline-block;${swidth}" title="${title}">${val}</div>`;
         }
-
-        //rem_ID,rem_RecID,rem_OwnerUGrpID,rem_ToWorkgroupID,rem_ToUserID,rem_ToEmail,rem_Message,rem_StartDate,rem_Freq,rem_RecTitle
-        //rem_ToWorkgroupName
-        //rem_ToUserName
-
 
         let recID   = recordset.fld(record,'swf_ID');
 
