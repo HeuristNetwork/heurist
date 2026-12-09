@@ -14,14 +14,14 @@ echo ""
 
 # Backup databases starting with "hdb_"
 
-for db in `mysql -uroot -p62rZg_n7G_9b6tDhWb67 -e "select schema_name from information_schema.schemata where schema_name like 'hdb_%'"`; do
+for db in `mysql --login-path=heurist-backup -e "select schema_name from information_schema.schemata where schema_name like 'hdb_%'"`; do
 
 
         echo "$db : backing up ..."
 
 # bzip2 provides >90% compression, gzip much less
 
-        res="$( ( /usr/bin/mysqldump -uroot -p62rZg_n7G_9b6tDhWb67  --single-transaction --routines --triggers --events --no-create-db --skip-add-drop-table --skip-dump-date $db | bzip2  > $db.sql.bz2; ) 2>&1 )"
+        res="$( ( /usr/bin/mysqldump -uroot --login-path=heurist-backup -p62rZg_n7G_9b6tDhWb67  --single-transaction --routines --triggers --events --no-create-db --skip-add-drop-table --skip-dump-date $db | bzip2  > $db.sql.bz2; ) 2>&1 )"
 
         if [ "$?" -eq  0 ]
 
