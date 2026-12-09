@@ -1443,31 +1443,41 @@ function getWikimediaFileType($url)
     }
 
     $results = [];
-    $pages = $jsonResponse['query']['pages'];
+    $pages = $jsonResponse['query']['pages'] ?? [];
+    if (!is_array($pages)) {
+        return [];
+    }
     foreach ($pages as $page) {
 
-        $imageInfo = $page['imageinfo'][0];
-        $metadata = $imageInfo['extmetadata'];
+        $imageInfo = $page['imageinfo'][0] ?? null;
+        if (!is_array($imageInfo) || empty($imageInfo['url']) || empty($imageInfo['mime'])) {
+            continue;
+        }
+        // Extended metadata is optional, including for otherwise valid files.
+        $metadata = $imageInfo['extmetadata'] ?? [];
+        if (!is_array($metadata)) {
+            $metadata = [];
+        }
 
-        $results['page'] = $imageInfo['descriptionshorturl'];
+        $results['page'] = $imageInfo['descriptionshorturl'] ?? '';
         $results['mimeType'] = $imageInfo['mime'];
         $results['url'] = $imageInfo['url'];
 
         $results['copyright'] = '';
-        $ccLicense = array_key_exists('LicenseUrl', $metadata) ? $metadata['LicenseUrl']['value'] : '';
-        $ccType = array_key_exists('LicenseShortName', $metadata) ? $metadata['LicenseShortName']['value'] : '';
+        $ccLicense = $metadata['LicenseUrl']['value'] ?? '';
+        $ccType = $metadata['LicenseShortName']['value'] ?? '';
 
         $results['copyright'] = $ccLicense !== '' && $ccType !== '' ? "<a href=\"{$ccLicense}\" target=\"_blank\">{$ccType} ({$ccLicense})</a>" : '';
         $results['copyright'] = $results['copyright'] !== '' && $ccLicense !== '' ? "<a href=\"{$ccLicense}\" target=\"_blank\">{$ccType} ({$ccLicense})</a>" : $results['copyright'];
         $results['copyright'] = $results['copyright'] !== '' && $ccType !== '' ? $ccType : $results['copyright'];
 
-        $results['description'] = array_key_exists('ImageDescription', $metadata) ? $metadata['ImageDescription']['value'] : '';
+        $results['description'] = $metadata['ImageDescription']['value'] ?? '';
 
-        $results['copyowner'] = array_key_exists('Artist', $metadata) ? $metadata['Artist']['value'] : '';
+        $results['copyowner'] = $metadata['Artist']['value'] ?? '';
 
         $results['caption'] = '';
-        $fileName = array_key_exists('ObjectName', $metadata) ? $metadata['ObjectName']['value'] : '';
-        $date = array_key_exists('DateTimeOriginal', $metadata) ? " @ {$metadata['DateTimeOriginal']['value']}" : '';
+        $fileName = $metadata['ObjectName']['value'] ?? '';
+        $date = isset($metadata['DateTimeOriginal']['value']) ? " @ {$metadata['DateTimeOriginal']['value']}" : '';
         $date = $fileName === '' ? "Uploaded{$date}" : $date;
         $results['caption'] = $fileName !== '' ? $fileName : '';
         $results['caption'] .= $date !== '' ? $date : '';

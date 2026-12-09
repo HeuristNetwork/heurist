@@ -100,8 +100,8 @@ $.widget( "heurist.recordImportIIIF", $.heurist.recordAction, {
                 rst_FieldConfig: {entity:'records', accept:'.json', registerAtOnce:1},
                 dty_Role: 'virtual'
             },
-            change: function(event, data){
-                that._manifestFileId = that._extractManifestFileId(data);
+            change: function(){
+                that._manifestFileId = that._extractManifestFileId(this.getValues());
             }
         };
 

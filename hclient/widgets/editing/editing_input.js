@@ -8316,6 +8316,9 @@ $.widget( "heurist.editing_input", {
             return $imageContainer;
         }
 
+        // Standalone file selectors also need a container to finish binding their controls.
+        $imageContainer = $('<div>', {class: 'image-containers', style: 'display:grid;grid-template-columns:repeat(3, 1fr);gap:2em;'}).insertAfter(this.error_message);
+
         if(window.hWin.HEURIST4.util.isPositiveInt(rtyID) && window.hWin.HEURIST4.util.isPositiveInt(dtyID)){
 
             let $showAllImages = $('<span>', {
@@ -8323,8 +8326,6 @@ $.widget( "heurist.editing_input", {
                 title: 'Turn on/off display of thumbnail images (applies to this field for all records)',
                 style: 'cursor: pointer;'
             }).appendTo(this.element.find('.editint-inout-repeat-container'));
-
-            $imageContainer = $('<div>', {class: 'image-containers', style: 'display:grid;grid-template-columns:repeat(3, 1fr);gap:2em;'}).insertAfter(this.error_message);
 
             if(this.element.find('.editint-inout-repeat-button').length > 0){
 
