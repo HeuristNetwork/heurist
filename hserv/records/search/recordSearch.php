@@ -1908,14 +1908,14 @@ function recordSearchFindParent($system, $rec_ID, $target_recTypeID, $allowedDet
     $rec_ID = intval($rec_ID);
     $target_recTypeID = intval($target_recTypeID);
 
-    $query = 'SELECT rec_RecTypeID from Records WHERE rec_ID='.$rec_ID;
+    $query = 'SELECT rec_RecTypeID from Records WHERE rec_FlagTemporary=0 AND rec_ID='.$rec_ID;
     $rtype = mysql__select_value($system->getMysqli(), $query);
 
     if($rtype==$target_recTypeID){
         return $rec_ID;
     }
 
-    $query = 'SELECT rl_SourceID FROM recLinks '
+    $query = 'SELECT rl_SourceID FROM recLinks JOIN Records ON rec_ID=rl_SourceID AND rec_FlagTemporary=0 '
     .'WHERE rl_TargetID='.$rec_ID;
     if(is_array($allowedDetails)){
         $query = $query.' AND rl_DetailTypeID IN ('.implode(',',$allowedDetails).')';
@@ -2031,7 +2031,7 @@ function recordSearchMenuItems($system, $menuitems, &$result, $find_root_menu=fa
                     }
                     return recordSearch($system, array('q'=>array('ids'=>$root_rec_id),
                         'detail'=>$details,
-                        'w'=>'e', 'cms_cut_description'=>1));
+                        'cms_cut_description'=>1));
                 }else{
                     //find parent home record
                     $res = recordSearchFindParent($system,
@@ -2064,7 +2064,7 @@ function recordSearchMenuItems($system, $menuitems, &$result, $find_root_menu=fa
         .implode(',',$rec_IDs).') AND (dtl_DetailTypeID='.DT_CMS_MENU
         .' OR dtl_DetailTypeID='.DT_CMS_TOP_MENU.')';
         */
-        $query = 'SELECT rl_TargetID FROM recLinks WHERE rl_SourceID in ('
+        $query = 'SELECT rl_TargetID FROM recLinks JOIN Records ON rec_ID=rl_TargetID AND rec_FlagTemporary=0 WHERE rl_SourceID in ('
         .implode(',',$rec_IDs).') AND (rl_DetailTypeID='.DT_CMS_MENU
         .' OR rl_DetailTypeID='.DT_CMS_TOP_MENU.')';
 
@@ -2097,7 +2097,7 @@ function recordSearchMenuItems($system, $menuitems, &$result, $find_root_menu=fa
             //return recordset
             return recordSearch($system, array('q'=>array('ids'=>$result),
                 'detail'=>$details, //'detail'
-                'w'=>'e', 'cms_cut_description'=>1));
+                'cms_cut_description'=>1));
         }
     }
 
@@ -3824,7 +3824,7 @@ function recordSearchByID($system, $id, $need_details = true, $fields = null)
 
     $mysqli = $system->getMysqli();
     $record = mysql__select_row_assoc( $mysqli,
-        "select $fields from Records where rec_ID = $id");
+        "select $fields from Records where rec_ID = $id AND rec_FlagTemporary=0");
     if ($need_details !== false && $record) {
         recordSearchDetails($system, $record, $need_details);
     }
@@ -3903,11 +3903,9 @@ function recordSearchDetails($system, &$record, $detail_types, $expanded=true) {
     }
     $squery .= ' from recDetails left join defDetailTypes on dty_ID = dtl_DetailTypeID';
 
-    if($expanded){
-        $squery .= " left join Records on rec_ID = dtl_Value and dty_Type = 'resource'";
-    }
+    $squery .= " left join Records on rec_ID = dtl_Value and dty_Type = 'resource'";
 
-    $swhere = " WHERE dtl_RecID = $recID";
+    $swhere = " WHERE dtl_RecID = $recID AND (rec_ID IS NULL OR rec_FlagTemporary=0)";
 
     $relmarker_fields = array();
 
@@ -4395,7 +4393,12 @@ function recordSearchDetailsForRecIds($system, $recIDs, $dty_IDs, $expanded=true
     $dty_IDs_prepared = prepareIds($dty_IDs, true);
 
     $all_records_details = array();
+    if(empty($recIDs_prepared)){ return $all_records_details; }
+    $ids = mysql__select_list2($system->getMysqli(), 'SELECT rec_ID FROM Records WHERE rec_FlagTemporary=1 AND '
+        .predicateId('rec_ID', $recIDs_prepared));
+    $temporary = array_fill_keys($ids, true);
     foreach($recIDs_prepared as $recid){
+        if(isset($temporary[$recid])){ continue; }
         $current_record_shell = array('rec_ID' => $recid);
         recordSearchDetails($system, $current_record_shell, $dty_IDs_prepared, $expanded);
 

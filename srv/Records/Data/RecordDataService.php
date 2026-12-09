@@ -421,8 +421,19 @@ final class RecordDataService
                 if($row['type'] === '' || !$this->valueVisible($row)){ continue; }
                 $rows[] = $row;
             }
-            $resolved = $resolve ? $this->resolveTargets($rows) : array();
+            $targets = array();
             foreach($rows as $row){
+                if($row['type'] === 'resource'){ $targets[] = intval($row['value']); }
+            }
+            $records = $this->records->headers($targets, $resolve
+                ? array('rec_FlagTemporary', 'rec_RecTypeID', 'rec_Title', 'rec_Hash')
+                : array('rec_FlagTemporary'));
+            $resolved = $resolve ? $this->resolveTargets($rows) : array();
+            $resolved['records'] = $records;
+            foreach($rows as $row){
+                if($row['type'] === 'resource' && !empty($records[intval($row['value'])]['rec_FlagTemporary'])){
+                    continue;
+                }
                 $value = $this->formatValue($row, $resolve, $resolved);
                 if($value !== null && $value !== ''){
                     if($row['hidden'] && isset($markHidden[$row['record']])){
@@ -437,24 +448,21 @@ final class RecordDataService
     }
 
     /**
-     * Pointer targets, terms and files of value rows (one read each).
+     * Terms and files of value rows (one read each).
      *
-     * @return array{records:array<int,array>,terms:array<int,array>,files:array<int,array>}
+     * @return array{terms:array<int,array>,files:array<int,array>}
      */
     private function resolveTargets(array $rows): array
     {
-        $targets = array(); $terms = array(); $files = array();
+        $terms = array(); $files = array();
         foreach($rows as $row){
-            if($row['type'] === 'resource'){
-                $targets[] = intval($row['value']);
-            }elseif($row['type'] === 'enum' || $row['type'] === 'relationtype'){
+            if($row['type'] === 'enum' || $row['type'] === 'relationtype'){
                 $terms[] = intval($row['value']);
             }elseif($row['type'] === 'file' && $row['file'] !== null){
                 $files[] = $row['file'];
             }
         }
         return array(
-            'records'=>$this->records->headers($targets, array('rec_RecTypeID', 'rec_Title', 'rec_Hash')),
             'terms'=>$this->definitions()->terms($terms),
             'files'=>FileRepository::shared($this->database)->files($files)
         );

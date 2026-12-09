@@ -1442,6 +1442,8 @@ function outputRecord($recID, $depth, $outputStub = false, $parentID = null){
         $record = recordSearchByID($system, $recID);//see recordSearch.php
     }
 
+    if(!$record){ return false; }
+
     $filter = (array_key_exists($depth, $RECTYPE_FILTERS) ? $RECTYPE_FILTERS[$depth] : null);
 
     if (isset($filter) && !in_array($record['rec_RecTypeID'], $filter)) {

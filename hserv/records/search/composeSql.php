@@ -575,7 +575,7 @@ function get_sql_query_clauses_NEW($db, $params, $currentUser=null){
     // 2. DETECT SEARCH DOMAIN ------------------------------------------------------------------------------------------
     if (strcasecmp($params['w'],'B') == 0  ||  strcasecmp($params['w'],BOOKMARK) == 0) {    // my bookmark entries
         $search_domain = BOOKMARK;
-    } elseif($params['w'] == 'e') { //everything - including temporary
+    } elseif($params['w'] == 'e') { // data entry can retrieve the current user's temporary records
         $search_domain = EVERYTHING;
     } elseif($params['w'] == 'nobookmark') { //all without BOOKMARK
         $search_domain = NO_BOOKMARK;
@@ -853,9 +853,11 @@ class HQuery {
                 }
             }
 
-            if($this->search_domain!=EVERYTHING){
-                $where2 = '(not r0.rec_FlagTemporary)'.($where2?SQL_AND:'').$where2;
+            $temporary = 'not r0.rec_FlagTemporary';
+            if($this->search_domain==EVERYTHING && $this->currUserID>0){
+                $temporary .= ' OR r0.rec_AddedByUGrpID='.intval($this->currUserID);
             }
+            $where2 = '('.$temporary.')'.($where2?SQL_AND:'').$where2;
 
             if(trim($where2)!=''){
                 if(trim($this->where_clause)!=''){

@@ -531,6 +531,8 @@ protected function _outputFooter(){
      */
 private function _getJsonFlat( $record, $columns, $row_placeholder, $level=0 ){
 
+    if(!$record){ return null; }
+
     $res = ($level==0)?$row_placeholder:array();
 
     if($level==0){

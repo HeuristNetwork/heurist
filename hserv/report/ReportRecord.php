@@ -393,13 +393,18 @@ class ReportRecord
             if (array_key_exists('RelatedRecID', $value) && array_key_exists('RelTerm', $value)) {
                 $record = $this->getRecord($value['RelatedRecID']['rec_ID']);
 
+                $relation = $this->getRecord($value['recID']);
+                if($record === null || $relation === null){
+                    continue;
+                }
+
                 $record["recRelationID"] = $value['recID'];
                 $record["recRelationType"] = $value['RelTerm'];
                 $record["recRelationNotes"] = $value['Notes'] ?? null;
                 $record["recRelationStartDate"] = Temporal::toHumanReadable($value['StartDate']) ?? null;
                 $record["recRelationEndDate"] = Temporal::toHumanReadable($value['EndDate']) ?? null;
 
-                $record["relationRecord"] = $this->getRecord($value['recID']);
+                $record["relationRecord"] = $relation;
 
                 array_push($res, $record);
             }
@@ -444,12 +449,8 @@ class ReportRecord
     public function getLinkedRecords($rec, $rty_ID = null, $direction = null, $dty_ID = null, $smarty_obj = null)
     {                        
         $rec_ID = is_array($rec) && $rec['recID'] ? $rec['recID'] : $rec;
-        $where = SQL_WHERE;
-        $predicateRty = predicateId('rec_RecTypeID', $rty_ID, SQL_AND);
-
-        if ($predicateRty != '') {
-            $where = ', Records WHERE linkID=rec_ID ' . $predicateRty . SQL_AND;
-        }
+        $where = ', Records WHERE linkID=rec_ID AND rec_FlagTemporary=0'
+            . predicateId('rec_RecTypeID', $rty_ID, SQL_AND) . SQL_AND;
 
         $mysqli = $this->system->getMysqli();
         $to_records = array();
