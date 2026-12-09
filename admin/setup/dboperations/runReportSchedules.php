@@ -68,5 +68,7 @@ foreach ($planner->dueOutputs() as $schedule) {
         echo 'output '.$schedule['id'].' "'.$schedule['title'].'" '.$job['status'].': '.$job['error']."\n";
     }
 }
-echo 'report schedules: generated '.$counts['done'].', failed '.$counts['failed']."\n";
+if (array_sum($counts) > 0) {
+    echo "$dbName report schedules: generated ".$counts['done'].', failed '.$counts['failed']."\n";
+}
 exit($counts['failed'] > 0 ? 1 : 0);

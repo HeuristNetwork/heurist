@@ -1176,7 +1176,14 @@ class System {
 
         // Always also use PHP's configured error log. Some installations do
         // not have a writable HEURIST_FILESTORE_ROOT/_LOGS directory.
-        error_log($sTitle.'  '.$sMsg);
+        if (PHP_SAPI === 'cli' && getenv('HEURIST_DAILY_CRON') === '1') {
+            $database = $this->dbname() ?: '(unknown)';
+            $detail = trim(preg_replace(REGEX_EOL, ' ', strip_tags($message)));
+            $technical = $sysmsg ? ' '.trim(preg_replace(REGEX_EOL, ' ', strip_tags($sysmsg))) : '';
+            error_log("Database $database [$status]: $detail$technical");
+        } else {
+            error_log($sTitle.'  '.$sMsg);
+        }
         $php_logfile = trim((string)ini_get('error_log'));
         if($php_logfile !== ''){
             $log_destinations[] = $php_logfile;

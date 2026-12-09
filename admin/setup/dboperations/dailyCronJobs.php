@@ -90,6 +90,9 @@ use hserv\entity\DbUsrReminders;
 use hserv\controller\ReportController;
 use hserv\utilities\DbVerifyURLs;
 
+// Inherit concise error logging in the scheduled report workers.
+putenv('HEURIST_DAILY_CRON=1');
+
 require_once dirname(__FILE__).'/../../../autoload.php';
 require_once dirname(__FILE__).'/../../../hserv/records/search/recordFile.php';
 
@@ -116,6 +119,9 @@ if($arg_database){
 }
 
 $upload_root = $system->getFileStoreRootFolder();
+if (!defined('HEURIST_FILESTORE_ROOT')) {
+    define('HEURIST_FILESTORE_ROOT', $upload_root);
+}
 
 echo "root : ".$upload_root."\n";
 
@@ -131,7 +137,7 @@ $url_list = array();
 $reminders = null;
 
 if($do_reminders){
-    $reminders = new DbUsrReminders($system, $params);
+    $reminders = new DbUsrReminders($system, []);
 }
 
 print 'HEURIST_SERVER_NAME='.HEURIST_SERVER_NAME."\n";
@@ -149,6 +155,7 @@ print 'HEURIST_MAIL_TO_INFO='.HEURIST_MAIL_TO_INFO."\n";
 $long_reports = array();
 $long_reports_count = 0;
 
+$report_database_errors = [];
 $mysql_gone_away_error = false;
 $last_processed_database = null;
 
@@ -165,21 +172,25 @@ foreach ($databases as $idx=>$db_name){
             $last_processed_database = $db_name;
             break;
         }else{
-            echo @$res[1]."\n";
+            echo "Database $db_name could not be selected: ".($res[1] ?? $mysqli->error).$eol;
             continue;
         }
     }
 
     $system->setMysqli($mysqli);
-    $system->setDbnameFull($db_name);
+    if (!$system->setDbnameFull($db_name)) {
+        echo "Database $db_name could not be initialized: ".strip_tags($system->getErrorMsg()).$eol;
+        continue;
+    }
 
     if($do_reports){
 
         $report = $reports->updateTemplate(true); //update all templates for database
 
-        if(@$report[5]['fatal']){
-            echo 'Fatal error for database '.htmlspecialchars($db_name).'  '.$report[5]['fatal'].$eol;
-        }else{
+        if (isset($report[5]['fatal'])) {
+            $report_database_errors[$db_name] = $report[5]['fatal'];
+            echo "Database $db_name, scheduled reports: ".$report[5]['fatal'].$eol;
+        } elseif (array_sum(array_slice($report, 0, 4)) > 0) {
             if(!empty($report[4])){
                 $long_reports[$db_name] = $report[4];
                 $long_reports_count = $long_reports_count + count($report[4]);
@@ -193,7 +204,7 @@ foreach ($databases as $idx=>$db_name){
             if(!empty($report[5])){
                 echo 'Reports with errors:'.$eol;
                 foreach($report[5] as $id=>$err){
-                    echo $id.'   '.$err.$eol;
+                    echo $id.'  '.($err ?: 'Report generation failed without an error message.').$eol;
                 }
             }
             if(!empty($report[4])){
@@ -311,54 +322,52 @@ echo $text.' Db '.htmlentities($last_processed_database).$eol;
 
 $errors = 0;
 
-if(!empty($email_list) || !empty($report_list) || !empty($url_list)){
+$created = 0;
+$updated = 0;
+$unchanged = 0;
+foreach ($report_list as $report) {
+    $errors += $report[0];
+    $created += $report[1];
+    $updated += $report[2];
+    $unchanged += $report[3];
+}
 
-    $created = 0;
-    $updated = 0;
-    $intacted = 0;
-    foreach($report_list as $dbname=>$rep){
-        $errors = $errors + $rep[0];
-        $created = $created + $rep[1];
-        $updated = $updated + $rep[2];
-        $intacted = $intacted + $rep[3];
-    }
-    $text = '';
-    foreach($email_list as $freq=>$cnt){
-          $text = $text. $freq.':'.$cnt.'  ';
-    }
-
-    $text = "Reminder emails sent, reports updated and URLs verified\n\n"
-    ."Number of reminder emails sent:\n"
-    .$text
-    ."\n\nNumber of reports "
-    ."\n created: ".$created
-    ."\n updated: ".$updated
-    ."\n unchanged: ".$intacted
-    ."\n errors: ".$errors."\n";
-
-    $text = $text."\n\nInvalid urls: ";
-    foreach($url_list as $dbname=>$reps){
-        $rec_URL = 'None';
-        $fld_URL = 'None';
-        if(!empty($reps[0])){
-            $rec_URL = "\n  ".implode("\n  ", $reps[0]);
+$reminder_count = array_sum($email_list);
+$rep_count = $created + $updated + $unchanged;
+$database_error_count = count($report_database_errors);
+$summary = [];
+if ($do_reminders) {
+    $reminder_summary = "Reminder emails sent: $reminder_count";
+    if ($email_list) {
+        $by_frequency = [];
+        foreach ($email_list as $frequency => $count) {
+            $by_frequency[] = "$frequency: $count";
         }
-        if(!empty($reps[1])){
-            $fld_URL = "\n  ".implode("\n  ", $reps[1]);
+        $reminder_summary .= ' ('.implode(', ', $by_frequency).')';
+    }
+    $summary[] = $reminder_summary;
+}
+if ($do_reports) {
+    $summary[] = "Legacy scheduled reports: $created created, $updated updated, $unchanged unchanged, $errors failed";
+    if ($database_error_count > 0) {
+        $summary[] = "Databases with report setup errors: $database_error_count";
+    }
+}
+foreach ($url_list as $dbname => $reps) {
+    foreach (['Record URLs', 'Field URLs'] as $index => $label) {
+        if (!empty($reps[$index])) {
+            $summary[] = "$dbname, $label:\n  ".implode("\n  ", $reps[$index]);
         }
-        $text = $text . "\n" . $dbname . "\n rec_URL => " . $rec_URL . "\n Fields => " . $fld_URL;
     }
-    if(empty($url_list)){
-        $text = $text . "None";
-    }
-    $text = $text . "\n";
+}
 
+if ($summary) {
+    $text = implode($eol, $summary).$eol;
     echo $text;
-
-    $rep_count = $created + $updated + $intacted;
-    sendEmail(HEURIST_MAIL_TO_ADMIN, HEURIST_SERVER_NAME." Emails sent: ".$cnt." | Reports:".$rep_count." | Errors: ".$errors." | Bad URLs: ".count($url_list),
-                $text);
-
+    sendEmail(HEURIST_MAIL_TO_ADMIN,
+        HEURIST_SERVER_NAME." Emails sent: $reminder_count | Reports: $rep_count"
+        ." | Errors: ".($errors + $database_error_count)." | Bad URLs: ".count($url_list),
+        $text);
 }
 
 // Send list of long report generation to system admin
@@ -387,16 +396,16 @@ if($long_reports_count > 0){
     sendEmail(HEURIST_MAIL_TO_ADMIN, "Slow report generation on " . HEURIST_SERVER_NAME, $email_body, true);
 }
 
-if($errors>0){
-    $email_body = "The following report" . ($errors > 1 ? "s have" : " has") . " errors and can not be executed/regenerated:\n";
-
-    foreach($report_list as $dbname=>$report){
-            if(!empty($report[5])){
-                echo 'Reports with errors:'.$eol;
-                foreach($report[5] as $id=>$err){
-                    $email_body .= "DB: $dbname, Report name: " . $id . '   '.$err."\n";
-                }
-            }
+if ($errors > 0 || $report_database_errors) {
+    $email_body = '';
+    foreach ($report_database_errors as $dbname => $error) {
+        $email_body .= "DB: $dbname, scheduled reports: $error\n";
+    }
+    foreach ($report_list as $dbname => $report) {
+        foreach ($report[5] as $id => $error) {
+            $email_body .= "DB: $dbname, report $id: "
+                .($error ?: 'Report generation failed without an error message.')."\n";
+        }
     }
     sendEmail(HEURIST_MAIL_TO_ADMIN, "Reports with errors " . HEURIST_SERVER_NAME, $email_body);
 }
