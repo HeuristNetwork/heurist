@@ -1,25 +1,24 @@
-#! /bin/sh
+#!/bin/sh
 
 # Run as sudo
 
-# If you can't run copy_distribution_files.sh it is probably due to it having acquired Windows line endings
+# If you can't run copy_distribution_files.sh eg. file not found, it is probably due to it having acquired Windows line endings
 # Run    dos2unix copy_distribution_files.sh   to fix the problem
 
 # copy_distribution_files.sh: Creates a distribution package in heurist-build from a Heurist working directory
-# This file is intended for internal use of the development team and should normally be deleted from the install package.
-
-# GOTCHA: If you get 'file not found' when you try to run this script, it is due to the file being converted to DoS 
-# format (ctrl-M line endings). Use dos2unix copy_distribution_files.sh to fix.
+# then copies this to the appropriate distribution name in .../HEURIST/DISTRIBUTION
+# This file is intended for internal use of the development team on the HeuristRef.net server and should
+# normally be deleted from the install package.
 
 # ---------------------
 
 # @package     Heurist academic knowledge management system
 # @link        http://HeuristNetwork.org
-# @copyright   (C) 2005-2022 University of Sydney
+# @copyright   (C) 2005-2023 University of Sydney, 2024 onwards Ian Johnson / Heurist Network
 # @author      Ian Johnson     <ian.johnson.heurist@gmail.com>
 # @author      Artem Osmakov   <osmakov@gmail.com>
 # @license     http://www.gnu.org/licenses/gpl-3.0.txt GNU License 3.0
-# @version     6.0
+# @version     7.0
 
 # Licensed under the GNU License, Version 3.0 (the "License"); you may not use this file except in compliance
 # with the License. You may obtain a copy of the License at http://www.gnu.org/licenses/gpl-3.0.txt
@@ -27,10 +26,17 @@
 # distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied
 # See the License for the specific language governing permissions and limitations under the License.
 
-if [ -z $1 ]
-   then echo "Usage:   sudo ./copy_distribution_files.sh. h6.x.x codeonly ( codeonly is optional, insert appropriate sub-versions or alpha or beta in .x.x)"
-   exit
-   fi
+set -e
+
+version=${1:-}
+case "$version" in
+    ''|.|..|-*|*[!a-zA-Z0-9._-]*)
+        printf '%s\n' \
+            'Usage: sudo ./copy_distribution_files.sh h6.x.x [codeonly]' \
+            'Use the appropriate version, for example h7-alpha or h7-beta. codeonly is optional.' >&2
+        exit 1
+        ;;
+esac
 
 # copy_distribution_files.sh
 # --------------------------
@@ -41,61 +47,65 @@ if [ -z $1 ]
 
 # RUN THIS FILE FROM AN hx-xx DIRECTORY CONTAINING DESIRED HEURIST CODE
 
-# Creates heurist-build directory in /var/www/html/HEURIST and places finale result in HEURIST/DISTRIBUTION
+# Creates heurist-build directory in /var/www/html/HEURIST and places final result in HEURIST/DISTRIBUTION
 
+heurist_dir=/var/www/html/HEURIST
+distribution_dir="$heurist_dir/DISTRIBUTION"
+build_dir="$heurist_dir/heurist-build"
+stage_dir="$build_dir/$version"
+archive_name="$version.tar.bz2"
+archive_path="$build_dir/$archive_name"
+support_source="$heurist_dir/HEURIST_SUPPORT"
+support_destination="$distribution_dir/HEURIST_SUPPORT"
 
-echo -e "\n\n\n\n"
-echo -------------------------------------------------------------------------------------------------
-echo
-echo "HEURIST DISTRIBUTION BUILDER"
-echo
-echo "Run from /var/www/html/HEURIST/hx-xx program directory using sudo"
-echo
-echo
+verification_file=admin/verification/verifyInstallation.php
+if [ ! -f "$verification_file" ]; then
+    printf '%s\n' 'Run this script from the Heurist program directory you want to package.' >&2
+    exit 1
+fi
 
+printf '\n%s\n\n' 'HEURIST DISTRIBUTION BUILDER'
+printf '%s\n\n' "Run from $heurist_dir/hx-xxxxxxx program directory using sudo"
 
 # PRELIMINARIES
 # -------------
 
-# Copy the standard install and update scripts to the DISTRIBUTION  directory
-echo Copying installer and update shellscripts from root of current instance
-echo The installer and update scripts are accessed directly to download and install tarballs
-cp *.sh /var/www/html/HEURIST/DISTRIBUTION
-cp installers/*.sh /var/www/html/HEURIST/DISTRIBUTION
+# Copy the standard install and update scripts to the DISTRIBUTION directory
+printf '%s\n' \
+    'Copying installer and update shell scripts from the root of the current instance and installers/' \
+    'The installer and update scripts are accessed directly to download and install tarballs'
+cp -- ./*.sh installers/*.sh "$distribution_dir/"
 
-# update record type icons and icon library from Heurist_Core_Configuration database.
-# This ensures that when new record types are added to the core definitions text file 
-#(generated from this database) that you will not have a record type without an icon
-cp ../HEURIST_FILESTORE/Heurist_Core_Definitions/rectype-icons/*.* admin/setup/dbcreate/icons/defRecTypes/icon
-cp ../HEURIST_FILESTORE/Heurist_Core_Definitions/rectype-icons/thumb/*.* admin/setup/dbcreate/icons/defRecTypes/thumbnail
-
-
+# Update record type icons and icon library from the Heurist_Core_Configuration database.
+# This ensures that when new record types are added to the core definitions text file
+# (generated from this database), you will have an icon for each record type.
+icon_source="$heurist_dir/HEURIST_FILESTORE/Heurist_Core_Definitions/rectype-icons"
+icon_destination=admin/setup/dbcreate/icons/defRecTypes
+cp -- "$icon_source"/*.* "$icon_destination/icon/"
+cp -- "$icon_source"/thumb/*.* "$icon_destination/thumbnail/"
 
 # BUILD DISTRIBUTION IN heurist-build
 # -----------------------------------
 
-# File paths specified with explicit heurist-build to ensure it will only remove from this specific directory
-# and files in the subdirectory of this directory specified by the parameter
+# File paths explicitly name heurist-build so cleanup is confined to this directory
+# and to the build files identified by the version parameter.
 
-# clean up the build directory and recreate
-sudo rm -rf /var/www/html/HEURIST/heurist-build
-mkdir ../heurist-build
+# Clean up the staging directory for this version and recreate it.
+rm -rf -- "$stage_dir"
+mkdir -p -- "$stage_dir"
 
+printf '\nCopying files to %s\n' "$stage_dir"
 
-echo
-echo copying files to /var/www/html/HEURIST/heurist-build/$1
+# Copy the files in the current codebase to hx.x.x as defined in the parameter.
+cp -R -- ./* "$stage_dir/"
 
-echo
-rm -rf /var/www/html/HEURIST/heurist-build/$1
-mkdir ../heurist-build/$1
+# ----------------------------------------------------------------------------
+# Remove any superfluous files, only from the distribution staging directory.
 
-# Copy all the files in current codebase to hx.x.x as defined in parameter
+# ADD ANY OTHER THINGS WHICH ARE NOT NEEDED IN TEH DISTRIBUTION
 
-cp -r * ../heurist-build/$1
-
-# remove any superfluous files - only from the distribution staging directory
 # Installer/update scripts have already been copied separately to DISTRIBUTION.
-rm -f "../heurist-build/$1/"*.sh "../heurist-build/$1/"*.bat
+rm -f -- "$stage_dir"/*.sh "$stage_dir"/*.bat
 
 # Docker is a development stack, not needed by the standard PHP distribution.
 # Keep generated hclient/bundles, PHP vendor dependencies and Composer manifests.
@@ -110,63 +120,55 @@ for item in \
     sync_code_repo.md sync_code_repo_h8-alpha.md \
     .git .github .gitignore .gitattributes .idea .vscode .agents .codex .env
 do
-    rm -rf "../heurist-build/$1/$item"
+    rm -rf -- "$stage_dir/$item"
 done
 
-# Now zip it all up as a tarball for distribution on the Heurist web site
+# ------------------------------------------------------------------------------
 
-echo
-echo creating tarball /var/www/html/HEURIST/heurist-build/$1.tar.bz2
+# Now zip it all up as a tarball for distribution on the Heurist web site.
+printf '\nCreating tarball %s\n' "$archive_path"
 # Note: c=create j=bzip2 f=file
-tar -cjf ../heurist-build/$1.tar.bz2 -C ../heurist-build/ $1/
-rm -rf ../heurist-build/$1/
+tar -cjf "$archive_path" -C "$build_dir" "$version/"
+rm -rf -- "$stage_dir"
 
-# show what we have got in the directory
-echo
-echo tarball in the heurist-build directory:
-ls -alt ../heurist-build
+# Show what we have got in the directory.
+printf '\nTarball in the heurist-build directory:\n'
+ls -lh -- "$archive_path"
 
-# avoid problems with shellscripts having DoS line endings
-# TODO: need to do the same for installer directory shellscripts
-# dos2unix no longer exists on our server @ Feb 2019 ??? dos2unix install_heurist.sh
-# dos2unix no longer exists on our server @ Feb 2019 ??? dos2unix update_heurist.sh
+# Avoid problems with shell scripts having DOS line endings.
+# dos2unix no longer exists on our server @ Feb 2019 and files are OK
+# dos2unix install_heurist.sh
+# dos2unix update_heurist.sh
 
-# PHP extensions verification function
-# TODO: Why is this being zipped? What is the purpose? Who added it? Needs an explanation. [Ian 4 Oct 2016]
-# Perhaps to allow it to be downloaded on its own without runnign into php execution barrier
-zip -j ../DISTRIBUTION/verifyInstallation.zip admin/verification/verifyInstallation.php
+# PHP extensions verification function for use prior to installing a new Heurist system
+# Allows it to be downloaded on its own without running into the PHP execution barrier
+zip -j "$distribution_dir/verifyInstallation.zip" "$verification_file"
 
+# -----------------------------------------------------------------------------------------
+# Don't zip support files if codeonly is set (same parameter as for heurist_update script)
+if [ "${2:-}" != codeonly ] && [ "${3:-}" != codeonly ]; then
+    printf '\nCreating support library tarballs in %s for external_h5, vendor and help\n' \
+        "$support_destination"
 
-if [ "$2" != "codeonly" ] && [ "$3" != "codeonly" ]; then
+    # GOTCHA: If the support directory is not set up, tar cannot write into it.
+    mkdir -p -- "$support_destination"
 
-    echo
-    echo creating support library tarballs in /var/www/html/HEURIST/DISTRIBUTION/HEURIST_SUPPORT/external_h5, vendor, and help
+    for library in external_h5 vendor help; do
+        tar -cjf "$support_destination/$library.tar.bz2" -C "$support_source" "$library/"
+    done
+fi
+# ------------------------------------------------------------------------------------------
 
-    # GOTCHA: If support directory not set up you get an error trying to tar into it
-    mkdir /var/www/html/HEURIST/DISTRIBUTION/HEURIST_SUPPORT
-    cd /var/www/html/HEURIST/DISTRIBUTION/HEURIST_SUPPORT
+cp -- "$archive_path" "$distribution_dir/"
 
-
-    tar -cjf ./external_h5.tar.bz2 -C /var/www/html/HEURIST/HEURIST_SUPPORT/ external_h5/
-
-    tar -cjf ./vendor.tar.bz2 -C /var/www/html/HEURIST/HEURIST_SUPPORT/ vendor/
-
-    tar -cjf ./help.tar.bz2 -C /var/www/html/HEURIST/HEURIST_SUPPORT/ help/
-
-    fi
-    
-cp /var/www/html/HEURIST/heurist-build/$1.tar.bz2  /var/www/html/HEURIST/DISTRIBUTION
-
-chown -R apache:heurist /var/www/html/HEURIST/DISTRIBUTION
+chown -R root:heurist "$distribution_dir"
+chmod -R g+rx-w "$distribution_dir"
 
 # Cleanup
-rm -rf /var/www/html/HEURIST/heurist-build
+rm -f -- "$archive_path"
 
-
-echo
-echo Distribution $1.tar.bz2 copied to .../HEURIST/DISTRIBUTION. 
-echo
-echo DO NOT CHANGE THE NAME of the tar.bz2 file - it extracts to a folder of this name  
-echo and the installation is dependant on the filename parameter to find this folder
-echo
-echo
+printf '\nDistribution %s copied to %s.\n\n' "$archive_name" "$distribution_dir"
+printf '%s\n' \
+    'DO NOT CHANGE THE NAME of the tar.bz2 file. It extracts to a folder of this name.' \
+    'The installation uses the filename parameter to find this folder.'
+printf '\n'
