@@ -88,6 +88,9 @@ user; change and delete: the uploader or the database owner (legacy rule).
   As legacy (plan 34): a public file is redirected to the file store of the web server when the installation
   sets `$allowWebAccessUploadedFiles` (not a download); a file of a repository with credentials (Nakala) goes to
   legacy `?file=` (sent with the API key).
+  SVG (2026-12-09): GD can not draw it, so the thumbnail is the SVG itself (local up to 2 MB; an old legacy label
+  PNG is removed; remote: redirected to its URL); an SVG is sent with `Content-Security-Policy … sandbox` and
+  `nosniff`, so opened at its URL it runs no script.
 - The row is written in a transaction that is rolled back when the file cannot be
   placed; the files of a deleted row are removed after the commit.
 - The file pair has its own permissions table (`filePermissions`): file ids and record

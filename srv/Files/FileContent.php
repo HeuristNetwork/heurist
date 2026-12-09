@@ -14,6 +14,8 @@
 * As legacy (plan 34): a public file is redirected to the file store of the web server when the
 * installation allows web access to uploaded files ($allowWebAccessUploadedFiles); a file of a
 * repository with credentials (Nakala) is redirected to legacy ?file= (sent with the API key).
+* SVG (2026-12-09): GD can not draw it, so the file itself is its thumbnail; an SVG is sent with a
+* Content-Security-Policy that runs no script.
 *
 * @project     Heurist academic knowledge management system
 * @package     Files
@@ -36,6 +38,9 @@ final class FileContent
 {
     /** Bytes per write when sending a file. */
     private const BUFFER = 1048576;
+
+    /** Largest SVG sent as its own thumbnail (bytes); larger ones get the legacy label. */
+    private const SVG_THUMBNAIL_MAX = 2097152;
 
     private FileRowsInterface $rows;
     private FileStorage $storage;
@@ -70,6 +75,9 @@ final class FileContent
         if($loginRequired && $this->runtime->userId < 1){ return $this->error(403, 'Log in to see this file'); }
 
         if($kind === 'thumbnail'){
+            // GD can not draw an SVG: the file itself is its thumbnail (2026-12-09)
+            $svg = $this->svgThumbnail($row, $key, $loginRequired);
+            if($svg !== null){ return $svg; }
             $path = $this->storage->thumbnailPath($key);
             if($path === null){ return $this->redirect($this->legacyUrl('thumb', $key)); }
             return array('status' => 200, 'headers' => array('Content-Type' => 'image/png',
@@ -115,6 +123,7 @@ final class FileContent
                 .preg_replace('/["\\\\\r\n]/', '_', (string)$row['ulf_OrigFileName']).'"; filename*=UTF-8\'\''
                 .rawurlencode((string)$row['ulf_OrigFileName'])
         );
+        if(self::isSvg($row)){ $headers += self::svgHeaders(); }
         $range = trim($range);
         if($range === ''){
             return array('status' => 200, 'headers' => $headers + array('Content-Length' => (string)$size),
@@ -194,6 +203,43 @@ final class FileContent
         $start = intval($match[1]);
         $end = $match[2] === '' ? $size - 1 : min($size - 1, intval($match[2]));
         return $start > $end || $start >= $size ? null : array($start, $end);
+    }
+
+    /**
+     * The thumbnail of an SVG file (2026-12-09): GD can not draw it, the browser scales it in `<img>`. A local file
+     * up to SVG_THUMBNAIL_MAX is sent itself (an old legacy label PNG "***SVG file" is removed, else the static path
+     * would keep sending it); a remote one is redirected to; null for other files (and larger SVGs: the legacy label).
+     */
+    private function svgThumbnail(array $row, string $key, bool $loginRequired): ?array
+    {
+        if(!self::isSvg($row) || self::repositoryFile($row)){ return null; }
+        $path = $this->storage->localPath($row);
+        if($path === null || !is_file($path)){
+            $external = trim((string)($row['ulf_ExternalFileReference'] ?? ''));
+            return $external !== '' && preg_match('#^https?://#i', $external) ? $this->redirect($external) : null;
+        }
+        $size = intval(filesize($path));
+        if($size < 1 || $size > self::SVG_THUMBNAIL_MAX){ return null; }
+        $this->storage->removeThumbnail($key);
+        return array('status' => 200, 'headers' => array('Content-Type' => 'image/svg+xml',
+            'Content-Length' => (string)$size, 'Cache-Control' => $this->cache($loginRequired)) + self::svgHeaders(),
+            'path' => $path, 'offset' => 0, 'length' => $size);
+    }
+
+    /** Whether a file is an SVG: its MIME type, else the extension. */
+    private static function isSvg(array $row): bool
+    {
+        if(strtolower((string)($row['fxm_MimeType'] ?? '')) === 'image/svg+xml'){ return true; }
+        if(strtolower((string)($row['ulf_MimeExt'] ?? '')) === 'svg'){ return true; }
+        $name = (string)($row['ulf_OrigFileName'] ?? '') ?: (string)($row['ulf_FileName'] ?? '');
+        return strtolower(pathinfo($name, PATHINFO_EXTENSION)) === 'svg';
+    }
+
+    /** An SVG opened at its URL runs no script and loads nothing (in `<img>` it never does). */
+    private static function svgHeaders(): array
+    {
+        return array('X-Content-Type-Options' => 'nosniff',
+            'Content-Security-Policy' => "default-src 'none'; style-src 'unsafe-inline'; img-src data:; sandbox");
     }
 
     /** Whether a file is read through a repository with stored credentials (ulf_Parameters `repository`). */
