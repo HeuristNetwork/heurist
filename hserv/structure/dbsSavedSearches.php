@@ -301,7 +301,9 @@
                     }
                 }
 
-
+                if(array_key_exists('svs_Name', $record) && !empty($record['svs_Name']) && !svsVerifySearchName($system, $record)){
+                    return false;
+                }
 
                 foreach($rec_IDs as $svs_ID){
                     $record['svs_ID'] = $svs_ID;
@@ -507,4 +509,32 @@
         return '{'.implode(',', $ret).'}';
     }
 
+    function svsVerifySearchName(hserv\System $system, array $savedSearch) : bool{
+
+        $mysqli = $system->getMysqli();
+
+        $record = $savedSearch;
+        $svsID = intval($savedSearch['svs_ID'] ?? 0);
+        if(isPositiveInt($svsID)){
+            $record = mysql__select_row_assoc($mysqli, "SELECT svs_Name, svs_UGrpID FROM usrSavedSearches WHERE svs_ID = {$svsID}") ?? $savedSearch;
+            $record['svs_Name'] = $savedSearch['svs_Name'] ?? $record['svs_Name'];
+        }
+
+        $query = "SELECT svs_ID FROM usrSavedSearches WHERE svs_Name = '{$record['svs_Name']}'";
+        if(isPositiveInt($record['svs_UGrpID'])){
+            $groupID = intval($record['svs_UGrpID']);
+            $query .= " AND svs_UGrpID = {$groupID}";
+        }
+        if($svsID > 0){
+            $query .= " AND svs_ID != {$svsID}";
+        }
+
+        $svsIDs = mysql__select_list2($mysqli, $query, 'intval');
+        $nameAlreadyUsed = count($svsIDs) > 0;
+        if($nameAlreadyUsed){
+            $system->addError(HEURIST_ACTION_BLOCKED, "The saved filter \"{$record['svs_Name']}\" already exists.<br>Please enter a unique filter name.", null, "Duplicate filter name");
+        }
+
+        return !$nameAlreadyUsed;
+    }
 ?>

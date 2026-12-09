@@ -2506,7 +2506,7 @@ $.widget( "heurist.search_faceted_wiz", {
         }
 
         let that = this;
-        //
+
         window.hWin.HAPI4.SystemMgr.ssearch_save(request,
             function(response){
                 that._save_in_porgress = false;
