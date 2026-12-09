@@ -108,6 +108,30 @@ final class SmartyTemplateRunner
                 ? 'Search records to see template output'
                 : 'Note: There are no records in this view. The URL will only show records to which the viewer has access. '
                     .'Unless you are logged in to the database, you can only see records which are marked as Public visibility';
+            if ($mode === 'html' && $purpose !== 'preview') {
+                $note = <<<'HTML'
+                <main style="color: #233344; font: 16px/1.6 system-ui, sans-serif; box-sizing: border-box; max-width: 620px; margin: clamp(32px, 8vh, 80px) auto 0; padding: 0 20px;">
+                  <section aria-labelledby="view-note" style="padding: 20px 24px; background: #f3f6fa; border-left: 4px solid #7990a9; border-radius: 6px;">
+                    <h1 id="view-note" style="margin: 0 0 8px; font-size: 19px; line-height: 1.4;">
+                      Note: There are no records in this view.
+                    </h1>
+                    <p style="margin: 0 0 8px;">
+                      This URL only shows records you have access to.
+                    </p>
+                    <p style="margin: 0;">
+                      Unless you are logged in to the database, you can only see records marked as <strong>Public</strong>.
+                    </p>
+                  </section>
+                </main>
+                HTML;
+                if ($purpose !== 'render') {
+                    $note = '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+                        .'<meta name="viewport" content="width=device-width, initial-scale=1">'
+                        .'<title>No records in this view</title></head><body style="margin: 0; background: #fff;">'
+                        .$note.'</body></html>';
+                }
+                return array('output' => $note, 'error' => $message, 'records' => 0);
+            }
             return $this->failure($message, $mode, $purpose, $sanitizer, 0);
         }
 

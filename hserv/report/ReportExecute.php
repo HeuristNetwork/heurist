@@ -394,7 +394,8 @@ class ReportExecute
      *
      * If the record set (`$qresult['records']`) is empty or `reccount` is not positive:
      * - For calculation fields (`publishmode == 4`), it echoes a sanitized empty message or an empty string.
-     * - For other modes, it calls `outputError()` with a relevant message (either from
+     * - For published HTML with the default message, it renders an informational note.
+     * - Otherwise, it calls `outputError()` with a relevant message (either from
      *   `$params['emptysetmessage']` or a default one based on `publishmode`).
      *
      * @param array|null $qresult The query result array.
@@ -419,7 +420,34 @@ class ReportExecute
             $error = $emptysetmessage ?? ($this->publishmode > 0
                     ? 'Note: There are no records in this view. The URL will only show records to which the viewer has access. Unless you are logged in to the database, you can only see records which are marked as Public visibility'
                     : 'Search records to see template output');
-            $this->outputError($error);
+            if ($emptysetmessage === null && $this->publishmode > 0 && $this->outputmode === 'html') {
+                $note = <<<'HTML'
+                <main style="color: #233344; font: 16px/1.6 system-ui, sans-serif; box-sizing: border-box; max-width: 620px; margin: clamp(32px, 8vh, 80px) auto 0; padding: 0 20px;">
+                  <section aria-labelledby="view-note" style="padding: 20px 24px; background: #f3f6fa; border-left: 4px solid #7990a9; border-radius: 6px;">
+                    <h1 id="view-note" style="margin: 0 0 8px; font-size: 19px; line-height: 1.4;">
+                      Note: There are no records in this view.
+                    </h1>
+                    <p style="margin: 0 0 8px;">
+                      This URL only shows records you have access to.
+                    </p>
+                    <p style="margin: 0;">
+                      Unless you are logged in to the database, you can only see records marked as <strong>Public</strong>.
+                    </p>
+                  </section>
+                </main>
+                HTML;
+                if (!$this->isHeadless) {
+                    $note = '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+                        .'<meta name="viewport" content="width=device-width, initial-scale=1">'
+                        .'<title>No records in this view</title></head><body style="margin: 0; background: #fff;">'
+                        .$note.'</body></html>';
+                }
+                $this->messageError = $error;
+                // The note is fixed markup with no template or request data.
+                $this->handleTemplateOutput($note, false);
+            } else {
+                $this->outputError($error);
+            }
         }
         return false;
 
