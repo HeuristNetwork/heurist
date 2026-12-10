@@ -1,0 +1,4 @@
+DO NOT MOVE OR RENAME install_heurist and update_heurist SCRIPTS
+
+They are copied to the DISTRIBUTION directory every hour and used by external requests
+
