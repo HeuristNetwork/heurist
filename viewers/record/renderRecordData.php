@@ -556,7 +556,7 @@ if(!$system->hasAccess()){
                     return;
                 }
 
-                let $network = $('<div>', {class: 'network-graph-area', style: 'display: none; padding: 1em 0px;'})
+                let $network = $('<div>', {class: 'network-graph-area no-print', style: 'display: none; padding: 1em 0px;'})
                 .append($('<h4>', {
                     style: 'margin: 5px 0px 5px;font-size: 1.1em;text-transform: uppercase;',
                     text: 'Network'
@@ -1034,7 +1034,7 @@ if(!empty($import_webfonts)){
                     visibility: visible;
                 }
 
-                .record-media-controls, .download_link, #custom-report-link, .pdf-download-link, .network-graph-area{
+                .record-media-controls, .download_link, .no-print{
                     display: none;
                 }
 
@@ -1492,9 +1492,9 @@ function print_header_line(array $bib) {
         <?php }
         if(!($is_map_popup || $without_header)){
         ?>
-            <span class="link"><a class="normal custom-report-link" style="font-size:0.9em;display:none" href="#">Custom report</a></span>
-            <span class="link"><a class="normal pdf-download-link" style="font-size:0.9em;margin-left:10px;" href="#">Download PDF</a></span>
-            <span style="float: right;">
+            <span class="link no-print"><a class="normal custom-report-link" style="font-size:0.9em;display:none" href="#">Custom report</a></span>
+            <span class="link no-print"><a class="normal pdf-download-link" style="font-size:0.9em;margin-left:10px;" href="#">Download PDF</a></span>
+            <span style="float: right;" class="no-print">
                 <label class="normal" style="font-size:0.9em;margin-left:10px;"><input type="checkbox" name="show-unused-fields" /> unused fields</label>
             </span>
         <?php }
