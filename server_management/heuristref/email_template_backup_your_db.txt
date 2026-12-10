@@ -1,0 +1,19 @@
+Subject: Backing up Heurist databases
+---
+<p>Hello,</p>
+
+<p>This is TEST email!</p>
+
+<p>Your database(s): ##dburl##</p>
+
+<p>Although Heurist databases are backed up nightly and the SQL data is archived daily/weekly/monthly/annually over the last week/month/year/since inception, we strongly suggest that you use the Safeguard capability built into Heurist (Publish > Safeguard file - download. That way, for your absolute peace of mind, you have your own copy of your database.</p>
+
+
+<p>For routine backups or to transfer to another Heurist server check only the first checkbox (we assume that if you have GIS data in tilemaps it is on another server or backed up already).</p>
+
+
+<p>For final archive backups or transfer to a different data management system you may wish to also check the HML and TSV boxes. Note that this may result in very long preparation and file download times.</p>
+
+
+<p>Best regards,<br>
+Heurist team</p>
