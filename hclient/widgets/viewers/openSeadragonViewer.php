@@ -82,7 +82,9 @@ $__getFileDetails = function($ulfWhereClause) use ($mysqli, $isLoggedIn, $langua
             'desc' => $description,
             'copyright' => $ulfRec['ulf_Copyright'],
             'owner' => $ulfRec['ulf_Copyowner'],
-            'isManifest' => $ulfRec['ulf_OrigFileName'] == '_iiif'
+            'isManifest' => $ulfRec['ulf_OrigFileName'] == '_iiif',
+            // a file on another server (the file URL redirects there)
+            'remote' => !empty($ulfRec['ulf_ExternalFileReference'])
         ];
     }
 };
@@ -103,7 +105,8 @@ if($imageURL !== ''){
         'desc' => '',
         'copyright' => '',
         'owner' => '',
-        'isManifest' => false
+        'isManifest' => false,
+        'remote' => true
     ];
 }elseif($ulfID){
 
@@ -635,11 +638,16 @@ if(empty($files)){
 
             function _initiateOSD(){
 
+                // an image of another server without CORS headers cannot be a WebGL texture (nothing is shown):
+                // the canvas drawer for remote files (2026-12-10)
+                const hasRemote = files.some((file) => file.remote);
+
                 openSeadragonViewer = OpenSeadragon({
                     id: 'openseadragon-img',
                     prefixUrl: 'https://cdnjs.cloudflare.com/ajax/libs/openseadragon/5.0.1/images/',
                     showNavigator: false,
-                    blendTime: 0
+                    blendTime: 0,
+                    ...(hasRemote ? { drawer: 'canvas' } : {})
                 });
 
                 openSeadragonViewer.addHandler('open', (event) => {
