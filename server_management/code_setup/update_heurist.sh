@@ -22,6 +22,8 @@
 # The second argument is the legacy privilege slot. Only "sudo" invokes
 # sudo. "codeonly" in either optional slot skips the shared support bundles.
 # This script also accepts its arguments when run with sh -s.
+# Run it from outside the version directory and, for full updates, outside
+# the shared support bundles. Publication replaces those directories.
 #
 # The version directory is replaced as a unit. The update leaves the site
 # configuration, filestore and web aliases alone. Full updates overlay the
@@ -69,6 +71,20 @@ if run test -e "$install_root/$version"; then
 fi
 run test -d "$support_dir" && run test ! -L "$support_dir" ||
     fail "Expected an existing HEURIST_SUPPORT directory."
+
+# A child process cannot move its caller's shell to the replacement directory.
+# Check the physical path so entry through a web alias is covered as well.
+caller_dir=$(pwd -P) || fail "Re-enter an existing directory with cd /var/www/html/HEURIST and retry."
+physical_root=$(cd -P -- "$install_root" && pwd -P) ||
+    fail "Cannot resolve the Heurist installation directory."
+case "$caller_dir/" in
+    "$physical_root/$version/"*)
+        fail "Run cd /var/www/html/HEURIST before updating $version."
+        ;;
+    "$physical_root/HEURIST_SUPPORT/external_h5/"*|"$physical_root/HEURIST_SUPPORT/vendor/"*|"$physical_root/HEURIST_SUPPORT/help/"*)
+        [ "$codeonly" = yes ] || fail "Run cd /var/www/html/HEURIST before running a full update."
+        ;;
+esac
 
 # Apply the same root:heurist policy as the installer's setPermissions.sh
 # when the group is configured. Retain the legacy web-account ownership on
@@ -207,6 +223,10 @@ if [ "$codeonly" = no ]; then
     for bundle in external_h5 vendor help; do publish "HEURIST_SUPPORT/$bundle"; done
 fi
 publish "$version"
+for required in index.php configIni.php autoload.php hserv/controller/index.php; do
+    run test -s "$install_root/$version/$required" ||
+        fail "Published version is incomplete: missing $required"
+done
 committed=yes
 printf 'Heurist update installed in %s/%s\n' "$install_root" "$version"
 }

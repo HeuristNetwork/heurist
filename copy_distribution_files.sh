@@ -74,15 +74,17 @@ printf '%s\n\n' "Run from $heurist_dir/hx-xxxxxxx program directory using sudo"
 printf '%s\n' \
     'Copying installer and update shell scripts from the root of the current instance and installers/' \
     'The installer and update scripts are accessed directly to download and install tarballs'
-cp -- ./*.sh installers/*.sh "$distribution_dir/"
+cp -- ./*.sh "$distribution_dir/"
 
 # Update record type icons and icon library from the Heurist_Core_Configuration database.
 # This ensures that when new record types are added to the core definitions text file
 # (generated from this database), you will have an icon for each record type.
-icon_source="$heurist_dir/HEURIST_FILESTORE/Heurist_Core_Definitions/rectype-icons"
-icon_destination=admin/setup/dbcreate/icons/defRecTypes
-cp -- "$icon_source"/*.* "$icon_destination/icon/"
-cp -- "$icon_source"/thumb/*.* "$icon_destination/thumbnail/"
+
+# rectype-icons no logner exist at 10 dec 26
+# icon_source="$heurist_dir/HEURIST_FILESTORE/Heurist_Core_Definitions/rectype-icons"
+# icon_destination=admin/setup/dbcreate/icons/defRecTypes
+# cp -- "$icon_source"/*.* "$icon_destination/icon/"
+# cp -- "$icon_source"/thumb/*.* "$icon_destination/thumbnail/"
 
 # BUILD DISTRIBUTION IN heurist-build
 # -----------------------------------
