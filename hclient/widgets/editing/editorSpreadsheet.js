@@ -16,14 +16,105 @@
  * @since       7.0
  */
 
+//import JSSToolbar from "./spreadsheetToolbar";
+
 class EditorSpreadsheet{
+
+    static #defaultToolbar = [
+        'settings', 'divisor',
+        'undo', 'redo', 'divisor',
+        'export', 'import', 'divisor',
+        'font-family', 'font-size', 'divisor',
+        'bold', 'italic', 'underline', 'strikethrough', 'divisor',
+        'font-colour', 'font-fill', 'text-horizontal-align', 'text-vertical-align', 'divisor',
+        'borders', 'cell-merge', 'comment', 'clear-formatting'
+    ];
+
+    static #divisor = {type: 'divisor'};
+
+    static #toolbarItems = new Map([
+        ['settings', {class: 'fa-solid fa-gear'}],
+        ['import', {class: 'fa-solid fa-file-arrow-down'}],
+        ['export', {originalIndex: 2, class: 'fa-solid fa-file-arrow-up'}],
+        ['bold', {
+            originalIndex: 7,
+            class: 'fa-solid fa-bold',
+            updateState: (toolbar, toolbarInstance, item, worksheet) => {
+                const cell = worksheet.selectedCell;
+                if(!cell || cell.length < 1){
+                    return;
+                }
+
+                const cellObject = worksheet.records[cell[1]]?.[cell[0]];
+                if(!cellObject || !cellObject.element){
+                    return;
+                }
+
+                item.classList.toggle('selected', cellObject.element.style.fontWeight === 'bold');
+            }
+        }],
+        ['italic', {class: 'fa-solid fa-italic'}],
+        ['underline', {class: 'fa-solid fa-underline'}],
+        ['strikethrough', {class: 'fa-solid fa-strikethrough'}],
+        ['comment', {class: 'ui-icon ui-icon-comment'}],
+        ['clear-format', {class: 'fa-solid fa-text-slash'}],
+        ['undo', {originalIndex: 0, class: 'ui-icon ui-icon-undo'}],
+        ['redo', {originalIndex: 1, class: 'ui-icon ui-icon-redo'}],
+        ['font-family', {originalIndex: 4}],
+        ['font-size', {originalIndex: 5}], // class: 'fa-solid fa-text-height'
+        ['font-colour', {
+            originalIndex: 8,
+            class: 'fa-solid fa-font h-toolbar-fontcolour',
+            updateState: (toolbar, toolbarInstance, item, worksheet) => {
+                const cell = worksheet.selectedCell;
+                if(!cell || cell.length < 1){
+                    return;
+                }
+
+                const cellObject = worksheet.records[cell[1]]?.[cell[0]];
+                if(!cellObject || !cellObject.element){
+                    return;
+                }
+
+                item.style.borderColor = cellObject.element.style.color || 'black';
+            }
+        }],
+        ['font-fill', {
+            originalIndex: 9,
+            class: 'fa-solid fa-fill h-toolbar-fontfill',
+            updateState: (toolbar, toolbarInstance, item, worksheet) => {
+                const cell = worksheet.selectedCell;
+                if(!cell || cell.length < 1){
+                    return;
+                }
+
+                const cellObject = worksheet.records[cell[1]]?.[cell[0]];
+                if(!cellObject || !cellObject.element){
+                    return;
+                }
+
+                item.style.borderColor = cellObject.element.style.backgroundColor || 'white';
+            }
+        }],
+        ['text-horizontal-align', {originalIndex: 6, class: {format_align_left: 'fa-solid fa-align-left', format_align_center: 'fa-solid fa-align-center', format_align_right: 'fa-solid fa-align-right', format_align_justify: 'fa-solid fa-align-justify'}}],
+        ['text-vertical-align', {originalIndex: 10, class: {vertical_align_top: 'ui-icon ui-icon-align-top', vertical_align_center: 'ui-icon ui-icon-align-middle', vertical_align_bottom: 'ui-icon ui-icon-align-bottom'}}],
+        ['cell-merge', {originalIndex: 11, class: 'ui-icon ui-icon-cell-merge'}],
+        ['fullscreen', {originalIndex: 14, class: 'ui-icon ui-icon-fullscreen'}],
+        ['borders', {originalIndex: 12, class: {
+            border_all: 'ui-icon ui-icon-border-full', border_outer: 'ui-icon ui-icon-border-outer', border_inner: 'ui-icon ui-icon-border-inner',
+            border_horizontal: 'ui-icon ui-icon-border-horizontal', border_vertical: 'ui-icon ui-icon-border-vertical', border_clear: 'ui-icon ui-icon-border-clear',
+            border_left: 'ui-icon ui-icon-border-left', border_top: 'ui-icon ui-icon-border-top', border_right: 'ui-icon ui-icon-border-right', border_bottom: 'ui-icon ui-icon-border-bottom',
+            color_lens: 'fa-solid fa-palette'
+        }}]
+    ]);
 
     static #dataEvents = new Set([
         'onafterchanges', 'onchangestyle',
         'oninsertrow', 'ondeleterow', 'onmoverow',
         'oninsertcolumn', 'ondeletecolumn', 'onmovecolumn',
         'onsort', 'onundo', 'onredo',
-        'onresizecolumn', 'onresizerow'
+        'onresizecolumn', 'onresizerow',
+        'oncomment'
     ]);
 
     static #localeDictionary = new Set([
@@ -93,6 +184,8 @@ class EditorSpreadsheet{
     };
 
     #loadingScripts = false;
+
+    #toolbar = null;
 
     constructor(_inputElement, config = {}){
 
@@ -544,43 +637,58 @@ class EditorSpreadsheet{
         config.toolbar = (toolbar) => {
 
             // Replace save with save_alt
-            const saveIndex = toolbar.items.findIndex(item => item.content === 'save');
-            const divisor = {
-                type: 'divisor'
-            };
+            const saveIndex = EditorSpreadsheet.#toolbarItems.get('export').originalIndex;
 
-            if(saveIndex >= 0){
+            for(const [item, details] of EditorSpreadsheet.#toolbarItems){
 
-                toolbar.items[saveIndex].content = 'save_alt';
-                toolbar.items[saveIndex].tooltip = 'Export table as CSV';
+                const itemIndex = details.originalIndex;
+                const iconClass = details.class;
+                const updateState = details.updateState;
 
-                // Add file import
-                if(typeof tabularjs === 'function'){
+                const toolbarItem = toolbar.items[itemIndex];
 
-                    toolbar.items.splice(saveIndex, 0, {
-                        type: 'icon',
-                        content: 'upload_file', // file_upload
-                        tooltip: 'Upload file',
-                        class: 'js-upload-file material-icons',
-                        onclick: () => {
-                            if(this.#importInput){
-                                this.#importInput.click();
-                            }
-                        }
-                    });
+                if(Number.isNaN(Number.parseInt(itemIndex, 10)) || !iconClass || !toolbarItem){
+                    continue;
+                }
 
-                    toolbar.items.splice(saveIndex, 0, divisor);
+                if(typeof updateState === 'function'){
+                    toolbar.items[itemIndex].updateState = updateState;
+                }
+
+                toolbar.items[itemIndex].content = '';
+
+                if(typeof iconClass === 'string'){
+                    toolbar.items[itemIndex].class = iconClass;
+                    continue;
                 }
             }
 
-            toolbar.items.unshift(divisor);
+            if(saveIndex >= 0 && typeof tabularjs === 'function'){
+
+                // Add file import
+                toolbar.items.splice(saveIndex, 0, {
+                    type: 'icon',
+                    content: '',
+                    tooltip: 'Upload file',
+                    class: EditorSpreadsheet.#toolbarItems.get('import').class,
+                    onclick: () => {
+                        if(this.#importInput){
+                            this.#importInput.click();
+                        }
+                    }
+                });
+
+                toolbar.items.splice(saveIndex, 0, EditorSpreadsheet.#divisor);
+            }
+
+            toolbar.items.unshift(EditorSpreadsheet.#divisor);
 
             // Edit settings
             toolbar.items.unshift({
                 type: 'icon',
-                content: 'settings',
+                content: '',
                 tooltip: 'Edit settings for this spreadsheet',
-                class: 'js-edit-settings material-icons',
+                class: EditorSpreadsheet.#toolbarItems.get('settings').class,
                 onclick: () => this.#editExportSettings()
             });
 
