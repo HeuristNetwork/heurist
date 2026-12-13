@@ -2955,6 +2955,11 @@ function _prepareDetails($system, $rectype, $record, $validation_mode, $recID, $
     $system->defineConstant('RT_CMS_PAGE');
     $system->defineConstant('DT_EXTENDED_DESCRIPTION');
 
+    // Older CMS Menu-Page definitions may require this field, but the menu can render without it.
+    if(defined('RT_CMS_PAGE') && $rectype == RT_CMS_PAGE && $system->defineConstant('DT_CMS_MENU_FORMAT')){
+        unset($det_required[DT_CMS_MENU_FORMAT]);
+    }
+
     //list of field ids that will not html purified
     $not_purify = array();
     /*if($system->defineConstant('DT_CMS_SCRIPT')){ array_push($not_purify, DT_CMS_SCRIPT);}

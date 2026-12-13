@@ -896,7 +896,7 @@ class WebSite
 
         $this->menuTree = $menuTree;
         //fill $this->menuRecords with details
-        $detailIds = array(DT_NAME, DT_CMS_MENU_FORMAT, DT_THUMBNAIL);
+        $detailIds = array(DT_NAME, DT_THUMBNAIL);
         if(defined('DT_CMS_MENU_FORMAT')){
             array_push($detailIds, DT_CMS_MENU_FORMAT);
         }
