@@ -3674,7 +3674,7 @@ QUERY;
 
         if(is_string($this->value) && trim($this->value)=='') {return "!=''";}//find any non empty value
 
-        $eq = ($this->negate)? '!=' : ($this->lessthan ?: (($this->greaterthan ?: '=')));
+        $eq = ($this->negate)? '!=' : ($this->lessthan ?: ($this->greaterthan ?: '='));
 
         $res = '';
 
