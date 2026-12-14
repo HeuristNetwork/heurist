@@ -11,6 +11,7 @@ parameters:
         - vendor
         - external (?)
         - data (?)
+        - node_modules (?)
         - hserv/controller/LookupController.php # throws error in phpstan due to mysql connection
     paths:
         - .
