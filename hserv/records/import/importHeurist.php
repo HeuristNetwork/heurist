@@ -446,7 +446,7 @@ class ImportHeurist {
 
             //find local ids
             foreach ($imp_rectypes as $rtid => $rt){
-                $conceptCode = $rt['code']?$rt['code']:$rtid;
+                $conceptCode = $rt['code'] ?: $rtid;
 
                 $local_id = DbsImport::getLocalCode('rectypes', $database_defs, $conceptCode, false);
                 $imp_rectypes[$rtid]['target_RecTypeID'] = $local_id;
@@ -466,7 +466,7 @@ class ImportHeurist {
                     $database_defs = array('detailtypes'=>dbs_GetDetailTypes(self::$system, null, 2));
                     //find local ids
                     foreach ($imp_detailtypes as $dtid => $dt){
-                        $conceptCode = $dt['code']?$dt['code']:$dtid;
+                        $conceptCode = $dt['code'] ?: $dtid;
 
                         $local_id = DbsImport::getLocalCode('detailtypes', $database_defs, $conceptCode, false);
                         $imp_detailtypes[$dtid]['target_dtyID'] = $local_id;

@@ -185,11 +185,11 @@ define("HEURIST_UNKNOWN_ERROR", "unknown");
 
 // Email Configuration (values from configIni.php or defaults)
 /** @const string Email address for bug reports. */
-define('HEURIST_MAIL_TO_BUG', $bugEmail?$bugEmail:'info@HeuristNetwork.org');
+define('HEURIST_MAIL_TO_BUG', $bugEmail ?: 'info@HeuristNetwork.org');
 /** @const string General information email address. */
-define('HEURIST_MAIL_TO_INFO', $infoEmail?$infoEmail:'info@HeuristNetwork.org');
+define('HEURIST_MAIL_TO_INFO', $infoEmail ?: 'info@HeuristNetwork.org');
 /** @const string System administrator email address. */
-define('HEURIST_MAIL_TO_ADMIN', $sysAdminEmail?$sysAdminEmail:HEURIST_MAIL_TO_INFO);
+define('HEURIST_MAIL_TO_ADMIN', $sysAdminEmail ?: HEURIST_MAIL_TO_INFO);
 
 // Contact Information Strings
 /** @const string HTML string for contacting the Heurist team. */

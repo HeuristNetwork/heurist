@@ -688,7 +688,7 @@ function exclusion_list(){
     if($fname==false || !file_exists($fname)){
 
         $sMsg = 'The file with purge exclustion list (databases_not_to_purge.txt) '
-            .'was not found and please create it. '.($fname?$fname:$fname_);
+            .'was not found and please create it. '.($fname ?: $fname_);
         if($arg_no_action){
                print $sMsg.'<br>';
         }
