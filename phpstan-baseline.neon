@@ -175,6 +175,12 @@ parameters:
 			path: admin/utilities/bulkEmailSystem.php
 
 		-
+			message: '#^Method BulkEmailSystem\:\:createListFromArray\(\) should return string but returns array\.$#'
+			identifier: return.type
+			count: 1
+			path: admin/utilities/bulkEmailSystem.php
+
+		-
 			message: '#^PHPDoc tag @method has invalid value \(array\<string, array\> getErrorLog\)\: Unexpected token "\\n \* ", expected ''\('' at offset 1255 on line 28$#'
 			identifier: phpDoc.parseError
 			count: 1
@@ -225,6 +231,12 @@ parameters:
 		-
 			message: '#^PHPDoc tag @return contains unresolvable type\.$#'
 			identifier: return.unresolvableType
+			count: 1
+			path: admin/utilities/bulkEmailSystem.php
+
+		-
+			message: '#^Property BulkEmailSystem\:\:\$rec_lastmod_logic \(int\) does not accept string\.$#'
+			identifier: assign.propertyType
 			count: 1
 			path: admin/utilities/bulkEmailSystem.php
 
@@ -301,6 +313,12 @@ parameters:
 			path: admin/utilities/downloadInteractionLog.php
 
 		-
+			message: '#^Offset 1 does not exist on array\{\}\|false\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: admin/utilities/notifyDatabaseArchive.php
+
+		-
 			message: '#^Variable \$argv might not be defined\.$#'
 			identifier: variable.undefined
 			count: 1
@@ -353,6 +371,12 @@ parameters:
 			identifier: arguments.count
 			count: 1
 			path: admin/utilities/refreshMembershipList.php
+
+		-
+			message: '#^Offset 1 does not exist on array\{\}\|false\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: admin/utilities/writeIndexablePagePerDB.php
 
 		-
 			message: '#^Variable \$argv might not be defined\.$#'
@@ -493,6 +517,18 @@ parameters:
 			path: admin/verification/listUploadedFilesErrors.php
 
 		-
+			message: '#^Offset ''filename'' does not exist on array\{ulf_ID\: mixed, clear_remote\: ''0''\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: admin/verification/listUploadedFilesErrors.php
+
+		-
+			message: '#^Offset ''res_relative'' does not exist on array\{ulf_ID\: mixed, clear_remote\: ''0''\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: admin/verification/listUploadedFilesErrors.php
+
+		-
 			message: '#^Variable \$filename might not be defined\.$#'
 			identifier: variable.undefined
 			count: 1
@@ -533,6 +569,12 @@ parameters:
 			identifier: variable.undefined
 			count: 10
 			path: admin/verification/rebuildCalculatedFields.php
+
+		-
+			message: '#^Parameter &\$recordIDs by\-ref type of function setResultRecordIDs\(\) expects array\<int\>, string given\.$#'
+			identifier: parameterByRef.type
+			count: 1
+			path: admin/verification/rebuildEntryMasks.php
 
 		-
 			message: '#^Part \$results\[''records''\]\[''invalid''\] \(non\-empty\-array\<int\>\) of encapsed string cannot be cast to string\.$#'
@@ -623,6 +665,12 @@ parameters:
 			identifier: variable.undefined
 			count: 1
 			path: admin/verification/verifyConceptCodes3.php
+
+		-
+			message: '#^Function getInvalidRectypes\(\) should return array\{array\<int\>, string\} but returns array\{list\<string\>, string\}\.$#'
+			identifier: return.type
+			count: 1
+			path: admin/verification/verifyFieldTypes.php
 
 		-
 			message: '#^Undefined variable\: \$mysqli$#'
@@ -1567,6 +1615,18 @@ parameters:
 			path: hserv/System.php
 
 		-
+			message: '#^Method hserv\\System\:\:doLogout\(\) should return true but returns bool\.$#'
+			identifier: return.type
+			count: 1
+			path: hserv/System.php
+
+		-
+			message: '#^Method hserv\\System\:\:getFairScoreSummary\(\) should return array\{TOTAL\: float, F\: float, A\: float, I\: float, R\: float, has_synced_metadata\: bool\} but returns array\{F\: 1\.0, A\: 0\.0, I\: 1\.0, R\: 1\.0, TOTAL\: 3\.0, calculated\: null, is_default\: true, suggestions\: array\{\}\}\.$#'
+			identifier: return.type
+			count: 1
+			path: hserv/System.php
+
+		-
 			message: '#^Variable \$potential_template in empty\(\) always exists and is not falsy\.$#'
 			identifier: empty.variable
 			count: 1
@@ -1661,6 +1721,12 @@ parameters:
 			identifier: variable.undefined
 			count: 1
 			path: hserv/controller/FrontController.php
+
+		-
+			message: '#^Method hserv\\controller\\ReportController\:\:__construct\(\) with return type void returns null but should not return anything\.$#'
+			identifier: return.void
+			count: 1
+			path: hserv/controller/ReportController.php
 
 		-
 			message: '#^Variable \$system in isset\(\) always exists and is not nullable\.$#'
@@ -1915,6 +1981,24 @@ parameters:
 			path: hserv/entity/DbAnnotations.php
 
 		-
+			message: '#^Method hserv\\entity\\DbAnnotations\:\:search\(\) should return bool but returns array\.$#'
+			identifier: return.type
+			count: 1
+			path: hserv/entity/DbAnnotations.php
+
+		-
+			message: '#^Method hserv\\entity\\DbAnnotations\:\:search\(\) should return bool but returns array\<string, array\|string\>\.$#'
+			identifier: return.type
+			count: 1
+			path: hserv/entity/DbAnnotations.php
+
+		-
+			message: '#^Method hserv\\entity\\DbAnnotations\:\:search\(\) should return bool but returns array\<string, list\<array\>\|string\>\.$#'
+			identifier: return.type
+			count: 1
+			path: hserv/entity/DbAnnotations.php
+
+		-
 			message: '#^Constant DT_DESCRIPTION not found\.$#'
 			identifier: constant.notFound
 			count: 1
@@ -1929,6 +2013,24 @@ parameters:
 		-
 			message: '#^Method hserv\\entity\\DbDefRecStructure\:\:batch_action\(\) should return array\|bool\|null but return statement is missing\.$#'
 			identifier: return.missing
+			count: 1
+			path: hserv/entity/DbDefRecStructure.php
+
+		-
+			message: '#^Property hserv\\entity\\DbEntityBase\:\:\$recordIDs \(array\) does not accept int\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: hserv/entity/DbDefRecStructure.php
+
+		-
+			message: '#^Property hserv\\entity\\DbEntityBase\:\:\$recordIDs \(array\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: hserv/entity/DbDefRecStructure.php
+
+		-
+			message: '#^Return type \(array\|false\|null\) of method hserv\\entity\\DbDefRecStructure\:\:counts\(\) should be compatible with return type \(int\) of method hserv\\entity\\DbEntityBase\:\:counts\(\)$#'
+			identifier: method.childReturnType
 			count: 1
 			path: hserv/entity/DbDefRecStructure.php
 
@@ -1975,6 +2077,12 @@ parameters:
 			path: hserv/entity/DbDefRecTypes.php
 
 		-
+			message: '#^Method hserv\\entity\\DbDefRecTypes\:\:save\(\) should return bool but returns array\.$#'
+			identifier: return.type
+			count: 1
+			path: hserv/entity/DbDefRecTypes.php
+
+		-
 			message: '#^Parameter \$mysqli of method hserv\\entity\\DbDefRecTypes\:\:processRecordType\(\) has invalid type hserv\\entity\\mysqli\.$#'
 			identifier: class.notFound
 			count: 1
@@ -1987,8 +2095,20 @@ parameters:
 			path: hserv/entity/DbDefRecTypes.php
 
 		-
+			message: '#^Return type \(array\|false\|null\) of method hserv\\entity\\DbDefRecTypes\:\:counts\(\) should be compatible with return type \(int\) of method hserv\\entity\\DbEntityBase\:\:counts\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: hserv/entity/DbDefRecTypes.php
+
+		-
 			message: '#^Constant DT_RELATION_TYPE not found\.$#'
 			identifier: constant.notFound
+			count: 1
+			path: hserv/entity/DbDefTerms.php
+
+		-
+			message: '#^Return type \(array\|false\) of method hserv\\entity\\DbDefTerms\:\:counts\(\) should be compatible with return type \(int\) of method hserv\\entity\\DbEntityBase\:\:counts\(\)$#'
+			identifier: method.childReturnType
 			count: 1
 			path: hserv/entity/DbDefTerms.php
 
@@ -2005,10 +2125,28 @@ parameters:
 			path: hserv/entity/DbDefTerms.php
 
 		-
+			message: '#^Cannot access offset ''records'' on true\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: hserv/entity/DbEntityBase.php
+
+		-
 			message: '#^Constant HEURIST_FILESTORE_DIR not found\.$#'
 			identifier: constant.notFound
 			count: 3
 			path: hserv/entity/DbEntityBase.php
+
+		-
+			message: '#^Property hserv\\entity\\DbEntityBase\:\:\$records \(array\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: hserv/entity/DbEntityBase.php
+
+		-
+			message: '#^Method hserv\\entity\\DbEntitySearch\:\:_validateBoolean\(\) should return int\|false but returns true\.$#'
+			identifier: return.type
+			count: 1
+			path: hserv/entity/DbEntitySearch.php
 
 		-
 			message: '#^Method hserv\\entity\\DbEntitySearch\:\:getLimit\(\) should return string\|false but return statement is missing\.$#'
@@ -2037,6 +2175,12 @@ parameters:
 		-
 			message: '#^Constant DT_IIIF_ID not found\.$#'
 			identifier: constant.notFound
+			count: 1
+			path: hserv/entity/DbIiifCanvas.php
+
+		-
+			message: '#^Method hserv\\entity\\DbIiifCanvas\:\:canvasJsonForCanvasRecord\(\) should return array\|null but returns false\.$#'
+			identifier: return.type
 			count: 1
 			path: hserv/entity/DbIiifCanvas.php
 
@@ -2131,6 +2275,18 @@ parameters:
 			path: hserv/entity/DbRecUploadedFiles.php
 
 		-
+			message: '#^Property hserv\\entity\\DbEntityBase\:\:\$recordIDs \(array\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: hserv/entity/DbRecUploadedFiles.php
+
+		-
+			message: '#^Property hserv\\entity\\DbEntityBase\:\:\$records \(array\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 2
+			path: hserv/entity/DbRecUploadedFiles.php
+
+		-
 			message: '#^Variable \$file_data might not be defined\.$#'
 			identifier: variable.undefined
 			count: 1
@@ -2167,6 +2323,12 @@ parameters:
 			path: hserv/entity/DbRecUploadedFiles.php
 
 		-
+			message: '#^Property hserv\\entity\\DbEntityBase\:\:\$records \(array\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: hserv/entity/DbRecordTypeEntity.php
+
+		-
 			message: '#^Variable \$filename in empty\(\) always exists and is not falsy\.$#'
 			identifier: empty.variable
 			count: 1
@@ -2197,16 +2359,58 @@ parameters:
 			path: hserv/entity/DbSysBugreport.php
 
 		-
+			message: '#^Return type \(null\) of method hserv\\entity\\DbSysBugreport\:\:search\(\) should be compatible with return type \(bool\) of method hserv\\entity\\DbEntityBase\:\:search\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: hserv/entity/DbSysBugreport.php
+
+		-
 			message: '#^Variable \$toEmailAddress in empty\(\) always exists and is not falsy\.$#'
 			identifier: empty.variable
 			count: 1
 			path: hserv/entity/DbSysBugreport.php
 
 		-
+			message: '#^Method hserv\\entity\\DbSysDatabases\:\:search\(\) should return array but returns false\.$#'
+			identifier: return.type
+			count: 1
+			path: hserv/entity/DbSysDatabases.php
+
+		-
+			message: '#^Return type \(array\) of method hserv\\entity\\DbSysDatabases\:\:search\(\) should be compatible with return type \(bool\) of method hserv\\entity\\DbEntityBase\:\:search\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: hserv/entity/DbSysDatabases.php
+
+		-
+			message: '#^Property hserv\\entity\\DbEntityBase\:\:\$recordIDs \(array\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: hserv/entity/DbSysGroups.php
+
+		-
 			message: '#^Variable \$where in empty\(\) always exists and is not falsy\.$#'
 			identifier: empty.variable
 			count: 1
 			path: hserv/entity/DbSysGroups.php
+
+		-
+			message: '#^Method hserv\\entity\\DbSysIdentification\:\:batch_action\(\) should return false but returns array\|bool\.$#'
+			identifier: return.type
+			count: 1
+			path: hserv/entity/DbSysIdentification.php
+
+		-
+			message: '#^Argument of an invalid type null supplied for foreach, only iterables are supported\.$#'
+			identifier: foreach.nonIterable
+			count: 1
+			path: hserv/entity/DbSysUsers.php
+
+		-
+			message: '#^Property hserv\\entity\\DbEntityBase\:\:\$recordIDs \(array\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: hserv/entity/DbSysUsers.php
 
 		-
 			message: '#^Variable \$where in empty\(\) always exists and is not falsy\.$#'
@@ -2225,6 +2429,12 @@ parameters:
 			identifier: empty.variable
 			count: 1
 			path: hserv/entity/DbSysWorkflowRules.php
+
+		-
+			message: '#^Property hserv\\entity\\DbEntityBase\:\:\$recordIDs \(array\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: hserv/entity/DbUsrBookmarks.php
 
 		-
 			message: '#^Variable \$assignIDs in empty\(\) always exists and is not falsy\.$#'
@@ -2479,8 +2689,26 @@ parameters:
 			path: hserv/records/edit/recordModify.php
 
 		-
+			message: '#^Function findAndUpdateAffectedCalcFields\(\) with return type void returns array\|false\|null but should not return anything\.$#'
+			identifier: return.void
+			count: 1
+			path: hserv/records/edit/recordModify.php
+
+		-
+			message: '#^Function recordSave\(\) should return array but returns false\.$#'
+			identifier: return.type
+			count: 1
+			path: hserv/records/edit/recordModify.php
+
+		-
 			message: '#^Parameter \$smarty of function executeSmarty\(\) has invalid type Smarty\.$#'
 			identifier: class.notFound
+			count: 1
+			path: hserv/records/edit/recordModify.php
+
+		-
+			message: '#^Parameter &\$access by\-ref type of function recordCanChangeOwnerwhipAndAccess\(\) expects string\|null, float\|int\|string\|null given\.$#'
+			identifier: parameterByRef.type
 			count: 1
 			path: hserv/records/edit/recordModify.php
 
@@ -2541,6 +2769,12 @@ parameters:
 		-
 			message: '#^Constant HEURIST_THUMB_DIR not found\.$#'
 			identifier: constant.notFound
+			count: 1
+			path: hserv/records/edit/recordsBatchOld.php
+
+		-
+			message: '#^Offset 1 does not exist on 0\|0\.0\|''''\|''0''\|array\{\}\|false\.$#'
+			identifier: offsetAccess.notFound
 			count: 1
 			path: hserv/records/edit/recordsBatchOld.php
 
@@ -2623,6 +2857,54 @@ parameters:
 			path: hserv/records/export/ExportRecordsGEOJSON.php
 
 		-
+			message: '#^Property hserv\\records\\export\\ExportRecords\:\:\$retrieve_detail_fields \(array\|bool\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: hserv/records/export/ExportRecordsGEOJSON.php
+
+		-
+			message: '#^Static property hserv\\records\\export\\ExportRecords\:\:\$defDetailtypes \(array\|null\) does not accept object\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: hserv/records/export/ExportRecordsGEOJSON.php
+
+		-
+			message: '#^Static property hserv\\records\\export\\ExportRecords\:\:\$defRecTypes \(array\|null\) does not accept object\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: hserv/records/export/ExportRecordsGEOJSON.php
+
+		-
+			message: '#^Static property hserv\\records\\export\\ExportRecords\:\:\$defTerms \(array\|null\) does not accept DbsTerms\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: hserv/records/export/ExportRecordsGEOJSON.php
+
+		-
+			message: '#^Static property hserv\\records\\export\\ExportRecords\:\:\$defTerms \(array\|null\) does not accept object\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: hserv/records/export/ExportRecordsGEOJSON.php
+
+		-
+			message: '#^Static property hserv\\records\\export\\ExportRecords\:\:\$defDetailtypes \(array\|null\) does not accept object\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: hserv/records/export/ExportRecordsGEPHI.php
+
+		-
+			message: '#^Static property hserv\\records\\export\\ExportRecords\:\:\$defTerms \(array\|null\) does not accept DbsTerms\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: hserv/records/export/ExportRecordsGEPHI.php
+
+		-
+			message: '#^Static property hserv\\records\\export\\ExportRecords\:\:\$defTerms \(array\|null\) does not accept object\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: hserv/records/export/ExportRecordsGEPHI.php
+
+		-
 			message: '#^Array has 2 duplicate keys with value 10023 \(CURLOPT_HTTPHEADER, CURLOPT_HTTPHEADER\)\.$#'
 			identifier: array.duplicateKey
 			count: 1
@@ -2689,6 +2971,36 @@ parameters:
 			path: hserv/records/export/ExportRecordsJSON.php
 
 		-
+			message: '#^Offset ''maxy'' does not exist on array\{\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: hserv/records/export/ExportRecordsJSON.php
+
+		-
+			message: '#^Static property hserv\\records\\export\\ExportRecords\:\:\$defDetailtypes \(array\|null\) does not accept object\.$#'
+			identifier: assign.propertyType
+			count: 2
+			path: hserv/records/export/ExportRecordsJSON.php
+
+		-
+			message: '#^Static property hserv\\records\\export\\ExportRecords\:\:\$defRecTypes \(array\|null\) does not accept object\.$#'
+			identifier: assign.propertyType
+			count: 2
+			path: hserv/records/export/ExportRecordsJSON.php
+
+		-
+			message: '#^Static property hserv\\records\\export\\ExportRecords\:\:\$defTerms \(array\|null\) does not accept DbsTerms\.$#'
+			identifier: assign.propertyType
+			count: 2
+			path: hserv/records/export/ExportRecordsJSON.php
+
+		-
+			message: '#^Static property hserv\\records\\export\\ExportRecords\:\:\$defTerms \(array\|null\) does not accept object\.$#'
+			identifier: assign.propertyType
+			count: 2
+			path: hserv/records/export/ExportRecordsJSON.php
+
+		-
 			message: '#^Cannot call method getTermConceptID\(\) on array\.$#'
 			identifier: method.nonObject
 			count: 2
@@ -2725,6 +3037,30 @@ parameters:
 			path: hserv/records/export/ExportRecordsRDF.php
 
 		-
+			message: '#^Static property hserv\\records\\export\\ExportRecords\:\:\$defDetailtypes \(array\|null\) does not accept object\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: hserv/records/export/ExportRecordsRDF.php
+
+		-
+			message: '#^Static property hserv\\records\\export\\ExportRecords\:\:\$defRecTypes \(array\|null\) does not accept object\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: hserv/records/export/ExportRecordsRDF.php
+
+		-
+			message: '#^Static property hserv\\records\\export\\ExportRecords\:\:\$defTerms \(array\|null\) does not accept DbsTerms\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: hserv/records/export/ExportRecordsRDF.php
+
+		-
+			message: '#^Static property hserv\\records\\export\\ExportRecords\:\:\$defTerms \(array\|null\) does not accept object\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: hserv/records/export/ExportRecordsRDF.php
+
+		-
 			message: '#^Undefined variable\: \$term_id$#'
 			identifier: variable.undefined
 			count: 1
@@ -2735,6 +3071,12 @@ parameters:
 			identifier: variable.undefined
 			count: 7
 			path: hserv/records/export/ExportRecordsRDF.php
+
+		-
+			message: '#^Method hserv\\records\\export\\ExportRecordsROCRATE\:\:setSession\(\) with return type void returns null but should not return anything\.$#'
+			identifier: return.void
+			count: 1
+			path: hserv/records/export/ExportRecordsROCRATE.php
 
 		-
 			message: '#^Result of method hserv\\records\\export\\ExportRecords\:\:setSession\(\) \(void\) is used\.$#'
@@ -2752,6 +3094,18 @@ parameters:
 			message: '#^Constant DT_PARENT_ENTITY not found\.$#'
 			identifier: constant.notFound
 			count: 3
+			path: hserv/records/export/RecordsExportCSV.php
+
+		-
+			message: '#^Method hserv\\records\\export\\RecordsExportCSV\:\:output\(\) should return string\|void but returns int\|null\.$#'
+			identifier: return.type
+			count: 1
+			path: hserv/records/export/RecordsExportCSV.php
+
+		-
+			message: '#^Static property hserv\\records\\export\\RecordsExportCSV\:\:\$defRecTypes \(array\|null\) does not accept object\.$#'
+			identifier: assign.propertyType
+			count: 2
 			path: hserv/records/export/RecordsExportCSV.php
 
 		-
@@ -2829,6 +3183,18 @@ parameters:
 		-
 			message: '#^Instantiated class wkt not found\.$#'
 			identifier: class.notFound
+			count: 1
+			path: hserv/records/import/importAction.php
+
+		-
+			message: '#^Method ImportAction\:\:assignRecordIds\(\) should return array\|false but empty return statement found\.$#'
+			identifier: return.empty
+			count: 2
+			path: hserv/records/import/importAction.php
+
+		-
+			message: '#^Method ImportAction\:\:importTerms\(\) should return array but returns false\.$#'
+			identifier: return.type
 			count: 1
 			path: hserv/records/import/importAction.php
 
@@ -2923,6 +3289,12 @@ parameters:
 			path: hserv/records/import/importHeurist.php
 
 		-
+			message: '#^Offset string does not exist on list\<numeric\-string\>\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: hserv/records/import/importHeurist.php
+
+		-
 			message: '#^Variable \$dtl_UploadedFileID in empty\(\) always exists and is not falsy\.$#'
 			identifier: empty.variable
 			count: 1
@@ -2939,6 +3311,12 @@ parameters:
 			identifier: variable.undefined
 			count: 3
 			path: hserv/records/import/importHeurist.php
+
+		-
+			message: '#^Argument of an invalid type null supplied for foreach, only iterables are supported\.$#'
+			identifier: foreach.nonIterable
+			count: 1
+			path: hserv/records/import/importParser.php
 
 		-
 			message: '#^Call to an undefined method DOMNode\:\:getAttribute\(\)\.$#'
@@ -2997,6 +3375,12 @@ parameters:
 		-
 			message: '#^Instantiated class WKT not found\.$#'
 			identifier: class.notFound
+			count: 1
+			path: hserv/records/import/importParser.php
+
+		-
+			message: '#^Offset ''geometry'' does not exist on non\-empty\-list\<\(int\|string\)\>\.$#'
+			identifier: offsetAccess.notFound
 			count: 1
 			path: hserv/records/import/importParser.php
 
@@ -3067,6 +3451,42 @@ parameters:
 			path: hserv/records/map/MapShapefileService.php
 
 		-
+			message: '#^Method HPredicate\:\:predicateAnyField\(\) should return array but returns null\.$#'
+			identifier: return.type
+			count: 1
+			path: hserv/records/search/composeSql.php
+
+		-
+			message: '#^Method HPredicate\:\:predicateRecIds\(\) should return array but returns null\.$#'
+			identifier: return.type
+			count: 1
+			path: hserv/records/search/composeSql.php
+
+		-
+			message: '#^Method HPredicate\:\:predicateSpatial\(\) should return array but returns null\.$#'
+			identifier: return.type
+			count: 2
+			path: hserv/records/search/composeSql.php
+
+		-
+			message: '#^Offset ''reltype'' does not exist on array\{exists\: false, recIDs\: string, negate\: bool\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: hserv/records/search/composeSql.php
+
+		-
+			message: '#^Offset ''rlIDs'' does not exist on array\{exists\: bool, recIDs\: string, negate\: bool\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: hserv/records/search/composeSql.php
+
+		-
+			message: '#^Property HPredicate\:\:\$relation_fields \(HLimb\|null\) does not accept array\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: hserv/records/search/composeSql.php
+
+		-
 			message: '#^Variable \$field_name might not be defined\.$#'
 			identifier: variable.undefined
 			count: 2
@@ -3085,6 +3505,12 @@ parameters:
 			path: hserv/records/search/composeSql.php
 
 		-
+			message: '#^Argument of an invalid type string supplied for foreach, only iterables are supported\.$#'
+			identifier: foreach.nonIterable
+			count: 2
+			path: hserv/records/search/composeSqlOld.php
+
+		-
 			message: '#^Function tagWhereExp not found\.$#'
 			identifier: function.notFound
 			count: 2
@@ -3100,6 +3526,24 @@ parameters:
 			message: '#^PHPDoc tag @param references unknown parameter\: \$table_name$#'
 			identifier: parameter.notFound
 			count: 1
+			path: hserv/records/search/composeSqlOld.php
+
+		-
+			message: '#^Property Predicate\:\:\$value \(string\) does not accept array\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: hserv/records/search/composeSqlOld.php
+
+		-
+			message: '#^Property Predicate\:\:\$value \(string\) does not accept int\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: hserv/records/search/composeSqlOld.php
+
+		-
+			message: '#^Property Predicate\:\:\$value \(string\) does not accept list\<string\>\.$#'
+			identifier: assign.propertyType
+			count: 2
 			path: hserv/records/search/composeSqlOld.php
 
 		-
@@ -3173,6 +3617,48 @@ parameters:
 			identifier: variable.undefined
 			count: 1
 			path: hserv/records/search/recordFile.php
+
+		-
+			message: '#^Cannot access offset ''ulf_Caption'' on int\<min, \-1\>\|int\<1, max\>\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^Cannot access offset ''ulf_ExternalFileReference'' on int\<min, \-1\>\|int\<1, max\>\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^Cannot access offset ''ulf_ID'' on int\<min, \-1\>\|int\<1, max\>\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^Cannot access offset ''ulf_MimeExt'' on int\<min, \-1\>\|int\<1, max\>\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 2
+			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^Cannot access offset ''ulf_ObfuscatedFileID'' on int\<min, \-1\>\|int\<1, max\>\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 2
+			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^Cannot access offset ''ulf_OrigFileName'' on int\<min, \-1\>\|int\<1, max\>\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^Cannot access offset ''ulf_WhoCanView'' on int\<min, \-1\>\|int\<1, max\>\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: hserv/records/search/recordSearch.php
 
 		-
 			message: '#^Constant DT_CMS_CSS not found\.$#'
@@ -3279,6 +3765,12 @@ parameters:
 		-
 			message: '#^Constant RT_RELATION not found\.$#'
 			identifier: constant.notFound
+			count: 1
+			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^Function getDateHistogramData\(\) should return array but returns false\.$#'
+			identifier: return.type
 			count: 1
 			path: hserv/records/search/recordSearch.php
 
@@ -3481,6 +3973,18 @@ parameters:
 			path: hserv/report/ReportRecord.php
 
 		-
+			message: '#^Property hserv\\report\\ReportRecord\:\:\$dtTerms \(array\|null\) does not accept object\.$#'
+			identifier: assign.propertyType
+			count: 2
+			path: hserv/report/ReportRecord.php
+
+		-
+			message: '#^Property hserv\\report\\ReportRecord\:\:\$dtyTypes \(array\) does not accept object\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: hserv/report/ReportRecord.php
+
+		-
 			message: '#^Variable \$json might not be defined\.$#'
 			identifier: variable.undefined
 			count: 1
@@ -3497,6 +4001,18 @@ parameters:
 			identifier: constant.notFound
 			count: 1
 			path: hserv/report/ReportTemplateMgr.php
+
+		-
+			message: '#^PHPDoc type bool of property HeuristSecurityPolicy\:\:\$allowed_tags is not covariant with PHPDoc type array of overridden property Smarty\\Security\:\:\$allowed_tags\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: hserv/report/smartyInit.php
+
+		-
+			message: '#^PHPDoc type null of property HeuristSecurityPolicy\:\:\$static_classes is not covariant with PHPDoc type array of overridden property Smarty\\Security\:\:\$static_classes\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: hserv/report/smartyInit.php
 
 		-
 			message: '#^Variable \$label in isset\(\) always exists and is not nullable\.$#'
@@ -3625,6 +4141,72 @@ parameters:
 			path: hserv/structure/search/dbsData.php
 
 		-
+			message: '#^Function __attachChild\(\) should return object but returns array\.$#'
+			identifier: return.type
+			count: 1
+			path: hserv/structure/search/dbsData.php
+
+		-
+			message: '#^Function __getColumnNameToIndex\(\) should return object but returns array\<int\<0, max\>\>\.$#'
+			identifier: return.type
+			count: 1
+			path: hserv/structure/search/dbsData.php
+
+		-
+			message: '#^Function dbs_GetDetailTypes\(\) should return object but returns array\.$#'
+			identifier: return.type
+			count: 2
+			path: hserv/structure/search/dbsData.php
+
+		-
+			message: '#^Function dbs_GetDetailTypes\(\) should return object but returns array\<string, array\|object\>\.$#'
+			identifier: return.type
+			count: 1
+			path: hserv/structure/search/dbsData.php
+
+		-
+			message: '#^Function dbs_GetDtLookups\(\) should return object but returns array\<string, string\>\.$#'
+			identifier: return.type
+			count: 1
+			path: hserv/structure/search/dbsData.php
+
+		-
+			message: '#^Function dbs_GetRectypeConstraint\(\) should return object but returns array\.$#'
+			identifier: return.type
+			count: 1
+			path: hserv/structure/search/dbsData.php
+
+		-
+			message: '#^Function dbs_GetRectypeStructures\(\) should return object but returns array\<string, array\>\.$#'
+			identifier: return.type
+			count: 1
+			path: hserv/structure/search/dbsData.php
+
+		-
+			message: '#^Function dbs_GetTerms\(\) should return object but returns array\<string, array\|object\>\.$#'
+			identifier: return.type
+			count: 1
+			path: hserv/structure/search/dbsData.php
+
+		-
+			message: '#^Function getDetailTypeDefUsage\(\) should return object but returns array\<list\>\.$#'
+			identifier: return.type
+			count: 1
+			path: hserv/structure/search/dbsData.php
+
+		-
+			message: '#^Function getDetailTypeGroups\(\) should return object but returns array\<int\|string, array\>\.$#'
+			identifier: return.type
+			count: 1
+			path: hserv/structure/search/dbsData.php
+
+		-
+			message: '#^Function getRecTypeUsageCount\(\) should return object but returns array\.$#'
+			identifier: return.type
+			count: 1
+			path: hserv/structure/search/dbsData.php
+
+		-
 			message: '#^PHPDoc tag @param references unknown parameter\: \$getAllDescentTerms$#'
 			identifier: parameter.notFound
 			count: 1
@@ -3697,9 +4279,33 @@ parameters:
 			path: hserv/utilities/DbExecuteScript.php
 
 		-
+			message: '#^Method hserv\\utilities\\DbExportROCrate\:\:getAllUsers\(\) should return array\{email\: string, id\: string, name\: string, orcid\: string\}\|null but returns list\<array\{id\: mixed, email\: mixed, name\: mixed, orcid\: mixed\}\>\.$#'
+			identifier: return.type
+			count: 1
+			path: hserv/utilities/DbExportROCrate.php
+
+		-
+			message: '#^Method hserv\\utilities\\DbMetadataReader\:\:getDBRegFields\(\) should return array\{error\: string, ok\: array\{ok\: bool\}\|bool\} but returns array\{ok\: true\}\.$#'
+			identifier: return.type
+			count: 1
+			path: hserv/utilities/DbMetadataReader.php
+
+		-
 			message: '#^Constant HEURIST_FILE_WRITE_ERROR not found\.$#'
 			identifier: constant.notFound
 			count: 4
+			path: hserv/utilities/DbRegis.php
+
+		-
+			message: '#^Method hserv\\utilities\\DbRegis\:\:registrationGet\(\) should return null but returns false\.$#'
+			identifier: return.type
+			count: 4
+			path: hserv/utilities/DbRegis.php
+
+		-
+			message: '#^Method hserv\\utilities\\DbRegis\:\:registrationGet\(\) should return null but returns mixed\.$#'
+			identifier: return.type
+			count: 2
 			path: hserv/utilities/DbRegis.php
 
 		-
@@ -3763,6 +4369,24 @@ parameters:
 			path: hserv/utilities/DbVerify.php
 
 		-
+			message: '#^Method hserv\\utilities\\DbVerifyURLs\:\:handleBrokenRecordUrl\(\) should return true but returns false\.$#'
+			identifier: return.type
+			count: 1
+			path: hserv/utilities/DbVerifyURLs.php
+
+		-
+			message: '#^Method hserv\\utilities\\DbVerifyURLs\:\:validateAndHandleFieldUrl\(\) should return true but returns bool\.$#'
+			identifier: return.type
+			count: 1
+			path: hserv/utilities/DbVerifyURLs.php
+
+		-
+			message: '#^Method hserv\\utilities\\DbVerifyURLs\:\:validateAndHandleFieldUrl\(\) should return true but returns false\.$#'
+			identifier: return.type
+			count: 1
+			path: hserv/utilities/DbVerifyURLs.php
+
+		-
 			message: '#^Regex pattern is invalid\: Compilation failed\: missing terminating \] for character class at offset 23 in pattern\: /https\?\:\\/\\/\[\^\\s"''\>\(\)\\\]\*/$#'
 			identifier: regexp.pattern
 			count: 1
@@ -3783,6 +4407,18 @@ parameters:
 		-
 			message: '#^PHPDoc tag @return has invalid value \(array\{limit\: int, usage\: int\}\|array\{translate\: array\{limit\: int, usage\: int\}, write\: array\{limit\: int, usage\: int\}\} \| false\} Array on success, false on failure\)\: Unexpected token "\}", expected TOKEN_HORIZONTAL_WS at offset 258 on line 5$#'
 			identifier: phpDoc.parseError
+			count: 1
+			path: hserv/utilities/DeepL.php
+
+		-
+			message: '#^Parameter &\$html by\-ref type of method hserv\\utilities\\DeepL\:\:chunkifyHTMLText\(\) expects string, string\|false given\.$#'
+			identifier: parameterByRef.type
+			count: 1
+			path: hserv/utilities/DeepL.php
+
+		-
+			message: '#^Property hserv\\utilities\\DeepL\:\:\$DeepLResponse \(array\|string\|false\) does not accept null\.$#'
+			identifier: assign.propertyType
 			count: 1
 			path: hserv/utilities/DeepL.php
 
@@ -3829,6 +4465,18 @@ parameters:
 			path: hserv/utilities/UFile.php
 
 		-
+			message: '#^Offset ''message'' does not exist on bool\|string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: hserv/utilities/UFile.php
+
+		-
+			message: '#^Offset ''value'' does not exist on 0\|0\.0\|''''\|''0''\|array\{\}\|false\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: hserv/utilities/UFile.php
+
+		-
 			message: '#^Variable \$comment in empty\(\) is never defined\.$#'
 			identifier: empty.variable
 			count: 1
@@ -3844,6 +4492,12 @@ parameters:
 			message: '#^Constant HEURIST_SCRATCH_DIR not found\.$#'
 			identifier: constant.notFound
 			count: 4
+			path: hserv/utilities/UImage.php
+
+		-
+			message: '#^Invalid array key type float\.$#'
+			identifier: offsetAccess.invalidOffset
+			count: 2
 			path: hserv/utilities/UImage.php
 
 		-
@@ -3881,6 +4535,12 @@ parameters:
 			identifier: class.notFound
 			count: 2
 			path: hserv/utilities/USaml.php
+
+		-
+			message: '#^Method hserv\\utilities\\USystem\:\:checkAssociationMembership\(\) should return string but returns false\.$#'
+			identifier: return.type
+			count: 1
+			path: hserv/utilities/USystem.php
 
 		-
 			message: '#^Binary operation "\*\=" between string and 1024 results in an error\.$#'
@@ -4093,6 +4753,12 @@ parameters:
 			path: hserv/web/WebSite.php
 
 		-
+			message: '#^Method hserv\\web\\WebSite\:\:execute\(\) should return bool but empty return statement found\.$#'
+			identifier: return.empty
+			count: 1
+			path: hserv/web/WebSite.php
+
+		-
 			message: '#^Method hserv\\web\\WebSite\:\:execute\(\) should return bool but return statement is missing\.$#'
 			identifier: return.missing
 			count: 4
@@ -4216,6 +4882,12 @@ parameters:
 			message: '#^Constant RT_PERSON not found\.$#'
 			identifier: constant.notFound
 			count: 2
+			path: import/biblio/syncZotero.php
+
+		-
+			message: '#^Function handleUnresolvedPointers\(\) with return type void returns bool but should not return anything\.$#'
+			identifier: return.void
+			count: 1
 			path: import/biblio/syncZotero.php
 
 		-
@@ -4348,6 +5020,12 @@ parameters:
 			message: '#^Constant RT_INTERNET_BOOKMARK not found\.$#'
 			identifier: constant.notFound
 			count: 1
+			path: import/hyperlinks/importHyperlinks.php
+
+		-
+			message: '#^Offset 1 does not exist on array\{mixed\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 4
 			path: import/hyperlinks/importHyperlinks.php
 
 		-
@@ -4669,10 +5347,40 @@ parameters:
 			path: srv/Controller/SystemEditController.php
 
 		-
+			message: '#^Method Heurist\\Definitions\\DefinitionLookup\:\:groupsOf\(\) should return array\<string, array\{name\: string, order\: int\}\> but returns array\<int, array\{name\: string, order\: int\}\>\.$#'
+			identifier: return.type
+			count: 1
+			path: srv/Definitions/DefinitionLookup.php
+
+		-
+			message: '#^Offset ''duplicates'' does not exist on array\{token\: string, name\: string, size\: int, md5\: string, mime\: string, ext\: string, path\: string, thumbnail\: string\|null\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 2
+			path: srv/Files/FileWriteService.php
+
+		-
 			message: '#^Offset ''values'' on array\{recordId\: int, created\: bool, issues\: array\<int, array\>\} on left side of \?\? does not exist\.$#'
 			identifier: nullCoalesce.offset
 			count: 1
 			path: srv/Records/Actions/FieldValueAction.php
+
+		-
+			message: '#^Method Heurist\\Records\\Data\\RecordDataService\:\:loadDefinitions\(\) should return array\{recordTypes\: array\<string, array\>, terms\: array\<string, array\>\} but returns array\{recordTypes\: array\<int, array\{rty_Name\: string, rty_ConceptCode\: string\}\>, terms\: array\<int, array\{trm_Label\: string, trm_Code\: string, trm_ConceptCode\: string\}\>\}\.$#'
+			identifier: return.type
+			count: 1
+			path: srv/Records/Data/RecordDataService.php
+
+		-
+			message: '#^Method Heurist\\Records\\Data\\RecordPageAssembler\:\:assemble\(\) should return array\{records\: array, paths\: array\<string, string\>\} but returns array\{records\: mixed, paths\: array\<int, \(int\|string\)\>\}\.$#'
+			identifier: return.type
+			count: 1
+			path: srv/Records/Data/RecordPageAssembler.php
+
+		-
+			message: '#^Property Heurist\\Records\\Export\\ExportRequest\:\:\$values \(array\{date\: string, file\: string, enum\: string, pointerTitle\: bool, termHierarchy\: bool\}\) does not accept array\{\}\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: srv/Records/Export/ExportRequest.php
 
 		-
 			message: '#^Call to method write\(\) on an unknown class GeoJSON\.$#'
@@ -4691,6 +5399,18 @@ parameters:
 			identifier: variable.undefined
 			count: 1
 			path: srv/Records/Presentation/MapPresentationService.php
+
+		-
+			message: '#^Property Heurist\\Records\\Store\\RecordSchema\:\:\$referenceKeys \(array\<string, string\>\) does not accept list\<int, string\>\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: srv/Records/Store/RecordSchema.php
+
+		-
+			message: '#^Property Heurist\\Reports\\Smarty\\ReportSecurityPolicy\:\:\$allowed_tags \(array\) does not accept default value of type false\.$#'
+			identifier: property.defaultValue
+			count: 1
+			path: srv/Reports/Smarty/ReportSecurityPolicy.php
 
 		-
 			message: '#^Binary operation "\-" between 1950 and non\-falsy\-string results in an error\.$#'
