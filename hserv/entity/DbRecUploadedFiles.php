@@ -2394,8 +2394,7 @@ class DbRecUploadedFiles extends DbEntityBase
 
                     $details = array(
                         $dty_file => $ulf_id,
-                        $dty_title => $file_details['ulf_Caption']
-                            ?$file_details['ulf_Caption']:$file_details['ulf_OrigFileName']
+                        $dty_title => $file_details['ulf_Caption'] ?: $file_details['ulf_OrigFileName']
                     );
 
                     if($file_details['ulf_OrigFileName'] == ULF_REMOTE){

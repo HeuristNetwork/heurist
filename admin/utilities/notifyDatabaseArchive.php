@@ -165,7 +165,7 @@ foreach ($databases as $idx=>$db_name){
     // Get owner's email
     $owner_mail = mysql__select_value($mysqli, 'SELECT ugr_eMail FROM sysUGrps WHERE ugr_ID = 2');
     if(!$owner_mail){
-        echo $tabs."Unable retrieve the Database owner's email; Error: " . ($mysqli->error ? $mysqli->error : 'Owner not found');
+        echo $tabs."Unable retrieve the Database owner's email; Error: " . ($mysqli->error ?: 'Owner not found');
         continue;
     }
 

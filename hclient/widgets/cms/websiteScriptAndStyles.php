@@ -71,7 +71,7 @@ use hserv\utilities\USystem;
     var init_page_record_id=<?php echo $open_page_or_record_on_init; ?>;
     var isWebPage = <?php echo $isWebPage ?'true':'false';?>;
     var current_page_id = 0;
-    var current_language = '<?php echo $website_language_def?$website_language_def:'def';?>';
+    var current_language = '<?php echo $website_language_def ?: 'def';?>';
     var default_language = current_language; //is is needed for edit CMS
     var website_languages = '<?php echo $website_languages?implode(',',$website_languages):'';?>';
     var is_show_pagetitle_main = <?php echo $show_pagetitle?'true':'false';?>;//is show page title per website

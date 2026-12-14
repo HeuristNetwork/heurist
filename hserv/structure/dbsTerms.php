@@ -660,10 +660,10 @@ class DbsTerms
         foreach($lvl as $sub_term_id=>$children){
 
             if($sub_term_id == $term_id){
-                return $topmost?$topmost:$term_id;
+                return $topmost ?: $term_id;
             }elseif( !isEmptyArray($children) ) {
 
-                $res = $this->getTopMostTermParent($term_id, $children, $topmost?$topmost:$sub_term_id );
+                $res = $this->getTopMostTermParent($term_id, $children, $topmost ?: $sub_term_id );
                 if($res) {return $res;}
             }
         }

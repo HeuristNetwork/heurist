@@ -143,10 +143,10 @@ $query = 'SELECT ugr_ID FROM sysUGrps where usr_ExternalAuthentication is not nu
                                                 :@$attr['urn:oid:2.16.840.1.113730.3.1.241'][0]);
 
                     if(!$givenName){
-                        $givenName = $givenName2?$givenName2:'Unknown';
+                        $givenName = $givenName2 ?: 'Unknown';
                     }
                     if(!$surName){
-                        $surName = $surName2?$surName2:'Unknown';
+                        $surName = $surName2 ?: 'Unknown';
                     }
 
                     $ext_auth = array();
