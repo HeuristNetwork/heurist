@@ -1,64 +1,69 @@
 #!/bin/bash
 
-# This script purges the backups archive directory leaving only the latest backup file for each database for each month
-# It can be run daily and will delete the previous backup file until it gets to the next month
-# Expect roughly a 5x reduction in volume on an unpurged archive directory
+# Purge dated SQL backups in ARCHIVE, retaining the newest backup for each
+# database and calendar month. Leave recent backups in place for daily recovery.
+# Run from root's crontab so missing directories can be created as root:heurist.
 
-# Directory containing the backup files
-BACKUP_DIR="/data/BACKUP/ARCHIVE" # Update this to the actual path
-
-# Change to the backup directory
-cd "$BACKUP_DIR" || { echo "Error: Unable to access directory $BACKUP_DIR"; exit 1; }
-
-# Find all unique database names (prefixes)
-DB_NAMES=$(ls hdb_*.sql.bz2.* 2>/dev/null | sed -E 's/\.sql\.bz2\.[0-9]{4}-[0-9]{2}-[0-9]{2}$//' | sort -u)
-
-# If no files are found, exit
-if [ -z "$DB_NAMES" ]; then
-    echo "No database backup files found in $BACKUP_DIR"
-    exit 0
+# Prefer /data when it exists. Otherwise use /srv, including on a server
+# where neither base directory exists yet. The creation step also creates
+# the /srv parent if needed.
+if [[ -d /data ]]; then
+    backup_base=/data
+else
+    backup_base=/srv
 fi
+BACKUP_DIR="$backup_base/BACKUP"
+ARCHIVE_DIR="$BACKUP_DIR/ARCHIVE"
 
-echo "Processing backup files in $BACKUP_DIR..."
+# Set ownership and mode only on newly created backup directories. Stop
+# before purging if either directory cannot be created or entered.
+for directory in "$BACKUP_DIR" "$ARCHIVE_DIR"; do
+    if [[ ! -d "$directory" ]]; then
+        install -d -o root -g heurist -m 0750 -- "$directory" || exit 1
+    fi
+done
 
-# Loop through each database name
-for DB_NAME in $DB_NAMES; do
-    echo "Processing database: $DB_NAME"
+cd -- "$ARCHIVE_DIR" || exit 1
 
-    # Get all files for this database
-    DB_FILES=$(ls ${DB_NAME}.sql.bz2.* 2>/dev/null)
+# Match only regular, dated backup files. The undated archive copies and
+# other files are outside this retention policy. The Bash glob preserves
+# spaces and punctuation in database names without parsing ls output.
+export LC_ALL=C
+shopt -s nullglob
+backup_files=(hdb_*.sql.bz2.*)
+backup_pattern='^(hdb_.*)\.sql\.bz2\.([0-9]{4}-(0[1-9]|1[0-2]))-(0[1-9]|[12][0-9]|3[01])$'
+declare -A kept_months=()
+found_backup=0
+status=0
 
-    # If no files found for this database, skip it
-    if [ -z "$DB_FILES" ]; then
-        echo "No files found for database: $DB_NAME"
+# Walk the sorted filenames in reverse. For each database and month, the
+# first dated file is the newest by filename, regardless of modification time.
+for ((index = ${#backup_files[@]} - 1; index >= 0; index--)); do
+    file=${backup_files[index]}
+    if [[ ! -f "$file" || -L "$file" || ! "$file" =~ $backup_pattern ]]; then
         continue
     fi
 
-    # Create a temporary list to store the files to keep
-    FILES_TO_KEEP=()
+    found_backup=1
+    month_key="${BASH_REMATCH[1]}:${BASH_REMATCH[2]}"
+    if [[ -z "${kept_months[$month_key]:-}" ]]; then
+        kept_months["$month_key"]=1
+        printf 'Keeping: %s\n' "$file"
+        continue
+    fi
 
-    # Group files by month
-    MONTHS=$(echo "$DB_FILES" | sed -E 's/^.*\.sql\.bz2\.([0-9]{4}-[0-9]{2})-[0-9]{2}$/\1/' | sort -u)
-
-    for MONTH in $MONTHS; do
-        # Find the latest file for the current month
-        LATEST_FILE=$(echo "$DB_FILES" | grep "\.sql\.bz2\.${MONTH}-" | sort -t. -k4 -r | head -n 1)
-        FILES_TO_KEEP+=("$LATEST_FILE")
-    echo Keeping $LATEST_FILE
-    done
-
-    # Delete all other files except the ones in the keep list
-    for FILE in $DB_FILES; do
-        if [[ ! " ${FILES_TO_KEEP[@]} " =~ " $FILE " ]]; then
-        
-    # Check if the file is at least 10 days old 
-                if [[ $(find "$FILE" -mtime +10 2>/dev/null) ]]; then 
-                    echo "Deleting: $FILE"
-                    rm -f "$FILE" 
-                fi
-        fi
-    done
+    # Preserve the original find -mtime +10 rule. It matches files whose
+    # modification age is at least 11 full 24-hour periods.
+    if ! find "./$file" -maxdepth 0 -type f -mtime +10 -delete -printf 'Deleted: %f\n'; then
+        status=1
+    fi
 done
 
-echo "Cleanup completed for all databases."
-
+if (( status != 0 )); then
+    printf 'Archive cleanup had errors in %s\n' "$ARCHIVE_DIR" >&2
+elif (( found_backup == 0 )); then
+    printf 'No dated database backup files found in %s\n' "$ARCHIVE_DIR"
+else
+    printf 'Cleanup completed in %s\n' "$ARCHIVE_DIR"
+fi
+exit "$status"
