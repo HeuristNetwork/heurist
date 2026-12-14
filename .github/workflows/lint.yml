@@ -32,3 +32,12 @@ jobs:
     - uses: ./.github/actions/download-external-dependencies
     - name: PHPStan
       run: vendor/bin/phpstan analyse
+
+  rector:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+    - uses: ./.github/actions/setup-php-composer
+    - uses: ./.github/actions/download-external-dependencies
+    - name: Rector
+      run: vendor/bin/rector process --dry-run --clear-cache
