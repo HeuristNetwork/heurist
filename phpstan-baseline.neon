@@ -1,6 +1,36 @@
 parameters:
 	ignoreErrors:
 		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 1
+			path: admin/describe/allServerStats.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 2
+			path: admin/describe/allServerStats.php
+
+		-
+			message: '#^Result of && is always false\.$#'
+			identifier: booleanAnd.alwaysFalse
+			count: 1
+			path: admin/describe/allServerStats.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between ''application/zip'' and ''zip'' will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: admin/describe/allServerStats.php
+
+		-
+			message: '#^Ternary operator condition is always false\.$#'
+			identifier: ternary.alwaysFalse
+			count: 1
+			path: admin/describe/allServerStats.php
+
+		-
 			message: '#^Variable \$databases might not be defined\.$#'
 			identifier: variable.undefined
 			count: 1
@@ -23,6 +53,12 @@ parameters:
 			identifier: variable.undefined
 			count: 2
 			path: admin/describe/assessFAIR.php
+
+		-
+			message: '#^Left side of \|\| is always true\.$#'
+			identifier: booleanOr.leftAlwaysTrue
+			count: 1
+			path: admin/describe/dbStatistics.php
 
 		-
 			message: '#^Variable \$passwordForDatabaseDeletion might not be defined\.$#'
@@ -73,10 +109,52 @@ parameters:
 			path: admin/harvest/HarvestHelpers.php
 
 		-
+			message: '#^Comparison operation "\<\=" between int\<min, 0\> and 0 is always true\.$#'
+			identifier: smallerOrEqual.alwaysTrue
+			count: 1
+			path: admin/harvest/HarvestHelpers.php
+
+		-
+			message: '#^Offset 0 on array\{list\<string\>\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: admin/harvest/HarvestHelpers.php
+
+		-
 			message: '#^Parameter \$set of function ensureUniqueConceptNameForInsert\(\) has invalid type SourceDataset\.$#'
 			identifier: class.notFound
 			count: 1
 			path: admin/harvest/HarvestHelpers.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: admin/harvest/SemanticGlobalHarvester.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: admin/harvest/SemanticReferenceRepair.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: admin/harvest/SemanticTermLinksImporter.php
+
+		-
+			message: '#^Offset ''parentId'' on array\{parentId\: int, termId\: int\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: admin/harvest/TargetRepository.php
+
+		-
+			message: '#^Offset ''termId'' on array\{parentId\: int, termId\: int\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: admin/harvest/TargetRepository.php
 
 		-
 			message: '#^Function main invoked with 0 parameters, 1 required\.$#'
@@ -85,16 +163,70 @@ parameters:
 			path: admin/harvest/harvest_semantics_global.php
 
 		-
+			message: '#^Empty array passed to foreach\.$#'
+			identifier: foreach.emptyArray
+			count: 1
+			path: admin/setup/dboperations/dailyCronJobs.php
+
+		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 1
+			path: admin/setup/dboperations/dailyCronJobs.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 12
+			path: admin/setup/dboperations/dailyCronJobs.php
+
+		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 3
+			path: admin/setup/dboperations/dailyCronJobs.php
+
+		-
+			message: '#^Result of && is always false\.$#'
+			identifier: booleanAnd.alwaysFalse
+			count: 2
+			path: admin/setup/dboperations/dailyCronJobs.php
+
+		-
 			message: '#^Variable \$argv might not be defined\.$#'
 			identifier: variable.undefined
 			count: 1
 			path: admin/setup/dboperations/dailyCronJobs.php
 
 		-
+			message: '#^Call to function is_bool\(\) with bool will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: admin/setup/dboperations/deleteDB.php
+
+		-
 			message: '#^Variable \$passwordForDatabaseDeletion might not be defined\.$#'
 			identifier: variable.undefined
 			count: 1
 			path: admin/setup/dboperations/deleteDB.php
+
+		-
+			message: '#^Call to function is_array\(\) with true will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 1
+			path: admin/setup/dboperations/resetDB.php
+
+		-
+			message: '#^Call to function is_bool\(\) with bool will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: admin/setup/dboperations/resetDB.php
+
+		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 1
+			path: admin/setup/dboperations/resetDB.php
 
 		-
 			message: '#^Variable \$res in empty\(\) is never defined\.$#'
@@ -121,10 +253,22 @@ parameters:
 			path: admin/setup/dbupgrade/DBUpgradeAll.php
 
 		-
+			message: '#^Comparison operation "\<" between int\<min, 18\> and 19 is always true\.$#'
+			identifier: smaller.alwaysTrue
+			count: 2
+			path: admin/setup/dbupgrade/DBUpgrade_1.3.0_to_1.3.19.php
+
+		-
 			message: '#^Variable \$system might not be defined\.$#'
 			identifier: variable.undefined
 			count: 10
 			path: admin/setup/dbupgrade/upgradeDatabase.php
+
+		-
+			message: '#^Call to function is_numeric\(\) with int will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: admin/utilities/bulkEmailController.php
 
 		-
 			message: '#^Constant HEURIST_SCRATCH_DIR not found\.$#'
@@ -135,6 +279,12 @@ parameters:
 		-
 			message: '#^Class BulkEmailSystem referenced with incorrect case\: bulkEmailSystem\.$#'
 			identifier: class.nameCase
+			count: 1
+			path: admin/utilities/bulkEmailCron.php
+
+		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
 			count: 1
 			path: admin/utilities/bulkEmailCron.php
 
@@ -169,8 +319,50 @@ parameters:
 			path: admin/utilities/bulkEmailSystem.php
 
 		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: admin/utilities/bulkEmailSystem.php
+
+		-
+			message: '#^Comparison operation "\>\=" between int\<1, max\> and 1 is always true\.$#'
+			identifier: greaterOrEqual.alwaysTrue
+			count: 1
+			path: admin/utilities/bulkEmailSystem.php
+
+		-
 			message: '#^Constant HEURIST_SCRATCH_DIR not found\.$#'
 			identifier: constant.notFound
+			count: 1
+			path: admin/utilities/bulkEmailSystem.php
+
+		-
+			message: '#^Elseif condition is always true\.$#'
+			identifier: elseif.alwaysTrue
+			count: 2
+			path: admin/utilities/bulkEmailSystem.php
+
+		-
+			message: '#^Function getCSVDownload\(\) never returns int so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: admin/utilities/bulkEmailSystem.php
+
+		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 2
+			path: admin/utilities/bulkEmailSystem.php
+
+		-
+			message: '#^Loose comparison using \!\= between int and ''ALL'' will always evaluate to true\.$#'
+			identifier: notEqual.alwaysTrue
+			count: 1
+			path: admin/utilities/bulkEmailSystem.php
+
+		-
+			message: '#^Loose comparison using \!\= between int\<min, \-1\>\|int\<1, max\> and null will always evaluate to true\.$#'
+			identifier: notEqual.alwaysTrue
 			count: 1
 			path: admin/utilities/bulkEmailSystem.php
 
@@ -235,10 +427,28 @@ parameters:
 			path: admin/utilities/bulkEmailSystem.php
 
 		-
+			message: '#^Property BulkEmailSystem\:\:\$email_subject \(string\) on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.property
+			count: 2
+			path: admin/utilities/bulkEmailSystem.php
+
+		-
 			message: '#^Property BulkEmailSystem\:\:\$rec_lastmod_logic \(int\) does not accept string\.$#'
 			identifier: assign.propertyType
 			count: 1
 			path: admin/utilities/bulkEmailSystem.php
+
+		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 1
+			path: admin/utilities/checkMembershipLib.php
+
+		-
+			message: '#^Result of && is always false\.$#'
+			identifier: booleanAnd.alwaysFalse
+			count: 1
+			path: admin/utilities/checkMembershipLib.php
 
 		-
 			message: '#^Undefined variable\: \$serverName$#'
@@ -251,6 +461,36 @@ parameters:
 			identifier: isset.variable
 			count: 1
 			path: admin/utilities/checkMembershipLib.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: admin/utilities/cleanupFoldersDBs.php
+
+		-
+			message: '#^Left side of && is always false\.$#'
+			identifier: booleanAnd.leftAlwaysFalse
+			count: 1
+			path: admin/utilities/cleanupFoldersDBs.php
+
+		-
+			message: '#^Loose comparison using \!\= between SplFileObject and null will always evaluate to true\.$#'
+			identifier: notEqual.alwaysTrue
+			count: 1
+			path: admin/utilities/cleanupFoldersDBs.php
+
+		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 2
+			path: admin/utilities/cleanupFoldersDBs.php
+
+		-
+			message: '#^Result of && is always false\.$#'
+			identifier: booleanAnd.alwaysFalse
+			count: 1
+			path: admin/utilities/cleanupFoldersDBs.php
 
 		-
 			message: '#^Variable \$arg_no_action might not be defined\.$#'
@@ -301,6 +541,30 @@ parameters:
 			path: admin/utilities/downloadDBMetadata.php
 
 		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: admin/utilities/downloadInteractionLog.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: admin/utilities/downloadInteractionLog.php
+
+		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 4
+			path: admin/utilities/downloadInteractionLog.php
+
+		-
+			message: '#^Result of \|\| is always false\.$#'
+			identifier: booleanOr.alwaysFalse
+			count: 2
+			path: admin/utilities/downloadInteractionLog.php
+
+		-
 			message: '#^Variable \$chunks in empty\(\) always exists and is not falsy\.$#'
 			identifier: empty.variable
 			count: 1
@@ -311,6 +575,12 @@ parameters:
 			identifier: variable.undefined
 			count: 5
 			path: admin/utilities/downloadInteractionLog.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: admin/utilities/notifyDatabaseArchive.php
 
 		-
 			message: '#^Offset 1 does not exist on array\{\}\|false\.$#'
@@ -331,6 +601,24 @@ parameters:
 			path: admin/utilities/notifyDatabaseArchive.php
 
 		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: admin/utilities/purgeFullTextIndexes.php
+
+		-
+			message: '#^Left side of && is always false\.$#'
+			identifier: booleanAnd.leftAlwaysFalse
+			count: 1
+			path: admin/utilities/purgeFullTextIndexes.php
+
+		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 1
+			path: admin/utilities/purgeFullTextIndexes.php
+
+		-
 			message: '#^Variable \$argv might not be defined\.$#'
 			identifier: variable.undefined
 			count: 1
@@ -349,8 +637,44 @@ parameters:
 			path: admin/utilities/purgeInactiveDBs.php
 
 		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: admin/utilities/purgeInactiveDBs.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 4
+			path: admin/utilities/purgeInactiveDBs.php
+
+		-
+			message: '#^Left side of && is always false\.$#'
+			identifier: booleanAnd.leftAlwaysFalse
+			count: 1
+			path: admin/utilities/purgeInactiveDBs.php
+
+		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 1
+			path: admin/utilities/purgeInactiveDBs.php
+
+		-
 			message: '#^Regex pattern is invalid\: Unknown modifier ''g'' in pattern\: /\[\(\)\]/g$#'
 			identifier: regexp.pattern
+			count: 1
+			path: admin/utilities/purgeInactiveDBs.php
+
+		-
+			message: '#^Right side of && is always true\.$#'
+			identifier: booleanAnd.rightAlwaysTrue
+			count: 2
+			path: admin/utilities/purgeInactiveDBs.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between DateInterval&object\{days\: int\} and false will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
 			count: 1
 			path: admin/utilities/purgeInactiveDBs.php
 
@@ -371,6 +695,18 @@ parameters:
 			identifier: arguments.count
 			count: 1
 			path: admin/utilities/refreshMembershipList.php
+
+		-
+			message: '#^Offset ''accept'' on array\{host\: ''example\.com'', uri\: ''/database_name''\|''/database_name/web…''\|''/db/file/abc123''\|''/db/record/2312\-123''\|''/db/trm/1376/10\?fmt…''\|''/h7\-alpha/api/some…''\|''/heurist/\?db…''\|''/MBH/web/1408/4''\}\|array\{host\: ''mbh\.example\.com'', uri\: ''/1408/4''\}\|array\{host\: ''parramattafoodcultu…'', uri\: ''/''\|''/179''\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: admin/utilities/testRouter.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: admin/utilities/writeIndexablePagePerDB.php
 
 		-
 			message: '#^Offset 1 does not exist on array\{\}\|false\.$#'
@@ -415,10 +751,70 @@ parameters:
 			path: admin/verification/RelationshipCalculationDatabaseTest.php
 
 		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 1
+			path: admin/verification/checkHeuristNetworkMembership.php
+
+		-
+			message: '#^Call to function is_array\(\) with non\-empty\-array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: admin/verification/checkRecURL.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: admin/verification/checkSavedSearches.php
+
+		-
+			message: '#^Call to function is_array\(\) with non\-empty\-array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: admin/verification/checkSavedSearches.php
+
+		-
+			message: '#^Call to function is_string\(\) with non\-empty\-array will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 1
+			path: admin/verification/checkSavedSearches.php
+
+		-
 			message: '#^Variable \$system might not be defined\.$#'
 			identifier: variable.undefined
 			count: 2
 			path: admin/verification/checkSavedSearches.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: admin/verification/combineDuplicateRecords.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\<int\<0, max\>, int\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: admin/verification/combineDuplicateRecords.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\<int\|numeric\-string, non\-empty\-list\<int\<1, max\>\>\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: admin/verification/combineDuplicateRecords.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 3
+			path: admin/verification/combineDuplicateRecords.php
+
+		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 2
+			path: admin/verification/combineDuplicateRecords.php
 
 		-
 			message: '#^Variable \$master_keep_ids might not be defined\.$#'
@@ -517,6 +913,12 @@ parameters:
 			path: admin/verification/listUploadedFilesErrors.php
 
 		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 2
+			path: admin/verification/listUploadedFilesErrors.php
+
+		-
 			message: '#^Offset ''filename'' does not exist on array\{ulf_ID\: mixed, clear_remote\: ''0''\}\.$#'
 			identifier: offsetAccess.notFound
 			count: 1
@@ -541,6 +943,12 @@ parameters:
 			path: admin/verification/listUploadedFilesErrors.php
 
 		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 1
+			path: admin/verification/listUploadedFilesMissed.php
+
+		-
 			message: '#^Variable \$databases might not be defined\.$#'
 			identifier: variable.undefined
 			count: 1
@@ -559,6 +967,18 @@ parameters:
 			path: admin/verification/listUploadedFilesMissed.php
 
 		-
+			message: '#^Call to function is_array\(\) with array\<int\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: admin/verification/orderLinksByTitle.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 2
+			path: admin/verification/rebuildCalculatedFields.php
+
+		-
 			message: '#^Variable \$res might not be defined\.$#'
 			identifier: variable.undefined
 			count: 7
@@ -569,6 +989,12 @@ parameters:
 			identifier: variable.undefined
 			count: 10
 			path: admin/verification/rebuildCalculatedFields.php
+
+		-
+			message: '#^Loose comparison using \=\= between ''\#'' and ''\#'' will always evaluate to true\.$#'
+			identifier: equal.alwaysTrue
+			count: 1
+			path: admin/verification/rebuildEntryMasks.php
 
 		-
 			message: '#^Parameter &\$recordIDs by\-ref type of function setResultRecordIDs\(\) expects array\<int\>, string given\.$#'
@@ -631,6 +1057,12 @@ parameters:
 			path: admin/verification/rebuildRecordTitles.php
 
 		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 2
+			path: admin/verification/rebuildRecordTitles.php
+
+		-
 			message: '#^Variable \$system might not be defined\.$#'
 			identifier: variable.undefined
 			count: 8
@@ -643,10 +1075,34 @@ parameters:
 			path: admin/verification/repairUploadedFiles.php
 
 		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 1
+			path: admin/verification/repairUploadedFiles.php
+
+		-
+			message: '#^Expression on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.expr
+			count: 1
+			path: admin/verification/verifyAllDatabases.php
+
+		-
 			message: '#^Variable \$system might not be defined\.$#'
 			identifier: variable.undefined
 			count: 1
 			path: admin/verification/verifyConceptCodes.php
+
+		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 1
+			path: admin/verification/verifyConceptCodes2.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: admin/verification/verifyConceptCodes2.php
 
 		-
 			message: '#^Variable \$system might not be defined\.$#'
@@ -661,6 +1117,12 @@ parameters:
 			path: admin/verification/verifyConceptCodes2.php
 
 		-
+			message: '#^Empty array passed to foreach\.$#'
+			identifier: foreach.emptyArray
+			count: 1
+			path: admin/verification/verifyConceptCodes3.php
+
+		-
 			message: '#^Variable \$system might not be defined\.$#'
 			identifier: variable.undefined
 			count: 1
@@ -670,6 +1132,18 @@ parameters:
 			message: '#^Function getInvalidRectypes\(\) should return array\{array\<int\>, string\} but returns array\{list\<string\>, string\}\.$#'
 			identifier: return.type
 			count: 1
+			path: admin/verification/verifyFieldTypes.php
+
+		-
+			message: '#^Loose comparison using \=\= between non\-falsy\-string and '''' will always evaluate to false\.$#'
+			identifier: equal.alwaysFalse
+			count: 2
+			path: admin/verification/verifyFieldTypes.php
+
+		-
+			message: '#^Right side of \|\| is always true\.$#'
+			identifier: booleanOr.rightAlwaysTrue
+			count: 2
 			path: admin/verification/verifyFieldTypes.php
 
 		-
@@ -683,6 +1157,36 @@ parameters:
 			identifier: variable.undefined
 			count: 1
 			path: admin/verification/verifyFieldUsage.php
+
+		-
+			message: '#^Call to function is_array\(\) with list\<mixed\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: admin/verification/verifyForOrigin.php
+
+		-
+			message: '#^Call to function is_array\(\) with list\<non\-falsy\-string\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: admin/verification/verifyForOrigin.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: admin/verification/verifyForOrigin.php
+
+		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 3
+			path: admin/verification/verifyForOrigin.php
+
+		-
+			message: '#^Result of && is always false\.$#'
+			identifier: booleanAnd.alwaysFalse
+			count: 2
+			path: admin/verification/verifyForOrigin.php
 
 		-
 			message: '#^Variable \$passwordForServerFunctions might not be defined\.$#'
@@ -757,6 +1261,18 @@ parameters:
 			path: admin/verification/verifyScripts.php
 
 		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 1
+			path: admin/verification/verifyScripts.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: admin/verification/verifyScripts.php
+
+		-
 			message: '#^Variable \$affected_recs might not be defined\.$#'
 			identifier: variable.undefined
 			count: 2
@@ -787,6 +1303,24 @@ parameters:
 			path: admin/verification/verifyScripts.php
 
 		-
+			message: '#^Call to function is_array\(\) with array\<int, mixed\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: admin/verification/verifyValue.php
+
+		-
+			message: '#^Call to function is_numeric\(\) with int will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: admin/verification/verifyValue.php
+
+		-
+			message: '#^Loose comparison using \!\= between non\-empty\-string and '''' will always evaluate to true\.$#'
+			identifier: notEqual.alwaysTrue
+			count: 1
+			path: admin/verification/verifyValue.php
+
+		-
 			message: '#^Variable \$rec_id in isset\(\) always exists and is not nullable\.$#'
 			identifier: isset.variable
 			count: 1
@@ -805,6 +1339,30 @@ parameters:
 			path: export/dbbackup/automaticSafeguard.php
 
 		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: export/dbbackup/buildArchivePackagesCMD.php
+
+		-
+			message: '#^Call to function is_array\(\) with list\<string\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: export/dbbackup/buildArchivePackagesCMD.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: export/dbbackup/buildArchivePackagesCMD.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between int\<min, \-1\>\|int\<1, max\> and null will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: export/dbbackup/buildArchivePackagesCMD.php
+
+		-
 			message: '#^Variable \$arg_database in empty\(\) always exists and is not falsy\.$#'
 			identifier: empty.variable
 			count: 1
@@ -820,6 +1378,12 @@ parameters:
 			message: '#^Constant HEURIST_FILESTORE_DIR not found\.$#'
 			identifier: constant.notFound
 			count: 11
+			path: export/dbbackup/exportMyDataPopup.php
+
+		-
+			message: '#^Loose comparison using \=\= between ''zip'' and ''tar\.bz2'' will always evaluate to false\.$#'
+			identifier: equal.alwaysFalse
+			count: 3
 			path: export/dbbackup/exportMyDataPopup.php
 
 		-
@@ -841,6 +1405,12 @@ parameters:
 			path: export/json/recordTemplate.php
 
 		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: export/publish/loadReports.php
+
+		-
 			message: '#^Constant HEURIST_FILESTORE_DIR not found\.$#'
 			identifier: constant.notFound
 			count: 1
@@ -849,6 +1419,12 @@ parameters:
 		-
 			message: '#^Constant HEURIST_SMARTY_TEMPLATES_DIR not found\.$#'
 			identifier: constant.notFound
+			count: 1
+			path: export/publish/loadReports.php
+
+		-
+			message: '#^Loose comparison using \!\= between non\-falsy\-string and '''' will always evaluate to true\.$#'
+			identifier: notEqual.alwaysTrue
 			count: 1
 			path: export/publish/loadReports.php
 
@@ -919,6 +1495,24 @@ parameters:
 			path: export/xml/flathml.php
 
 		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 5
+			path: export/xml/flathml.php
+
+		-
+			message: '#^Left side of && is always false\.$#'
+			identifier: booleanAnd.leftAlwaysFalse
+			count: 2
+			path: export/xml/flathml.php
+
+		-
+			message: '#^Loose comparison using \!\= between mixed and null will always evaluate to true\.$#'
+			identifier: notEqual.alwaysTrue
+			count: 1
+			path: export/xml/flathml.php
+
+		-
 			message: '#^PHPDoc tag @return has invalid value \(\$ret a comma separated list of recIDs of other record recIDs\)\: Unexpected token "\$ret", expected type at offset 652 on line 10$#'
 			identifier: phpDoc.parseError
 			count: 1
@@ -933,6 +1527,18 @@ parameters:
 		-
 			message: '#^PHPDoc tag @return has invalid value \(\$ret a comma separated list of recIDs\)\: Unexpected token "\$ret", expected type at offset 537 on line 8$#'
 			identifier: phpDoc.parseError
+			count: 1
+			path: export/xml/flathml.php
+
+		-
+			message: '#^Result of && is always false\.$#'
+			identifier: booleanAnd.alwaysFalse
+			count: 1
+			path: export/xml/flathml.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between mixed and true will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
 			count: 1
 			path: export/xml/flathml.php
 
@@ -985,8 +1591,26 @@ parameters:
 			path: export/xml/kml.php
 
 		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: export/xml/kml.php
+
+		-
+			message: '#^Left side of \|\| is always true\.$#'
+			identifier: booleanOr.leftAlwaysTrue
+			count: 1
+			path: export/xml/kml.php
+
+		-
 			message: '#^PHPDoc tag @var does not specify variable name\.$#'
 			identifier: varTag.noVariable
+			count: 1
+			path: export/xml/kml.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between mixed and true will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
 			count: 1
 			path: export/xml/kml.php
 
@@ -997,10 +1621,22 @@ parameters:
 			path: export/xml/kml.php
 
 		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 1
+			path: hclient/framecontent/initPage.php
+
+		-
 			message: '#^Variable \$system might not be defined\.$#'
 			identifier: variable.undefined
 			count: 2
 			path: hclient/framecontent/initPageLogin.php
+
+		-
+			message: '#^Loose comparison using \=\= between 1 and 1 will always evaluate to true\.$#'
+			identifier: equal.alwaysTrue
+			count: 1
+			path: hclient/framecontent/initPageMin.php
 
 		-
 			message: '#^Variable \$passwordForServerFunctions might not be defined\.$#'
@@ -1017,6 +1653,12 @@ parameters:
 		-
 			message: '#^Function exist_similar not found\.$#'
 			identifier: function.notFound
+			count: 1
+			path: hclient/framecontent/recordEdit.php
+
+		-
+			message: '#^Left side of && is always false\.$#'
+			identifier: booleanAnd.leftAlwaysFalse
 			count: 1
 			path: hclient/framecontent/recordEdit.php
 
@@ -1447,6 +2089,24 @@ parameters:
 			path: hclient/widgets/cms/websiteScriptAndStyles.php
 
 		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: hclient/widgets/cms/websiteScriptAndStyles.php
+
+		-
+			message: '#^Left side of \|\| is always true\.$#'
+			identifier: booleanOr.leftAlwaysTrue
+			count: 2
+			path: hclient/widgets/cms/websiteScriptAndStyles.php
+
+		-
+			message: '#^Ternary operator condition is always true\.$#'
+			identifier: ternary.alwaysTrue
+			count: 1
+			path: hclient/widgets/cms/websiteScriptAndStyles.php
+
+		-
 			message: '#^Variable \$def_rec_id might not be defined\.$#'
 			identifier: variable.undefined
 			count: 1
@@ -1609,9 +2269,27 @@ parameters:
 			path: hclient/widgets/viewers/miradorViewer.php
 
 		-
+			message: '#^Offset 0 on non\-empty\-list\<string\> on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: hclient/widgets/viewers/miradorViewer.php
+
+		-
+			message: '#^Call to function is_string\(\) with string will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/System.php
+
+		-
 			message: '#^Constant HEURIST_FILESTORE_DIR not found\.$#'
 			identifier: constant.notFound
 			count: 2
+			path: hserv/System.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
 			path: hserv/System.php
 
 		-
@@ -1631,6 +2309,30 @@ parameters:
 			identifier: empty.variable
 			count: 1
 			path: hserv/System.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/SystemSettings.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/auth/AuthSessionService.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\<string, mixed\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/consts.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between mixed and null will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: hserv/consts.php
 
 		-
 			message: '#^Variable \$bugEmail might not be defined\.$#'
@@ -1717,10 +2419,34 @@ parameters:
 			path: hserv/consts.php
 
 		-
+			message: '#^Method hserv\\controller\\FileResolver\:\:resolveAsset\(\) never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: hserv/controller/FileResolver.php
+
+		-
+			message: '#^Property hserv\\controller\\FrontController\:\:\$system \(hserv\\System\) in isset\(\) is not nullable\.$#'
+			identifier: isset.property
+			count: 1
+			path: hserv/controller/FrontController.php
+
+		-
 			message: '#^Variable \$m might not be defined\.$#'
 			identifier: variable.undefined
 			count: 1
 			path: hserv/controller/FrontController.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: hserv/controller/RecordResolver.php
+
+		-
+			message: '#^Loose comparison using \=\= between null and null will always evaluate to true\.$#'
+			identifier: equal.alwaysTrue
+			count: 1
+			path: hserv/controller/ReportController.php
 
 		-
 			message: '#^Method hserv\\controller\\ReportController\:\:__construct\(\) with return type void returns null but should not return anything\.$#'
@@ -1735,10 +2461,94 @@ parameters:
 			path: hserv/controller/ReportController.php
 
 		-
+			message: '#^Call to function is_array\(\) with array\<int\|string, array\<mixed\>\|string\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/controller/RequestRouter.php
+
+		-
+			message: '#^Call to function is_string\(\) with null will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 1
+			path: hserv/controller/RequestRouter.php
+
+		-
+			message: '#^Call to function is_string\(\) with string will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/controller/RequestRouter.php
+
+		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 1
+			path: hserv/controller/RequestRouter.php
+
+		-
+			message: '#^Method hserv\\controller\\RequestRouter\:\:databaseFolder\(\) never returns string so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: hserv/controller/RequestRouter.php
+
+		-
+			message: '#^Offset ''fmt'' on array\{db\: string, recid\?\: mixed\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: hserv/controller/RequestRouter.php
+
+		-
+			message: '#^Offset ''fmt'' on array\{db\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: hserv/controller/RequestRouter.php
+
+		-
+			message: '#^Result of \|\| is always true\.$#'
+			identifier: booleanOr.alwaysTrue
+			count: 1
+			path: hserv/controller/RequestRouter.php
+
+		-
+			message: '#^Static property hserv\\controller\\RequestRouter\:\:\$databaseFolder \(string\|null\) is never assigned string so it can be removed from the property type\.$#'
+			identifier: property.unusedType
+			count: 1
+			path: hserv/controller/RequestRouter.php
+
+		-
+			message: '#^Static property hserv\\controller\\RequestRouter\:\:\$databaseFolder is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: hserv/controller/RequestRouter.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between \*NEVER\* and '''' will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: hserv/controller/RequestRouter.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: hserv/controller/RequestRouter.php
+
+		-
 			message: '#^Variable \$mappedWebsite on left side of \?\? always exists and is always null\.$#'
 			identifier: nullCoalesce.variable
 			count: 1
 			path: hserv/controller/RequestRouter.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/controller/UserController.php
+
+		-
+			message: '#^Loose comparison using \!\= between ''Annotations''\|''DefDetailTypeGroups''\|''DefDetailTypes''\|''DefRecStructure''\|''DefRecTypeGroups''\|''DefRecTypes''\|''DefTerms''\|''DefTermsLinks''\|''DefVocabularyGroups''\|''iiif''\|''Records''\|''SysDatabases''\|''System''\|''SysWorkflowRules'' and null will always evaluate to true\.$#'
+			identifier: notEqual.alwaysTrue
+			count: 2
+			path: hserv/controller/api.php
 
 		-
 			message: '#^Variable \$system might not be defined\.$#'
@@ -1747,10 +2557,46 @@ parameters:
 			path: hserv/controller/api.php
 
 		-
+			message: '#^Left side of && is always false\.$#'
+			identifier: booleanAnd.leftAlwaysFalse
+			count: 1
+			path: hserv/controller/auth.php
+
+		-
 			message: '#^Variable \$jwt_Secret might not be defined\.$#'
 			identifier: variable.undefined
 			count: 1
 			path: hserv/controller/auth.php
+
+		-
+			message: '#^Call to function is_array\(\) with string\|null will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 1
+			path: hserv/controller/databaseController.php
+
+		-
+			message: '#^Elseif condition is always false\.$#'
+			identifier: elseif.alwaysFalse
+			count: 1
+			path: hserv/controller/databaseController.php
+
+		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 1
+			path: hserv/controller/databaseController.php
+
+		-
+			message: '#^Offset ''sourcedb'' on non\-empty\-array on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: hserv/controller/databaseController.php
+
+		-
+			message: '#^Ternary operator condition is always false\.$#'
+			identifier: ternary.alwaysFalse
+			count: 1
+			path: hserv/controller/databaseController.php
 
 		-
 			message: '#^Variable \$passwordForDatabaseDeletion might not be defined\.$#'
@@ -1771,8 +2617,38 @@ parameters:
 			path: hserv/controller/databaseController.php
 
 		-
+			message: '#^Left side of && is always false\.$#'
+			identifier: booleanAnd.leftAlwaysFalse
+			count: 1
+			path: hserv/controller/entityScrud.php
+
+		-
+			message: '#^Loose comparison using \=\= between ''''\|null and null will always evaluate to true\.$#'
+			identifier: equal.alwaysTrue
+			count: 1
+			path: hserv/controller/entityScrud.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 1
+			path: hserv/controller/entityScrud.php
+
+		-
+			message: '#^Call to function is_array\(\) with non\-empty\-array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/controller/entityScrudSrv.php
+
+		-
 			message: '#^Comparison operation "\>" between \*NEVER\* and 0 results in an error\.$#'
 			identifier: greater.invalid
+			count: 1
+			path: hserv/controller/entityScrudSrv.php
+
+		-
+			message: '#^Result of && is always false\.$#'
+			identifier: booleanAnd.alwaysFalse
 			count: 1
 			path: hserv/controller/entityScrudSrv.php
 
@@ -1795,9 +2671,45 @@ parameters:
 			path: hserv/controller/fileDownload.php
 
 		-
+			message: '#^Loose comparison using \=\= between non\-empty\-string and '''' will always evaluate to false\.$#'
+			identifier: equal.alwaysFalse
+			count: 1
+			path: hserv/controller/fileDownload.php
+
+		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 1
+			path: hserv/controller/fileGet.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/controller/fileUpload.php
+
+		-
 			message: '#^Constant HEURIST_SCRATCH_DIR not found\.$#'
 			identifier: constant.notFound
 			count: 1
+			path: hserv/controller/fileUpload.php
+
+		-
+			message: '#^Left side of && is always false\.$#'
+			identifier: booleanAnd.leftAlwaysFalse
+			count: 1
+			path: hserv/controller/fileUpload.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 1
+			path: hserv/controller/fileUpload.php
+
+		-
+			message: '#^Result of && is always false\.$#'
+			identifier: booleanAnd.alwaysFalse
+			count: 2
 			path: hserv/controller/fileUpload.php
 
 		-
@@ -1837,6 +2749,12 @@ parameters:
 			path: hserv/controller/fileUpload.php
 
 		-
+			message: '#^Elseif condition is always false\.$#'
+			identifier: elseif.alwaysFalse
+			count: 1
+			path: hserv/controller/importController.php
+
+		-
 			message: '#^Regex pattern is invalid\: Unknown modifier ''\\'' in pattern\: /\[\\\\/\\"\\r\\n\]\+/$#'
 			identifier: regexp.pattern
 			count: 1
@@ -1861,6 +2779,30 @@ parameters:
 			path: hserv/controller/record_batch.php
 
 		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/controller/record_output.php
+
+		-
+			message: '#^Call to function is_string\(\) with non\-falsy\-string will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/controller/record_output.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: hserv/controller/record_output.php
+
+		-
+			message: '#^Loose comparison using \=\= between 0\|0\.0\|''''\|''0''\|array\{\}\|false\|null and 1 will always evaluate to false\.$#'
+			identifier: equal.alwaysFalse
+			count: 1
+			path: hserv/controller/record_output.php
+
+		-
 			message: '#^Variable \$glb_curl_error might not be defined\.$#'
 			identifier: variable.undefined
 			count: 1
@@ -1877,6 +2819,30 @@ parameters:
 			identifier: echo.nonString
 			count: 1
 			path: hserv/controller/rectype_relations.php
+
+		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 1
+			path: hserv/controller/saml.php
+
+		-
+			message: '#^Result of \|\| is always false\.$#'
+			identifier: booleanOr.alwaysFalse
+			count: 1
+			path: hserv/controller/synchronisationController.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between array and false will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: hserv/controller/synchronisationController.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between array and null will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: hserv/controller/synchronisationController.php
 
 		-
 			message: '#^Variable \$glb_curl_code might not be defined\.$#'
@@ -1903,6 +2869,18 @@ parameters:
 			path: hserv/controller/usr_info.php
 
 		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: hserv/controller/usr_info.php
+
+		-
+			message: '#^Left side of && is always false\.$#'
+			identifier: booleanAnd.leftAlwaysFalse
+			count: 1
+			path: hserv/controller/usr_info.php
+
+		-
 			message: '#^Variable \$exts might not be defined\.$#'
 			identifier: variable.undefined
 			count: 1
@@ -1921,9 +2899,87 @@ parameters:
 			path: hserv/controller/usr_info.php
 
 		-
+			message: '#^Call to function is_a\(\) with mysqli and ''mysqli'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/dbaccess/utils_db.php
+
+		-
+			message: '#^Call to function is_array\(\) with non\-empty\-array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/dbaccess/utils_db.php
+
+		-
+			message: '#^Call to function is_int\(\) with int will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/dbaccess/utils_db.php
+
+		-
+			message: '#^Call to function is_string\(\) with \*NEVER\* will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/dbaccess/utils_db.php
+
+		-
+			message: '#^Comparison operation "\>" between int\<2, max\> and 1 is always true\.$#'
+			identifier: greater.alwaysTrue
+			count: 1
+			path: hserv/dbaccess/utils_db.php
+
+		-
 			message: '#^Constant HEURIST_DB_MYSQLPATH not found\.$#'
 			identifier: constant.notFound
 			count: 2
+			path: hserv/dbaccess/utils_db.php
+
+		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 1
+			path: hserv/dbaccess/utils_db.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 4
+			path: hserv/dbaccess/utils_db.php
+
+		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 6
+			path: hserv/dbaccess/utils_db.php
+
+		-
+			message: '#^Loose comparison using \!\= between int\<min, \-1\>\|int\<1, max\> and null will always evaluate to true\.$#'
+			identifier: notEqual.alwaysTrue
+			count: 1
+			path: hserv/dbaccess/utils_db.php
+
+		-
+			message: '#^Loose comparison using \!\= between non\-empty\-string and null will always evaluate to true\.$#'
+			identifier: notEqual.alwaysTrue
+			count: 1
+			path: hserv/dbaccess/utils_db.php
+
+		-
+			message: '#^Loose comparison using \=\= between 0 and 2 will always evaluate to false\.$#'
+			identifier: equal.alwaysFalse
+			count: 2
+			path: hserv/dbaccess/utils_db.php
+
+		-
+			message: '#^Loose comparison using \=\= between non\-empty\-array\|non\-empty\-string and '''' will always evaluate to false\.$#'
+			identifier: equal.alwaysFalse
+			count: 1
+			path: hserv/dbaccess/utils_db.php
+
+		-
+			message: '#^Loose comparison using \=\= between non\-empty\-string and '''' will always evaluate to false\.$#'
+			identifier: equal.alwaysFalse
+			count: 1
 			path: hserv/dbaccess/utils_db.php
 
 		-
@@ -1941,6 +2997,18 @@ parameters:
 		-
 			message: '#^PHPDoc tag @return has invalid value \(int \< 0 if \$str1 is less than \$str2; \> 0 if \$str1 is greater than \$str2, and 0 if they are equal\.\)\: Unexpected token "if", expected ''\>'' at offset 282 on line 7$#'
 			identifier: phpDoc.parseError
+			count: 1
+			path: hserv/dbaccess/utils_db.php
+
+		-
+			message: '#^Result of \|\| is always false\.$#'
+			identifier: booleanOr.alwaysFalse
+			count: 1
+			path: hserv/dbaccess/utils_db.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between string and null will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
 			count: 1
 			path: hserv/dbaccess/utils_db.php
 
@@ -1981,6 +3049,36 @@ parameters:
 			path: hserv/entity/DbAnnotations.php
 
 		-
+			message: '#^Method hserv\\entity\\DbAnnotations\:\:findItembyUUID\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: hserv/entity/DbAnnotations.php
+
+		-
+			message: '#^Method hserv\\entity\\DbAnnotations\:\:findRecIDbyOriginalId\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: hserv/entity/DbAnnotations.php
+
+		-
+			message: '#^Method hserv\\entity\\DbAnnotations\:\:getImageUrlV2\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: hserv/entity/DbAnnotations.php
+
+		-
+			message: '#^Method hserv\\entity\\DbAnnotations\:\:getImageUrlV3\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: hserv/entity/DbAnnotations.php
+
+		-
+			message: '#^Method hserv\\entity\\DbAnnotations\:\:removeUriSchema\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: hserv/entity/DbAnnotations.php
+
+		-
 			message: '#^Method hserv\\entity\\DbAnnotations\:\:search\(\) should return bool but returns array\.$#'
 			identifier: return.type
 			count: 1
@@ -1999,6 +3097,30 @@ parameters:
 			path: hserv/entity/DbAnnotations.php
 
 		-
+			message: '#^Right side of \|\| is always false\.$#'
+			identifier: booleanOr.rightAlwaysFalse
+			count: 1
+			path: hserv/entity/DbAnnotations.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/entity/DbDefDetailTypes.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 2
+			path: hserv/entity/DbDefRecStructure.php
+
+		-
+			message: '#^Call to function is_numeric\(\) with int will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/entity/DbDefRecStructure.php
+
+		-
 			message: '#^Constant DT_DESCRIPTION not found\.$#'
 			identifier: constant.notFound
 			count: 1
@@ -2008,6 +3130,12 @@ parameters:
 			message: '#^Constant DT_NAME not found\.$#'
 			identifier: constant.notFound
 			count: 2
+			path: hserv/entity/DbDefRecStructure.php
+
+		-
+			message: '#^Left side of \|\| is always false\.$#'
+			identifier: booleanOr.leftAlwaysFalse
+			count: 1
 			path: hserv/entity/DbDefRecStructure.php
 
 		-
@@ -2077,6 +3205,12 @@ parameters:
 			path: hserv/entity/DbDefRecTypes.php
 
 		-
+			message: '#^Method hserv\\entity\\DbDefRecTypes\:\:countsUsage\(\) never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: hserv/entity/DbDefRecTypes.php
+
+		-
 			message: '#^Method hserv\\entity\\DbDefRecTypes\:\:save\(\) should return bool but returns array\.$#'
 			identifier: return.type
 			count: 1
@@ -2095,14 +3229,32 @@ parameters:
 			path: hserv/entity/DbDefRecTypes.php
 
 		-
+			message: '#^Property hserv\\entity\\DbDefRecTypes\:\:\$where_for_count is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: hserv/entity/DbDefRecTypes.php
+
+		-
 			message: '#^Return type \(array\|false\|null\) of method hserv\\entity\\DbDefRecTypes\:\:counts\(\) should be compatible with return type \(int\) of method hserv\\entity\\DbEntityBase\:\:counts\(\)$#'
 			identifier: method.childReturnType
 			count: 1
 			path: hserv/entity/DbDefRecTypes.php
 
 		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 3
+			path: hserv/entity/DbDefTerms.php
+
+		-
 			message: '#^Constant DT_RELATION_TYPE not found\.$#'
 			identifier: constant.notFound
+			count: 1
+			path: hserv/entity/DbDefTerms.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
 			count: 1
 			path: hserv/entity/DbDefTerms.php
 
@@ -2125,6 +3277,18 @@ parameters:
 			path: hserv/entity/DbDefTerms.php
 
 		-
+			message: '#^Call to function is_array\(\) with list\<array\|string\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/entity/DbEntityBase.php
+
+		-
+			message: '#^Call to function method_exists\(\) with \$this\(hserv\\entity\\DbEntityBase\) and ''init'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/entity/DbEntityBase.php
+
+		-
 			message: '#^Cannot access offset ''records'' on true\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
 			count: 1
@@ -2137,10 +3301,34 @@ parameters:
 			path: hserv/entity/DbEntityBase.php
 
 		-
+			message: '#^Left side of && is always false\.$#'
+			identifier: booleanAnd.leftAlwaysFalse
+			count: 1
+			path: hserv/entity/DbEntityBase.php
+
+		-
+			message: '#^Loose comparison using \=\= between int and ''all'' will always evaluate to false\.$#'
+			identifier: equal.alwaysFalse
+			count: 1
+			path: hserv/entity/DbEntityBase.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 1
+			path: hserv/entity/DbEntityBase.php
+
+		-
 			message: '#^Property hserv\\entity\\DbEntityBase\:\:\$records \(array\) does not accept null\.$#'
 			identifier: assign.propertyType
 			count: 1
 			path: hserv/entity/DbEntityBase.php
+
+		-
+			message: '#^Loose comparison using \=\= between 0 and 0 will always evaluate to true\.$#'
+			identifier: equal.alwaysTrue
+			count: 1
+			path: hserv/entity/DbEntitySearch.php
 
 		-
 			message: '#^Method hserv\\entity\\DbEntitySearch\:\:_validateBoolean\(\) should return int\|false but returns true\.$#'
@@ -2157,6 +3345,18 @@ parameters:
 		-
 			message: '#^Method hserv\\entity\\DbEntitySearch\:\:getOffset\(\) should return string\|false but return statement is missing\.$#'
 			identifier: return.missing
+			count: 1
+			path: hserv/entity/DbEntitySearch.php
+
+		-
+			message: '#^Result of \|\| is always true\.$#'
+			identifier: booleanOr.alwaysTrue
+			count: 1
+			path: hserv/entity/DbEntitySearch.php
+
+		-
+			message: '#^Ternary operator condition is always true\.$#'
+			identifier: ternary.alwaysTrue
 			count: 1
 			path: hserv/entity/DbEntitySearch.php
 
@@ -2191,6 +3391,12 @@ parameters:
 			path: hserv/entity/DbIiifManifest.php
 
 		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 2
+			path: hserv/entity/DbRecThreadedComments.php
+
+		-
 			message: '#^Variable \$sup_tables might not be defined\.$#'
 			identifier: variable.undefined
 			count: 1
@@ -2201,6 +3407,24 @@ parameters:
 			identifier: variable.undefined
 			count: 1
 			path: hserv/entity/DbRecThreadedComments.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 6
+			path: hserv/entity/DbRecUploadedFiles.php
+
+		-
+			message: '#^Call to function is_array\(\) with list\<int\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/entity/DbRecUploadedFiles.php
+
+		-
+			message: '#^Call to function is_array\(\) with non\-empty\-array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/entity/DbRecUploadedFiles.php
 
 		-
 			message: '#^Constant DT_FILE_EXT not found\.$#'
@@ -2275,6 +3499,24 @@ parameters:
 			path: hserv/entity/DbRecUploadedFiles.php
 
 		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: hserv/entity/DbRecUploadedFiles.php
+
+		-
+			message: '#^Loose comparison using \=\= between false and false will always evaluate to true\.$#'
+			identifier: equal.alwaysTrue
+			count: 1
+			path: hserv/entity/DbRecUploadedFiles.php
+
+		-
+			message: '#^Loose comparison using \=\= between non\-empty\-array and false will always evaluate to false\.$#'
+			identifier: equal.alwaysFalse
+			count: 1
+			path: hserv/entity/DbRecUploadedFiles.php
+
+		-
 			message: '#^Property hserv\\entity\\DbEntityBase\:\:\$recordIDs \(array\) does not accept null\.$#'
 			identifier: assign.propertyType
 			count: 1
@@ -2284,6 +3526,12 @@ parameters:
 			message: '#^Property hserv\\entity\\DbEntityBase\:\:\$records \(array\) does not accept null\.$#'
 			identifier: assign.propertyType
 			count: 2
+			path: hserv/entity/DbRecUploadedFiles.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between string and false will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
 			path: hserv/entity/DbRecUploadedFiles.php
 
 		-
@@ -2329,6 +3577,18 @@ parameters:
 			path: hserv/entity/DbRecordTypeEntity.php
 
 		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/entity/DbSysArchive.php
+
+		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 1
+			path: hserv/entity/DbSysArchive.php
+
+		-
 			message: '#^Variable \$filename in empty\(\) always exists and is not falsy\.$#'
 			identifier: empty.variable
 			count: 1
@@ -2347,6 +3607,12 @@ parameters:
 			path: hserv/entity/DbSysArchive.php
 
 		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/entity/DbSysBugreport.php
+
+		-
 			message: '#^Constant DT_EMAIL not found\.$#'
 			identifier: constant.notFound
 			count: 2
@@ -2359,8 +3625,26 @@ parameters:
 			path: hserv/entity/DbSysBugreport.php
 
 		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: hserv/entity/DbSysBugreport.php
+
+		-
+			message: '#^Offset ''captcha'' on non\-empty\-array on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: hserv/entity/DbSysBugreport.php
+
+		-
 			message: '#^Return type \(null\) of method hserv\\entity\\DbSysBugreport\:\:search\(\) should be compatible with return type \(bool\) of method hserv\\entity\\DbEntityBase\:\:search\(\)$#'
 			identifier: method.childReturnType
+			count: 1
+			path: hserv/entity/DbSysBugreport.php
+
+		-
+			message: '#^Right side of && is always true\.$#'
+			identifier: booleanAnd.rightAlwaysTrue
 			count: 1
 			path: hserv/entity/DbSysBugreport.php
 
@@ -2383,6 +3667,12 @@ parameters:
 			path: hserv/entity/DbSysDatabases.php
 
 		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/entity/DbSysGroups.php
+
+		-
 			message: '#^Property hserv\\entity\\DbEntityBase\:\:\$recordIDs \(array\) does not accept null\.$#'
 			identifier: assign.propertyType
 			count: 1
@@ -2393,6 +3683,12 @@ parameters:
 			identifier: empty.variable
 			count: 1
 			path: hserv/entity/DbSysGroups.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\<string\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/entity/DbSysIdentification.php
 
 		-
 			message: '#^Method hserv\\entity\\DbSysIdentification\:\:batch_action\(\) should return false but returns array\|bool\.$#'
@@ -2407,8 +3703,26 @@ parameters:
 			path: hserv/entity/DbSysUsers.php
 
 		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/entity/DbSysUsers.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: hserv/entity/DbSysUsers.php
+
+		-
 			message: '#^Property hserv\\entity\\DbEntityBase\:\:\$recordIDs \(array\) does not accept null\.$#'
 			identifier: assign.propertyType
+			count: 1
+			path: hserv/entity/DbSysUsers.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
 			count: 1
 			path: hserv/entity/DbSysUsers.php
 
@@ -2431,10 +3745,28 @@ parameters:
 			path: hserv/entity/DbSysWorkflowRules.php
 
 		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/entity/DbUsrBookmarks.php
+
+		-
 			message: '#^Property hserv\\entity\\DbEntityBase\:\:\$recordIDs \(array\) does not accept null\.$#'
 			identifier: assign.propertyType
 			count: 1
 			path: hserv/entity/DbUsrBookmarks.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/entity/DbUsrReminders.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/entity/DbUsrTags.php
 
 		-
 			message: '#^Variable \$assignIDs in empty\(\) always exists and is not falsy\.$#'
@@ -2445,6 +3777,18 @@ parameters:
 		-
 			message: '#^Access to an undefined property hserv\\filestore\\FilestoreHarvest\:\:\$rep_counter\.$#'
 			identifier: property.notFound
+			count: 1
+			path: hserv/filestore/FilestoreHarvest.php
+
+		-
+			message: '#^Call to function is_array\(\) with non\-empty\-array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/filestore/FilestoreHarvest.php
+
+		-
+			message: '#^Property hserv\\filestore\\FilestoreHarvest\:\:\$rep_issues is never read, only written\.$#'
+			identifier: property.onlyWritten
 			count: 1
 			path: hserv/filestore/FilestoreHarvest.php
 
@@ -2465,6 +3809,12 @@ parameters:
 			identifier: empty.variable
 			count: 1
 			path: hserv/filestore/FilestoreHarvest.php
+
+		-
+			message: '#^Comparison operation "\<\=" between float\<5\.0E\-324, max\> and 0 is always false\.$#'
+			identifier: smallerOrEqual.alwaysFalse
+			count: 2
+			path: hserv/iiif/IiifMediaHelper.php
 
 		-
 			message: '#^Constant DT_ANNOTATION_INFO not found\.$#'
@@ -2497,6 +3847,12 @@ parameters:
 			path: hserv/records/batch/RecordsBatchAction.php
 
 		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/records/batch/RecordsBatchAction.php
+
+		-
 			message: '#^Constant DT_CMS_EXTFILES not found\.$#'
 			identifier: constant.notFound
 			count: 1
@@ -2509,10 +3865,22 @@ parameters:
 			path: hserv/records/batch/RecordsBatchAction.php
 
 		-
+			message: '#^Offset 4 on array\{non\-falsy\-string, ''''\|''\+''\|''\-'', non\-empty\-string, non\-empty\-string, string, string\} in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.offset
+			count: 1
+			path: hserv/records/batch/field/RecordsBatchCoordinatesToDecimal.php
+
+		-
 			message: '#^Access to an undefined property hserv\\records\\batch\\field\\RecordsBatchDetailAdd\:\:\$not_purify\.$#'
 			identifier: property.notFound
 			count: 1
 			path: hserv/records/batch/field/RecordsBatchDetailAdd.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: hserv/records/batch/field/RecordsBatchDetailDelete.php
 
 		-
 			message: '#^Access to an undefined property hserv\\records\\batch\\field\\RecordsBatchDetailReplace\:\:\$not_purify\.$#'
@@ -2523,6 +3891,18 @@ parameters:
 		-
 			message: '#^Constant DT_EXTENDED_DESCRIPTION not found\.$#'
 			identifier: constant.notFound
+			count: 1
+			path: hserv/records/batch/field/RecordsBatchDetailReplace.php
+
+		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 1
+			path: hserv/records/batch/field/RecordsBatchDetailReplace.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
 			count: 1
 			path: hserv/records/batch/field/RecordsBatchDetailReplace.php
 
@@ -2545,10 +3925,46 @@ parameters:
 			path: hserv/records/batch/field/RecordsBatchDetailReplace.php
 
 		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 2
+			path: hserv/records/batch/field/RecordsBatchFieldIncrement.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 1
+			path: hserv/records/batch/field/RecordsBatchFieldIncrement.php
+
+		-
+			message: '#^Ternary operator condition is always true\.$#'
+			identifier: ternary.alwaysTrue
+			count: 1
+			path: hserv/records/batch/field/RecordsBatchFieldIncrement.php
+
+		-
 			message: '#^Constant RT_IIIF_ANNOTATION not found\.$#'
 			identifier: constant.notFound
 			count: 1
 			path: hserv/records/batch/file/RecordsBatchCreateIiifAnnotationThumbnails.php
+
+		-
+			message: '#^Result of && is always false\.$#'
+			identifier: booleanAnd.alwaysFalse
+			count: 2
+			path: hserv/records/batch/file/RecordsBatchCreateIiifAnnotationThumbnails.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between array and null will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 2
+			path: hserv/records/batch/file/RecordsBatchCreateIiifAnnotationThumbnails.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 2
+			path: hserv/records/batch/file/RecordsBatchExtractPdf.php
 
 		-
 			message: '#^Constant HEURIST_THUMB_DIR not found\.$#'
@@ -2563,6 +3979,12 @@ parameters:
 			path: hserv/records/batch/file/RecordsBatchUploadToRepository.php
 
 		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 1
+			path: hserv/records/batch/relationship/RecordsBatchAddReverseChildPointer.php
+
+		-
 			message: '#^Access to property \$debugging on an unknown class Smarty\.$#'
 			identifier: class.notFound
 			count: 2
@@ -2575,6 +3997,48 @@ parameters:
 			path: hserv/records/edit/recordModify.php
 
 		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 4
+			path: hserv/records/edit/recordModify.php
+
+		-
+			message: '#^Call to function is_array\(\) with list will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 2
+			path: hserv/records/edit/recordModify.php
+
+		-
+			message: '#^Call to function is_array\(\) with list\<array\{dtl_DetailTypeID\: \(int\|string\), dtl_Value\: mixed\}\|array\{dtl_DetailTypeID\: int\|numeric\-string, dtl_Annotation\: mixed, dtl_ParentChild\?\: true, dtl_UploadedFileID\: mixed, dtl_Geo\: mixed, dtl_HideFromPublic\?\: 0\|1\|null, dtl_Value\: mixed\}\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/records/edit/recordModify.php
+
+		-
+			message: '#^Call to function is_array\(\) with non\-empty\-list will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/records/edit/recordModify.php
+
+		-
+			message: '#^Call to function is_string\(\) with ''''\|numeric\-string will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/records/edit/recordModify.php
+
+		-
+			message: '#^Call to function is_string\(\) with non\-falsy\-string will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/records/edit/recordModify.php
+
+		-
+			message: '#^Call to function method_exists\(\) with hserv\\SystemSettings and ''isDbVersionAtLeast'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/records/edit/recordModify.php
+
+		-
 			message: '#^Call to method assign\(\) on an unknown class Smarty\.$#'
 			identifier: class.notFound
 			count: 3
@@ -2583,6 +4047,18 @@ parameters:
 		-
 			message: '#^Call to method fetch\(\) on an unknown class Smarty\.$#'
 			identifier: class.notFound
+			count: 1
+			path: hserv/records/edit/recordModify.php
+
+		-
+			message: '#^Comparison operation "\>" between 4 and 2 is always true\.$#'
+			identifier: greater.alwaysTrue
+			count: 2
+			path: hserv/records/edit/recordModify.php
+
+		-
+			message: '#^Comparison operation "\>" between 4 and 3 is always true\.$#'
+			identifier: greater.alwaysTrue
 			count: 1
 			path: hserv/records/edit/recordModify.php
 
@@ -2695,8 +4171,62 @@ parameters:
 			path: hserv/records/edit/recordModify.php
 
 		-
+			message: '#^Function recordGetAllIncremenetedValues\(\) never returns false so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: hserv/records/edit/recordModify.php
+
+		-
+			message: '#^Function recordGetIncrementedValue\(\) never returns false so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: hserv/records/edit/recordModify.php
+
+		-
 			message: '#^Function recordSave\(\) should return array but returns false\.$#'
 			identifier: return.type
+			count: 1
+			path: hserv/records/edit/recordModify.php
+
+		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 8
+			path: hserv/records/edit/recordModify.php
+
+		-
+			message: '#^Loose comparison using \!\= between int\<2, max\> and 1 will always evaluate to true\.$#'
+			identifier: notEqual.alwaysTrue
+			count: 1
+			path: hserv/records/edit/recordModify.php
+
+		-
+			message: '#^Loose comparison using \!\= between non\-empty\-string and '''' will always evaluate to true\.$#'
+			identifier: notEqual.alwaysTrue
+			count: 1
+			path: hserv/records/edit/recordModify.php
+
+		-
+			message: '#^Loose comparison using \!\= between null and null will always evaluate to false\.$#'
+			identifier: notEqual.alwaysFalse
+			count: 1
+			path: hserv/records/edit/recordModify.php
+
+		-
+			message: '#^Loose comparison using \=\= between 2 and 2 will always evaluate to true\.$#'
+			identifier: equal.alwaysTrue
+			count: 1
+			path: hserv/records/edit/recordModify.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 2
+			path: hserv/records/edit/recordModify.php
+
+		-
+			message: '#^Offset ''skipped'' on null in isset\(\) does not exist\.$#'
+			identifier: isset.offset
 			count: 1
 			path: hserv/records/edit/recordModify.php
 
@@ -2719,10 +4249,40 @@ parameters:
 			path: hserv/records/edit/recordModify.php
 
 		-
+			message: '#^Strict comparison using \!\=\= between string and null will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 2
+			path: hserv/records/edit/recordModify.php
+
+		-
 			message: '#^Variable \$rectype_list in empty\(\) always exists and is not falsy\.$#'
 			identifier: empty.variable
 			count: 1
 			path: hserv/records/edit/recordModify.php
+
+		-
+			message: '#^Comparison operation "\>" between int\<1, max\> and 0 is always true\.$#'
+			identifier: greater.alwaysTrue
+			count: 1
+			path: hserv/records/edit/recordTitleMask.php
+
+		-
+			message: '#^Left side of && is always false\.$#'
+			identifier: booleanAnd.leftAlwaysFalse
+			count: 2
+			path: hserv/records/edit/recordTitleMask.php
+
+		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 2
+			path: hserv/records/edit/recordTitleMask.php
+
+		-
+			message: '#^Static property TitleMask\:\:\$records \(array\|null\) is never assigned null so it can be removed from the property type\.$#'
+			identifier: property.unusedType
+			count: 1
+			path: hserv/records/edit/recordTitleMask.php
 
 		-
 			message: '#^Variable \$inner_field_name in empty\(\) always exists and is not falsy\.$#'
@@ -2755,6 +4315,12 @@ parameters:
 			path: hserv/records/edit/recordsBatchOld.php
 
 		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/records/edit/recordsBatchOld.php
+
+		-
 			message: '#^Constant DT_CMS_EXTFILES not found\.$#'
 			identifier: constant.notFound
 			count: 1
@@ -2773,9 +4339,39 @@ parameters:
 			path: hserv/records/edit/recordsBatchOld.php
 
 		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 1
+			path: hserv/records/edit/recordsBatchOld.php
+
+		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 1
+			path: hserv/records/edit/recordsBatchOld.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 2
+			path: hserv/records/edit/recordsBatchOld.php
+
+		-
 			message: '#^Offset 1 does not exist on 0\|0\.0\|''''\|''0''\|array\{\}\|false\.$#'
 			identifier: offsetAccess.notFound
 			count: 1
+			path: hserv/records/edit/recordsBatchOld.php
+
+		-
+			message: '#^Property RecordsBatch\:\:\$not_putify is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: hserv/records/edit/recordsBatchOld.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 2
 			path: hserv/records/edit/recordsBatchOld.php
 
 		-
@@ -2815,6 +4411,18 @@ parameters:
 			path: hserv/records/export/ExportRecords.php
 
 		-
+			message: '#^Strict comparison using \=\=\= between mixed and true will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 2
+			path: hserv/records/export/ExportRecords.php
+
+		-
+			message: '#^Call to function is_array\(\) with list\<non\-empty\-array\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/records/export/ExportRecordsGEOJSON.php
+
+		-
 			message: '#^Call to method write\(\) on an unknown class GeoJSON\.$#'
 			identifier: class.notFound
 			count: 1
@@ -2848,6 +4456,12 @@ parameters:
 			message: '#^Constant RT_PLACE not found\.$#'
 			identifier: constant.notFound
 			count: 2
+			path: hserv/records/export/ExportRecordsGEOJSON.php
+
+		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 1
 			path: hserv/records/export/ExportRecordsGEOJSON.php
 
 		-
@@ -2911,6 +4525,18 @@ parameters:
 			path: hserv/records/export/ExportRecordsHTML.php
 
 		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 1
+			path: hserv/records/export/ExportRecordsHTML.php
+
+		-
+			message: '#^Result of && is always false\.$#'
+			identifier: booleanAnd.alwaysFalse
+			count: 1
+			path: hserv/records/export/ExportRecordsHTML.php
+
+		-
 			message: '#^Constant RT_ANNOTATION not found\.$#'
 			identifier: constant.notFound
 			count: 2
@@ -2921,6 +4547,18 @@ parameters:
 			identifier: constant.notFound
 			count: 1
 			path: hserv/records/export/ExportRecordsIIIF.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between non\-empty\-string and '''' will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: hserv/records/export/ExportRecordsIIIF.php
+
+		-
+			message: '#^Comparison operation "\>" between 0 and 0 is always false\.$#'
+			identifier: greater.alwaysFalse
+			count: 1
+			path: hserv/records/export/ExportRecordsJSON.php
 
 		-
 			message: '#^Constant DT_GEO_OBJECT not found\.$#'
@@ -2971,6 +4609,48 @@ parameters:
 			path: hserv/records/export/ExportRecordsJSON.php
 
 		-
+			message: '#^Expression on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.expr
+			count: 1
+			path: hserv/records/export/ExportRecordsJSON.php
+
+		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 1
+			path: hserv/records/export/ExportRecordsJSON.php
+
+		-
+			message: '#^Loose comparison using \!\= between array\{\} and null will always evaluate to false\.$#'
+			identifier: notEqual.alwaysFalse
+			count: 1
+			path: hserv/records/export/ExportRecordsJSON.php
+
+		-
+			message: '#^Loose comparison using \!\= between null and null will always evaluate to false\.$#'
+			identifier: notEqual.alwaysFalse
+			count: 1
+			path: hserv/records/export/ExportRecordsJSON.php
+
+		-
+			message: '#^Loose comparison using \=\= between 0 and 4 will always evaluate to false\.$#'
+			identifier: equal.alwaysFalse
+			count: 1
+			path: hserv/records/export/ExportRecordsJSON.php
+
+		-
+			message: '#^Method hserv\\records\\export\\ExportRecordsJSON\:\:_calculateSummaryExtent\(\) never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: hserv/records/export/ExportRecordsJSON.php
+
+		-
+			message: '#^Method hserv\\records\\export\\ExportRecordsJSON\:\:_calculateSummaryExtent\(\) never returns string so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: hserv/records/export/ExportRecordsJSON.php
+
+		-
 			message: '#^Offset ''maxy'' does not exist on array\{\}\.$#'
 			identifier: offsetAccess.notFound
 			count: 1
@@ -2999,6 +4679,12 @@ parameters:
 			identifier: assign.propertyType
 			count: 2
 			path: hserv/records/export/ExportRecordsJSON.php
+
+		-
+			message: '#^Property hserv\\records\\export\\ExportRecordsNODEXL\:\:\$recordIconBase \(string\|null\) is never assigned null so it can be removed from the property type\.$#'
+			identifier: property.unusedType
+			count: 1
+			path: hserv/records/export/ExportRecordsNODEXL.php
 
 		-
 			message: '#^Cannot call method getTermConceptID\(\) on array\.$#'
@@ -3031,8 +4717,26 @@ parameters:
 			path: hserv/records/export/ExportRecordsRDF.php
 
 		-
+			message: '#^Loose comparison using \!\= between non\-empty\-string and null will always evaluate to true\.$#'
+			identifier: notEqual.alwaysTrue
+			count: 1
+			path: hserv/records/export/ExportRecordsRDF.php
+
+		-
+			message: '#^Loose comparison using \=\= between ''''\|null and null will always evaluate to true\.$#'
+			identifier: equal.alwaysTrue
+			count: 1
+			path: hserv/records/export/ExportRecordsRDF.php
+
+		-
 			message: '#^PHPDoc tag @var does not specify variable name\.$#'
 			identifier: varTag.noVariable
+			count: 1
+			path: hserv/records/export/ExportRecordsRDF.php
+
+		-
+			message: '#^Property hserv\\records\\export\\ExportRecordsRDF\:\:\$idx_rst_name is never read, only written\.$#'
+			identifier: property.onlyWritten
 			count: 1
 			path: hserv/records/export/ExportRecordsRDF.php
 
@@ -3085,6 +4789,24 @@ parameters:
 			path: hserv/records/export/ExportRecordsROCRATE.php
 
 		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 2
+			path: hserv/records/export/RecordsExportCSV.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\<int\<0, max\>, mixed\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/records/export/RecordsExportCSV.php
+
+		-
+			message: '#^Comparison operation "\>" between int\<1, max\> and 0 is always true\.$#'
+			identifier: greater.alwaysTrue
+			count: 2
+			path: hserv/records/export/RecordsExportCSV.php
+
+		-
 			message: '#^Comparison operation "\>" between non\-empty\-list\<string\> and 1 results in an error\.$#'
 			identifier: greater.invalid
 			count: 1
@@ -3097,8 +4819,44 @@ parameters:
 			path: hserv/records/export/RecordsExportCSV.php
 
 		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 1
+			path: hserv/records/export/RecordsExportCSV.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 3
+			path: hserv/records/export/RecordsExportCSV.php
+
+		-
+			message: '#^Left side of && is always false\.$#'
+			identifier: booleanAnd.leftAlwaysFalse
+			count: 1
+			path: hserv/records/export/RecordsExportCSV.php
+
+		-
 			message: '#^Method hserv\\records\\export\\RecordsExportCSV\:\:output\(\) should return string\|void but returns int\|null\.$#'
 			identifier: return.type
+			count: 1
+			path: hserv/records/export/RecordsExportCSV.php
+
+		-
+			message: '#^Result of && is always false\.$#'
+			identifier: booleanAnd.alwaysFalse
+			count: 1
+			path: hserv/records/export/RecordsExportCSV.php
+
+		-
+			message: '#^Static property hserv\\records\\export\\RecordsExportCSV\:\:\$defDetailtypes \(array\|null\) is never assigned array so it can be removed from the property type\.$#'
+			identifier: property.unusedType
+			count: 1
+			path: hserv/records/export/RecordsExportCSV.php
+
+		-
+			message: '#^Static property hserv\\records\\export\\RecordsExportCSV\:\:\$defDetailtypes is never read, only written\.$#'
+			identifier: property.onlyWritten
 			count: 1
 			path: hserv/records/export/RecordsExportCSV.php
 
@@ -3106,6 +4864,36 @@ parameters:
 			message: '#^Static property hserv\\records\\export\\RecordsExportCSV\:\:\$defRecTypes \(array\|null\) does not accept object\.$#'
 			identifier: assign.propertyType
 			count: 2
+			path: hserv/records/export/RecordsExportCSV.php
+
+		-
+			message: '#^Static property hserv\\records\\export\\RecordsExportCSV\:\:\$defRecTypes \(array\|null\) is never assigned array so it can be removed from the property type\.$#'
+			identifier: property.unusedType
+			count: 1
+			path: hserv/records/export/RecordsExportCSV.php
+
+		-
+			message: '#^Static property hserv\\records\\export\\RecordsExportCSV\:\:\$defTerms \(DbsTerms\|null\) is never assigned DbsTerms so it can be removed from the property type\.$#'
+			identifier: property.unusedType
+			count: 1
+			path: hserv/records/export/RecordsExportCSV.php
+
+		-
+			message: '#^Static property hserv\\records\\export\\RecordsExportCSV\:\:\$defTerms is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: hserv/records/export/RecordsExportCSV.php
+
+		-
+			message: '#^Static property hserv\\records\\export\\RecordsExportCSV\:\:\$version is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: hserv/records/export/RecordsExportCSV.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between array and null will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
 			path: hserv/records/export/RecordsExportCSV.php
 
 		-
@@ -3135,6 +4923,24 @@ parameters:
 		-
 			message: '#^Access to an undefined static property ImportAction\:\:\$tot_count\.$#'
 			identifier: staticProperty.notFound
+			count: 1
+			path: hserv/records/import/importAction.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\<mixed, mixed\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/records/import/importAction.php
+
+		-
+			message: '#^Call to function is_array\(\) with int\<min, \-1\>\|int\<1, max\>\|non\-falsy\-string will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 1
+			path: hserv/records/import/importAction.php
+
+		-
+			message: '#^Call to function is_numeric\(\) with int will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
 			count: 1
 			path: hserv/records/import/importAction.php
 
@@ -3175,6 +4981,12 @@ parameters:
 			path: hserv/records/import/importAction.php
 
 		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 9
+			path: hserv/records/import/importAction.php
+
+		-
 			message: '#^Instantiated class GeoJSON not found\.$#'
 			identifier: class.notFound
 			count: 1
@@ -3183,6 +4995,42 @@ parameters:
 		-
 			message: '#^Instantiated class wkt not found\.$#'
 			identifier: class.notFound
+			count: 1
+			path: hserv/records/import/importAction.php
+
+		-
+			message: '#^Left side of && is always false\.$#'
+			identifier: booleanAnd.leftAlwaysFalse
+			count: 3
+			path: hserv/records/import/importAction.php
+
+		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 3
+			path: hserv/records/import/importAction.php
+
+		-
+			message: '#^Left side of \|\| is always true\.$#'
+			identifier: booleanOr.leftAlwaysTrue
+			count: 3
+			path: hserv/records/import/importAction.php
+
+		-
+			message: '#^Loose comparison using \=\= between false and false will always evaluate to true\.$#'
+			identifier: equal.alwaysTrue
+			count: 1
+			path: hserv/records/import/importAction.php
+
+		-
+			message: '#^Loose comparison using \=\= between int\<1, max\> and 0 will always evaluate to false\.$#'
+			identifier: equal.alwaysFalse
+			count: 1
+			path: hserv/records/import/importAction.php
+
+		-
+			message: '#^Loose comparison using \=\= between int\<min, \-1\> and '''' will always evaluate to false\.$#'
+			identifier: equal.alwaysFalse
 			count: 1
 			path: hserv/records/import/importAction.php
 
@@ -3202,6 +5050,36 @@ parameters:
 			message: '#^Regex pattern is invalid\: Unknown modifier ''\:'' in pattern\: /\[\\\\/\:\*\?\\\[\\\]\]\+/$#'
 			identifier: regexp.pattern
 			count: 1
+			path: hserv/records/import/importAction.php
+
+		-
+			message: '#^Static method ImportAction\:\:_isRecordUpdating\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: hserv/records/import/importAction.php
+
+		-
+			message: '#^Static method ImportAction\:\:updateRecIds\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: hserv/records/import/importAction.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between mixed~\(0\|0\.0\|''''\|array\{\}\|false\|null\) and '''' will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: hserv/records/import/importAction.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between non\-empty\-string and '''' will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: hserv/records/import/importAction.php
+
+		-
+			message: '#^Ternary operator condition is always true\.$#'
+			identifier: ternary.alwaysTrue
+			count: 3
 			path: hserv/records/import/importAction.php
 
 		-
@@ -3247,6 +5125,24 @@ parameters:
 			path: hserv/records/import/importAction.php
 
 		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/records/import/importHeurist.php
+
+		-
+			message: '#^Call to function is_array\(\) with non\-empty\-array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/records/import/importHeurist.php
+
+		-
+			message: '#^Call to function is_numeric\(\) with \(SimpleXMLElement\|null\) will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 1
+			path: hserv/records/import/importHeurist.php
+
+		-
 			message: '#^Constant DT_EXTENDED_DESCRIPTION not found\.$#'
 			identifier: constant.notFound
 			count: 1
@@ -3283,14 +5179,104 @@ parameters:
 			path: hserv/records/import/importHeurist.php
 
 		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 2
+			path: hserv/records/import/importHeurist.php
+
+		-
+			message: '#^Left side of && is always false\.$#'
+			identifier: booleanAnd.leftAlwaysFalse
+			count: 1
+			path: hserv/records/import/importHeurist.php
+
+		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 1
+			path: hserv/records/import/importHeurist.php
+
+		-
+			message: '#^Left side of \|\| is always true\.$#'
+			identifier: booleanOr.leftAlwaysTrue
+			count: 1
+			path: hserv/records/import/importHeurist.php
+
+		-
+			message: '#^Loose comparison using \!\= between int\<48, 57\>\|int\<256, max\>\|non\-falsy\-string and null will always evaluate to true\.$#'
+			identifier: notEqual.alwaysTrue
+			count: 1
+			path: hserv/records/import/importHeurist.php
+
+		-
+			message: '#^Loose comparison using \=\= between 0\|0\.0\|''''\|''0''\|array\{\}\|false\|null and 1 will always evaluate to false\.$#'
+			identifier: equal.alwaysFalse
+			count: 1
+			path: hserv/records/import/importHeurist.php
+
+		-
+			message: '#^Loose comparison using \=\= between non\-empty\-array and null will always evaluate to false\.$#'
+			identifier: equal.alwaysFalse
+			count: 1
+			path: hserv/records/import/importHeurist.php
+
+		-
+			message: '#^Loose comparison using \=\= between non\-empty\-string and null will always evaluate to false\.$#'
+			identifier: equal.alwaysFalse
+			count: 1
+			path: hserv/records/import/importHeurist.php
+
+		-
+			message: '#^Method ImportHeurist\:\:addNewTerm\(\) never returns false so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: hserv/records/import/importHeurist.php
+
+		-
 			message: '#^Method ImportHeurist\:\:validateEnumeration\(\) should return int\|false but return statement is missing\.$#'
 			identifier: return.missing
 			count: 1
 			path: hserv/records/import/importHeurist.php
 
 		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 4
+			path: hserv/records/import/importHeurist.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 1
+			path: hserv/records/import/importHeurist.php
+
+		-
 			message: '#^Offset string does not exist on list\<numeric\-string\>\.$#'
 			identifier: offsetAccess.notFound
+			count: 1
+			path: hserv/records/import/importHeurist.php
+
+		-
+			message: '#^Static property ImportHeurist\:\:\$mysqli is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: hserv/records/import/importHeurist.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between mixed and true will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: hserv/records/import/importHeurist.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between non\-empty\-array and false will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: hserv/records/import/importHeurist.php
+
+		-
+			message: '#^Ternary operator condition is always true\.$#'
+			identifier: ternary.alwaysTrue
 			count: 1
 			path: hserv/records/import/importHeurist.php
 
@@ -3343,6 +5329,12 @@ parameters:
 			path: hserv/records/import/importParser.php
 
 		-
+			message: '#^Comparison operation "\<" between 0 and 100 is always true\.$#'
+			identifier: smaller.alwaysTrue
+			count: 1
+			path: hserv/records/import/importParser.php
+
+		-
 			message: '#^Constant DT_EXTENDED_DESCRIPTION not found\.$#'
 			identifier: constant.notFound
 			count: 1
@@ -3367,6 +5359,18 @@ parameters:
 			path: hserv/records/import/importParser.php
 
 		-
+			message: '#^Elseif condition is always false\.$#'
+			identifier: elseif.alwaysFalse
+			count: 1
+			path: hserv/records/import/importParser.php
+
+		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 1
+			path: hserv/records/import/importParser.php
+
+		-
 			message: '#^Instantiated class KML not found\.$#'
 			identifier: class.notFound
 			count: 1
@@ -3379,8 +5383,44 @@ parameters:
 			path: hserv/records/import/importParser.php
 
 		-
+			message: '#^Left side of && is always false\.$#'
+			identifier: booleanAnd.leftAlwaysFalse
+			count: 1
+			path: hserv/records/import/importParser.php
+
+		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 1
+			path: hserv/records/import/importParser.php
+
+		-
+			message: '#^Loose comparison using \=\= between non\-empty\-array\|non\-empty\-string and '''' will always evaluate to false\.$#'
+			identifier: equal.alwaysFalse
+			count: 1
+			path: hserv/records/import/importParser.php
+
+		-
+			message: '#^Loose comparison using \=\= between non\-empty\-string and '''' will always evaluate to false\.$#'
+			identifier: equal.alwaysFalse
+			count: 1
+			path: hserv/records/import/importParser.php
+
+		-
 			message: '#^Offset ''geometry'' does not exist on non\-empty\-list\<\(int\|string\)\>\.$#'
 			identifier: offsetAccess.notFound
+			count: 1
+			path: hserv/records/import/importParser.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between DOMDocument and false will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: hserv/records/import/importParser.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between null and null will always evaluate to true\.$#'
+			identifier: identical.alwaysTrue
 			count: 1
 			path: hserv/records/import/importParser.php
 
@@ -3395,6 +5435,30 @@ parameters:
 			identifier: variable.undefined
 			count: 5
 			path: hserv/records/import/importParser.php
+
+		-
+			message: '#^Call to function is_int\(\) with \*NEVER\* will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/records/import/importSession.php
+
+		-
+			message: '#^Call to function is_numeric\(\) with int will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/records/import/importSession.php
+
+		-
+			message: '#^Call to function is_numeric\(\) with int\<min, \-1\>\|int\<1, max\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/records/import/importSession.php
+
+		-
+			message: '#^Loose comparison using \=\= between non\-empty\-string and '''' will always evaluate to false\.$#'
+			identifier: equal.alwaysFalse
+			count: 1
+			path: hserv/records/import/importSession.php
 
 		-
 			message: '#^Static call to instance method ElasticSearch\:\:buildIndexForRectype\(\)\.$#'
@@ -3451,6 +5515,90 @@ parameters:
 			path: hserv/records/map/MapShapefileService.php
 
 		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 3
+			path: hserv/records/search/composeSql.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\<HLimb\|HPredicate\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/records/search/composeSql.php
+
+		-
+			message: '#^Call to function method_exists\(\) with HPredicate and ''setRelationPrefix'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/records/search/composeSql.php
+
+		-
+			message: '#^Comparison operation "\>\=" between int\<0, max\>\|false and 0 is always true\.$#'
+			identifier: greaterOrEqual.alwaysTrue
+			count: 2
+			path: hserv/records/search/composeSql.php
+
+		-
+			message: '#^Expression "\$params_global" on a separate line does not do anything\.$#'
+			identifier: expr.resultUnused
+			count: 1
+			path: hserv/records/search/composeSql.php
+
+		-
+			message: '#^Expression "\$top_query" on a separate line does not do anything\.$#'
+			identifier: expr.resultUnused
+			count: 1
+			path: hserv/records/search/composeSql.php
+
+		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 1
+			path: hserv/records/search/composeSql.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: hserv/records/search/composeSql.php
+
+		-
+			message: '#^Left side of && is always false\.$#'
+			identifier: booleanAnd.leftAlwaysFalse
+			count: 1
+			path: hserv/records/search/composeSql.php
+
+		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 2
+			path: hserv/records/search/composeSql.php
+
+		-
+			message: '#^Loose comparison using \!\= between ''public'' and ''hidden'' will always evaluate to true\.$#'
+			identifier: notEqual.alwaysTrue
+			count: 1
+			path: hserv/records/search/composeSql.php
+
+		-
+			message: '#^Loose comparison using \!\= between non\-empty\-string and '''' will always evaluate to true\.$#'
+			identifier: notEqual.alwaysTrue
+			count: 1
+			path: hserv/records/search/composeSql.php
+
+		-
+			message: '#^Loose comparison using \=\= between int\<2, max\> and 1 will always evaluate to false\.$#'
+			identifier: equal.alwaysFalse
+			count: 1
+			path: hserv/records/search/composeSql.php
+
+		-
+			message: '#^Method HPredicate\:\:isDateTime\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: hserv/records/search/composeSql.php
+
+		-
 			message: '#^Method HPredicate\:\:predicateAnyField\(\) should return array but returns null\.$#'
 			identifier: return.type
 			count: 1
@@ -3469,6 +5617,18 @@ parameters:
 			path: hserv/records/search/composeSql.php
 
 		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 1
+			path: hserv/records/search/composeSql.php
+
+		-
+			message: '#^Offset ''exists'' on array\{exists\: bool, recIDs\: string, negate\: bool\} in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.offset
+			count: 2
+			path: hserv/records/search/composeSql.php
+
+		-
 			message: '#^Offset ''reltype'' does not exist on array\{exists\: false, recIDs\: string, negate\: bool\}\.$#'
 			identifier: offsetAccess.notFound
 			count: 1
@@ -3481,8 +5641,32 @@ parameters:
 			path: hserv/records/search/composeSql.php
 
 		-
+			message: '#^Offset ''rlIDs'' on array\{exists\: bool, recIDs\: string, negate\: bool\} in empty\(\) does not exist\.$#'
+			identifier: empty.offset
+			count: 1
+			path: hserv/records/search/composeSql.php
+
+		-
 			message: '#^Property HPredicate\:\:\$relation_fields \(HLimb\|null\) does not accept array\.$#'
 			identifier: assign.propertyType
+			count: 1
+			path: hserv/records/search/composeSql.php
+
+		-
+			message: '#^Result of && is always false\.$#'
+			identifier: booleanAnd.alwaysFalse
+			count: 2
+			path: hserv/records/search/composeSql.php
+
+		-
+			message: '#^Result of \|\| is always true\.$#'
+			identifier: booleanOr.alwaysTrue
+			count: 1
+			path: hserv/records/search/composeSql.php
+
+		-
+			message: '#^Right side of && is always true\.$#'
+			identifier: booleanAnd.rightAlwaysTrue
 			count: 1
 			path: hserv/records/search/composeSql.php
 
@@ -3511,15 +5695,93 @@ parameters:
 			path: hserv/records/search/composeSqlOld.php
 
 		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/records/search/composeSqlOld.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\{string, int\<\-1, max\>\} will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 2
+			path: hserv/records/search/composeSqlOld.php
+
+		-
+			message: '#^Expression on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.expr
+			count: 2
+			path: hserv/records/search/composeSqlOld.php
+
+		-
 			message: '#^Function tagWhereExp not found\.$#'
 			identifier: function.notFound
 			count: 2
 			path: hserv/records/search/composeSqlOld.php
 
 		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 3
+			path: hserv/records/search/composeSqlOld.php
+
+		-
+			message: '#^Left side of && is always false\.$#'
+			identifier: booleanAnd.leftAlwaysFalse
+			count: 2
+			path: hserv/records/search/composeSqlOld.php
+
+		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 1
+			path: hserv/records/search/composeSqlOld.php
+
+		-
+			message: '#^Left side of \|\| is always true\.$#'
+			identifier: booleanOr.leftAlwaysTrue
+			count: 1
+			path: hserv/records/search/composeSqlOld.php
+
+		-
+			message: '#^Loose comparison using \!\= between non\-empty\-string and '''' will always evaluate to true\.$#'
+			identifier: notEqual.alwaysTrue
+			count: 1
+			path: hserv/records/search/composeSqlOld.php
+
+		-
+			message: '#^Loose comparison using \=\= between null and ''biblio'' will always evaluate to false\.$#'
+			identifier: equal.alwaysFalse
+			count: 1
+			path: hserv/records/search/composeSqlOld.php
+
+		-
 			message: '#^Method SortPhrase\:\:makeSQL\(\) should return array but return statement is missing\.$#'
 			identifier: return.missing
 			count: 1
+			path: hserv/records/search/composeSqlOld.php
+
+		-
+			message: '#^Method TagPredicate\:\:tagWhereExp\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: hserv/records/search/composeSqlOld.php
+
+		-
+			message: '#^Method TagPredicate\:\:tagWhereExp\(\) never returns string so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: hserv/records/search/composeSqlOld.php
+
+		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 1
+			path: hserv/records/search/composeSqlOld.php
+
+		-
+			message: '#^Offset 0 on non\-empty\-list\<string\> on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 3
 			path: hserv/records/search/composeSqlOld.php
 
 		-
@@ -3547,6 +5809,42 @@ parameters:
 			path: hserv/records/search/composeSqlOld.php
 
 		-
+			message: '#^Result of && is always false\.$#'
+			identifier: booleanAnd.alwaysFalse
+			count: 1
+			path: hserv/records/search/composeSqlOld.php
+
+		-
+			message: '#^Right side of && is always true\.$#'
+			identifier: booleanAnd.rightAlwaysTrue
+			count: 1
+			path: hserv/records/search/composeSqlOld.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between numeric\-string and '''' will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: hserv/records/search/composeSqlOld.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between non\-empty\-string and '''' will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: hserv/records/search/composeSqlOld.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between non\-empty\-string and false will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: hserv/records/search/composeSqlOld.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: hserv/records/search/composeSqlOld.php
+
+		-
 			message: '#^Variable \$limit might not be defined\.$#'
 			identifier: variable.undefined
 			count: 1
@@ -3557,6 +5855,24 @@ parameters:
 			identifier: empty.variable
 			count: 1
 			path: hserv/records/search/composeSqlOld.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\{0\: int\<0, max\>, 1\: int\<0, max\>, 2\: int, 3\: string, mime\: string, channels\?\: int, bits\?\: int\} will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/records/search/recordFile.php
+
+		-
+			message: '#^Call to function is_array\(\) with non\-empty\-array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/records/search/recordFile.php
+
+		-
+			message: '#^Comparison operation "\<" between int\<1, max\> and 1 is always false\.$#'
+			identifier: smaller.alwaysFalse
+			count: 1
+			path: hserv/records/search/recordFile.php
 
 		-
 			message: '#^Constant DT_NAME not found\.$#'
@@ -3607,6 +5923,48 @@ parameters:
 			path: hserv/records/search/recordFile.php
 
 		-
+			message: '#^Function youtube_id_from_url\(\) never returns false so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: hserv/records/search/recordFile.php
+
+		-
+			message: '#^Instanceof between GdImage and GdImage will always evaluate to true\.$#'
+			identifier: instanceof.alwaysTrue
+			count: 1
+			path: hserv/records/search/recordFile.php
+
+		-
+			message: '#^Left side of && is always false\.$#'
+			identifier: booleanAnd.leftAlwaysFalse
+			count: 1
+			path: hserv/records/search/recordFile.php
+
+		-
+			message: '#^Left side of \|\| is always false\.$#'
+			identifier: booleanOr.leftAlwaysFalse
+			count: 1
+			path: hserv/records/search/recordFile.php
+
+		-
+			message: '#^Loose comparison using \!\= between non\-empty\-string and '''' will always evaluate to true\.$#'
+			identifier: notEqual.alwaysTrue
+			count: 1
+			path: hserv/records/search/recordFile.php
+
+		-
+			message: '#^Loose comparison using \=\= between non\-empty\-string and '''' will always evaluate to false\.$#'
+			identifier: equal.alwaysFalse
+			count: 5
+			path: hserv/records/search/recordFile.php
+
+		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 1
+			path: hserv/records/search/recordFile.php
+
+		-
 			message: '#^Undefined variable\: \$all_fields$#'
 			identifier: variable.undefined
 			count: 1
@@ -3617,6 +5975,30 @@ parameters:
 			identifier: variable.undefined
 			count: 1
 			path: hserv/records/search/recordFile.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 3
+			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^Call to function is_array\(\) with int will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 1
+			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^Call to function is_numeric\(\) with int will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 2
+			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^Call to function is_string\(\) with string will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/records/search/recordSearch.php
 
 		-
 			message: '#^Cannot access offset ''ulf_Caption'' on int\<min, \-1\>\|int\<1, max\>\.$#'
@@ -3658,6 +6040,18 @@ parameters:
 			message: '#^Cannot access offset ''ulf_WhoCanView'' on int\<min, \-1\>\|int\<1, max\>\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
 			count: 1
+			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^Comparison operation "\<\=" between int\<2, max\> and 1 is always false\.$#'
+			identifier: smallerOrEqual.alwaysFalse
+			count: 1
+			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^Comparison operation "\>\=" between int\<0, max\>\|false and 0 is always true\.$#'
+			identifier: greaterOrEqual.alwaysTrue
+			count: 2
 			path: hserv/records/search/recordSearch.php
 
 		-
@@ -3775,8 +6169,116 @@ parameters:
 			path: hserv/records/search/recordSearch.php
 
 		-
+			message: '#^Function recordGetRelationship\(\) never returns false so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^Function recordSearchDetailsRaw\(\) never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^Function recordSearchMenuItems\(\) never returns false so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: hserv/records/search/recordSearch.php
+
+		-
 			message: '#^Function recordSearchMenuItems\(\) should return array\|false but return statement is missing\.$#'
 			identifier: return.missing
+			count: 1
+			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 2
+			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^Loose comparison using \!\= between '' AND \(IFNULL\(rst…'' and null will always evaluate to true\.$#'
+			identifier: notEqual.alwaysTrue
+			count: 1
+			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^Loose comparison using \!\= between array\{file\: mixed, fileid\: mixed\}\|array\{geo\: array\{type\: float\|int\<min, \-1\>\|int\<1, max\>\|non\-falsy\-string, wkt\: float\|int\<min, \-1\>\|int\<1, max\>\|non\-falsy\-string\}\}\|array\{id\: float\|int\|string\|null, type\: float\|int\|string\|null, title\: float\|int\|string\|null, hhash\: float\|int\|string\|null\}\|float\|int\<min, \-1\>\|int\<1, max\>\|non\-empty\-string and '''' will always evaluate to true\.$#'
+			identifier: notEqual.alwaysTrue
+			count: 1
+			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^Loose comparison using \!\= between non\-empty\-string and '''' will always evaluate to true\.$#'
+			identifier: notEqual.alwaysTrue
+			count: 1
+			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^Loose comparison using \=\= between '''' and '''' will always evaluate to true\.$#'
+			identifier: equal.alwaysTrue
+			count: 4
+			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^Loose comparison using \=\= between hserv\\entity\\DbRecUploadedFiles and null will always evaluate to false\.$#'
+			identifier: equal.alwaysFalse
+			count: 1
+			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^Loose comparison using \=\= between null and hserv\\System will always evaluate to false\.$#'
+			identifier: equal.alwaysFalse
+			count: 1
+			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 4
+			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 2
+			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^Result of && is always false\.$#'
+			identifier: booleanAnd.alwaysFalse
+			count: 2
+			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^Result of \|\| is always true\.$#'
+			identifier: booleanOr.alwaysTrue
+			count: 2
+			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between mixed~\(0\|0\.0\|''''\|array\{\}\|false\|null\) and '''' will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between array and null will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 2
+			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between bool and ''file'' will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^Ternary operator condition is always true\.$#'
+			identifier: ternary.alwaysTrue
 			count: 1
 			path: hserv/records/search/recordSearch.php
 
@@ -3827,6 +6329,36 @@ parameters:
 			identifier: variable.undefined
 			count: 1
 			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^Comparison operation "\<" between 3 and 3 is always false\.$#'
+			identifier: smaller.alwaysFalse
+			count: 1
+			path: hserv/records/search/recordsDupes.php
+
+		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 1
+			path: hserv/records/search/recordsDupes.php
+
+		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 1
+			path: hserv/records/search/recordsDupes.php
+
+		-
+			message: '#^Static property RecordsDupes\:\:\$defDetailtypes \(array\|null\) is never assigned array so it can be removed from the property type\.$#'
+			identifier: property.unusedType
+			count: 1
+			path: hserv/records/search/recordsDupes.php
+
+		-
+			message: '#^Static property RecordsDupes\:\:\$defDetailtypes is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: hserv/records/search/recordsDupes.php
 
 		-
 			message: '#^Constant DT_END_DATE not found\.$#'
@@ -3883,9 +6415,21 @@ parameters:
 			path: hserv/records/search/relationshipData.php
 
 		-
+			message: '#^Strict comparison using \!\=\= between mixed and null will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: hserv/records/search/relationshipData.php
+
+		-
 			message: '#^Access to an undefined property hserv\\report\\ReportExecute\:\:\$testForWidgetTemplate\.$#'
 			identifier: property.notFound
 			count: 2
+			path: hserv/report/ReportExecute.php
+
+		-
+			message: '#^Comparison operation "\>\=" between 0\|1\|2\|3\|4\|5\|6\|7\|false and 0 is always true\.$#'
+			identifier: greaterOrEqual.alwaysTrue
+			count: 1
 			path: hserv/report/ReportExecute.php
 
 		-
@@ -3901,6 +6445,24 @@ parameters:
 			path: hserv/report/ReportExecute.php
 
 		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: hserv/report/ReportExecute.php
+
+		-
+			message: '#^Loose comparison using \!\= between mixed and null will always evaluate to true\.$#'
+			identifier: notEqual.alwaysTrue
+			count: 1
+			path: hserv/report/ReportExecute.php
+
+		-
+			message: '#^Loose comparison using \!\= between non\-empty\-string and '''' will always evaluate to true\.$#'
+			identifier: notEqual.alwaysTrue
+			count: 1
+			path: hserv/report/ReportExecute.php
+
+		-
 			message: '#^PHPDoc tag @param references unknown parameter\: \$template$#'
 			identifier: parameter.notFound
 			count: 1
@@ -3909,6 +6471,24 @@ parameters:
 		-
 			message: '#^PHPDoc tag @var does not specify variable name\.$#'
 			identifier: varTag.noVariable
+			count: 1
+			path: hserv/report/ReportExecute.php
+
+		-
+			message: '#^Property hserv\\report\\ReportExecute\:\:\$params \(array\) in isset\(\) is not nullable\.$#'
+			identifier: isset.property
+			count: 1
+			path: hserv/report/ReportExecute.php
+
+		-
+			message: '#^Property hserv\\report\\ReportExecute\:\:\$smarty \(Smarty\\Smarty\) in isset\(\) is not nullable\.$#'
+			identifier: isset.property
+			count: 2
+			path: hserv/report/ReportExecute.php
+
+		-
+			message: '#^Property hserv\\report\\ReportExecute\:\:\$system \(hserv\\System\) in isset\(\) is not nullable\.$#'
+			identifier: isset.property
 			count: 1
 			path: hserv/report/ReportExecute.php
 
@@ -3949,8 +6529,26 @@ parameters:
 			path: hserv/report/ReportExecute.php
 
 		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/report/ReportRecord.php
+
+		-
 			message: '#^Call to method write\(\) on an unknown class GeoJSON\.$#'
 			identifier: class.notFound
+			count: 1
+			path: hserv/report/ReportRecord.php
+
+		-
+			message: '#^Expression on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.expr
+			count: 2
+			path: hserv/report/ReportRecord.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
 			count: 1
 			path: hserv/report/ReportRecord.php
 
@@ -3963,6 +6561,12 @@ parameters:
 		-
 			message: '#^Method hserv\\report\\ReportRecord\:\:composeRecLink\(\) should return string but return statement is missing\.$#'
 			identifier: return.missing
+			count: 1
+			path: hserv/report/ReportRecord.php
+
+		-
+			message: '#^Method hserv\\report\\ReportRecord\:\:getDetailForEnum\(\) never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
 			count: 1
 			path: hserv/report/ReportRecord.php
 
@@ -3991,6 +6595,18 @@ parameters:
 			path: hserv/report/ReportRecord.php
 
 		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/report/ReportRecordWriter.php
+
+		-
+			message: '#^Comparison operation "\>" between int\<1, max\> and 0 is always true\.$#'
+			identifier: greater.alwaysTrue
+			count: 1
+			path: hserv/report/ReportTemplateMgr.php
+
+		-
 			message: '#^Constant DT_FILE_NAME not found\.$#'
 			identifier: constant.notFound
 			count: 1
@@ -4001,6 +6617,24 @@ parameters:
 			identifier: constant.notFound
 			count: 1
 			path: hserv/report/ReportTemplateMgr.php
+
+		-
+			message: '#^Loose comparison using \=\= between non\-empty\-string and '''' will always evaluate to false\.$#'
+			identifier: equal.alwaysFalse
+			count: 2
+			path: hserv/report/ReportTemplateMgr.php
+
+		-
+			message: '#^Ternary operator condition is always true\.$#'
+			identifier: ternary.alwaysTrue
+			count: 1
+			path: hserv/report/ReportTemplateMgr.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 3
+			path: hserv/report/smartyInit.php
 
 		-
 			message: '#^PHPDoc type bool of property HeuristSecurityPolicy\:\:\$allowed_tags is not covariant with PHPDoc type array of overridden property Smarty\\Security\:\:\$allowed_tags\.$#'
@@ -4015,15 +6649,75 @@ parameters:
 			path: hserv/report/smartyInit.php
 
 		-
+			message: '#^Call to function is_array\(\) with non\-empty\-list\<string\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 2
+			path: hserv/structure/ConceptCode.php
+
+		-
+			message: '#^Loose comparison using \=\= between non\-falsy\-string and '''' will always evaluate to false\.$#'
+			identifier: equal.alwaysFalse
+			count: 3
+			path: hserv/structure/dbsTerms.php
+
+		-
+			message: '#^Result of \|\| is always false\.$#'
+			identifier: booleanOr.alwaysFalse
+			count: 1
+			path: hserv/structure/dbsTerms.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between mixed and null will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: hserv/structure/dbsTerms.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between string and null will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: hserv/structure/dbsTerms.php
+
+		-
 			message: '#^Variable \$label in isset\(\) always exists and is not nullable\.$#'
 			identifier: isset.variable
 			count: 1
 			path: hserv/structure/dbsTerms.php
 
 		-
+			message: '#^Comparison operation "\<" between int\<min, 0\> and 1 is always true\.$#'
+			identifier: smaller.alwaysTrue
+			count: 1
+			path: hserv/structure/dbsUsersGroups.php
+
+		-
 			message: '#^Constant HEURIST_FILESTORE_DIR not found\.$#'
 			identifier: constant.notFound
 			count: 1
+			path: hserv/structure/dbsUsersGroups.php
+
+		-
+			message: '#^Left side of && is always false\.$#'
+			identifier: booleanAnd.leftAlwaysFalse
+			count: 3
+			path: hserv/structure/dbsUsersGroups.php
+
+		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 1
+			path: hserv/structure/dbsUsersGroups.php
+
+		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 1
+			path: hserv/structure/dbsUsersGroups.php
+
+		-
+			message: '#^Result of && is always false\.$#'
+			identifier: booleanAnd.alwaysFalse
+			count: 2
 			path: hserv/structure/dbsUsersGroups.php
 
 		-
@@ -4047,6 +6741,24 @@ parameters:
 		-
 			message: '#^Constant DT_SHORT_SUMMARY not found\.$#'
 			identifier: constant.notFound
+			count: 2
+			path: hserv/structure/edit/saveStructureLib.php
+
+		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 8
+			path: hserv/structure/edit/saveStructureLib.php
+
+		-
+			message: '#^Loose comparison using \!\= between ''9''\|''9,\?'' and '''' will always evaluate to true\.$#'
+			identifier: notEqual.alwaysTrue
+			count: 1
+			path: hserv/structure/edit/saveStructureLib.php
+
+		-
+			message: '#^Loose comparison using \!\= between non\-falsy\-string and '''' will always evaluate to true\.$#'
+			identifier: notEqual.alwaysTrue
 			count: 2
 			path: hserv/structure/edit/saveStructureLib.php
 
@@ -4084,6 +6796,66 @@ parameters:
 			message: '#^Constant HEURIST_FILESTORE_DIR not found\.$#'
 			identifier: constant.notFound
 			count: 1
+			path: hserv/structure/import/dbsImport.php
+
+		-
+			message: '#^Empty array passed to foreach\.$#'
+			identifier: foreach.emptyArray
+			count: 1
+			path: hserv/structure/import/dbsImport.php
+
+		-
+			message: '#^Left side of && is always false\.$#'
+			identifier: booleanAnd.leftAlwaysFalse
+			count: 1
+			path: hserv/structure/import/dbsImport.php
+
+		-
+			message: '#^Loose comparison using \=\= between non\-empty\-string and '''' will always evaluate to false\.$#'
+			identifier: equal.alwaysFalse
+			count: 1
+			path: hserv/structure/import/dbsImport.php
+
+		-
+			message: '#^Method DbsImport\:\:_checkLocalCode\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: hserv/structure/import/dbsImport.php
+
+		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 1
+			path: hserv/structure/import/dbsImport.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 1
+			path: hserv/structure/import/dbsImport.php
+
+		-
+			message: '#^Property DbsImport\:\:\$fields_not_found is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: hserv/structure/import/dbsImport.php
+
+		-
+			message: '#^Property DbsImport\:\:\$src_CalcFields is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: hserv/structure/import/dbsImport.php
+
+		-
+			message: '#^Static method DbsImport\:\:_getLocalIfUnregistered\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: hserv/structure/import/dbsImport.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between 0 and 0 will always evaluate to true\.$#'
+			identifier: identical.alwaysTrue
+			count: 3
 			path: hserv/structure/import/dbsImport.php
 
 		-
@@ -4133,6 +6905,12 @@ parameters:
 			identifier: variable.undefined
 			count: 1
 			path: hserv/structure/import/importDefintions.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/structure/search/dbsData.php
 
 		-
 			message: '#^Constant DT_RELATION_TYPE not found\.$#'
@@ -4207,6 +6985,24 @@ parameters:
 			path: hserv/structure/search/dbsData.php
 
 		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 2
+			path: hserv/structure/search/dbsData.php
+
+		-
+			message: '#^Loose comparison using \!\= between 0\|0\.0\|array\{\} and ''all'' will always evaluate to true\.$#'
+			identifier: notEqual.alwaysTrue
+			count: 1
+			path: hserv/structure/search/dbsData.php
+
+		-
+			message: '#^Loose comparison using \!\= between non\-falsy\-string and '''' will always evaluate to true\.$#'
+			identifier: notEqual.alwaysTrue
+			count: 1
+			path: hserv/structure/search/dbsData.php
+
+		-
 			message: '#^PHPDoc tag @param references unknown parameter\: \$getAllDescentTerms$#'
 			identifier: parameter.notFound
 			count: 1
@@ -4217,6 +7013,24 @@ parameters:
 			identifier: parameter.notFound
 			count: 2
 			path: hserv/structure/search/dbsData.php
+
+		-
+			message: '#^Right side of && is always true\.$#'
+			identifier: booleanAnd.rightAlwaysTrue
+			count: 2
+			path: hserv/structure/search/dbsData.php
+
+		-
+			message: '#^Call to function is_array\(\) with non\-empty\-list\<string\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 2
+			path: hserv/structure/search/dbsDataTree.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: hserv/structure/search/dbsDataTree.php
 
 		-
 			message: '#^Variable \$constraints in empty\(\) always exists and is not falsy\.$#'
@@ -4231,6 +7045,18 @@ parameters:
 			path: hserv/structure/search/dbsDataTree.php
 
 		-
+			message: '#^Comparison operation "\>" between int\<1, max\> and 0 is always true\.$#'
+			identifier: greater.alwaysTrue
+			count: 1
+			path: hserv/synchronisation/ManifestSyncService.php
+
+		-
+			message: '#^Ternary operator condition is always true\.$#'
+			identifier: ternary.alwaysTrue
+			count: 1
+			path: hserv/synchronisation/ManifestSyncService.php
+
+		-
 			message: '#^Constructor of class hserv\\synchronisation\\SatelliteSyncService has an unused parameter \$unused\.$#'
 			identifier: constructor.unusedParameter
 			count: 1
@@ -4241,6 +7067,114 @@ parameters:
 			identifier: constructor.unusedParameter
 			count: 1
 			path: hserv/synchronisation/SyncTransaction.php
+
+		-
+			message: '#^Call to function is_numeric\(\) with 0 will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/utilities/DbExecuteScript.php
+
+		-
+			message: '#^Call to function is_numeric\(\) with 1 will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/utilities/DbExecuteScript.php
+
+		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 1
+			path: hserv/utilities/DbExecuteScript.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 3
+			path: hserv/utilities/DbExecuteScript.php
+
+		-
+			message: '#^Left side of && is always false\.$#'
+			identifier: booleanAnd.leftAlwaysFalse
+			count: 3
+			path: hserv/utilities/DbExecuteScript.php
+
+		-
+			message: '#^Loose comparison using \!\= between '''' and '''' will always evaluate to false\.$#'
+			identifier: notEqual.alwaysFalse
+			count: 2
+			path: hserv/utilities/DbExecuteScript.php
+
+		-
+			message: '#^Loose comparison using \!\= between 0 and 0 will always evaluate to false\.$#'
+			identifier: notEqual.alwaysFalse
+			count: 1
+			path: hserv/utilities/DbExecuteScript.php
+
+		-
+			message: '#^Loose comparison using \=\= between '''' and '''' will always evaluate to true\.$#'
+			identifier: equal.alwaysTrue
+			count: 1
+			path: hserv/utilities/DbExecuteScript.php
+
+		-
+			message: '#^Loose comparison using \=\= between 0\.0 and 0 will always evaluate to true\.$#'
+			identifier: equal.alwaysTrue
+			count: 1
+			path: hserv/utilities/DbExecuteScript.php
+
+		-
+			message: '#^Loose comparison using \=\= between 1\.0 and 1 will always evaluate to true\.$#'
+			identifier: equal.alwaysTrue
+			count: 1
+			path: hserv/utilities/DbExecuteScript.php
+
+		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 2
+			path: hserv/utilities/DbExecuteScript.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 22
+			path: hserv/utilities/DbExecuteScript.php
+
+		-
+			message: '#^Result of && is always false\.$#'
+			identifier: booleanAnd.alwaysFalse
+			count: 4
+			path: hserv/utilities/DbExecuteScript.php
+
+		-
+			message: '#^Result of && is always true\.$#'
+			identifier: booleanAnd.alwaysTrue
+			count: 8
+			path: hserv/utilities/DbExecuteScript.php
+
+		-
+			message: '#^Result of \|\| is always false\.$#'
+			identifier: booleanOr.alwaysFalse
+			count: 1
+			path: hserv/utilities/DbExecuteScript.php
+
+		-
+			message: '#^Right side of && is always false\.$#'
+			identifier: booleanAnd.rightAlwaysFalse
+			count: 4
+			path: hserv/utilities/DbExecuteScript.php
+
+		-
+			message: '#^Right side of \|\| is always true\.$#'
+			identifier: booleanOr.rightAlwaysTrue
+			count: 1
+			path: hserv/utilities/DbExecuteScript.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between ''utf8mb4'' and '''' will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: hserv/utilities/DbExecuteScript.php
 
 		-
 			message: '#^Undefined variable\: \$pre_query$#'
@@ -4279,10 +7213,52 @@ parameters:
 			path: hserv/utilities/DbExecuteScript.php
 
 		-
+			message: '#^Method hserv\\utilities\\DbExportROCrate\:\:getAllUsers\(\) never returns array\{email\: string, id\: string, name\: string, orcid\: string\} so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: hserv/utilities/DbExportROCrate.php
+
+		-
 			message: '#^Method hserv\\utilities\\DbExportROCrate\:\:getAllUsers\(\) should return array\{email\: string, id\: string, name\: string, orcid\: string\}\|null but returns list\<array\{id\: mixed, email\: mixed, name\: mixed, orcid\: mixed\}\>\.$#'
 			identifier: return.type
 			count: 1
 			path: hserv/utilities/DbExportROCrate.php
+
+		-
+			message: '#^Property hserv\\utilities\\DbExportROCrate\:\:\$system \(hserv\\System\|null\) is never assigned null so it can be removed from the property type\.$#'
+			identifier: property.unusedType
+			count: 1
+			path: hserv/utilities/DbExportROCrate.php
+
+		-
+			message: '#^Call to function is_string\(\) with non\-falsy\-string will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/utilities/DbExportTSV.php
+
+		-
+			message: '#^Property hserv\\utilities\\DbExportTSV\:\:\$backupFolder \(string\|null\) is never assigned null so it can be removed from the property type\.$#'
+			identifier: property.unusedType
+			count: 1
+			path: hserv/utilities/DbExportTSV.php
+
+		-
+			message: '#^Property hserv\\utilities\\DbExportTSV\:\:\$backupRecordsFolder \(string\|null\) is never assigned null so it can be removed from the property type\.$#'
+			identifier: property.unusedType
+			count: 1
+			path: hserv/utilities/DbExportTSV.php
+
+		-
+			message: '#^Property hserv\\utilities\\DbExportTSV\:\:\$backupTablesFolder \(string\|null\) is never assigned null so it can be removed from the property type\.$#'
+			identifier: property.unusedType
+			count: 1
+			path: hserv/utilities/DbExportTSV.php
+
+		-
+			message: '#^Property hserv\\utilities\\DbExportTSV\:\:\$system \(hserv\\System\|null\) is never assigned null so it can be removed from the property type\.$#'
+			identifier: property.unusedType
+			count: 1
+			path: hserv/utilities/DbExportTSV.php
 
 		-
 			message: '#^Method hserv\\utilities\\DbMetadataReader\:\:getDBRegFields\(\) should return array\{error\: string, ok\: array\{ok\: bool\}\|bool\} but returns array\{ok\: true\}\.$#'
@@ -4294,6 +7270,18 @@ parameters:
 			message: '#^Constant HEURIST_FILE_WRITE_ERROR not found\.$#'
 			identifier: constant.notFound
 			count: 4
+			path: hserv/utilities/DbRegis.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 2
+			path: hserv/utilities/DbRegis.php
+
+		-
+			message: '#^Loose comparison using \=\= between non\-empty\-string and '''' will always evaluate to false\.$#'
+			identifier: equal.alwaysFalse
+			count: 1
 			path: hserv/utilities/DbRegis.php
 
 		-
@@ -4333,6 +7321,18 @@ parameters:
 			path: hserv/utilities/DbRegis.php
 
 		-
+			message: '#^Call to function is_array\(\) with list\<string\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/utilities/DbUtils.php
+
+		-
+			message: '#^Comparison operation "\<" between int\<2, max\> and 1 is always false\.$#'
+			identifier: smaller.alwaysFalse
+			count: 1
+			path: hserv/utilities/DbUtils.php
+
+		-
 			message: '#^Constant HEURIST_DB_MYSQLDUMP not found\.$#'
 			identifier: constant.notFound
 			count: 2
@@ -4345,9 +7345,99 @@ parameters:
 			path: hserv/utilities/DbUtils.php
 
 		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 2
+			path: hserv/utilities/DbUtils.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 2
+			path: hserv/utilities/DbUtils.php
+
+		-
+			message: '#^Left side of && is always false\.$#'
+			identifier: booleanAnd.leftAlwaysFalse
+			count: 1
+			path: hserv/utilities/DbUtils.php
+
+		-
+			message: '#^Loose comparison using \!\= between int\<min, \-1\>\|int\<1, max\> and null will always evaluate to true\.$#'
+			identifier: notEqual.alwaysTrue
+			count: 1
+			path: hserv/utilities/DbUtils.php
+
+		-
+			message: '#^Loose comparison using \=\= between 0 and 2 will always evaluate to false\.$#'
+			identifier: equal.alwaysFalse
+			count: 2
+			path: hserv/utilities/DbUtils.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 1
+			path: hserv/utilities/DbUtils.php
+
+		-
+			message: '#^Offset ''db'' on array\{\} in empty\(\) does not exist\.$#'
+			identifier: empty.offset
+			count: 1
+			path: hserv/utilities/DbUtils.php
+
+		-
+			message: '#^Offset ''query'' on \*NEVER\* in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.offset
+			count: 1
+			path: hserv/utilities/DbUtils.php
+
+		-
+			message: '#^Offset ''scheme'' on \*NEVER\* on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: hserv/utilities/DbUtils.php
+
+		-
+			message: '#^Result of \|\| is always true\.$#'
+			identifier: booleanOr.alwaysTrue
+			count: 3
+			path: hserv/utilities/DbUtils.php
+
+		-
+			message: '#^Ternary operator condition is always false\.$#'
+			identifier: ternary.alwaysFalse
+			count: 1
+			path: hserv/utilities/DbUtils.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 2
+			path: hserv/utilities/DbUtils.php
+
+		-
 			message: '#^Call to an undefined static method geoPHP\:\:getAdapter\(\)\.$#'
 			identifier: staticMethod.notFound
 			count: 2
+			path: hserv/utilities/DbVerify.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 2
+			path: hserv/utilities/DbVerify.php
+
+		-
+			message: '#^Comparison operation "\>" between 0 and 0 is always false\.$#'
+			identifier: greater.alwaysFalse
+			count: 2
+			path: hserv/utilities/DbVerify.php
+
+		-
+			message: '#^Comparison operation "\>" between 0 and 1 is always false\.$#'
+			identifier: greater.alwaysFalse
+			count: 1
 			path: hserv/utilities/DbVerify.php
 
 		-
@@ -4369,8 +7459,50 @@ parameters:
 			path: hserv/utilities/DbVerify.php
 
 		-
+			message: '#^Left side of && is always false\.$#'
+			identifier: booleanAnd.leftAlwaysFalse
+			count: 1
+			path: hserv/utilities/DbVerify.php
+
+		-
+			message: '#^Loose comparison using \!\= between non\-empty\-string and '''' will always evaluate to true\.$#'
+			identifier: notEqual.alwaysTrue
+			count: 2
+			path: hserv/utilities/DbVerify.php
+
+		-
+			message: '#^Loose comparison using \=\= between false and false will always evaluate to true\.$#'
+			identifier: equal.alwaysTrue
+			count: 1
+			path: hserv/utilities/DbVerify.php
+
+		-
+			message: '#^Loose comparison using \=\= between non\-empty\-string and '''' will always evaluate to false\.$#'
+			identifier: equal.alwaysFalse
+			count: 1
+			path: hserv/utilities/DbVerify.php
+
+		-
+			message: '#^Expression on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.expr
+			count: 1
+			path: hserv/utilities/DbVerifyURLs.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 3
+			path: hserv/utilities/DbVerifyURLs.php
+
+		-
 			message: '#^Method hserv\\utilities\\DbVerifyURLs\:\:handleBrokenRecordUrl\(\) should return true but returns false\.$#'
 			identifier: return.type
+			count: 1
+			path: hserv/utilities/DbVerifyURLs.php
+
+		-
+			message: '#^Method hserv\\utilities\\DbVerifyURLs\:\:loadRemoteURLContent\(\) is unused\.$#'
+			identifier: method.unused
 			count: 1
 			path: hserv/utilities/DbVerifyURLs.php
 
@@ -4387,8 +7519,20 @@ parameters:
 			path: hserv/utilities/DbVerifyURLs.php
 
 		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 2
+			path: hserv/utilities/DbVerifyURLs.php
+
+		-
 			message: '#^Regex pattern is invalid\: Compilation failed\: missing terminating \] for character class at offset 23 in pattern\: /https\?\:\\/\\/\[\^\\s"''\>\(\)\\\]\*/$#'
 			identifier: regexp.pattern
+			count: 1
+			path: hserv/utilities/DbVerifyURLs.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between string and null will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
 			count: 1
 			path: hserv/utilities/DbVerifyURLs.php
 
@@ -4396,6 +7540,12 @@ parameters:
 			message: '#^Undefined variable\: \$data$#'
 			identifier: variable.undefined
 			count: 1
+			path: hserv/utilities/DbVerifyURLs.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 2
 			path: hserv/utilities/DbVerifyURLs.php
 
 		-
@@ -4435,8 +7585,50 @@ parameters:
 			path: hserv/utilities/Temporal.php
 
 		-
+			message: '#^Call to function is_array\(\) with array\<int\<0, max\>, string\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/utilities/Temporal.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\<string, mixed\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/utilities/Temporal.php
+
+		-
+			message: '#^Call to function is_array\(\) with list\<string\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 2
+			path: hserv/utilities/Temporal.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 3
+			path: hserv/utilities/Temporal.php
+
+		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 3
+			path: hserv/utilities/Temporal.php
+
+		-
+			message: '#^Loose comparison using \!\= between non\-falsy\-string and '''' will always evaluate to true\.$#'
+			identifier: notEqual.alwaysTrue
+			count: 1
+			path: hserv/utilities/Temporal.php
+
+		-
 			message: '#^Method hserv\\utilities\\Temporal\:\:calcMinMax\(\) should return array\|null but return statement is missing\.$#'
 			identifier: return.missing
+			count: 1
+			path: hserv/utilities/Temporal.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between true and false will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
 			count: 1
 			path: hserv/utilities/Temporal.php
 
@@ -4447,8 +7639,56 @@ parameters:
 			path: hserv/utilities/Temporal.php
 
 		-
+			message: '#^Call to function method_exists\(\) with ZipArchive and ''getStatusString'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/utilities/UArchive.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between false and PharData will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: hserv/utilities/UArchive.php
+
+		-
 			message: '#^Call to an undefined method COM\:\:getfolder\(\)\.$#'
 			identifier: method.notFound
+			count: 1
+			path: hserv/utilities/UFile.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 3
+			path: hserv/utilities/UFile.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\<string\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/utilities/UFile.php
+
+		-
+			message: '#^Call to function is_array\(\) with string will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 2
+			path: hserv/utilities/UFile.php
+
+		-
+			message: '#^Call to function is_object\(\) with COM will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/utilities/UFile.php
+
+		-
+			message: '#^Call to function is_string\(\) with string will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/utilities/UFile.php
+
+		-
+			message: '#^Comparison operation "\>" between int\<1, 200\> and 0 is always true\.$#'
+			identifier: greater.alwaysTrue
 			count: 1
 			path: hserv/utilities/UFile.php
 
@@ -4465,6 +7705,18 @@ parameters:
 			path: hserv/utilities/UFile.php
 
 		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: hserv/utilities/UFile.php
+
+		-
+			message: '#^Loose comparison using \=\= between '',''\|''\-''\|''\:''\|'';''\|''\|'' and "\\t" will always evaluate to false\.$#'
+			identifier: equal.alwaysFalse
+			count: 1
+			path: hserv/utilities/UFile.php
+
+		-
 			message: '#^Offset ''message'' does not exist on bool\|string\.$#'
 			identifier: offsetAccess.notFound
 			count: 1
@@ -4473,6 +7725,30 @@ parameters:
 		-
 			message: '#^Offset ''value'' does not exist on 0\|0\.0\|''''\|''0''\|array\{\}\|false\.$#'
 			identifier: offsetAccess.notFound
+			count: 1
+			path: hserv/utilities/UFile.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between mixed and false will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: hserv/utilities/UFile.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between '''' and non\-falsy\-string will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: hserv/utilities/UFile.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between non\-falsy\-string and false will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: hserv/utilities/UFile.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
 			count: 1
 			path: hserv/utilities/UFile.php
 
@@ -4489,9 +7765,33 @@ parameters:
 			path: hserv/utilities/UFile.php
 
 		-
+			message: '#^Call to function is_callable\(\) with ''imagecreatefrompng'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/utilities/UImage.php
+
+		-
+			message: '#^Call to function is_callable\(\) with ''proc_open'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/utilities/UImage.php
+
+		-
+			message: '#^Call to function is_string\(\) with string will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/utilities/UImage.php
+
+		-
 			message: '#^Constant HEURIST_SCRATCH_DIR not found\.$#'
 			identifier: constant.notFound
 			count: 4
+			path: hserv/utilities/UImage.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
 			path: hserv/utilities/UImage.php
 
 		-
@@ -4501,10 +7801,46 @@ parameters:
 			path: hserv/utilities/UImage.php
 
 		-
+			message: '#^Left side of or is always true\.$#'
+			identifier: logicalOr.leftAlwaysTrue
+			count: 1
+			path: hserv/utilities/UImage.php
+
+		-
+			message: '#^Loose comparison using \!\= between '''' and '''' will always evaluate to false\.$#'
+			identifier: notEqual.alwaysFalse
+			count: 1
+			path: hserv/utilities/UImage.php
+
+		-
+			message: '#^Offset ''mime'' on array\{0\: int\<1, max\>, 1\: int\<1, max\>, 2\: int, 3\: string, mime\: string, channels\?\: int, bits\?\: int\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 2
+			path: hserv/utilities/UImage.php
+
+		-
+			message: '#^Result of && is always false\.$#'
+			identifier: booleanAnd.alwaysFalse
+			count: 1
+			path: hserv/utilities/UImage.php
+
+		-
 			message: '#^Undefined variable\: \$system$#'
 			identifier: variable.undefined
 			count: 1
 			path: hserv/utilities/UImage.php
+
+		-
+			message: '#^Call to function is_a\(\) with hserv\\System and ''hserv\\\\System'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/utilities/ULocale.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: hserv/utilities/UMail.php
 
 		-
 			message: '#^Call to method getAttributes\(\) on an unknown class SimpleSAML\\Auth\\Simple\.$#'
@@ -4531,14 +7867,86 @@ parameters:
 			path: hserv/utilities/USaml.php
 
 		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: hserv/utilities/USaml.php
+
+		-
 			message: '#^Instantiated class SimpleSAML\\Auth\\Simple not found\.$#'
 			identifier: class.notFound
 			count: 2
 			path: hserv/utilities/USaml.php
 
 		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/utilities/USanitize.php
+
+		-
+			message: '#^Loose comparison using \!\= between non\-empty\-string and null will always evaluate to true\.$#'
+			identifier: notEqual.alwaysTrue
+			count: 1
+			path: hserv/utilities/USanitize.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between non\-empty\-string and false will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: hserv/utilities/USanitize.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between \(int\|non\-empty\-string\) and null will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: hserv/utilities/USanitize.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between non\-empty\-string and false will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: hserv/utilities/USanitize.php
+
+		-
+			message: '#^Call to function is_array\(\) with non\-empty\-array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/utilities/USystem.php
+
+		-
+			message: '#^Call to function is_numeric\(\) with int will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/utilities/USystem.php
+
+		-
+			message: '#^Expression on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.expr
+			count: 2
+			path: hserv/utilities/USystem.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: hserv/utilities/USystem.php
+
+		-
 			message: '#^Method hserv\\utilities\\USystem\:\:checkAssociationMembership\(\) should return string but returns false\.$#'
 			identifier: return.type
+			count: 1
+			path: hserv/utilities/USystem.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between string\|false and null will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: hserv/utilities/USystem.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
 			count: 1
 			path: hserv/utilities/USystem.php
 
@@ -4561,8 +7969,44 @@ parameters:
 			path: hserv/utilities/UploadHandler.php
 
 		-
+			message: '#^Comparison operation "\>\=" between 1 and 0 is always true\.$#'
+			identifier: greaterOrEqual.alwaysTrue
+			count: 1
+			path: hserv/utilities/UploadHandler.php
+
+		-
 			message: '#^Constant HEURIST_FILESTORE_DIR not found\.$#'
 			identifier: constant.notFound
+			count: 1
+			path: hserv/utilities/UploadHandler.php
+
+		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 1
+			path: hserv/utilities/UploadHandler.php
+
+		-
+			message: '#^Loose comparison using \!\= between ''imagegif''\|''imagejpeg''\|''imagepng'' and null will always evaluate to true\.$#'
+			identifier: notEqual.alwaysTrue
+			count: 1
+			path: hserv/utilities/UploadHandler.php
+
+		-
+			message: '#^Loose comparison using \=\= between ''imagegif''\|''imagejpeg''\|''imagepng'' and null will always evaluate to false\.$#'
+			identifier: equal.alwaysFalse
+			count: 1
+			path: hserv/utilities/UploadHandler.php
+
+		-
+			message: '#^Method hserv\\utilities\\UploadHandler\:\:secure_file_name\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: hserv/utilities/UploadHandler.php
+
+		-
+			message: '#^Right side of && is always true\.$#'
+			identifier: booleanAnd.rightAlwaysTrue
 			count: 1
 			path: hserv/utilities/UploadHandler.php
 
@@ -4571,6 +8015,18 @@ parameters:
 			identifier: variable.undefined
 			count: 2
 			path: hserv/utilities/UploadHandler.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/utilities/cli_bootstrap.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: hserv/utilities/cli_bootstrap.php
 
 		-
 			message: '#^Variable \$argv might not be defined\.$#'
@@ -4595,6 +8051,18 @@ parameters:
 			identifier: constant.notFound
 			count: 1
 			path: hserv/utilities/geo/mapCoordConverter.php
+
+		-
+			message: '#^Loose comparison using \!\= between non\-empty\-string and '''' will always evaluate to true\.$#'
+			identifier: notEqual.alwaysTrue
+			count: 1
+			path: hserv/utilities/geo/mapCoordConverter.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: hserv/utilities/geo/mapCoordinates.php
 
 		-
 			message: '#^Call to method Lat\(\) on an unknown class hserv\\utilities\\GpointConverter\.$#'
@@ -4753,6 +8221,18 @@ parameters:
 			path: hserv/web/WebSite.php
 
 		-
+			message: '#^Loose comparison using \=\= between non\-empty\-string and '''' will always evaluate to false\.$#'
+			identifier: equal.alwaysFalse
+			count: 1
+			path: hserv/web/WebSite.php
+
+		-
+			message: '#^Loose comparison using \=\= between non\-falsy\-string and '''' will always evaluate to false\.$#'
+			identifier: equal.alwaysFalse
+			count: 1
+			path: hserv/web/WebSite.php
+
+		-
 			message: '#^Method hserv\\web\\WebSite\:\:execute\(\) should return bool but empty return statement found\.$#'
 			identifier: return.empty
 			count: 1
@@ -4765,8 +8245,26 @@ parameters:
 			path: hserv/web/WebSite.php
 
 		-
+			message: '#^Method hserv\\web\\WebSite\:\:handleJsAllowed\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: hserv/web/WebSite.php
+
+		-
 			message: '#^Method hserv\\web\\WebSite\:\:handleJsAllowed\(\) should return string but return statement is missing\.$#'
 			identifier: return.missing
+			count: 1
+			path: hserv/web/WebSite.php
+
+		-
+			message: '#^Method hserv\\web\\WebSite\:\:sanitizeHtml\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: hserv/web/WebSite.php
+
+		-
+			message: '#^Method hserv\\web\\WebSite\:\:stripJavascriptAndSantize\(\) is unused\.$#'
+			identifier: method.unused
 			count: 1
 			path: hserv/web/WebSite.php
 
@@ -4801,6 +8299,30 @@ parameters:
 			path: hserv/web/WebSite.php
 
 		-
+			message: '#^Property hserv\\web\\WebSite\:\:\$isEditMode is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: hserv/web/WebSite.php
+
+		-
+			message: '#^Property hserv\\web\\WebSite\:\:\$isHeadless is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: hserv/web/WebSite.php
+
+		-
+			message: '#^Property hserv\\web\\WebSite\:\:\$isJsAllowed is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: hserv/web/WebSite.php
+
+		-
+			message: '#^Right side of && is always false\.$#'
+			identifier: booleanAnd.rightAlwaysFalse
+			count: 1
+			path: hserv/web/WebSite.php
+
+		-
 			message: '#^Undefined variable\: \$parentKey$#'
 			identifier: variable.undefined
 			count: 1
@@ -4819,6 +8341,12 @@ parameters:
 			path: hserv/web/WebSiteInfo.php
 
 		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: hserv/web/WebSiteScripts.php
+
+		-
 			message: '#^Variable \$this might not be defined\.$#'
 			identifier: variable.undefined
 			count: 3
@@ -4829,6 +8357,30 @@ parameters:
 			identifier: variable.undefined
 			count: 13
 			path: hserv/web/WebSiteTemplate.php
+
+		-
+			message: '#^Call to function array_key_exists\(\) with string and array\{\} will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 1
+			path: import/biblio/syncZotero.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: import/biblio/syncZotero.php
+
+		-
+			message: '#^Call to function is_array\(\) with string will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 1
+			path: import/biblio/syncZotero.php
+
+		-
+			message: '#^Call to function is_string\(\) with SimpleXMLElement will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 1
+			path: import/biblio/syncZotero.php
 
 		-
 			message: '#^Call to method getItemsTop\(\) on an unknown class phpZotero\.$#'
@@ -4885,8 +8437,26 @@ parameters:
 			path: import/biblio/syncZotero.php
 
 		-
+			message: '#^Empty array passed to foreach\.$#'
+			identifier: foreach.emptyArray
+			count: 2
+			path: import/biblio/syncZotero.php
+
+		-
 			message: '#^Function handleUnresolvedPointers\(\) with return type void returns bool but should not return anything\.$#'
 			identifier: return.void
+			count: 1
+			path: import/biblio/syncZotero.php
+
+		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 1
+			path: import/biblio/syncZotero.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
 			count: 1
 			path: import/biblio/syncZotero.php
 
@@ -4897,8 +8467,20 @@ parameters:
 			path: import/biblio/syncZotero.php
 
 		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 1
+			path: import/biblio/syncZotero.php
+
+		-
 			message: '#^Result of function handleUnresolvedPointers \(void\) is used\.$#'
 			identifier: function.void
+			count: 1
+			path: import/biblio/syncZotero.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
 			count: 1
 			path: import/biblio/syncZotero.php
 
@@ -4951,6 +8533,42 @@ parameters:
 			path: import/biblio/syncZotero.php
 
 		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 1
+			path: import/biblio/zoteroCollections.php
+
+		-
+			message: '#^Result of \|\| is always true\.$#'
+			identifier: booleanOr.alwaysTrue
+			count: 1
+			path: import/biblio/zoteroCollections.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: import/biblio/zoteroCollections.php
+
+		-
+			message: '#^Call to function array_key_exists\(\) with ''mode'' and non\-empty\-array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: import/fieldhelper/synchroniseWithFieldHelper.php
+
+		-
+			message: '#^Call to function is_string\(\) with SimpleXMLElement will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 1
+			path: import/fieldhelper/synchroniseWithFieldHelper.php
+
+		-
+			message: '#^Comparison operation "\>" between 0 and 0 is always false\.$#'
+			identifier: greater.alwaysFalse
+			count: 1
+			path: import/fieldhelper/synchroniseWithFieldHelper.php
+
+		-
 			message: '#^Constant HEURIST_FILESTORE_DIR not found\.$#'
 			identifier: constant.notFound
 			count: 5
@@ -4965,6 +8583,24 @@ parameters:
 		-
 			message: '#^Function readEXIF\(\) should return string\|null but return statement is missing\.$#'
 			identifier: return.missing
+			count: 1
+			path: import/fieldhelper/synchroniseWithFieldHelper.php
+
+		-
+			message: '#^Left side of && is always false\.$#'
+			identifier: booleanAnd.leftAlwaysFalse
+			count: 1
+			path: import/fieldhelper/synchroniseWithFieldHelper.php
+
+		-
+			message: '#^Loose comparison using \=\= between non\-falsy\-string and '''' will always evaluate to false\.$#'
+			identifier: equal.alwaysFalse
+			count: 1
+			path: import/fieldhelper/synchroniseWithFieldHelper.php
+
+		-
+			message: '#^Result of \|\| is always false\.$#'
+			identifier: booleanOr.alwaysFalse
 			count: 1
 			path: import/fieldhelper/synchroniseWithFieldHelper.php
 
@@ -5023,9 +8659,21 @@ parameters:
 			path: import/hyperlinks/importHyperlinks.php
 
 		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 1
+			path: import/hyperlinks/importHyperlinks.php
+
+		-
 			message: '#^Offset 1 does not exist on array\{mixed\}\.$#'
 			identifier: offsetAccess.notFound
 			count: 4
+			path: import/hyperlinks/importHyperlinks.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between non\-falsy\-string and false will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
 			path: import/hyperlinks/importHyperlinks.php
 
 		-
@@ -5117,6 +8765,12 @@ parameters:
 			identifier: variable.undefined
 			count: 6
 			path: import/utilities/manageFilesUpload.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: index.php
 
 		-
 			message: '#^Variable \$experimental might not be defined\.$#'
@@ -5287,6 +8941,36 @@ parameters:
 			path: movetoparent/heuristConfigIni.php
 
 		-
+			message: '#^Static method Flatted\:\:asString\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: node_modules/flatted/php/flatted.php
+
+		-
+			message: '#^Static method Flatted\:\:wrap\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: node_modules/flatted/php/flatted.php
+
+		-
+			message: '#^Loose comparison using \!\= between null and null will always evaluate to false\.$#'
+			identifier: notEqual.alwaysFalse
+			count: 1
+			path: redirects/resolver.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 1
+			path: redirects/resolver.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between int\<1, max\> and 0 will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: redirects/resolver.php
+
+		-
 			message: '#^Variable \$redirect might not be defined\.$#'
 			identifier: variable.undefined
 			count: 1
@@ -5299,6 +8983,30 @@ parameters:
 			path: server_management/nightly_scripts/nightly_procedures.php
 
 		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 2
+			path: server_management/utility_oddments_experiments/win_to_nix.php
+
+		-
+			message: '#^Result of && is always false\.$#'
+			identifier: booleanAnd.alwaysFalse
+			count: 1
+			path: server_management/utility_oddments_experiments/win_to_nix.php
+
+		-
+			message: '#^Result of \|\| is always false\.$#'
+			identifier: booleanOr.alwaysFalse
+			count: 1
+			path: server_management/utility_oddments_experiments/win_to_nix.php
+
+		-
+			message: '#^Ternary operator condition is always true\.$#'
+			identifier: ternary.alwaysTrue
+			count: 1
+			path: server_management/utility_oddments_experiments/win_to_nix.php
+
+		-
 			message: '#^Variable \$argv in empty\(\) always exists and is not falsy\.$#'
 			identifier: empty.variable
 			count: 1
@@ -5309,6 +9017,24 @@ parameters:
 			identifier: variable.undefined
 			count: 1
 			path: server_management/utility_oddments_experiments/win_to_nix.php
+
+		-
+			message: '#^Offset ''changed'' on array\{recordId\: int, created\: bool, issues\: array\<int, array\>\} in isset\(\) does not exist\.$#'
+			identifier: isset.offset
+			count: 1
+			path: srv/Controller/RecordEditController.php
+
+		-
+			message: '#^Offset ''values'' on \*NEVER\* on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: srv/Controller/RecordEditController.php
+
+		-
+			message: '#^Right side of && is always true\.$#'
+			identifier: booleanAnd.rightAlwaysTrue
+			count: 2
+			path: srv/Controller/RecordEditController.php
 
 		-
 			message: '#^Call to an undefined method Heurist\\System\\Entity\\EntityWriteService\:\:assign\(\)\.$#'
@@ -5347,10 +9073,70 @@ parameters:
 			path: srv/Controller/SystemEditController.php
 
 		-
+			message: '#^Ternary operator condition is always false\.$#'
+			identifier: ternary.alwaysFalse
+			count: 1
+			path: srv/Database/MysqlDatabase.php
+
+		-
+			message: '#^Ternary operator condition is always false\.$#'
+			identifier: ternary.alwaysFalse
+			count: 1
+			path: srv/Database/PgsqlDatabase.php
+
+		-
+			message: '#^Comparison operation "\>" between int\<1, max\> and 0 is always true\.$#'
+			identifier: greater.alwaysTrue
+			count: 1
+			path: srv/Definitions/DefinitionLookup.php
+
+		-
 			message: '#^Method Heurist\\Definitions\\DefinitionLookup\:\:groupsOf\(\) should return array\<string, array\{name\: string, order\: int\}\> but returns array\<int, array\{name\: string, order\: int\}\>\.$#'
 			identifier: return.type
 			count: 1
 			path: srv/Definitions/DefinitionLookup.php
+
+		-
+			message: '#^Offset ''createChild'' on array\{rty\: int, dty\: int, name\: string, order\: int, req\: string, max\: int\} in empty\(\) does not exist\.$#'
+			identifier: empty.offset
+			count: 1
+			path: srv/Definitions/DefinitionLookup.php
+
+		-
+			message: '#^Result of \|\| is always true\.$#'
+			identifier: booleanOr.alwaysTrue
+			count: 3
+			path: srv/Definitions/DefinitionLookup.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: srv/Definitions/DefinitionLookup.php
+
+		-
+			message: '#^Call to function is_int\(\) with int will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: srv/ExternalService/EmailForm/EmailFormService.php
+
+		-
+			message: '#^Offset ''body'' on array\{status\: int, type\: string, body\: string\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: srv/Files/FileUrlInspector.php
+
+		-
+			message: '#^Offset ''status'' on array\{status\: int, type\: string, body\: string\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: srv/Files/FileUrlInspector.php
+
+		-
+			message: '#^Offset ''type'' on array\{status\: int, type\: string, body\: string\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: srv/Files/FileUrlInspector.php
 
 		-
 			message: '#^Offset ''duplicates'' does not exist on array\{token\: string, name\: string, size\: int, md5\: string, mime\: string, ext\: string, path\: string, thumbnail\: string\|null\}\.$#'
@@ -5359,10 +9145,70 @@ parameters:
 			path: srv/Files/FileWriteService.php
 
 		-
+			message: '#^Offset ''duplicates'' on array\{token\: string, name\: string, size\: int, md5\: string, mime\: string, ext\: string, path\: string, thumbnail\: string\|null\} in empty\(\) does not exist\.$#'
+			identifier: empty.offset
+			count: 2
+			path: srv/Files/FileWriteService.php
+
+		-
+			message: '#^Offset ''params'' on array\{title\: string, params\: array\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: srv/Jobs/JobRunner.php
+
+		-
+			message: '#^Offset ''title'' on array\{title\: string, params\: array\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: srv/Jobs/JobRunner.php
+
+		-
+			message: '#^Comparison operation "\>" between 0 and 0 is always false\.$#'
+			identifier: greater.alwaysFalse
+			count: 1
+			path: srv/Records/Actions/FieldValueAction.php
+
+		-
+			message: '#^Offset ''added'' on array\{found\: 0, added\: 0, removed\: 0\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: srv/Records/Actions/FieldValueAction.php
+
+		-
+			message: '#^Offset ''found'' on array\{found\: 0, added\: 0, removed\: 0\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: srv/Records/Actions/FieldValueAction.php
+
+		-
+			message: '#^Offset ''removed'' on array\{found\: 0, added\: 0, removed\: 0\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: srv/Records/Actions/FieldValueAction.php
+
+		-
 			message: '#^Offset ''values'' on array\{recordId\: int, created\: bool, issues\: array\<int, array\>\} on left side of \?\? does not exist\.$#'
 			identifier: nullCoalesce.offset
 			count: 1
 			path: srv/Records/Actions/FieldValueAction.php
+
+		-
+			message: '#^Offset ''bookmarks'' on array\{deleted\: array\<int, string\>, pointersRemoved\: int, relationshipsDeleted\: int, bookmarks\: int\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: srv/Records/Actions/RecordWriteAction.php
+
+		-
+			message: '#^Offset ''header'' on array\{recordId\: int, created\: bool, issues\: array\<int, array\>\} in empty\(\) does not exist\.$#'
+			identifier: empty.offset
+			count: 1
+			path: srv/Records/Actions/RecordWriteAction.php
+
+		-
+			message: '#^Offset ''relationshipsDeleted'' on array\{deleted\: array\<int, string\>, pointersRemoved\: int, relationshipsDeleted\: int, bookmarks\: int\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: srv/Records/Actions/RecordWriteAction.php
 
 		-
 			message: '#^Method Heurist\\Records\\Data\\RecordDataService\:\:loadDefinitions\(\) should return array\{recordTypes\: array\<string, array\>, terms\: array\<string, array\>\} but returns array\{recordTypes\: array\<int, array\{rty_Name\: string, rty_ConceptCode\: string\}\>, terms\: array\<int, array\{trm_Label\: string, trm_Code\: string, trm_ConceptCode\: string\}\>\}\.$#'
@@ -5377,10 +9223,46 @@ parameters:
 			path: srv/Records/Data/RecordPageAssembler.php
 
 		-
+			message: '#^Property Heurist\\Records\\Edit\\RecordDeleteService\:\:\$definitions is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: srv/Records/Edit/RecordDeleteService.php
+
+		-
+			message: '#^Property Heurist\\Records\\Expansion\\ExpansionResult\:\:\$topNodes is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: srv/Records/Expansion/ExpansionResult.php
+
+		-
+			message: '#^Offset decimal\-int\-string on array\<string, array\<int, array\{field\: string, ext\: string\|null\}\>\> on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: srv/Records/Export/ExportRequest.php
+
+		-
 			message: '#^Property Heurist\\Records\\Export\\ExportRequest\:\:\$values \(array\{date\: string, file\: string, enum\: string, pointerTitle\: bool, termHierarchy\: bool\}\) does not accept array\{\}\.$#'
 			identifier: assign.propertyType
 			count: 1
 			path: srv/Records/Export/ExportRequest.php
+
+		-
+			message: '#^Offset ''recordTypes'' on array\{recordTypes\: array, terms\: array\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: srv/Records/Export/Writer/JsonExportWriter.php
+
+		-
+			message: '#^Offset ''terms'' on array\{recordTypes\: array, terms\: array\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: srv/Records/Export/Writer/JsonExportWriter.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between int\|string and false will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: srv/Records/Export/Writer/XmlStreamWriter.php
 
 		-
 			message: '#^Call to method write\(\) on an unknown class GeoJSON\.$#'
@@ -5401,10 +9283,100 @@ parameters:
 			path: srv/Records/Presentation/MapPresentationService.php
 
 		-
+			message: '#^Offset 0 on array\{list\<string\>, list\<non\-empty\-string\>\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: srv/Records/Query/Compiler/FieldPredicateCompiler.php
+
+		-
+			message: '#^Offset 0 on array\{list\<string\>\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: srv/Records/Query/Compiler/FieldPredicateCompiler.php
+
+		-
+			message: '#^Offset 1 on array\{non\-falsy\-string, ''''\|''a''\|''one''\|numeric\-string, ''day''\|''month''\|''week''\|''year''\} in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.offset
+			count: 1
+			path: srv/Records/Query/Compiler/FieldPredicateCompiler.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between mixed~'''' and '''' will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: srv/Records/Query/Compiler/QueryBuilder.php
+
+		-
+			message: '#^Offset 0 on array\{list\<string\>\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: srv/Records/Query/Parser/RecordQueryParser.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between '''' and '''' will always evaluate to true\.$#'
+			identifier: identical.alwaysTrue
+			count: 1
+			path: srv/Records/Query/Parser/RecordQueryParser.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: srv/Records/Query/RecordScope.php
+
+		-
+			message: '#^Method Heurist\\Records\\Query\\RecordSearchService\:\:parentsForMatchingEdges\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: srv/Records/Query/RecordSearchService.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between mixed~'''' and '''' will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: srv/Records/Query/RecordSearchService.php
+
+		-
+			message: '#^Offset ''nonOwnerVisibility'' on array\{id\: int, name\: string, type\: string, group\: int, concept\: string, vocabulary\: array\<int, int\>, targetTypes\: array\<int, int\>, originDb\: int, \.\.\.\}\|null on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: srv/Records/Store/RecordRepository.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between mixed and null will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 2
+			path: srv/Records/Store/RecordRepository.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between mixed and null will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: srv/Records/Store/RecordRepository.php
+
+		-
 			message: '#^Property Heurist\\Records\\Store\\RecordSchema\:\:\$referenceKeys \(array\<string, string\>\) does not accept list\<int, string\>\.$#'
 			identifier: assign.propertyType
 			count: 1
 			path: srv/Records/Store/RecordSchema.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: srv/Records/Store/SplitValues.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: srv/Reports/ReportJobPlanner.php
+
+		-
+			message: '#^Offset ''modified'' on array\{file\: string, size\: int, modified\: string\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: srv/Reports/ReportService.php
 
 		-
 			message: '#^Property Heurist\\Reports\\Smarty\\ReportSecurityPolicy\:\:\$allowed_tags \(array\) does not accept default value of type false\.$#'
@@ -5413,14 +9385,200 @@ parameters:
 			path: srv/Reports/Smarty/ReportSecurityPolicy.php
 
 		-
+			message: '#^Offset decimal\-int\-string&non\-falsy\-string on array\<string, string\> on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: srv/Reports/Smarty/SmartyEngineFactory.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between '''' and '''' will always evaluate to false\.$#'
+			identifier: notIdentical.alwaysFalse
+			count: 1
+			path: srv/Reports/Smarty/SmartyEngineFactory.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between '''' and '''' will always evaluate to true\.$#'
+			identifier: identical.alwaysTrue
+			count: 1
+			path: srv/Reports/Smarty/SmartyEngineFactory.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 2
+			path: srv/Reports/Smarty/TemplateApi.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\<mixed, mixed\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: srv/Runtime/ServiceFactory.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\{\} will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: srv/Runtime/ServiceFactory.php
+
+		-
+			message: '#^Call to function is_callable\(\) with array\{\} will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 1
+			path: srv/Runtime/ServiceFactory.php
+
+		-
+			message: '#^Call to function is_callable\(\) with false will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 1
+			path: srv/Runtime/ServiceFactory.php
+
+		-
+			message: '#^Offset ''engine'' on array\{templates\?\: string, generated\?\: string, jobs\?\: string, settings\?\: array\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: srv/Runtime/ServiceFactory.php
+
+		-
+			message: '#^Offset ''exportSettings'' on array\{templates\?\: string, generated\?\: string, jobs\?\: string, settings\?\: array\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 2
+			path: srv/Runtime/ServiceFactory.php
+
+		-
+			message: '#^Offset ''javaScriptAllowed'' on array\{templates\?\: string, generated\?\: string, jobs\?\: string, settings\?\: array\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 2
+			path: srv/Runtime/ServiceFactory.php
+
+		-
+			message: '#^Offset ''sites'' on array\{templates\?\: string, generated\?\: string, jobs\?\: string, settings\?\: array\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: srv/Runtime/ServiceFactory.php
+
+		-
+			message: '#^Offset ''staticUrl'' on array\{root\?\: string, quota\?\: Closure\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: srv/Runtime/ServiceFactory.php
+
+		-
+			message: '#^Offset ''templateDir'' on array\{\} in empty\(\) does not exist\.$#'
+			identifier: empty.offset
+			count: 1
+			path: srv/Runtime/ServiceFactory.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between false and true will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: srv/Runtime/ServiceFactory.php
+
+		-
+			message: '#^Method Heurist\\System\\Groups\\GroupRecordOutput\:\:entityImageType\(\) never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: srv/System/Groups/GroupRecordOutput.php
+
+		-
+			message: '#^Right side of && is always true\.$#'
+			identifier: booleanAnd.rightAlwaysTrue
+			count: 1
+			path: srv/System/Groups/GroupWriteService.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between mixed and null will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: srv/System/Query/SystemQueryService.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between mixed~\(0\|0\.0\|''''\|''0''\|array\{\}\|false\|null\) and ''0'' will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: srv/System/Query/SystemQueryService.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between ''2\-1''\|''2\-1189''\|''2\-1194''\|''2\-1195''\|''2\-1196''\|''2\-1197''\|''2\-1198''\|''2\-1199''\|''2\-1200''\|''2\-18''\|''2\-23''\|''2\-3''\|''2\-37''\|''2\-4''\|''2\-9''\|''3\-1016''\|''3\-1058'' and '''' will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: srv/System/Users/UserGroupCodes.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between ''2\-10566''\|''2\-10572'' and '''' will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: srv/System/Users/UserGroupCodes.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between ''2\-1107''\|''2\-1108'' and '''' will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: srv/System/Users/UserGroupCodes.php
+
+		-
+			message: '#^Method Heurist\\System\\Users\\UserRecordOutput\:\:entityImageType\(\) never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: srv/System/Users/UserRecordOutput.php
+
+		-
+			message: '#^Offset 1 on array\{non\-falsy\-string, '''', non\-empty\-string\}\|array\{non\-falsy\-string, non\-empty\-string\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: srv/Utilities/StoredCss.php
+
+		-
 			message: '#^Binary operation "\-" between 1950 and non\-falsy\-string results in an error\.$#'
 			identifier: binaryOp.invalid
 			count: 1
 			path: srv/Utilities/Temporal.php
 
 		-
+			message: '#^Call to function is_array\(\) with array\<int\<0, max\>, string\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: srv/Utilities/Temporal.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\<string, mixed\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: srv/Utilities/Temporal.php
+
+		-
+			message: '#^Call to function is_array\(\) with list\<string\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 2
+			path: srv/Utilities/Temporal.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: srv/Utilities/Temporal.php
+
+		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 3
+			path: srv/Utilities/Temporal.php
+
+		-
+			message: '#^Loose comparison using \!\= between non\-falsy\-string and '''' will always evaluate to true\.$#'
+			identifier: notEqual.alwaysTrue
+			count: 1
+			path: srv/Utilities/Temporal.php
+
+		-
 			message: '#^Method Heurist\\Utilities\\Temporal\:\:calcMinMax\(\) should return array\|null but return statement is missing\.$#'
 			identifier: return.missing
+			count: 1
+			path: srv/Utilities/Temporal.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between true and false will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
 			count: 1
 			path: srv/Utilities/Temporal.php
 
@@ -5443,10 +9601,82 @@ parameters:
 			path: srv/Website/CmsHtml.php
 
 		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 1
+			path: srv/Website/CmsHtml.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: srv/Website/CmsValidator.php
+
+		-
+			message: '#^Offset ''querySource'' on array\{search\: callable\(\)\: mixed, render\: callable\(\)\: mixed, generated\: string, baseUrl\: string, database\: string\} in isset\(\) does not exist\.$#'
+			identifier: isset.offset
+			count: 1
+			path: srv/Website/PageContent.php
+
+		-
+			message: '#^Offset decimal\-int\-string on array\<string, string\> on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: srv/Website/PageContent.php
+
+		-
+			message: '#^Result of && is always false\.$#'
+			identifier: booleanAnd.alwaysFalse
+			count: 1
+			path: srv/Website/PageContent.php
+
+		-
 			message: '#^Anonymous function has an unused use \$context\.$#'
 			identifier: closure.unusedUse
 			count: 1
 			path: srv/Website/PageRenderer.php
+
+		-
+			message: '#^Property Heurist\\Website\\PageRenderer\:\:\$environment on left side of \?\? is not nullable nor uninitialized\.$#'
+			identifier: nullCoalesce.initializedProperty
+			count: 1
+			path: srv/Website/PageRenderer.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 3
+			path: srv/Website/StyleCompiler.php
+
+		-
+			message: '#^Offset ''code'' on array\{internalid\: int, term\: string, code\: string, conceptid\: string, desc\: string, parent\: int, inverse\: int, domain\: string\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: srv/Website/WebsiteEditService.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between mixed and null will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: srv/Website/WebsiteEntityHandler.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: srv/Website/WebsiteService.php
+
+		-
+			message: '#^Offset ''code'' on array\{internalid\: int, term\: string, code\: string, conceptid\: string, desc\: string, parent\: int, inverse\: int, domain\: string\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: srv/Website/WebsiteService.php
+
+		-
+			message: '#^Offset ''name'' on array\{id\: int, node\: string, kind\: string, field\?\: string, own\?\: bool\} in isset\(\) does not exist\.$#'
+			identifier: isset.offset
+			count: 1
+			path: srv/Website/WebsiteService.php
 
 		-
 			message: '#^Variable \$list in isset\(\) always exists and is not nullable\.$#'
@@ -5459,6 +9689,72 @@ parameters:
 			identifier: variable.undefined
 			count: 1
 			path: viewers/map/map.php
+
+		-
+			message: '#^Left side of \|\| is always true\.$#'
+			identifier: booleanOr.leftAlwaysTrue
+			count: 1
+			path: viewers/map/mapDraw.php
+
+		-
+			message: '#^Result of \|\| is always true\.$#'
+			identifier: booleanOr.alwaysTrue
+			count: 1
+			path: viewers/map/mapDraw.php
+
+		-
+			message: '#^Method RecordMediaRenderer\:\:isIiifMedia\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: viewers/record/RecordMediaRenderer.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 1
+			path: viewers/record/RecordMediaRenderer.php
+
+		-
+			message: '#^Result of \|\| is always true\.$#'
+			identifier: booleanOr.alwaysTrue
+			count: 1
+			path: viewers/record/RecordMediaRenderer.php
+
+		-
+			message: '#^Right side of \|\| is always false\.$#'
+			identifier: booleanOr.rightAlwaysFalse
+			count: 1
+			path: viewers/record/RecordMediaRenderer.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: viewers/record/renderRecordData.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\<list\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: viewers/record/renderRecordData.php
+
+		-
+			message: '#^Call to function is_array\(\) with list\<array\{mixed, mixed, mixed\}\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: viewers/record/renderRecordData.php
+
+		-
+			message: '#^Call to function is_array\(\) with non\-empty\-array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: viewers/record/renderRecordData.php
+
+		-
+			message: '#^Call to function print_other_tags\(\) on a separate line has no effect\.$#'
+			identifier: function.resultUnused
+			count: 1
+			path: viewers/record/renderRecordData.php
 
 		-
 			message: '#^Call to method registerURL\(\) on an unknown class DbRecUploadedFiles\.$#'
@@ -5539,8 +9835,26 @@ parameters:
 			path: viewers/record/renderRecordData.php
 
 		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 4
+			path: viewers/record/renderRecordData.php
+
+		-
 			message: '#^Instantiated class DbRecUploadedFiles not found\.$#'
 			identifier: class.notFound
+			count: 1
+			path: viewers/record/renderRecordData.php
+
+		-
+			message: '#^Right side of \|\| is always false\.$#'
+			identifier: booleanOr.rightAlwaysFalse
+			count: 1
+			path: viewers/record/renderRecordData.php
+
+		-
+			message: '#^Ternary operator condition is always true\.$#'
+			identifier: ternary.alwaysTrue
 			count: 1
 			path: viewers/record/renderRecordData.php
 
@@ -5567,6 +9881,12 @@ parameters:
 			identifier: empty.variable
 			count: 1
 			path: viewers/record/renderRecordData.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: viewers/record/viewRecord.php
 
 		-
 			message: '#^Constant HEURIST_RTY_ICON not found\.$#'
