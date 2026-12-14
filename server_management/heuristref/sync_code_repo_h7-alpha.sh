@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 
 # Update h7-alpha to the latest state of h7dev.
-# Routine output is written to LOG_FILE. Cron receives output only on failure,
+# Routine output is written to LOG_FILE. 
+# Cron receives output only on failure,
 # so MAILTO sends mail only when the run is unsuccessful.
 
 set -Eeuo pipefail
@@ -9,7 +10,7 @@ set -Eeuo pipefail
 REPO_DIR="/var/www/html/HEURIST/h7-alpha"
 LOG_FILE="/var/log/heurist_sync.log"
 LOG_PREFIX="[heurist-sync]"
-OWNER="osmakov"
+OWNER="root"
 GROUP="heurist"
 REMOTE="upstream"
 BRANCH="h7dev"
@@ -114,12 +115,18 @@ if ! build_heurist_js_bundle "$REPO_DIR"; then
   HAD_ERRORS=1
 fi
 
-echo "$LOG_PREFIX [OWNERSHIP] Fixing ownership to $OWNER:$GROUP and permissions..."
+echo "$LOG_PREFIX [OWNERSHIP] Fixing ownership to $OWNER:$GROUP and applying Heurist code permissions..."
 
 chown -R "$OWNER:$GROUP" "$REPO_DIR"
-chmod -R ug+rwX "$REPO_DIR"
-find "$REPO_DIR" -type d -exec chmod g+s {} +
-chmod ug+x "$REPO_DIR/copy_distribution_files.sh"
+find -P "$REPO_DIR" -xdev \( -type d -o -type f \) \
+    -exec chown -h -- "$OWNER:$GROUP" {} +
+
+    find -P "$REPO_DIR" -xdev \
+    -type d -exec chmod 'u=rwx,g=rxs,o=' -- {} + -o \
+    -type f -name '*.sh' -exec chmod 'u=rwx,g=r,o=' -- {} + -o \
+    -type f ! -name '*.sh' -exec chmod 'u=rw,g=r,o=' -- {} +
+
+# TODO: the following is probably superfluous
 chmod -R a+rX "$REPO_DIR/hclient/bundles" 2>/dev/null || true
 
 echo "$LOG_PREFIX [PERMISSIONS] Ownership and permissions fixed."
