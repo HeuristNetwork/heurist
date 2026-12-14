@@ -4360,26 +4360,14 @@ $.widget( "heurist.mapping", {
     // 
     drawLoadGeometry: function(data){
 
-        if (!data) {
-            return;   
+        if(/^[-+\d.]/.test(data)){
+            this.drawLoadSimplePoints(data); // includes UTM conversion
+            return true;
         }
-        
-        let gjson = window.hWin.HEURIST4.util.isJSON(data);
 
-        if(gjson===false){
-            //wkt or simple points
-            if(data.indexOf('POINT')>=0 || data.indexOf('LINE')>=0 || data.indexOf('POLY')>=0){
-                this.drawLoadWKT(data, false);
-            }else {
-                this.drawLoadSimplePoints(data); //parses, UTM to LatLng and converts to WKT 
-            }         
-        }else{
-            this.drawLoadJson(gjson, false);
-        }
-        
-        
+        return this.drawLoadWKT(data, false);
     },
-    
+
     //
     // converts coordinate pairs (points) to WKT and loads for drawing (adds to drawItems)
     // requires mapDraw.js - called from doigitizer only
@@ -4398,36 +4386,19 @@ $.widget( "heurist.mapping", {
     //
     drawLoadWKT: function(wkt, force_clear){
         
-        if (! wkt) {
-            //wkt = decodeURIComponent(document.location.search);
-            return;
-        }
-        
-        //remove heurist prefix with type
-        let typeCode;
-        let matches = wkt.match(/\??(\S{1,2})\s+(.*)/);
-        if (! matches) {
-            return;
-        }
-        if(matches.length>2){
-            typeCode = matches[1];
-            if( (['m','pl','l','c','r','p']).indexOf(typeCode)>=0 ){
-                wkt = matches[2];    
+        const geo = window.hWin.HEURIST4.geo;
+        const geometry = geo.getParsedWkt(wkt, true);
+        const error = geo.getGeoValueError(geometry);
+        if(error){
+            if(force_clear){
+                this.drawClearAll();
+            }else{
+                window.hWin.HEURIST4.msg.showMsgFlash(error, 4000);
             }
-        }else{
-            wkt = matches[1];
-        }        
-        
-        let gjson = parseWKT(wkt); //see wellknown.js
-        
-        if(gjson && (gjson.coordinates || gjson.geometries)){
-            this.drawLoadJson(gjson, force_clear);
-        }else if(force_clear){
-            this.drawClearAll();
-        }else{
-            window.hWin.HEURIST4.msg.showMsgFlash('The text entered is not valid WKT'); 
-        }        
-        
+            return false;
+        }
+
+        return this.drawLoadJson(geometry, force_clear);
     },
 
     
@@ -4438,15 +4409,13 @@ $.widget( "heurist.mapping", {
     //
     drawLoadJson: function( gjson, force_clear ){
         
-            gjson = window.hWin.HEURIST4.util.isJSON(gjson);
-
-            if(gjson!==false || force_clear){
-                this.drawClearAll();    
-            } 
-            
-            if(gjson===false){
-                window.hWin.HEURIST4.msg.showMsgFlash('The text entered is not valid GeoJSON');    
-                return;
+            if(typeof gjson === 'string'){
+                gjson = window.hWin.HEURIST4.util.isJSON(gjson);
+            }
+            if(!gjson){
+                if(force_clear) this.drawClearAll();
+                window.hWin.HEURIST4.msg.showMsgFlash('The text entered is not valid GeoJSON');
+                return false;
             }
 
             let that = this;
@@ -4519,13 +4488,16 @@ $.widget( "heurist.mapping", {
             }
             
             
-            let l2 = null
             try{
-                l2 = L.geoJSON(gjson);
-                __addDrawItems(l2);
+                const layer = L.geoJSON(gjson);
+                this.drawClearAll();
+                __addDrawItems(layer);
                 this.drawZoomTo();
+                return true;
             }catch(e){
-                /* continue regardless of error */
+                if(force_clear) this.drawClearAll();
+                window.hWin.HEURIST4.msg.showMsgFlash('The geometry could not be displayed on the map', 4000);
+                return false;
             }
     },   
     

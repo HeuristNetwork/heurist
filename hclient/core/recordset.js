@@ -301,9 +301,10 @@ mapDraw.js initial_wkt -> parseWKT -> GeoJSON -> _loadGeoJSON (as set of separat
                         if(geodata){
                             for(let m=0; m<geodata.length; m++){
                                 
-                                let geo_json = parseWKT(geodata[m].wkt);
+                                const geo = window.hWin.HEURIST4.geo;
+                                const geo_json = geo.getParsedWkt(geodata[m].wkt);
 
-                                if(geo_json){ //main shape
+                                if(!geo.getGeoValueError(geo_json)){ //main shape
                                     geovalues.push(geo_json);
                                     /*    
                                     //recID is place record ID - add it as separate item
@@ -566,13 +567,12 @@ mapDraw.js initial_wkt -> parseWKT -> GeoJSON -> _loadGeoJSON (as set of separat
         if(!isnull(geodata)){   
              let m, res = [];
              for(m=0; m<geodata.length; m++){
-                let g = geodata[m].split(' ');
-                let gt = g[0].split(':');
-                let geoRecID = (gt && gt.length==2)?gt[1]:0;
-                gt = gt[0];  //geotype
-                
-                g.shift(); //remove first
-                let wkt = g.join(' ');           
+                if(typeof geodata[m] !== 'string') continue;
+                const value = geodata[m].trim();
+                const prefix = /^\??(pl|p|l|c|r|m)(?::(\d+))?\s+/i.exec(value);
+                const gt = prefix ? prefix[1].toLowerCase() : '';
+                const geoRecID = prefix ? prefix[2] : 0;
+                const wkt = prefix ? value.slice(prefix[0].length) : value;
                 let oRes = {geotype:gt, wkt:wkt};
                 
                 if(geoRecID>0){

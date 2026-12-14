@@ -569,22 +569,11 @@ window.hWin.HEURIST4.geo = {
     wktValueToShapes:function(wkt, typeCode, _format){
 
         if(window.hWin.HEURIST4.util.isempty(typeCode)){
+            typeCode = /^\??(pl|p|l|c|r|m)(?::\d+)?\s+/i.exec(wkt.trim())?.[1];
+        }
 
-            let matches = wkt.match(/\??(\S{1,2})\s+(.*)/);
-            if (! matches) {
-                return; // Return undefined if no match
-            }
-            
-            if(matches.length>2){
-                typeCode = matches[1];
-                wkt = matches[2];
-            }else{
-                wkt = matches[1];
-            }
-        }   
-        
-        let gjson =  parseWKT(wkt);    //wkt to json via wellknown.js
-      
+        let gjson = this.getParsedWkt(wkt, true);
+
         let resdata;
         
         //special case to support old format for circles
@@ -623,34 +612,80 @@ window.hWin.HEURIST4.geo = {
     },
 
     /**
-     * Parses a WKT (Well-Known Text) string into a GeoJSON object.
-     * Optionally, it can check for and strip a Heurist-specific type prefix (e.g., "p ", "l ")
-     * from the WKT string before parsing. Uses the external `parseWKT` function (from wellknown.js).
+     * Parses WKT or GeoJSON text into a GeoJSON geometry.
      *
-     * @param {string} wkt - The WKT string to parse.
-     * @param {boolean} [checkWkt=false] - If true, attempts to identify and strip a Heurist type prefix
-     *                                     (e.g., "p ", "l ") from the `wkt` string before parsing.
-     * @returns {Object|string} The parsed GeoJSON object, or an empty string if `checkWkt` is true
-     *                          and no valid WKT string is found after attempting to strip a prefix.
-     *                          If `parseWKT` itself fails, its behavior will dictate the return (e.g., it might throw an error or return null).
+     * @param {string} wkt The geometry text.
+     * @param {boolean} [checkWkt=false] Strip a recognised Heurist type prefix.
+     * @returns {Object|null} The geometry, or null if the text cannot be parsed.
      */
     getParsedWkt: function(wkt, checkWkt=false){
 
+        if(typeof wkt !== 'string') return null;
+
+        wkt = wkt.trim();
         if(checkWkt){
-            let matches = wkt.match(/\??(\S{1,2})\s+(.*)/);
-
-            if(!matches){
-                return '';
-            }
-
-            if(matches.length > 2){
-                wkt = matches[2];
-            }else{
-                wkt = matches[1];
-            }
+            wkt = wkt.replace(/^\??(?:pl|p|l|c|r|m)(?::\d+)?\s+/i, '');
         }
 
-        return parseWKT(wkt); // see wellknown.js for parsing implementation
+        if(wkt.startsWith('{')){
+            const value = window.hWin.HEURIST4.util.isJSON(wkt);
+            if(value?.type === 'Feature') return value.geometry ?? null;
+            if(value?.type === 'FeatureCollection' && Array.isArray(value.features)){
+                return {type: 'GeometryCollection', geometries: value.features.map(feature => feature?.geometry)};
+            }
+            return value || null;
+        }
+
+        // wellknown accepts extra tuples and trailing text in POINT values.
+        if(/^(?:SRID=\d+;\s*)?POINT\b/i.test(wkt)){
+            const number = '[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:e[+-]?\\d+)?';
+            const point = new RegExp(
+                `^(?:SRID=\\d+;\\s*)?POINT(?:\\s+(Z))?\\s*\\(\\s*(${number})\\s+(${number})(?:\\s+(${number}))?\\s*\\)$`, 'i'
+            ).exec(wkt);
+            if(!point || (point[1] && point[4] === undefined)) return null;
+
+            return {type: 'Point', coordinates: point.slice(2).filter(value => value !== undefined).map(Number)};
+        }
+
+        return parseWKT(wkt.replace(/\s+/g, ' '));
+    },
+
+    getGeoValueError: function(geometry){
+        const invalid = 'Invalid data value (neither WKT nor GeoJSON), please edit';
+        if(!geometry) return invalid;
+
+        if(geometry.type === 'Feature') return this.getGeoValueError(geometry.geometry);
+        if(geometry.type === 'FeatureCollection' || geometry.type === 'GeometryCollection'){
+            const members = geometry.type === 'FeatureCollection' ? geometry.features : geometry.geometries;
+            if(!Array.isArray(members) || !members.length) return invalid;
+            for(const member of members){
+                const error = this.getGeoValueError(member);
+                if(error) return error;
+            }
+            return '';
+        }
+
+        const depths = {Point: 0, MultiPoint: 1, LineString: 1, MultiLineString: 2, Polygon: 2, MultiPolygon: 3};
+        if(!Object.hasOwn(depths, geometry.type)) return invalid;
+
+        function checkCoordinates(coordinates, depth){
+            if(!Array.isArray(coordinates) || !coordinates.length) return invalid;
+            if(depth > 0){
+                for(const part of coordinates){
+                    const error = checkCoordinates(part, depth - 1);
+                    if(error) return error;
+                }
+                return '';
+            }
+            if(coordinates.length < 2 || !coordinates.every(Number.isFinite)) return invalid;
+            if(coordinates.length > 2) return 'This field can only store longitude and latitude. Remove the extra coordinates and try again.';
+            if(Math.abs(coordinates[0]) > 180 || Math.abs(coordinates[1]) > 90){
+                return 'Coordinates out of range. Longitude must be between −180 and 180, and latitude between −90 and 90.';
+            }
+            return '';
+        }
+
+        return checkCoordinates(geometry.coordinates, depths[geometry.type]);
     },
 
     /**
@@ -668,19 +703,10 @@ window.hWin.HEURIST4.geo = {
     wktValueToDescription:function(wkt, simple_polygon = false){
 
         let decPoints = 7;
-        let matches = wkt.match(/\??(\S{1,2})\s+(.*)/);
-        if (! matches) {
-            return { type:'', summary:''};
-        }
-        let typeCode = '';
-        if(matches.length>2){
-            typeCode = matches[1];
-            wkt = matches[2];
-        }else{
-            wkt = matches[1];
-        }
+        const typeCode = /^\??(pl|p|l|c|r|m)(?::\d+)?\s+/i.exec(wkt.trim())?.[1];
+        const gjson = this.getParsedWkt(wkt, true);
+        if(this.getGeoValueError(gjson)) return {type: '', summary: ''};
 
-        let gjson = window.hWin.HEURIST4.geo.getParsedWkt(wkt, false);
         let resdata = window.hWin.HEURIST4.geo.prepareGeoJSON(gjson, null, 'google');
 
         if($.isEmptyObject(resdata)){

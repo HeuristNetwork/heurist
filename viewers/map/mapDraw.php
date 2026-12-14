@@ -131,12 +131,14 @@ if(true || $_SERVER["SERVER_NAME"]=='localhost'||$_SERVER["SERVER_NAME"]=='127.0
                     let buttons = {};
                     let $dlg;
 
-                    $('#get-coord-wkt').trigger('change');
-                    $('#geodata_textarea').trigger('keyup');
+                    $('input[name="get-coord-format"]:checked').trigger('change');
+                    if(!$('#geodata_textarea').val() && initial_wkt){
+                        $('#geodata_textarea').val(initial_wkt);
+                    }
 
                     buttons[labelSet] = () => {
 
-                        let geodata = $dlg.find('#geodata_textarea').val();
+                        let geodata = $dlg.find('#geodata_textarea').val().trim();
 
                         if(!window.hWin.HEURIST4.util.isJSON(geodata) && geodata !== ''){
 
@@ -145,22 +147,20 @@ if(true || $_SERVER["SERVER_NAME"]=='localhost'||$_SERVER["SERVER_NAME"]=='127.0
                             geodata = geodata.replace(/\s*\(\s*/g, '(');// remove space before+after left bracket
                             geodata = geodata.replace(/\s*\)/g, ')');// remove space before right bracket
 
-                            if(geodata.indexOf('POINT') >= 0){
-                                geodata = geodata.replace(/\,\s*/g, ' ');// replace comma | comma+space with a single space
-                            }
+                            // Accept a comma between the two ordinates of a single point.
+                            // Commas between points or geometries are WKT separators.
+                            geodata = geodata.replace(/^POINT\(([^(),\s]+)\s*,\s*([^(),\s]+)\)$/, 'POINT($1 $2)');
 
                             $dlg.find('#geodata_textarea').val(geodata);
                         }
 
-                        mapping.mapping( 'drawLoadGeometry', geodata);
-                        $dlg.dialog('close');
+                        if(mapping.mapping('drawLoadGeometry', geodata) === true){
+                            $dlg.dialog('close');
+                        }
                     };
                     buttons[labelCancel] = () => {
                         $dlg.dialog('close');
                     };
-
-                    let defaultFormat = parseWKT($('#geodata_textarea').val()) ? 'get-coord-wkt' : 'get-coord-json';
-                    $(`#${defaultFormat}`).prop('checked', true);
 
                     $dlg = window.hWin.HEURIST4.msg.showElementAsDialog({
                         window:top,
@@ -177,9 +177,9 @@ if(true || $_SERVER["SERVER_NAME"]=='localhost'||$_SERVER["SERVER_NAME"]=='127.0
                     click: (e) => {
 
                         let $textarea = $(e.target).parents('#get-set-coordinates').find('#geodata_textarea');
-                        let $checkbox = $(e.target).parents('#get-set-coordinates').find('#get-coord-wkt');
+                        let isWkt = $(e.target).parents('#get-set-coordinates').find('#get-coord-wkt').is(':checked');
 
-                        let originalGeo = getGeometryFromMap($checkbox.attr('id') === 'get-coord-wkt' ? 'wkt' : 'geojson');
+                        let originalGeo = getGeometryFromMap(isWkt ? 'wkt' : 'geojson');
                         if(!window.hWin.HEURIST4.util.isempty(originalGeo)){
                             $textarea.val(originalGeo);
                             $(e.target).hide();
@@ -207,11 +207,10 @@ if(true || $_SERVER["SERVER_NAME"]=='localhost'||$_SERVER["SERVER_NAME"]=='127.0
 
                 $('input[name="get-coord-format"]').on({change:function(e){
 
-                    var is_checked = $(e.target).is(':checked');
                     var el_name = $(e.target).attr('id');
                     var el_text = $(e.target).parents('#get-set-coordinates').find('#geodata_textarea');
 
-                    el_text.val(getGeometryFromMap(el_name == 'get-coord-wkt' ? 'wkt' : 'geojson'));
+                    el_text.val(getGeometryFromMap(el_name == 'get-coord-wkt' ? 'wkt' : 'geojson')).trigger('keyup');
                 }});
 
             }
@@ -236,11 +235,16 @@ if(true || $_SERVER["SERVER_NAME"]=='localhost'||$_SERVER["SERVER_NAME"]=='127.0
             //
             function getWktAndClose(){
 
-                    $('.rightpanel').hide();
-
                     var res = mapping.mapping( 'drawGetWkt', false );
 
                     if( res!==false ){
+                        const geo = window.hWin.HEURIST4.geo;
+                        const error = geo.getGeoValueError(geo.getParsedWkt(res));
+                        if(error){
+                            window.hWin.HEURIST4.msg.showMsgFlash(error, 4000);
+                            return;
+                        }
+
                         //type code is not required for new code. this is for backward capability
                         var typeCode = 'm';
                         if(res.indexOf('GEOMETRYCOLLECTION')<0 && res.indexOf('MULTI')<0){
@@ -318,16 +322,6 @@ if(true || $_SERVER["SERVER_NAME"]=='localhost'||$_SERVER["SERVER_NAME"]=='127.0
                         window.hWin.HEURIST4.msg.showMsgFlash(sMsgDigizeSearch, 2000);
                     }else{
                         window.hWin.HEURIST4.msg.showMsgFlash('You have to draw a shape', 2000);
-                    }
-
-                    //restore controls
-                    if(is_geofilter || imageurl){
-                        $('#rightpanel').hide();
-                        $('#spatial_filter').show();
-                        $('#cbAllowMulti').prop('checked', false);
-                    }else{
-                        $('#rightpanel').show();
-                        $('#spatial_filter').hide();
                     }
             }
 
@@ -432,13 +426,12 @@ if(true || $_SERVER["SERVER_NAME"]=='localhost'||$_SERVER["SERVER_NAME"]=='127.0
 
                 if( !window.hWin.HEURIST4.util.isempty(initial_wkt) && initial_wkt!='undefined' ){ //params && params['wkt']
 
-                    if(initial_wkt.indexOf('GEOMETRYCOLLECTION')>=0 || initial_wkt.indexOf('MULTI')>=0){
-                        $('#cbAllowMulti').prop('checked',true);
-                    }
+                    $('#cbAllowMulti').prop('checked', !is_geofilter && !imageurl
+                        && /GEOMETRYCOLLECTION|MULTI/i.test(initial_wkt));
 
-                    mapping.mapping('drawLoadWKT', initial_wkt, false);
+                    const loaded = mapping.mapping('drawLoadWKT', initial_wkt, true);
 
-                    if(zoom_with_delay){
+                    if(loaded && zoom_with_delay){
                         setTimeout(function(){
                                 mapping.mapping( 'drawZoomTo' );
 

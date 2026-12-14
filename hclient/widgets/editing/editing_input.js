@@ -3643,23 +3643,14 @@ $.widget( "heurist.editing_input", {
                 if(geovalue.summary && geovalue.summary != ''){
                     $input.val(geovalue.type+'  '+geovalue.summary).css('cursor','hand');
                 }else if(!window.hWin.HEURIST4.util.isempty(value)){
-                    let parsedWkt = window.hWin.HEURIST4.geo.getParsedWkt(value, true);
-                    if(parsedWkt == '' || parsedWkt == null){
-                        $input.val('');
-                        $('<span>').addClass('geo-badvalue').css({'display': 'inline-block', 'margin-left': '5px'}).text('Bad value: ' + value).appendTo($inputdiv);
-                    }else{
-                        if(parsedWkt.type == 'Point'){
-
-                            let invalid = '';
-                            if(Math.abs(parsedWkt.coordinates[0]) > 180){
-                                invalid = 'longitude is';
-                            }
-                            if(Math.abs(parsedWkt.coordinates[1]) > 90){
-                                invalid = (invalid != '') ? 'longitude and latitude are' : 'latitude is';
-                            }
-                            $('<span>').addClass('geo-badvalue').css({'display': 'inline-block', 'margin-left': '5px', color: 'red'}).text(invalid + ' outside of range').appendTo($inputdiv);
-                        }
-                    }
+                    const geo = window.hWin.HEURIST4.geo;
+                    const error = geo.getGeoValueError(geo.getParsedWkt(value, true))
+                        || 'Invalid data value (neither WKT nor GeoJSON), please edit';
+                    $input.val('');
+                    $('<div>', {class: 'geo-badvalue heurist-prompt ui-state-error'})
+                        .text(error)
+                        .append($('<div>').text('"' + value + '"'))
+                        .appendTo($inputdiv);
                 }
                       
                 let __show_mapdigit_dialog = function (event){
@@ -3719,7 +3710,7 @@ $.widget( "heurist.editing_input", {
                                         $input.val(geovalue.type+'  '+geovalue.summary);
                                         $input.trigger('change');
 
-                                        $inputdiv.find('span.geo-badvalue').remove();
+                                        $inputdiv.find('.geo-badvalue').remove();
                                     }
                                     
                                     //$input.val(location.type+' '+location.wkt)

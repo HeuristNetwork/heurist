@@ -222,7 +222,11 @@ class DbVerify {
 
                 $resMsg = '';
                 $idx++;
-                if(@$row['wkt']){
+                if(isset($row['invalid_geo_value'])){
+                    $dtl_value = htmlspecialchars($row['geo_error'] ?? 'Invalid data value (neither WKT nor GeoJSON), please edit',
+                        ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8').'<br>&quot;'
+                        .htmlspecialchars($row['invalid_geo_value'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8').'&quot;';
+                }elseif(@$row['wkt']){
                     $dtl_value = $row['wkt'];
                 }else{
                     $dtl_value = strip_tags($row['dtl_Value'],'<span>');
@@ -2201,7 +2205,7 @@ ORDER BY child.dtl_RecID";
         $mysqli = $this->mysqli;
 
 
-        $query = 'SELECT dtl_ID, rec_ID, rec_Title, rec_RecTypeID, dtl_Value, dtl_Geo, ST_asWKT(dtl_Geo) AS wkt, IF(rst_DisplayName IS NULL, dty_Name, rst_DisplayName) as dty_Name
+        $query = 'SELECT dtl_ID, dty_ID, rec_ID, rec_Title, rec_RecTypeID, dtl_Value, dtl_Geo, ST_asWKT(dtl_Geo) AS wkt, IF(rst_DisplayName IS NULL, dty_Name, rst_DisplayName) as dty_Name
                   FROM Records
                   INNER JOIN recDetails ON rec_ID = dtl_RecID
                   INNER JOIN defDetailTypes ON dty_ID = dtl_DetailTypeID
@@ -2238,38 +2242,23 @@ ORDER BY child.dtl_RecID";
 
         while ($row = $res->fetch_assoc()){
 
-            if($row['dtl_Geo'] == null){ // Missing geo data
-                array_push($bibs1, $row);
-                continue;
-            }
+            $storedValue = (string)$row['dtl_Value'];
+            $isTypeCode = preg_match('/^(p|l|pl|c|r|m)$/i', trim($storedValue));
 
-            $dtl_Value = $row['dtl_Value'];
-
-            $geoType = super_trim(substr($dtl_Value, 0, 2));
-            $hasGeoType = false;
-
-            if($geoType=='p'||$geoType=='l'||$geoType=='pl'||$geoType=='c'||$geoType=='r'||$geoType=='m'){
-                $geoValue = super_trim(substr($dtl_Value, 2));
-                $hasGeoType = true;
-            }else{
-                $geoValue = super_trim($dtl_Value);
-                if(strpos($geoValue, 'GEOMETRYCOLLECTION')!==false || strpos($geoValue, 'MULTI')!==false){
-                    $geoType = "m";
-                    $hasGeoType = true;
-                }elseif(strpos($geoValue,'POINT')!==false){
-                    $geoType = "p";
-                    $hasGeoType = true;
-                }elseif(strpos($geoValue,'LINESTRING')!==false){
-                    $geoType = "l";
-                    $hasGeoType = true;
-                }elseif(strpos($geoValue,'POLYGON')!==false){ //MULTIPOLYGON
-                    $geoType = "pl";
-                    $hasGeoType = true;
+            // Legacy text can be valid geometry even when the spatial column is missing.
+            // Report that as missing spatial data, and retain malformed text for repair.
+            if(!$isTypeCode && trim($storedValue)!==''){
+                list($type, $valueOrError) = prepareGeoValue($mysqli, $storedValue);
+                if($type===false){
+                    $row['invalid_geo_value'] = $storedValue;
+                    $row['geo_error'] = $valueOrError;
+                    $bibs3[] = $row;
+                    continue;
                 }
             }
 
-            if(!$hasGeoType){ // invalid geo type
-                array_push($bibs1, $row);
+            if($row['dtl_Geo'] === null || trim($storedValue)===''){
+                $bibs1[] = $row;
                 continue;
             }
 
@@ -2310,7 +2299,9 @@ ORDER BY child.dtl_RecID";
                                     break;
                                 }
                         }else{
-                            array_push($bibs2, $row);
+                            $row['invalid_geo_value'] = $row['wkt'];
+                            $row['geo_error'] = 'Coordinates out of range. Longitude must be between −180 and 180, and latitude between −90 and 90.';
+                            $bibs2[] = $row;
                             if( $is_wrong_long ){
                                 array_push($ids2_lng, $row['rec_ID']);
                             }
@@ -2319,11 +2310,13 @@ ORDER BY child.dtl_RecID";
                         continue;
                     }
                 }else{ // is invalid
-                    array_push($bibs3, $row);
+                    $row['invalid_geo_value'] = $row['wkt'] ?? $storedValue;
+                    $bibs3[] = $row;
                     continue;
                 }
             }catch(\Exception $e){ // it is invalid, viewed as a string without numbers/numbers separated with a comma + no spaces
-                array_push($bibs3, $row);
+                $row['invalid_geo_value'] = $row['wkt'] ?? $storedValue;
+                $bibs3[] = $row;
                 continue;
             }
         } //while
