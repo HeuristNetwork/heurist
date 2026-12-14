@@ -41,29 +41,29 @@ do { if ($result = $db->store_result()) { $result->free(); } } while ($db->more_
 class CalculationTestSystem {
     private $db;
     public $settings;
-    function __construct($db) { $this->db = $db; $this->settings = new class {
-        function get($key) { return $key === 'sys_dbVersion' ? '1.3.14' : 0; }
-        function isDbVersionAtLeast($version) { return true; }
-        function getDatabaseSetting($name) { return null; }
+    public function __construct($db) { $this->db = $db; $this->settings = new class {
+        public function get($key) { return $key === 'sys_dbVersion' ? '1.3.14' : 0; }
+        public function isDbVersionAtLeast($version) { return true; }
+        public function getDatabaseSetting($name) { return null; }
     }; }
-    function getMysqli() { return $this->db; }
-    function dbname() { return $this->db->query('SELECT DATABASE()')->fetch_row()[0]; }
-    function getSysDir($kind) { $dir = '/tmp/calculation-test/'.$kind.'/'; @mkdir($dir, 0777, true); return $dir; }
-    function getCurrentUser() { return array('ugr_ID'=>2, 'ugr_Groups'=>array()); }
-    function getUserId() { return 2; }
-    function hasAccess() { return true; }
-    function isAdmin() { return true; }
-    function clearError() {}
-    function userGetPreference($name) { return $name === 'layout_language' ? 'eng' : null; }
-    function getUserGroupIds() { return array(); }
-    function getConstant($name) { return defined($name) ? constant($name) : null; }
-    function defineConstant($name) {
+    public function getMysqli() { return $this->db; }
+    public function dbname() { return $this->db->query('SELECT DATABASE()')->fetch_row()[0]; }
+    public function getSysDir($kind) { $dir = '/tmp/calculation-test/'.$kind.'/'; @mkdir($dir, 0777, true); return $dir; }
+    public function getCurrentUser() { return array('ugr_ID'=>2, 'ugr_Groups'=>array()); }
+    public function getUserId() { return 2; }
+    public function hasAccess() { return true; }
+    public function isAdmin() { return true; }
+    public function clearError() {}
+    public function userGetPreference($name) { return $name === 'layout_language' ? 'eng' : null; }
+    public function getUserGroupIds() { return array(); }
+    public function getConstant($name) { return defined($name) ? constant($name) : null; }
+    public function defineConstant($name) {
         $codes = array('RT_RELATION'=>1,'DT_PRIMARY_RESOURCE'=>7,'DT_TARGET_RESOURCE'=>5,'DT_RELATION_TYPE'=>6,'DT_NAME'=>1,
             'RT_CMS_HOME'=>99,'RT_CMS_PAGE'=>100,'DT_EXTENDED_DESCRIPTION'=>4);
         if (!defined($name) && isset($codes[$name])) { define($name,$codes[$name]); }
         return defined($name);
     }
-    function addError($code, $message, $extra = '') { throw new RuntimeException($message.' '.$extra); }
+    public function addError($code, $message, $extra = '') { throw new RuntimeException($message.' '.$extra); }
 }
 $system = new CalculationTestSystem($db);
 $db->query("INSERT INTO defRecTypes (rty_ID,rty_Name,rty_TitleMask) VALUES (1,'Relationship','[3]'),(104,'Item','[1]'),(114,'Housing Location','[1]'),(115,'Box','[1]')");
