@@ -25,6 +25,7 @@
   "require-dev": {
     "symplify/easy-coding-standard": "^13.3",
     "phpstan/phpstan": "^2.3",
-    "phpunit/phpunit": "^13"
+    "phpunit/phpunit": "^13",
+    "rector/rector": "^2.9"
   }
 }

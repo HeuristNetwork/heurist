@@ -18,6 +18,7 @@ return ECSConfig::configure()
         __DIR__ . '/server_management',
         __DIR__ . '/srv',
         __DIR__ . '/startup',
+        __DIR__ . '/tests',
         __DIR__ . '/viewers',
     ])
     // include *.php files in the root directory
