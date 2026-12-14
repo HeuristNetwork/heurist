@@ -67,6 +67,12 @@ parameters:
 			path: admin/harvest/HarvestConfig.php
 
 		-
+			message: '#^Call to method label\(\) on an unknown class SourceDataset\.$#'
+			identifier: class.notFound
+			count: 1
+			path: admin/harvest/HarvestHelpers.php
+
+		-
 			message: '#^Parameter \$set of function ensureUniqueConceptNameForInsert\(\) has invalid type SourceDataset\.$#'
 			identifier: class.notFound
 			count: 1
@@ -165,6 +171,60 @@ parameters:
 		-
 			message: '#^Constant HEURIST_SCRATCH_DIR not found\.$#'
 			identifier: constant.notFound
+			count: 1
+			path: admin/utilities/bulkEmailSystem.php
+
+		-
+			message: '#^PHPDoc tag @method has invalid value \(array\<string, array\> getErrorLog\)\: Unexpected token "\\n \* ", expected ''\('' at offset 1255 on line 28$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: admin/utilities/bulkEmailSystem.php
+
+		-
+			message: '#^PHPDoc tag @method has invalid value \(array\|int exportReceipt\)\: Unexpected token "\\n ", expected ''\('' at offset 1290 on line 29$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: admin/utilities/bulkEmailSystem.php
+
+		-
+			message: '#^PHPDoc tag @method has invalid value \(int constructEmails\)\: Unexpected token "\\n \* ", expected ''\('' at offset 1090 on line 23$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: admin/utilities/bulkEmailSystem.php
+
+		-
+			message: '#^PHPDoc tag @method has invalid value \(int createListFromArray\)\: Unexpected token "\\n \* ", expected ''\('' at offset 1159 on line 25$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: admin/utilities/bulkEmailSystem.php
+
+		-
+			message: '#^PHPDoc tag @method has invalid value \(int exportDetailsToCSV\)\: Unexpected token "\\n \* ", expected ''\('' at offset 1124 on line 24$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: admin/utilities/bulkEmailSystem.php
+
+		-
+			message: '#^PHPDoc tag @method has invalid value \(int processFormData\)\: Unexpected token "\\n \* ", expected ''\('' at offset 1059 on line 22$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: admin/utilities/bulkEmailSystem.php
+
+		-
+			message: '#^PHPDoc tag @method has invalid value \(string getError\)\: Unexpected token "\\n \* ", expected ''\('' at offset 1186 on line 26$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: admin/utilities/bulkEmailSystem.php
+
+		-
+			message: '#^PHPDoc tag @method has invalid value \(string getLog\)\: Unexpected token "\\n \* ", expected ''\('' at offset 1211 on line 27$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: admin/utilities/bulkEmailSystem.php
+
+		-
+			message: '#^PHPDoc tag @return contains unresolvable type\.$#'
+			identifier: return.unresolvableType
 			count: 1
 			path: admin/utilities/bulkEmailSystem.php
 
@@ -475,6 +535,30 @@ parameters:
 			path: admin/verification/rebuildCalculatedFields.php
 
 		-
+			message: '#^Part \$results\[''records''\]\[''invalid''\] \(non\-empty\-array\<int\>\) of encapsed string cannot be cast to string\.$#'
+			identifier: encapsedStringPart.nonString
+			count: 1
+			path: admin/verification/rebuildEntryMasks.php
+
+		-
+			message: '#^Part \$results\[''records''\]\[''skipped''\] \(non\-empty\-array\<int\>\) of encapsed string cannot be cast to string\.$#'
+			identifier: encapsedStringPart.nonString
+			count: 1
+			path: admin/verification/rebuildEntryMasks.php
+
+		-
+			message: '#^Part \$results\[''records''\]\[''title_error''\] \(non\-empty\-array\<int\>\) of encapsed string cannot be cast to string\.$#'
+			identifier: encapsedStringPart.nonString
+			count: 1
+			path: admin/verification/rebuildEntryMasks.php
+
+		-
+			message: '#^Part \$results\[''records''\]\[''updated''\] \(non\-empty\-array\<int\>\) of encapsed string cannot be cast to string\.$#'
+			identifier: encapsedStringPart.nonString
+			count: 1
+			path: admin/verification/rebuildEntryMasks.php
+
+		-
 			message: '#^Variable \$system might not be defined\.$#'
 			identifier: variable.undefined
 			count: 9
@@ -485,6 +569,12 @@ parameters:
 			identifier: variable.undefined
 			count: 1
 			path: admin/verification/rebuildLuceneIndices.php
+
+		-
+			message: '#^Binary operation "\." between ''ids\:'' and non\-empty\-list\<int\> results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 1
+			path: admin/verification/rebuildRecordTitles.php
 
 		-
 			message: '#^Constant DT_NAME not found\.$#'
@@ -685,6 +775,12 @@ parameters:
 			path: export/dbbackup/exportMyDataPopup.php
 
 		-
+			message: '#^PHPDoc tag @var does not specify variable name\.$#'
+			identifier: varTag.noVariable
+			count: 7
+			path: export/dbbackup/exportMyDataPopup.php
+
+		-
 			message: '#^Variable \$system might not be defined\.$#'
 			identifier: variable.undefined
 			count: 51
@@ -763,8 +859,32 @@ parameters:
 			path: export/xml/flathml.php
 
 		-
+			message: '#^Function openTag\(\) has invalid return type type\.$#'
+			identifier: class.notFound
+			count: 1
+			path: export/xml/flathml.php
+
+		-
 			message: '#^Function openTag\(\) should return type but return statement is missing\.$#'
 			identifier: return.missing
+			count: 1
+			path: export/xml/flathml.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(\$ret a comma separated list of recIDs of other record recIDs\)\: Unexpected token "\$ret", expected type at offset 652 on line 10$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: export/xml/flathml.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(\$ret a comma separated list of recIDs of pointed_to_by records\)\: Unexpected token "\$ret", expected type at offset 658 on line 10$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: export/xml/flathml.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(\$ret a comma separated list of recIDs\)\: Unexpected token "\$ret", expected type at offset 537 on line 8$#'
+			identifier: phpDoc.parseError
 			count: 1
 			path: export/xml/flathml.php
 
@@ -813,6 +933,12 @@ parameters:
 		-
 			message: '#^Constant DT_START_DATE not found\.$#'
 			identifier: constant.notFound
+			count: 1
+			path: export/xml/kml.php
+
+		-
+			message: '#^PHPDoc tag @var does not specify variable name\.$#'
+			identifier: varTag.noVariable
 			count: 1
 			path: export/xml/kml.php
 
@@ -1579,6 +1705,12 @@ parameters:
 			path: hserv/controller/databaseController.php
 
 		-
+			message: '#^Comparison operation "\>" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: greater.invalid
+			count: 1
+			path: hserv/controller/entityScrudSrv.php
+
+		-
 			message: '#^Constant HEURIST_THUMB_DIR not found\.$#'
 			identifier: constant.notFound
 			count: 2
@@ -1651,6 +1783,18 @@ parameters:
 			path: hserv/controller/indexController.php
 
 		-
+			message: '#^Call to an undefined method RecordsBatch\:\:coordinatesToDecimal\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: hserv/controller/record_batch.php
+
+		-
+			message: '#^Call to an undefined method RecordsBatch\:\:createIiifAnnotationThumbnails\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: hserv/controller/record_batch.php
+
+		-
 			message: '#^Variable \$glb_curl_error might not be defined\.$#'
 			identifier: variable.undefined
 			count: 1
@@ -1659,6 +1803,12 @@ parameters:
 		-
 			message: '#^Constant HEURIST_RTY_ICON not found\.$#'
 			identifier: constant.notFound
+			count: 1
+			path: hserv/controller/rectype_relations.php
+
+		-
+			message: '#^Parameter \#1 \(array\) of echo cannot be converted to string\.$#'
+			identifier: echo.nonString
 			count: 1
 			path: hserv/controller/rectype_relations.php
 
@@ -1711,6 +1861,24 @@ parameters:
 			path: hserv/dbaccess/utils_db.php
 
 		-
+			message: '#^PHPDoc tag @param for parameter \$db with type string\|null is not subtype of native type string\.$#'
+			identifier: parameter.phpDocType
+			count: 1
+			path: hserv/dbaccess/utils_db.php
+
+		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$mysqli$#'
+			identifier: parameter.notFound
+			count: 2
+			path: hserv/dbaccess/utils_db.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(int \< 0 if \$str1 is less than \$str2; \> 0 if \$str1 is greater than \$str2, and 0 if they are equal\.\)\: Unexpected token "if", expected ''\>'' at offset 282 on line 7$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: hserv/dbaccess/utils_db.php
+
+		-
 			message: '#^Variable \$db_name in isset\(\) always exists and is not nullable\.$#'
 			identifier: isset.variable
 			count: 1
@@ -1759,6 +1927,12 @@ parameters:
 			path: hserv/entity/DbDefRecStructure.php
 
 		-
+			message: '#^Method hserv\\entity\\DbDefRecStructure\:\:batch_action\(\) should return array\|bool\|null but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: hserv/entity/DbDefRecStructure.php
+
+		-
 			message: '#^Variable \$rectypes in empty\(\) always exists and is not falsy\.$#'
 			identifier: empty.variable
 			count: 1
@@ -1783,6 +1957,12 @@ parameters:
 			path: hserv/entity/DbDefRecStructure.php
 
 		-
+			message: '#^Call to method query\(\) on an unknown class hserv\\entity\\mysqli\.$#'
+			identifier: class.notFound
+			count: 1
+			path: hserv/entity/DbDefRecTypes.php
+
+		-
 			message: '#^Constant RT_CMS_HOME not found\.$#'
 			identifier: constant.notFound
 			count: 2
@@ -1791,6 +1971,18 @@ parameters:
 		-
 			message: '#^Constant RT_CMS_PAGE not found\.$#'
 			identifier: constant.notFound
+			count: 1
+			path: hserv/entity/DbDefRecTypes.php
+
+		-
+			message: '#^Parameter \$mysqli of method hserv\\entity\\DbDefRecTypes\:\:processRecordType\(\) has invalid type hserv\\entity\\mysqli\.$#'
+			identifier: class.notFound
+			count: 1
+			path: hserv/entity/DbDefRecTypes.php
+
+		-
+			message: '#^Parameter \$mysqli of method hserv\\entity\\DbDefRecTypes\:\:updateTitleMask\(\) has invalid type hserv\\entity\\mysqli\.$#'
+			identifier: class.notFound
 			count: 1
 			path: hserv/entity/DbDefRecTypes.php
 
@@ -2047,6 +2239,12 @@ parameters:
 			path: hserv/filestore/FilestoreHarvest.php
 
 		-
+			message: '#^Trying to invoke '' is ignored\. Folder '' but it''s not a callable\.$#'
+			identifier: callable.nonCallable
+			count: 1
+			path: hserv/filestore/FilestoreHarvest.php
+
+		-
 			message: '#^Variable \$allowed_system_folders in empty\(\) always exists and is not falsy\.$#'
 			identifier: empty.variable
 			count: 1
@@ -2155,6 +2353,30 @@ parameters:
 			path: hserv/records/batch/file/RecordsBatchUploadToRepository.php
 
 		-
+			message: '#^Access to property \$debugging on an unknown class Smarty\.$#'
+			identifier: class.notFound
+			count: 2
+			path: hserv/records/edit/recordModify.php
+
+		-
+			message: '#^Access to property \$error_reporting on an unknown class Smarty\.$#'
+			identifier: class.notFound
+			count: 2
+			path: hserv/records/edit/recordModify.php
+
+		-
+			message: '#^Call to method assign\(\) on an unknown class Smarty\.$#'
+			identifier: class.notFound
+			count: 3
+			path: hserv/records/edit/recordModify.php
+
+		-
+			message: '#^Call to method fetch\(\) on an unknown class Smarty\.$#'
+			identifier: class.notFound
+			count: 1
+			path: hserv/records/edit/recordModify.php
+
+		-
 			message: '#^Constant DT_CMS_EXTFILES not found\.$#'
 			identifier: constant.notFound
 			count: 1
@@ -2257,6 +2479,12 @@ parameters:
 			path: hserv/records/edit/recordModify.php
 
 		-
+			message: '#^Parameter \$smarty of function executeSmarty\(\) has invalid type Smarty\.$#'
+			identifier: class.notFound
+			count: 1
+			path: hserv/records/edit/recordModify.php
+
+		-
 			message: '#^Result of function findAndUpdateAffectedCalcFields \(void\) is used\.$#'
 			identifier: function.void
 			count: 1
@@ -2351,6 +2579,12 @@ parameters:
 			identifier: constant.notFound
 			count: 3
 			path: hserv/records/export/ExportRecords.php
+
+		-
+			message: '#^Call to method write\(\) on an unknown class GeoJSON\.$#'
+			identifier: class.notFound
+			count: 1
+			path: hserv/records/export/ExportRecordsGEOJSON.php
 
 		-
 			message: '#^Constant DT_END_DATE not found\.$#'
@@ -2455,9 +2689,39 @@ parameters:
 			path: hserv/records/export/ExportRecordsJSON.php
 
 		-
+			message: '#^Cannot call method getTermConceptID\(\) on array\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: hserv/records/export/ExportRecordsRDF.php
+
+		-
+			message: '#^Cannot call method getTermField\(\) on array\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: hserv/records/export/ExportRecordsRDF.php
+
+		-
+			message: '#^Cannot call method getTermLabel\(\) on array\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: hserv/records/export/ExportRecordsRDF.php
+
+		-
+			message: '#^Cannot call method getTermReferenceURL\(\) on array\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: hserv/records/export/ExportRecordsRDF.php
+
+		-
 			message: '#^Constant HEURIST_REF not found\.$#'
 			identifier: constant.notFound
 			count: 7
+			path: hserv/records/export/ExportRecordsRDF.php
+
+		-
+			message: '#^PHPDoc tag @var does not specify variable name\.$#'
+			identifier: varTag.noVariable
+			count: 1
 			path: hserv/records/export/ExportRecordsRDF.php
 
 		-
@@ -2477,6 +2741,12 @@ parameters:
 			identifier: staticMethod.void
 			count: 1
 			path: hserv/records/export/ExportRecordsROCRATE.php
+
+		-
+			message: '#^Comparison operation "\>" between non\-empty\-list\<string\> and 1 results in an error\.$#'
+			identifier: greater.invalid
+			count: 1
+			path: hserv/records/export/RecordsExportCSV.php
 
 		-
 			message: '#^Constant DT_PARENT_ENTITY not found\.$#'
@@ -2511,6 +2781,24 @@ parameters:
 		-
 			message: '#^Access to an undefined static property ImportAction\:\:\$tot_count\.$#'
 			identifier: staticProperty.notFound
+			count: 1
+			path: hserv/records/import/importAction.php
+
+		-
+			message: '#^Call to method read\(\) on an unknown class GeoJSON\.$#'
+			identifier: class.notFound
+			count: 1
+			path: hserv/records/import/importAction.php
+
+		-
+			message: '#^Call to method write\(\) on an unknown class GeoJSON\.$#'
+			identifier: class.notFound
+			count: 1
+			path: hserv/records/import/importAction.php
+
+		-
+			message: '#^Call to method write\(\) on an unknown class wkt\.$#'
+			identifier: class.notFound
 			count: 1
 			path: hserv/records/import/importAction.php
 
@@ -2653,6 +2941,30 @@ parameters:
 			path: hserv/records/import/importHeurist.php
 
 		-
+			message: '#^Call to an undefined method DOMNode\:\:getAttribute\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: hserv/records/import/importParser.php
+
+		-
+			message: '#^Call to an undefined method DOMNode\:\:getElementsByTagName\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: hserv/records/import/importParser.php
+
+		-
+			message: '#^Call to method read\(\) on an unknown class KML\.$#'
+			identifier: class.notFound
+			count: 1
+			path: hserv/records/import/importParser.php
+
+		-
+			message: '#^Call to method write\(\) on an unknown class WKT\.$#'
+			identifier: class.notFound
+			count: 1
+			path: hserv/records/import/importParser.php
+
+		-
 			message: '#^Constant DT_EXTENDED_DESCRIPTION not found\.$#'
 			identifier: constant.notFound
 			count: 1
@@ -2781,6 +3093,12 @@ parameters:
 		-
 			message: '#^Method SortPhrase\:\:makeSQL\(\) should return array but return statement is missing\.$#'
 			identifier: return.missing
+			count: 1
+			path: hserv/records/search/composeSqlOld.php
+
+		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$table_name$#'
+			identifier: parameter.notFound
 			count: 1
 			path: hserv/records/search/composeSqlOld.php
 
@@ -3091,6 +3409,18 @@ parameters:
 			path: hserv/report/ReportExecute.php
 
 		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$template$#'
+			identifier: parameter.notFound
+			count: 1
+			path: hserv/report/ReportExecute.php
+
+		-
+			message: '#^PHPDoc tag @var does not specify variable name\.$#'
+			identifier: varTag.noVariable
+			count: 1
+			path: hserv/report/ReportExecute.php
+
+		-
 			message: '#^Regex pattern is invalid\: Unknown modifier ''g'' in pattern\: @\(\?\:\^\<body\[\^\>\]\*\>\)\|\(\?\:\</body\>\$\)@g$#'
 			identifier: regexp.pattern
 			count: 1
@@ -3127,6 +3457,12 @@ parameters:
 			path: hserv/report/ReportExecute.php
 
 		-
+			message: '#^Call to method write\(\) on an unknown class GeoJSON\.$#'
+			identifier: class.notFound
+			count: 1
+			path: hserv/report/ReportRecord.php
+
+		-
 			message: '#^Instantiated class GeoJSON not found\.$#'
 			identifier: class.notFound
 			count: 1
@@ -3136,6 +3472,12 @@ parameters:
 			message: '#^Method hserv\\report\\ReportRecord\:\:composeRecLink\(\) should return string but return statement is missing\.$#'
 			identifier: return.missing
 			count: 1
+			path: hserv/report/ReportRecord.php
+
+		-
+			message: '#^PHPDoc tag @var does not specify variable name\.$#'
+			identifier: varTag.noVariable
+			count: 2
 			path: hserv/report/ReportRecord.php
 
 		-
@@ -3190,6 +3532,18 @@ parameters:
 			message: '#^Constant DT_SHORT_SUMMARY not found\.$#'
 			identifier: constant.notFound
 			count: 2
+			path: hserv/structure/edit/saveStructureLib.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(\$ret \- if success this is ID of term, if failure \- error string\)\: Unexpected token "\$ret", expected type at offset 339 on line 11$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: hserv/structure/edit/saveStructureLib.php
+
+		-
+			message: '#^Part \$trmID \(array\) of encapsed string cannot be cast to string\.$#'
+			identifier: encapsedStringPart.nonString
+			count: 1
 			path: hserv/structure/edit/saveStructureLib.php
 
 		-
@@ -3271,6 +3625,18 @@ parameters:
 			path: hserv/structure/search/dbsData.php
 
 		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$getAllDescentTerms$#'
+			identifier: parameter.notFound
+			count: 1
+			path: hserv/structure/search/dbsData.php
+
+		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$useCachedData$#'
+			identifier: parameter.notFound
+			count: 2
+			path: hserv/structure/search/dbsData.php
+
+		-
 			message: '#^Variable \$constraints in empty\(\) always exists and is not falsy\.$#'
 			identifier: empty.variable
 			count: 1
@@ -3337,6 +3703,24 @@ parameters:
 			path: hserv/utilities/DbRegis.php
 
 		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$dbID$#'
+			identifier: parameter.notFound
+			count: 1
+			path: hserv/utilities/DbRegis.php
+
+		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$isnew$#'
+			identifier: parameter.notFound
+			count: 1
+			path: hserv/utilities/DbRegis.php
+
+		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$server$#'
+			identifier: parameter.notFound
+			count: 1
+			path: hserv/utilities/DbRegis.php
+
+		-
 			message: '#^Variable \$data in isset\(\) always exists and is not nullable\.$#'
 			identifier: isset.variable
 			count: 1
@@ -3397,16 +3781,40 @@ parameters:
 			path: hserv/utilities/DeepL.php
 
 		-
+			message: '#^PHPDoc tag @return has invalid value \(array\{limit\: int, usage\: int\}\|array\{translate\: array\{limit\: int, usage\: int\}, write\: array\{limit\: int, usage\: int\}\} \| false\} Array on success, false on failure\)\: Unexpected token "\}", expected TOKEN_HORIZONTAL_WS at offset 258 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: hserv/utilities/DeepL.php
+
+		-
 			message: '#^Variable \$res in empty\(\) always exists and is not falsy\.$#'
 			identifier: empty.variable
 			count: 1
 			path: hserv/utilities/DeepL.php
 
 		-
+			message: '#^Binary operation "\-" between 1950 and non\-falsy\-string results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 1
+			path: hserv/utilities/Temporal.php
+
+		-
+			message: '#^Method hserv\\utilities\\Temporal\:\:calcMinMax\(\) should return array\|null but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: hserv/utilities/Temporal.php
+
+		-
 			message: '#^Variable \$dt in empty\(\) always exists and is not falsy\.$#'
 			identifier: empty.variable
 			count: 1
 			path: hserv/utilities/Temporal.php
+
+		-
+			message: '#^Call to an undefined method COM\:\:getfolder\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: hserv/utilities/UFile.php
 
 		-
 			message: '#^Constant HEURIST_FILESTORE_DIR not found\.$#'
@@ -3445,10 +3853,52 @@ parameters:
 			path: hserv/utilities/UImage.php
 
 		-
+			message: '#^Call to method getAttributes\(\) on an unknown class SimpleSAML\\Auth\\Simple\.$#'
+			identifier: class.notFound
+			count: 1
+			path: hserv/utilities/USaml.php
+
+		-
+			message: '#^Call to method isAuthenticated\(\) on an unknown class SimpleSAML\\Auth\\Simple\.$#'
+			identifier: class.notFound
+			count: 1
+			path: hserv/utilities/USaml.php
+
+		-
+			message: '#^Call to method logout\(\) on an unknown class SimpleSAML\\Auth\\Simple\.$#'
+			identifier: class.notFound
+			count: 1
+			path: hserv/utilities/USaml.php
+
+		-
+			message: '#^Call to method requireAuth\(\) on an unknown class SimpleSAML\\Auth\\Simple\.$#'
+			identifier: class.notFound
+			count: 1
+			path: hserv/utilities/USaml.php
+
+		-
 			message: '#^Instantiated class SimpleSAML\\Auth\\Simple not found\.$#'
 			identifier: class.notFound
 			count: 2
 			path: hserv/utilities/USaml.php
+
+		-
+			message: '#^Binary operation "\*\=" between string and 1024 results in an error\.$#'
+			identifier: assignOp.invalid
+			count: 1
+			path: hserv/utilities/UploadHandler.php
+
+		-
+			message: '#^Binary operation "\*\=" between string and 1048576 results in an error\.$#'
+			identifier: assignOp.invalid
+			count: 1
+			path: hserv/utilities/UploadHandler.php
+
+		-
+			message: '#^Binary operation "\*\=" between string and 1073741824 results in an error\.$#'
+			identifier: assignOp.invalid
+			count: 1
+			path: hserv/utilities/UploadHandler.php
 
 		-
 			message: '#^Constant HEURIST_FILESTORE_DIR not found\.$#'
@@ -3485,6 +3935,54 @@ parameters:
 			identifier: constant.notFound
 			count: 1
 			path: hserv/utilities/geo/mapCoordConverter.php
+
+		-
+			message: '#^Call to method Lat\(\) on an unknown class hserv\\utilities\\GpointConverter\.$#'
+			identifier: class.notFound
+			count: 2
+			path: hserv/utilities/geo/mapCoordinates.php
+
+		-
+			message: '#^Call to method Long\(\) on an unknown class hserv\\utilities\\GpointConverter\.$#'
+			identifier: class.notFound
+			count: 2
+			path: hserv/utilities/geo/mapCoordinates.php
+
+		-
+			message: '#^Call to method convertTMtoLL\(\) on an unknown class hserv\\utilities\\GpointConverter\.$#'
+			identifier: class.notFound
+			count: 2
+			path: hserv/utilities/geo/mapCoordinates.php
+
+		-
+			message: '#^Call to method setUTM\(\) on an unknown class hserv\\utilities\\GpointConverter\.$#'
+			identifier: class.notFound
+			count: 2
+			path: hserv/utilities/geo/mapCoordinates.php
+
+		-
+			message: '#^Parameter \$gPoint of function geoSimplifyAndConvert\(\) has invalid type hserv\\utilities\\GpointConverter\.$#'
+			identifier: class.notFound
+			count: 1
+			path: hserv/utilities/geo/mapCoordinates.php
+
+		-
+			message: '#^Parameter \$gPoint of function geoSimplifyAndConvertJSON\(\) has invalid type hserv\\utilities\\GpointConverter\.$#'
+			identifier: class.notFound
+			count: 1
+			path: hserv/utilities/geo/mapCoordinates.php
+
+		-
+			message: '#^Parameter \$gPoint of function processGeometryCollection\(\) has invalid type hserv\\utilities\\GpointConverter\.$#'
+			identifier: class.notFound
+			count: 1
+			path: hserv/utilities/geo/mapCoordinates.php
+
+		-
+			message: '#^Parameter \$gPoint of function processMultiShape\(\) has invalid type hserv\\utilities\\GpointConverter\.$#'
+			identifier: class.notFound
+			count: 1
+			path: hserv/utilities/geo/mapCoordinates.php
 
 		-
 			message: '#^Variable \$lev might not be defined\.$#'
@@ -3607,6 +4105,36 @@ parameters:
 			path: hserv/web/WebSite.php
 
 		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$recordType$#'
+			identifier: parameter.notFound
+			count: 1
+			path: hserv/web/WebSite.php
+
+		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$template$#'
+			identifier: parameter.notFound
+			count: 1
+			path: hserv/web/WebSite.php
+
+		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$tpl_source$#'
+			identifier: parameter.notFound
+			count: 1
+			path: hserv/web/WebSite.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(true/false or string for publishmode\=\=4\)\: Unexpected token "/false", expected TOKEN_HORIZONTAL_WS at offset 266 on line 7$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: hserv/web/WebSite.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(\{record\|null\}\)\: Unexpected token "\{", expected type at offset 145 on line 8$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: hserv/web/WebSite.php
+
+		-
 			message: '#^Undefined variable\: \$parentKey$#'
 			identifier: variable.undefined
 			count: 1
@@ -3635,6 +4163,24 @@ parameters:
 			identifier: variable.undefined
 			count: 13
 			path: hserv/web/WebSiteTemplate.php
+
+		-
+			message: '#^Call to method getItemsTop\(\) on an unknown class phpZotero\.$#'
+			identifier: class.notFound
+			count: 4
+			path: import/biblio/syncZotero.php
+
+		-
+			message: '#^Call to method getResponseStatus\(\) on an unknown class phpZotero\.$#'
+			identifier: class.notFound
+			count: 2
+			path: import/biblio/syncZotero.php
+
+		-
+			message: '#^Call to method getTotalCount\(\) on an unknown class phpZotero\.$#'
+			identifier: class.notFound
+			count: 1
+			path: import/biblio/syncZotero.php
 
 		-
 			message: '#^Constant DT_DATE not found\.$#'
@@ -3742,6 +4288,12 @@ parameters:
 			message: '#^Constant RT_MEDIA_RECORD not found\.$#'
 			identifier: constant.notFound
 			count: 2
+			path: import/fieldhelper/synchroniseWithFieldHelper.php
+
+		-
+			message: '#^Function readEXIF\(\) should return string\|null but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
 			path: import/fieldhelper/synchroniseWithFieldHelper.php
 
 		-
@@ -4081,10 +4633,52 @@ parameters:
 			path: server_management/utility_oddments_experiments/win_to_nix.php
 
 		-
+			message: '#^Call to an undefined method Heurist\\System\\Entity\\EntityWriteService\:\:assign\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: srv/Controller/SystemEditController.php
+
+		-
+			message: '#^Call to an undefined method Heurist\\System\\Entity\\EntityWriteService\:\:delete\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: srv/Controller/SystemEditController.php
+
+		-
+			message: '#^Call to an undefined method Heurist\\System\\Entity\\EntityWriteService\:\:members\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: srv/Controller/SystemEditController.php
+
+		-
+			message: '#^Call to an undefined method Heurist\\System\\Entity\\EntityWriteService\:\:merge\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: srv/Controller/SystemEditController.php
+
+		-
+			message: '#^Call to an undefined method Heurist\\System\\Entity\\EntityWriteService\:\:save\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: srv/Controller/SystemEditController.php
+
+		-
+			message: '#^Call to an undefined method Heurist\\System\\Entity\\EntityWriteService\:\:send\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: srv/Controller/SystemEditController.php
+
+		-
 			message: '#^Offset ''values'' on array\{recordId\: int, created\: bool, issues\: array\<int, array\>\} on left side of \?\? does not exist\.$#'
 			identifier: nullCoalesce.offset
 			count: 1
 			path: srv/Records/Actions/FieldValueAction.php
+
+		-
+			message: '#^Call to method write\(\) on an unknown class GeoJSON\.$#'
+			identifier: class.notFound
+			count: 1
+			path: srv/Records/Map/GeoJsonGeometryConverter.php
 
 		-
 			message: '#^Instantiated class GeoJSON not found\.$#'
@@ -4099,6 +4693,18 @@ parameters:
 			path: srv/Records/Presentation/MapPresentationService.php
 
 		-
+			message: '#^Binary operation "\-" between 1950 and non\-falsy\-string results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 1
+			path: srv/Utilities/Temporal.php
+
+		-
+			message: '#^Method Heurist\\Utilities\\Temporal\:\:calcMinMax\(\) should return array\|null but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: srv/Utilities/Temporal.php
+
+		-
 			message: '#^Variable \$dt in empty\(\) always exists and is not falsy\.$#'
 			identifier: empty.variable
 			count: 1
@@ -4109,6 +4715,12 @@ parameters:
 			identifier: empty.variable
 			count: 1
 			path: srv/Utilities/Temporal.php
+
+		-
+			message: '#^Callable callable\(string, string\)\: \(string\|null\) invoked with 3 parameters, 2 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: srv/Website/CmsHtml.php
 
 		-
 			message: '#^Anonymous function has an unused use \$context\.$#'
@@ -4127,6 +4739,12 @@ parameters:
 			identifier: variable.undefined
 			count: 1
 			path: viewers/map/map.php
+
+		-
+			message: '#^Call to method registerURL\(\) on an unknown class DbRecUploadedFiles\.$#'
+			identifier: class.notFound
+			count: 1
+			path: viewers/record/renderRecordData.php
 
 		-
 			message: '#^Constant DT_DATE not found\.$#'
