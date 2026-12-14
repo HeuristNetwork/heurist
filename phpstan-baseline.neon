@@ -8941,18 +8941,6 @@ parameters:
 			path: movetoparent/heuristConfigIni.php
 
 		-
-			message: '#^Static method Flatted\:\:asString\(\) is unused\.$#'
-			identifier: method.unused
-			count: 1
-			path: node_modules/flatted/php/flatted.php
-
-		-
-			message: '#^Static method Flatted\:\:wrap\(\) is unused\.$#'
-			identifier: method.unused
-			count: 1
-			path: node_modules/flatted/php/flatted.php
-
-		-
 			message: '#^Loose comparison using \!\= between null and null will always evaluate to false\.$#'
 			identifier: notEqual.alwaysFalse
 			count: 1
