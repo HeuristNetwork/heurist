@@ -203,27 +203,19 @@ build_and_deploy_mirador4() {
 }
 
 fix_permissions() {
-    mkdir -p "$DIST_ROOT"
+    local -a source_repos=(
+        "$HEURIST_ROOT/heurist-explorer"
+        "$HEURIST_ROOT/heurist-mirador4"
+    )
 
     if id "$OWNER" >/dev/null 2>&1 && getent group "$GROUP" >/dev/null 2>&1; then
-        chown -R "$OWNER:$GROUP" \
-            "$HEURIST_ROOT/heurist-explorer" \
-            "$HEURIST_ROOT/heurist-mirador4" \
-            "$DIST_ROOT"
+        chown -R "$OWNER:$GROUP" -- "${source_repos[@]}"
     else
         echo "$LOG_PREFIX WARNING: owner/group $OWNER:$GROUP not found; ownership unchanged."
     fi
 
-    chmod -R ug+rwX \
-        "$HEURIST_ROOT/heurist-explorer" \
-        "$HEURIST_ROOT/heurist-mirador4" \
-        "$DIST_ROOT"
-    find \
-        "$HEURIST_ROOT/heurist-explorer" \
-        "$HEURIST_ROOT/heurist-mirador4" \
-        "$DIST_ROOT" \
-        -type d -exec chmod g+s {} +
-    chmod -R a+rX "$DIST_ROOT"
+    chmod -R ug+rwX -- "${source_repos[@]}"
+    find -P "${source_repos[@]}" -type d -exec chmod g+s {} +
 }
 
 require_command git
@@ -232,6 +224,13 @@ require_command npm
 require_command rsync
 check_node_version
 acquire_lock
+
+script_dir=$(dirname -- "$(realpath -e -- "${BASH_SOURCE[0]}")")
+permissions_script="$script_dir/../code_setup_and_monitor/setPermissions.sh"
+if [[ ! -r "$permissions_script" ]]; then
+    echo "$LOG_PREFIX ERROR: cannot read $permissions_script." >&2
+    exit 1
+fi
 
 mkdir -p "$HEURIST_ROOT" "$DIST_ROOT"
 
@@ -242,9 +241,10 @@ build_and_deploy_explorer
 build_and_deploy_mirador4
 
 fix_permissions
+/bin/bash "$permissions_script" "--bundles-only=$DIST_ROOT"
 
 # Mirror deployed bundles after permissions are finalised in DIST_ROOT.
-# No ownership or permission changes are made in DIST_ROOT2.
+# rsync -a preserves the published bundle permissions in DIST_ROOT2.
 echo "$LOG_PREFIX Copying deployed bundles to $DIST_ROOT2..."
 mkdir -p "$DIST_ROOT2"
 rsync -a "$DIST_ROOT/" "$DIST_ROOT2/"
