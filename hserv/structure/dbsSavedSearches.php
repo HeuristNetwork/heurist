@@ -515,24 +515,38 @@
 
         $record = $savedSearch;
         $svsID = intval($savedSearch['svs_ID'] ?? 0);
-        if(isPositiveInt($svsID)){
+        $isValidID = isPositiveInt($svsID);
+        $workgroupName = '';
+        if($isValidID){
             $record = mysql__select_row_assoc($mysqli, "SELECT svs_Name, svs_UGrpID FROM usrSavedSearches WHERE svs_ID = {$svsID}") ?? $savedSearch;
             $record['svs_Name'] = $savedSearch['svs_Name'] ?? $record['svs_Name'];
+            $record['svs_UGrpID'] = $savedSearch['svs_UGrpID'] ?? $record['svs_UGrpID'];
         }
 
-        $query = "SELECT svs_ID FROM usrSavedSearches WHERE svs_Name = '{$record['svs_Name']}'";
+        $query = "SELECT svs_ID FROM usrSavedSearches WHERE svs_Name = ?";
+        $parameters = ['s', $record['svs_Name']];
         if(isPositiveInt($record['svs_UGrpID'])){
             $groupID = intval($record['svs_UGrpID']);
-            $query .= " AND svs_UGrpID = {$groupID}";
-        }
-        if($svsID > 0){
-            $query .= " AND svs_ID != {$svsID}";
-        }
+            $parameters[0] .= 'i';
+            $parameters[] = $groupID;
+            $query .= " AND svs_UGrpID = ?";
 
-        $svsIDs = mysql__select_list2($mysqli, $query, 'intval');
-        $nameAlreadyUsed = count($svsIDs) > 0;
+            if($groupID != $system->getUserId() && $system->hasAccess($groupID)){
+                $workgroupName = mysql__select_value($mysqli, "SELECT ugr_Name FROM sysUGrps WHERE ugr_ID = ?", ['i', $groupID]);
+            }
+        }
+        if($isValidID){
+            $parameters[0] .= 'i';
+            $parameters[] = $svsID;
+            $query .= " AND svs_ID != ?";
+        }
+        $query .= " LIMIT 1"; // only one is needed
+
+        $existingSvsID = mysql__select_value($mysqli, $query, $parameters);
+        $nameAlreadyUsed = isPositiveInt($existingSvsID);
         if($nameAlreadyUsed){
-            $system->addError(HEURIST_ACTION_BLOCKED, "The saved filter \"{$record['svs_Name']}\" already exists.<br>Please enter a unique filter name.", null, "Duplicate filter name");
+            $workgroup = $workgroupName !== '' ? " within the {$workgroupName} group" : '';
+            $system->addError(HEURIST_ACTION_BLOCKED, "The saved filter \"{$record['svs_Name']}\" already exists{$workgroup}.<br>Please enter a unique filter name.", null, "Duplicate filter name");
         }
 
         return !$nameAlreadyUsed;
