@@ -16,13 +16,13 @@ echo "0 Record types on all databases alphabertically ">  list_of_rectypes_on_al
 
 echo "Processing ..."
 
-for db in `/usr/bin/mysql --login-path=local -N  -u root -pY_sa4uruputezu  -e "select schema_name from information_schema.schemata where schema_name like 'hdb_%'"`
+for db in `/usr/bin/mysql --login-path=heurist-root -N   -e "select schema_name from information_schema.schemata where schema_name like 'hdb_%'"`
 
 
 do 
   
 # repeat for all databases
-  /usr/bin/mysql --login-path=local -N -B  -u root -pY_sa4uruputezu  -e " 
+  /usr/bin/mysql --login-path=heurist-root -N -B   -e "
 	SELECT rty_Name 
 	FROM defRecTypes 
 	where 1 

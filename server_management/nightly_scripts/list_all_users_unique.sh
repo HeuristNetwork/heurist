@@ -19,11 +19,11 @@ cd /srv/scripts/results
 cat cumulative_list_of_users_unique.tsv > cumulative_list_of_users_unique_temp.tsv
 
 # Now add all users to this file
-for db in `/usr/bin/mysql --login-path=local -N   -u root -pY_sa4uruputezu  -e "select schema_name from information_schema.schemata where schema_name like 'hdb_%'"`
+for db in `/usr/bin/mysql --login-path=heurist-root -N    -e "select schema_name from information_schema.schemata where schema_name like 'hdb_%'"`
 do 
   # for all db(s)
   
-  sudo mysql --login-path=local -N -B   -u root -pY_sa4uruputezu  -e "
+  sudo -H mysql --login-path=heurist-root -N -B    -e "
 	SELECT ugr_eMail,ugr_FirstName,ugr_LastName
 	  FROM sysUGrps 
 	  WHERE ugr_Type='user' AND NOT ugr_email='guest@null' AND NOT ugr_email='info@heuristscholar.org'

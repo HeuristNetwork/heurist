@@ -25,10 +25,10 @@
 # ---------------  execute the query -------------------------------
 
 
-for db in `echo "select SCHEMA_NAME from information_schema.SCHEMATA WHERE SCHEMA_NAME like 'hdb_%'" | mysql -u root -pY_sa4uruputezu --skip-column-names`;
+for db in `echo "select SCHEMA_NAME from information_schema.SCHEMATA WHERE SCHEMA_NAME like 'hdb_%'" | mysql --login-path=heurist-root --skip-column-names`;
 do
                                                               
-sudo mysql -uroot -pY_sa4uruputezu --skip-column-names --silent $db -e "update recDetails set dtl_Value = REPLACE(dtl_Value,'heuristplus.sydney.edu.au','heuristref.net') where dtl_Value like '%heuristplus.sydney.edu.au%'";
-sudo mysql -uroot -pY_sa4uruputezu --skip-column-names --silent $db -e "update Records set rec_URL = REPLACE(rec_URL,'heuristplus.sydney.edu.au','heuristref.net') where rec_URL  like '%heuristplus.sydney.edu.au%'";
-sudo mysql -uroot -pY_sa4uruputezu --skip-column-names --silent $db -e "update recUploadedFiles set ulf_ExternalFileReference = REPLACE(ulf_ExternalFileReference,'heuristplus.sydney.edu.au','heuristref.net') where ulf_ExternalFileReference like '%heuristplus.sydney.edu.au%'";
+sudo -H mysql --login-path=heurist-root --skip-column-names --silent $db -e "update recDetails set dtl_Value = REPLACE(dtl_Value,'heuristplus.sydney.edu.au','heuristref.net') where dtl_Value like '%heuristplus.sydney.edu.au%'";
+sudo -H mysql --login-path=heurist-root --skip-column-names --silent $db -e "update Records set rec_URL = REPLACE(rec_URL,'heuristplus.sydney.edu.au','heuristref.net') where rec_URL  like '%heuristplus.sydney.edu.au%'";
+sudo -H mysql --login-path=heurist-root --skip-column-names --silent $db -e "update recUploadedFiles set ulf_ExternalFileReference = REPLACE(ulf_ExternalFileReference,'heuristplus.sydney.edu.au','heuristref.net') where ulf_ExternalFileReference like '%heuristplus.sydney.edu.au%'";
 done

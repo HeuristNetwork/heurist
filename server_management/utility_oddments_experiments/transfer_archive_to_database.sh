@@ -20,7 +20,7 @@ unzip $1.zip
 
 echo "Now I am going to build the database"
 
-mysql -uroot -pY_sa4uruputezu -e "Create database IF NOT EXISTS hdb_$1;use hdb_$1;source $1_MySQL_Database_Dump.sql;"
+mysql --login-path=heurist-root -e "Create database IF NOT EXISTS hdb_$1;use hdb_$1;source $1_MySQL_Database_Dump.sql;"
 
 chgrp -R apache .
 chown -R apache .

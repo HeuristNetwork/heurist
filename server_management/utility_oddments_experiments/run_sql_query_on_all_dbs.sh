@@ -7,9 +7,7 @@
 # Usage:
 #   ./run_sql_query_on_all_dbs.sh "SEARCH_STRING" [output_file] [base_url]
 #
-# Connection options (set via env vars or edit defaults below):
-#   MYSQL_HOST, MYSQL_PORT, MYSQL_USER, MYSQL_PASS
-#   Or, if you prefer, set MYSQL_LOGIN_PATH to use MySQL's --login-path.
+# Set MYSQL_LOGIN_PATH to override the default heurist-root login path.
 #
 set -euo pipefail
 
@@ -56,24 +54,14 @@ fi
 echo "INFO: Using BASE_URL=$BASE_URL" >&2
 
 # ---- MySQL connection settings ----
-MYSQL_HOST=${MYSQL_HOST:-"<SERVER>"}
-MYSQL_PORT=${MYSQL_PORT:-3306}
-MYSQL_USER=${MYSQL_USER:-"heurist"}
-MYSQL_PASS=${MYSQL_PASS:-"<PASSWORD>"}
-MYSQL_LOGIN_PATH=${MYSQL_LOGIN_PATH:-""}
+MYSQL_LOGIN_PATH=${MYSQL_LOGIN_PATH:-heurist-root}
 
-mysql_base=(mysql --batch --skip-column-names --raw)
-
-if [[ -n "$MYSQL_LOGIN_PATH" ]]; then
-  mysql_base+=(--login-path="$MYSQL_LOGIN_PATH")
-else
-  mysql_base+=(-h"$MYSQL_HOST" -P"$MYSQL_PORT" -u"$MYSQL_USER" --password="$MYSQL_PASS")
-fi
+mysql_base=(mysql --login-path="$MYSQL_LOGIN_PATH" --batch --skip-column-names --raw)
 
 # Check MySQL connectivity early and exit with a clear message if it fails
 if ! "${mysql_base[@]}" -e "SELECT 1" >/dev/null 2>&1; then
   echo "ERROR: Unable to connect to MySQL using the configured connection string." >&2
-  echo "       Please verify host/port/user/password (and network/firewall if MySQL is remote)." >&2
+  echo "       Please verify the MySQL login path (and network/firewall if MySQL is remote)." >&2
   exit 1
 fi
 

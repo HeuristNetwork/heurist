@@ -13,7 +13,7 @@ HOSTNAME=$(hostname)
 RECIPIENTS="ian.johnson.heurist@gmail.com,support@heuristnetwork.org"
 REQUIRED_TABLES_FILE="/srv/scripts/required_tables_list_for_checking_script.txt"
 MYSQL="/usr/bin/mysql"
-LOGIN_PATH="--login-path=local"
+LOGIN_PATH="--login-path=heurist-root"
 LOG_FILE="/srv/scripts/results/check_required_tables.log"
 
 # remove logfile from previous run (only needed to check if ther was a problem) to avoid accumulation 

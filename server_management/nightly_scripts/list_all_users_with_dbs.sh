@@ -19,11 +19,11 @@ cd /srv/scripts/results
 echo -e '0_BEFORE IMPORTING: convert to UTF8 and Unix LF, remove hdb_ from database names, remove this line ...' > list_of_users_on_all_dbs_temp.txt
 echo -e '0_Email \tFirstName \tLastName \tDatabase \tLastLoginTime \tLoginCount \tOrganisation \tInterests' >> list_of_users_on_all_dbs_temp.txt
 
-for db in `/usr/bin/mysql --login-path=local -N   -u root  -e "select schema_name from information_schema.schemata where schema_name like 'hdb_%'"`
+for db in `/usr/bin/mysql --login-path=heurist-root -N   -u root  -e "select schema_name from information_schema.schemata where schema_name like 'hdb_%'"`
 do 
   # for all db(s)
   
-/usr/bin/mysql --login-path=local -B -N -u root --database=$db -e "
+/usr/bin/mysql --login-path=heurist-root -B -N -u root --database=$db -e "
 	SELECT ugr_eMail,ugr_FirstName,ugr_LastName,'$db',ugr_LastLoginTime,ugr_LoginCount,ugr_organisation,ugr_interests
 	  FROM sysUGrps 
 	  WHERE (ugr_Type='user') AND (NOT ugr_email='guest@null') AND (NOT ugr_email='info@heuristscholar.org')

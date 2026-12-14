@@ -7,8 +7,7 @@
 
 # Connection to the MySQL database. If on a single tier system omit the H (Host) specification and P (Port)
 # You may also be able to use local without password 
-
-connection="mysql -H<SERVER> -P3306 -uheurist -p<PASSWORD>"
+connection="--login-path=heurist-root"
 
 servername="<ENTER THE SERVER NAME>"
 
@@ -29,13 +28,13 @@ echo "00000 Record type, origin DB, origin code, database 00000">  $respath/list
 
 echo "Processing ..."
 
-for db in `/usr/bin/mysql --login-path=$connection -N -e "select schema_name from information_schema.schemata where schema_name like 'hdb_%'"`
+for db in `/usr/bin/mysql --login-path=heurist-root -N -e "select schema_name from information_schema.schemata where schema_name like 'hdb_%'"`
 
 
 do 
   
 # repeat for all databases
-  /usr/bin/mysql --login-path=$connection -N -B -e " 
+  /usr/bin/mysql --login-path=heurist-root -N -B -e "
 	SELECT rty_Name,rty_OriginatingDBID,rty_IDInOriginatingDB,'$db' 
 	FROM defRecTypes 
 	where 1 

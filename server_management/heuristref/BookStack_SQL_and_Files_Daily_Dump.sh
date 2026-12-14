@@ -11,9 +11,6 @@ set -euo pipefail
 BOOKSTACK_DIR="/var/www/bookstack"        # change if needed
 BACKUP_DIR="/srv/BACKUP/BookStack/SQL_and_Files_retain_1_month"
 DB_NAME="bookstack"
-DB_USER="heurist"
-DB_PASS="EasySpeek~43*yes"
-MYSQL_HOST="localhost"
 
 KEEP_DAYS=30
 
@@ -27,8 +24,7 @@ echo "Starting BookStack backup: $DATE"
 
 # SQL dump
 mysqldump \
-  --user="$DB_USER" \
-  --password="$DB_PASS" \
+  --login-path=heurist-root \
   --single-transaction \
   --quick \
   --lock-tables=false \

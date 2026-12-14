@@ -47,7 +47,7 @@ fi
 
 echo "Building the database hdb_$db"
 
-mysql -uroot -pY_sa4uruputezu -e "Create database IF NOT EXISTS hdb_$db;use hdb_$db;source $db_MySQL_Database_Dump.sql;"
+mysql --login-path=heurist-root -e "Create database IF NOT EXISTS hdb_$db;use hdb_$db;source $db_MySQL_Database_Dump.sql;"
 
 chgrp -R apache .
 chown -R apache .

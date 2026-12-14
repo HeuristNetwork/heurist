@@ -8,16 +8,13 @@
 usage() {
     cat <<'USAGE'
 
-Usage: bash server-config-report.sh INTERVAL [new] [--password MYSQL_ROOT_PASSWORD]
+Usage: bash server-config-report.sh INTERVAL [new]
 
 Specify whole minutes between samples. Use 0 for one sample and exit.
 Use 5 for a foreground sample every five minutes. Stop with Ctrl+C.
 
 new         Start a new report on the first sample of this invocation.
             Otherwise append to the latest report.
-
---password  Optional MySQL root password. Prefer the hidden terminal prompt.
-            A password in arguments can appear in history and process listings.
 
 Reports go in /var/www/html/HEURIST if it exists, or the running user's home
 directory otherwise. A new report is created if none exists. Each report begins
@@ -31,9 +28,8 @@ Example root crontab entry for sampling every five minutes:
     */5 * * * * /bin/bash /var/www/html/HEURIST/server-config-report.sh 0
 
 Leave out "new" in the recurring entry so all samples go into the same report.
-Without a terminal or a password argument, MySQL uses the running account's
-local client credentials (for example a mysql_config_editor login path or
-socket authentication). The rest of the report is collected if MySQL fails.
+MySQL uses root's heurist-root login path. The rest of the report is collected
+if MySQL fails.
 Run cron as root or use an account with noninteractive sudo access.
 
 USAGE
@@ -55,7 +51,7 @@ if [[ ${1:-} == new ]]; then
     start_new=true
     shift
 fi
-if (( $# > 0 )) && { (( $# != 2 )) || [[ "$1" != --password ]]; }; then
+if (( $# > 0 )); then
     usage >&2
     exit 2
 fi
@@ -87,23 +83,9 @@ trap 'exit 130' INT
 trap 'exit 143' TERM
 trap 'exit 129' HUP
 
-mysql_client=(mysql)
-if (( $# == 2 )) || [[ -t 0 ]]; then
-    if (( $# == 2 )); then
-        mysql_password=$2
-        shift 2
-    else
-        IFS= read -r -s -p 'MySQL root password: ' mysql_password || exit 1
-        printf '\n' >&2
-    fi
-    mysql_password=${mysql_password//\\/\\\\}
-    mysql_password=${mysql_password//\"/\\\"}
-    mysql_password=${mysql_password//$'\n'/\\n}
-    mysql_password=${mysql_password//$'\r'/\\r}
-    mysql_options="$work_dir/mysql.cnf"
-    printf '[client]\npassword="%s"\n' "$mysql_password" >"$mysql_options" || exit 1
-    unset mysql_password
-    mysql_client+=(--defaults-file="$mysql_options")
+mysql_client=(mysql --login-path=heurist-root)
+if (( EUID != 0 )); then
+    mysql_client=(sudo -n -H mysql --login-path=heurist-root)
 fi
 
 section() {

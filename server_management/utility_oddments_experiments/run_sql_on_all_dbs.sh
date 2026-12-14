@@ -25,14 +25,14 @@
 # ---------------  execute the query -------------------------------
 
 for db in `echo "select schema_name from information_schema.schemata where schema_name like 'hdb_%' "| 
-mysql -u root -pY_sa4uruputezu`; 
+mysql --login-path=heurist-root`;
 do 
 
   # WARNING : DON'T PUT ANYTHING AFTER THE \ AT THE END OF THE NEXT LINE
-#  sudo mysql -uroot -pY_sa4uruputezu --skip-column-names --silent $db -e \
+#  sudo -H mysql --login-path=heurist-root --skip-column-names --silent $db -e \
 #     "update sysUGrps set ugr_email='ian.johnson.heurist@gmail.com' where ugr_eMail='ian.johnson@sydney.edu.au'";
 
-  sudo mysql -uroot -pY_sa4uruputezu --skip-column-names --silent $db -e \
+  sudo -H mysql --login-path=heurist-root --skip-column-names --silent $db -e \
      "select '>> $db >>>>',ugr_ID, ugr_name FROM sysUGrps where ugr_eMail='ian.johnson@sydney.edu.au'";  
 
 done

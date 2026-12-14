@@ -37,14 +37,6 @@ if [ ! -f "$CONFIG_FILE" ]; then
     exit 1
 fi
 
-# Extract MySQL credentials from the configuration file
-DB_HOST=$(grep -Po "(?<=\$dbHost = ')[^']*" "$CONFIG_FILE")
-DB_USER=$(grep -Po "(?<=\$dbAdminUsername = ')[^']*" "$CONFIG_FILE")
-DB_PASS=$(grep -Po "(?<=\$dbAdminPassword = ')[^']*" "$CONFIG_FILE")
-
-# If dbHost is blank, use localhost
-DB_HOST=${DB_HOST:-"localhost"}
-
 # Verify the PHP script exists
 if [ ! -f "$PHP_SCRIPT" ]; then
     echo "Error: PHP script not found: $PHP_SCRIPT"
@@ -53,7 +45,7 @@ fi
 
 # Fetch all databases with the given prefix if ALL is specified
 if [ "$DB_LIST" == "ALL" ]; then
-    DB_LIST=$(mysql -h "$DB_HOST" -u "$DB_USER" -p"$DB_PASS" -e "SHOW DATABASES;" | grep "^$DB_PREFIX" | sed "s/^$DB_PREFIX//")
+    DB_LIST=$(mysql --login-path=heurist-root -e "SHOW DATABASES;" | grep "^$DB_PREFIX" | sed "s/^$DB_PREFIX//")
     if [ -z "$DB_LIST" ]; then
         echo "No databases found with prefix '$DB_PREFIX'."
         exit 1

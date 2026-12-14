@@ -25,13 +25,13 @@ echo "<h1> Heurist websites on $HOSTNAME at $now </h1>"  >>  list_of_websites_on
 
 echo "Processing ..."
 
-for db in `/usr/bin/mysql --login-path=local -N  -u root -pY_sa4uruputezu  -e "select schema_name from information_schema.schemata where schema_name like 'hdb_%'"`
+for db in `/usr/bin/mysql --login-path=heurist-root -N   -e "select schema_name from information_schema.schemata where schema_name like 'hdb_%'"`
 
-# On Usyd: for db in `/usr/bin/mysql --login-path=local -N -e "select schema_name from information_schema.schemata where schema_name like 'hdb_%'$
+# On Usyd: for db in `/usr/bin/mysql --login-path=heurist-root -N -e "select schema_name from information_schema.schemata where schema_name like 'hdb_%'$
 
 do
   # For all databases
-  /usr/bin/mysql --login-path=local -N -B  -u root -pY_sa4uruputezu  -e " 
+  /usr/bin/mysql --login-path=heurist-root -N -B   -e "
         SELECT '<h3><a href=https://heurist.huma-num.fr/heurist/?db=$db&website&id=',rec_ID,' target=_blank>$db</a></h3>',
         '<pre style=\"font-size: 10px;margin-left:30px;\">',rec_Title, '</pre>' 
         FROM Records

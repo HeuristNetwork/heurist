@@ -16,13 +16,13 @@ echo "0 Fields on all databases alphabetically ">  list_of_fields_on_all_dbs_tem
 
 echo "Processing ..."
 
-for db in `/usr/bin/mysql --login-path=local -N -u root -pY_sa4uruputezu  -e "select schema_name from information_schema.schemata where schema_name like 'hdb_%'"`
+for db in `/usr/bin/mysql --login-path=heurist-root -N  -e "select schema_name from information_schema.schemata where schema_name like 'hdb_%'"`
 
 
 do 
   
 # repeat for all databases
-  /usr/bin/mysql --login-path=local -N -B -u root -pY_sa4uruputezu -e " 
+  /usr/bin/mysql --login-path=heurist-root -N -B -e "
 	SELECT rst_DisplayName,rst_DisplayHelpText 
 	FROM defRecStructure
 	where 1 

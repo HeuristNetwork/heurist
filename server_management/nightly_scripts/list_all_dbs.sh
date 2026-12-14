@@ -18,14 +18,14 @@ cd /srv/scripts/results
 echo '0 Database,Owner email, Owner Family Name, Owner Givn Name, Record count, Data modified, Year data mod, Month data mod,Move DB to archive,Registration ID,DB Format Version' > list_of_dbs_temp.tsv
 echo '0 Sort by Year + Month + Record count to identify databases for deletion' >> list_of_dbs_temp.tsv
 
-# for db in `/usr/bin/mysql --login-path=local -N -e "select schema_name from information_schema.schemata where schema_name like 'hdb_%'"`
-for db in `/usr/bin/mysql -u root -pY_sa4uruputezu -e "select schema_name from information_schema.schemata where schema_name like 'hdb_%'"`
+# for db in `/usr/bin/mysql --login-path=heurist-root -N -e "select schema_name from information_schema.schemata where schema_name like 'hdb_%'"`
+for db in `/usr/bin/mysql --login-path=heurist-root -e "select schema_name from information_schema.schemata where schema_name like 'hdb_%'"`
 
 do  # for all db(s)
 
 p=`basename $db | cut -c 5-`
 
-/usr/bin/mysql -u root -pY_sa4uruputezu -e "
+/usr/bin/mysql --login-path=heurist-root -e "
 	SELECT \"$db\",ugr_eMail,ugr_LastName,ugr_FirstName,count(Records.rec_ID), 
 	MAX(Records.rec_Modified),YEAR( MAX(Records.rec_Modified)),MONTH( MAX(Records.rec_Modified) ), 
  	 \" \/srv\/scripts\/delete_database_to_archive.sh $p \",sys_dbRegisteredID,sys_dbVersion,sys_dbSubVersion

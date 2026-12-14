@@ -5,10 +5,6 @@ set -euo pipefail
 # CONFIGURATION
 ################################################################################
 
-# MySQL connection
-MYSQL_USER="heurist"
-MYSQL_PASSWORD="<MySQL password here>"        # leave empty if using ~/.my.cnf
-MYSQL_HOST="localhost"
 DB_PREFIX="hdb_"
 
 # Local filestore base
@@ -25,23 +21,15 @@ LOG_TAG="heurist_backup"
 
 
 ################################################################################
-# MYSQL HELPER (handles optional password cleanly)
+# MYSQL HELPERS
 ################################################################################
 
 mysql_cmd() {
-    if [[ -n "$MYSQL_PASSWORD" ]]; then
-        mysql -u "$MYSQL_USER" -p"$MYSQL_PASSWORD" -h "$MYSQL_HOST" "$@"
-    else
-        mysql -u "$MYSQL_USER" -h "$MYSQL_HOST" "$@"
-    fi
+    mysql --login-path=heurist-root "$@"
 }
 
 mysqldump_cmd() {
-    if [[ -n "$MYSQL_PASSWORD" ]]; then
-        mysqldump -u "$MYSQL_USER" -p"$MYSQL_PASSWORD" -h "$MYSQL_HOST" "$@"
-    else
-        mysqldump -u "$MYSQL_USER" -h "$MYSQL_HOST" "$@"
-    fi
+    mysqldump --login-path=heurist-root "$@"
 }
 
 
