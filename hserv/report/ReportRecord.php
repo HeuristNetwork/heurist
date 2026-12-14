@@ -22,13 +22,13 @@ use hserv\utilities\USanitize;
 use hserv\utilities\Temporal;
 
 
-require_once dirname(__FILE__).'/../../autoload.php';
-require_once dirname(__FILE__).'/../structure/search/dbsData.php';
-require_once dirname(__FILE__).'/../records/search/recordSearch.php';
-require_once dirname(__FILE__).'/../records/search/relationshipData.php';
-require_once dirname(__FILE__).'/../structure/dbsTerms.php';
+require_once __DIR__.'/../../autoload.php';
+require_once __DIR__.'/../structure/search/dbsData.php';
+require_once __DIR__.'/../records/search/recordSearch.php';
+require_once __DIR__.'/../records/search/relationshipData.php';
+require_once __DIR__.'/../structure/dbsTerms.php';
 
-require_once dirname(__FILE__).'/../../vendor/autoload.php';//for geoPHP
+require_once __DIR__.'/../../vendor/autoload.php';//for geoPHP
 
 /**
  * Suffix used for Smarty variables to access the original, unprocessed value of a field.

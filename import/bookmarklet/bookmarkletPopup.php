@@ -15,7 +15,7 @@
 * @since       3.1
 */
 header(CTYPE_JS);
-require_once dirname(__FILE__).'/../../autoload.php';
+require_once __DIR__.'/../../autoload.php';
 $system = new hserv\System();
 if(!$system->init(@$_REQUEST['db'])){
     return;

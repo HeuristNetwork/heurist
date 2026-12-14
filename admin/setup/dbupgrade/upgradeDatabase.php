@@ -25,10 +25,10 @@
 
 if(!defined('PDIR')){
     define('PDIR','../../../');//need for proper path to js and css
-    require_once dirname(__FILE__).'/../../../hclient/framecontent/initPageMin.php';
+    require_once __DIR__.'/../../../hclient/framecontent/initPageMin.php';
 }
-    require_once dirname(__FILE__).'/DBUpgrade.php';
-    require_once dirname(__FILE__).'/DBUpgrade_1.4.php';
+    require_once __DIR__.'/DBUpgrade.php';
+    require_once __DIR__.'/DBUpgrade_1.4.php';
 
     $src_maj = intval( $system->settings->get('sys_dbVersion') );
     $src_min = intval( $system->settings->get('sys_dbSubVersion') );
@@ -56,7 +56,7 @@ if(!defined('PDIR')){
 ?>
 
         <!-- CSS -->
-        <?php include_once dirname(__FILE__).'/../../../hclient/framecontent/initPageCss.php';?>
+        <?php include_once __DIR__.'/../../../hclient/framecontent/initPageCss.php';?>
 
         <script type="text/javascript" src="<?php echo PDIR;?>hclient/core/detectHeurist.js"></script>
 

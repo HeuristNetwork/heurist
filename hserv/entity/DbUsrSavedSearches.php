@@ -17,8 +17,8 @@
 namespace hserv\entity;
 use hserv\entity\DbEntityBase;
 
-require_once dirname(__FILE__).'/../records/search/recordFile.php';
-require_once dirname(__FILE__).'/../structure/dbsUsersGroups.php';//send email methods
+require_once __DIR__.'/../records/search/recordFile.php';
+require_once __DIR__.'/../structure/dbsUsersGroups.php';//send email methods
 
 
 /**

@@ -36,7 +36,7 @@
 * @uses mysql__select_value() Heurist utility function for selecting a single value.
 * @uses mysql__exec_param_query() Heurist utility function for executing parameterized queries.
 */
-require_once dirname(__FILE__).'/../../autoload.php';
+require_once __DIR__.'/../../autoload.php';
 
 // Initialize Heurist system
 $system = new hserv\System();

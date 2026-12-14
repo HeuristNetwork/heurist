@@ -42,9 +42,9 @@ use hserv\utilities\USanitize;
 use hserv\utilities\Temporal;
 
 // Required Heurist files
-require_once dirname(__FILE__).'/../../autoload.php';
-require_once dirname(__FILE__).'/../../hserv/records/search/recordSearch.php'; // For recordSearch()
-require_once dirname(__FILE__).'/../../vendor/autoload.php'; // For geoPHP library
+require_once __DIR__.'/../../autoload.php';
+require_once __DIR__.'/../../hserv/records/search/recordSearch.php'; // For recordSearch()
+require_once __DIR__.'/../../vendor/autoload.php'; // For geoPHP library
 
 // Initialize Heurist system
 $system = new hserv\System();

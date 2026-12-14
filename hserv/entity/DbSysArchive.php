@@ -18,8 +18,8 @@ use hserv\entity\DbEntityBase;
 use hserv\utilities\USanitize;
 use hserv\utilities\Temporal;
 
-require_once dirname(__FILE__).'/../records/edit/recordModify.php';
-require_once dirname(__FILE__).'/../records/search/recordFile.php';
+require_once __DIR__.'/../records/edit/recordModify.php';
+require_once __DIR__.'/../records/search/recordFile.php';
 
 /**
 * Class DbSysArchive

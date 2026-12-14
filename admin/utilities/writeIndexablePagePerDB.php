@@ -100,7 +100,7 @@ if (isset($argv)) {
 }
 
 // Define base directory
-define('HEURIST_DIR', dirname(__FILE__) . '/../../');
+define('HEURIST_DIR', __DIR__ . '/../../');
 
 // Import necessary utilities and functions
 use hserv\utilities\USystem;
@@ -158,7 +158,7 @@ $mysqli = $system->getMysqli();
 $databases = mysql__getdatabases4($mysqli, false);
 
 // Consider to use setting for web root in configIni.php
-$index_dir = dirname(__FILE__).'/../../../'.DBPAGES_DIR; //was HarvestableDatabaseDescriptions
+$index_dir = __DIR__.'/../../../'.DBPAGES_DIR; //was HarvestableDatabaseDescriptions
 
 $is_dir_writable = folderExists($index_dir, true);
 
@@ -662,7 +662,7 @@ if($list_is_array){
 // Update index.html
 $index_file = $index_dir . '/index.html';
 
-$sitemap_file = dirname(__FILE__).'/../../../../sitemap.xml';
+$sitemap_file = __DIR__.'/../../../../sitemap.xml';
 
 $index_page = str_replace('{databases}', implode('<br><br>', $index_databases), $index_page);
 

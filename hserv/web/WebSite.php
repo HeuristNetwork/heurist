@@ -18,8 +18,8 @@ use hserv\utilities\USystem;
 use hserv\structure\ConceptCode;
 use hserv\entity\DbUsrSavedSearches;
 
-require_once dirname(__FILE__).'/../records/search/recordSearch.php';
-require_once dirname(__FILE__).'/../../vendor/ezyang/htmlpurifier/library/HTMLPurifier.auto.php';
+require_once __DIR__.'/../records/search/recordSearch.php';
+require_once __DIR__.'/../../vendor/ezyang/htmlpurifier/library/HTMLPurifier.auto.php';
 
 /**
  * Class WebSite

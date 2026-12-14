@@ -37,8 +37,8 @@ define('DELETE_RECORDS', 1);
 
 define('PDIR','../../');//need for proper path to js and css
 
-require_once dirname(__FILE__).'/../../hclient/framecontent/initPageMin.php';
-require_once dirname(__FILE__).'/../../hserv/records/edit/recordTitleMask.php';
+require_once __DIR__.'/../../hclient/framecontent/initPageMin.php';
+require_once __DIR__.'/../../hserv/records/edit/recordTitleMask.php';
 
 
 global $mysqli;
@@ -101,7 +101,7 @@ $reference_bdts = mysql__select_assoc2($mysqli,'select dty_ID, dty_Name from def
 ?>
 
         <!-- CSS -->
-        <?php include_once dirname(__FILE__).'/../../hclient/framecontent/initPageCss.php';?>
+        <?php include_once __DIR__.'/../../hclient/framecontent/initPageCss.php';?>
 
         <style type="text/css">
             body { font-size: 0.7em; background-color:white }

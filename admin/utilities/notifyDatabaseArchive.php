@@ -67,11 +67,11 @@ if (@$argv) {
     exit('This function is for command line execution');
 }
 
-define('HEURIST_DIR', dirname(__FILE__).'/../../');
+define('HEURIST_DIR', __DIR__.'/../../');
 
 use hserv\utilities\USystem;
 
-require_once dirname(__FILE__).'/../../autoload.php';
+require_once __DIR__.'/../../autoload.php';
 
 //retrieve list of databases
 $system = new hserv\System();

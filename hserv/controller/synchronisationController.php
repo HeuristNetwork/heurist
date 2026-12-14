@@ -1,6 +1,6 @@
 <?php
 /** Manifest synchronisation endpoint: terms and files only in version 1.5.0. */
-require_once dirname(__FILE__).'/../../autoload.php';
+require_once __DIR__.'/../../autoload.php';
 
 use hserv\synchronisation\ManifestSyncService;
 use hserv\synchronisation\SatelliteSyncService;

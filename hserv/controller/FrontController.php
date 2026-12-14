@@ -25,7 +25,7 @@ use hserv\structure\ConceptCode;
 use hserv\web\WebSite;
 use hserv\utilities\UJwt;
 
-$composerAutoload = dirname(__FILE__).'/../../vendor/autoload.php';
+$composerAutoload = __DIR__.'/../../vendor/autoload.php';
 if(is_readable($composerAutoload)){
     require_once $composerAutoload;
 }
@@ -65,7 +65,7 @@ class FrontController
         if (!$system->init(@$this->req_params['db'])) {
             if(array_key_exists('website', $this->req_params)){
                 //header('Location: '.HEURIST_BASE_URL.'documentation/context_help/missedDatabaseDontPanic.htm');
-                include_once dirname(__FILE__).'/../../hclient/framecontent/dbNotFound.php';
+                include_once __DIR__.'/../../hclient/framecontent/dbNotFound.php';
                 exit;
             }else{
                 dataOutput($system->getError());

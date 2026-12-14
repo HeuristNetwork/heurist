@@ -25,8 +25,8 @@
 * @since       4.0
 */
 
-    require_once dirname(__FILE__).'/../../autoload.php';
-    require_once dirname(__FILE__).'/../records/search/recordsDupes.php';
+    require_once __DIR__.'/../../autoload.php';
+    require_once __DIR__.'/../records/search/recordsDupes.php';
 
     $response = array();
     $res = false;

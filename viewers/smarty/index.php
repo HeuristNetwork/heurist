@@ -17,7 +17,7 @@
 
 use hserv\controller\FrontController;
 
-require_once dirname(__FILE__).'/../../autoload.php';
+require_once __DIR__.'/../../autoload.php';
 
 if (array_key_exists('file',$_REQUEST) || array_key_exists('thumb',$_REQUEST) ||
     array_key_exists('icon',$_REQUEST)){

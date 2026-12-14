@@ -11,7 +11,7 @@
 * @author      Ian Johnson     <ian.johnson.heurist@gmail.com>
 * @since       6.0
 */
-require_once dirname(__FILE__).'/../../vendor/autoload.php';
+require_once __DIR__.'/../../vendor/autoload.php';
 require_once __DIR__.'/../../srv/Utilities/TextEncoding.php';
 
 use Smarty\Smarty;

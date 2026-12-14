@@ -31,8 +31,8 @@ define('ADMIN_PWD_REQUIRED',1);
 define('MANAGER_REQUIRED', 1);
 define('PDIR', '../../');//need for proper path to js and css
 
-require_once dirname(__FILE__).'/../../hclient/framecontent/initPageMin.php';
-require_once dirname(__FILE__).'/../../hserv/records/search/recordSearch.php';// for recordSearch()
+require_once __DIR__.'/../../hclient/framecontent/initPageMin.php';
+require_once __DIR__.'/../../hserv/records/search/recordSearch.php';// for recordSearch()
 
 $mysqli = $system->getMysqli();
 
@@ -243,7 +243,7 @@ foreach($databases as $db){
         <meta name="robots" content="noindex,nofollow">
         <title>Check saved searches</title>
 
-        <?php include_once dirname(__FILE__).'/../../hclient/framecontent/initPageCss.php';?>
+        <?php include_once __DIR__.'/../../hclient/framecontent/initPageCss.php';?>
 
         <script type="text/javascript">
 

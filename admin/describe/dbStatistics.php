@@ -22,7 +22,7 @@ define('ADMIN_PWD_REQUIRED', 1);
 define('MANAGER_REQUIRED',1);
 define('PDIR','../../');//need for proper path to js and css
 
-require_once dirname(__FILE__).'/../../hclient/framecontent/initPageMin.php';
+require_once __DIR__.'/../../hclient/framecontent/initPageMin.php';
 
 $is_csv = (@$_REQUEST['csv']==1);
 
@@ -225,7 +225,7 @@ if($is_csv){
         <script type="text/javascript" src="https://cdn.datatables.net/v/dt/dt-3.1.6/datatables.min.js"></script>
 
         <!-- CSS -->
-        <?php include_once dirname(__FILE__).'/../../hclient/framecontent/initPageCss.php';?>
+        <?php include_once __DIR__.'/../../hclient/framecontent/initPageCss.php';?>
 
         <!-- Heurist JS -->
         <script type="text/javascript" src="<?php echo PDIR;?>hclient/core/detectHeurist.js"></script>

@@ -10,8 +10,8 @@ namespace hserv\iiif;
 use hserv\entity\DbIiifCanvas;
 use hserv\entity\DbIiifManifest;
 
-require_once dirname(__FILE__).'/../entity/DbIiifCanvas.php';
-require_once dirname(__FILE__).'/../entity/DbIiifManifest.php';
+require_once __DIR__.'/../entity/DbIiifCanvas.php';
+require_once __DIR__.'/../entity/DbIiifManifest.php';
 
 /**
  * Coordinates IIIF Presentation resource output for registered files and

@@ -55,7 +55,7 @@ use hserv\utilities\USystem;
 <!-- CSS -->
 <?php
     //PDIR.
-    include_once dirname(__FILE__).'/../../framecontent/initPageCss.php';
+    include_once __DIR__.'/../../framecontent/initPageCss.php';
 
     if(true || !$edit_OldEditor){ //creates new instance of heurist
         print '<script>window.hWin = window;</script>';

@@ -23,7 +23,7 @@ if (PHP_SAPI !== 'cli') {
     exit('This function must be run from the shell');
 }
 
-require_once dirname(__FILE__).'/../../../autoload.php';
+require_once __DIR__.'/../../../autoload.php';
 
 use Heurist\Runtime\ServiceFactory;
 

@@ -22,10 +22,10 @@
     use hserv\utilities\Temporal;
     use hserv\utilities\USystem;
 
-    require_once dirname(__FILE__).'/../../autoload.php';
+    require_once __DIR__.'/../../autoload.php';
 
-    require_once dirname(__FILE__).'/../structure/dbsUsersGroups.php';
-    require_once dirname(__FILE__).'/../structure/dbsSavedSearches.php';
+    require_once __DIR__.'/../structure/dbsUsersGroups.php';
+    require_once __DIR__.'/../structure/dbsSavedSearches.php';
 
     $response = array();
     $res = false;
@@ -611,7 +611,7 @@
                     $sp = $req_params['saml_entity'];
 
                     //check saml session
-                    require_once dirname(__FILE__).'/../utilities/USaml.php';
+                    require_once __DIR__.'/../utilities/USaml.php';
 
                     //if currently authenticated - take username
                     $username = samlLogin($system, $sp, $system->dbname(), false);

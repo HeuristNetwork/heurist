@@ -82,7 +82,7 @@ class UAdminScript
         if (!$is_shell) {
             $sysadmin_pwd = USanitize::getAdminPwd();
             if (!$system->verifyActionPassword($sysadmin_pwd, $passwordForServerFunctions)) {
-                include_once dirname(__FILE__) . '/../../hclient/framecontent/infoPage.php';
+                include_once __DIR__ . '/../../hclient/framecontent/infoPage.php';
                 exit;
             }
             header('Content-type: text/html; charset=utf-8');

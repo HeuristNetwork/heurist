@@ -19,7 +19,7 @@ use hserv\utilities\Temporal;
 
 // @todo - get rid global variables ie $mysqli
 
-require_once dirname(__FILE__).'/composeSqlOld.php';
+require_once __DIR__.'/composeSqlOld.php';
 
 /**
  * Global mysqli database connection object, used throughout query composition.

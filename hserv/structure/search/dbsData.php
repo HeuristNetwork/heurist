@@ -55,7 +55,7 @@
     use hserv\utilities\USanitize;
     use hserv\report\ReportTemplateMgr;
 
-    require_once dirname(__FILE__).'/../../records/edit/recordTitleMask.php';
+    require_once __DIR__.'/../../records/edit/recordTitleMask.php';
 
     define('DATABASE','DATABASE: ');
 

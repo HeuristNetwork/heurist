@@ -20,11 +20,11 @@ use hserv\utilities\USanitize;
 use hserv\utilities\Temporal;
 use hserv\entity\DbDefRecStructure;
 
-require_once dirname(__FILE__).'/../../../vendor/autoload.php';//for geoPHP
-require_once dirname(__FILE__).'/../../utilities/geo/mapSimplify.php';
-require_once dirname(__FILE__).'/../../utilities/geo/mapCoordConverter.php';
-require_once dirname(__FILE__).'/../../structure/dbsTerms.php';
-require_once dirname(__FILE__).'/../../../admin/verification/verifyValue.php';
+require_once __DIR__.'/../../../vendor/autoload.php';//for geoPHP
+require_once __DIR__.'/../../utilities/geo/mapSimplify.php';
+require_once __DIR__.'/../../utilities/geo/mapCoordConverter.php';
+require_once __DIR__.'/../../structure/dbsTerms.php';
+require_once __DIR__.'/../../../admin/verification/verifyValue.php';
 
 if(!defined('H_FLDS')){
     define('H_FLDS',[

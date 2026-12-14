@@ -218,7 +218,7 @@ $query = 'SELECT ugr_ID FROM sysUGrps where usr_ExternalAuthentication is not nu
             .' Please <a class="login-link" reload="home">try login again</a>';
 
             //define('ERROR_REDIR', dirname(__FILE__).'/../../hclient/framecontent/infoPage.php');
-            include_once dirname(__FILE__).'/../../hclient/framecontent/infoPage.php';
+            include_once __DIR__.'/../../hclient/framecontent/infoPage.php';
         }
 
 

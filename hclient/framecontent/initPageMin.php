@@ -18,9 +18,9 @@ use hserv\utilities\USystem;
 
 if(!defined('PDIR')) {define('PDIR','../../');}//need for js scripts
 
-require_once dirname(__FILE__).'/../../autoload.php';
+require_once __DIR__.'/../../autoload.php';
 
-define('ERROR_REDIR', dirname(__FILE__).'/../../hclient/framecontent/infoPage.php');
+define('ERROR_REDIR', __DIR__.'/../../hclient/framecontent/infoPage.php');
 
 $error_msg = '';
 $isSystemInited = false;
@@ -33,7 +33,7 @@ if(defined('ADMIN_PWD_REQUIRED') && ADMIN_PWD_REQUIRED==1){
     $sysadmin_pwd = USanitize::getAdminPwd();
 
     if($system->verifyActionPassword( $sysadmin_pwd, $passwordForServerFunctions) ){
-        include_once dirname(__FILE__).'/../../hclient/framecontent/infoPage.php';
+        include_once __DIR__.'/../../hclient/framecontent/infoPage.php';
         exit;
     }
 }
@@ -74,7 +74,7 @@ if(defined('LOGIN_REQUIRED') && !$system->hasAccess()){
         && 'nonmember' == USystem::checkAssociationMembership($system, ASSOC_MEMBERSHIP_REQUIRED)){
 
         $is_error = false;
-        $message = file_get_contents(dirname(__FILE__).'/../../admin/verification/association_membership.html');
+        $message = file_get_contents(__DIR__.'/../../admin/verification/association_membership.html');
         if (preg_match('/<div id="content">(.*?)<\/div>/is', $message, $matches)) {
                 $message = $matches[0]; 
         }

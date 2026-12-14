@@ -20,7 +20,7 @@ $is_included = false; // True if this file is included by another script, false 
 if(!defined('PDIR')) {
     $is_included = true;
     define('PDIR','../../');
-    require_once dirname(__FILE__).'/../../autoload.php';
+    require_once __DIR__.'/../../autoload.php';
 }
 
 //variable is_error can be defined as global
@@ -85,7 +85,7 @@ if(!isset($message)){
         <link rel=icon href="<?php echo PDIR;?>favicon.ico" type="image/x-icon">
 
         <!-- CSS -->
-        <?php include_once dirname(__FILE__).'/initPageCss.php';?>
+        <?php include_once __DIR__.'/initPageCss.php';?>
         <link rel="stylesheet" type="text/css" href="<?php echo PDIR;?>external/jquery-ui-iconfont-master/jquery-ui.icon-font.css" />
 
         <style>

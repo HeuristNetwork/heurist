@@ -34,8 +34,8 @@ if (@$argv) {
     }
 }
 
-require_once dirname(__FILE__) . '/../../autoload.php';
-require_once dirname(__FILE__) . '/UFile.php';
+require_once __DIR__ . '/../../autoload.php';
+require_once __DIR__ . '/UFile.php';
 
 $system = new hserv\System();
 

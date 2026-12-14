@@ -1,9 +1,9 @@
 <?php
 use hserv\synchronisation\SyncConfig;use hserv\synchronisation\SyncFeature;
-define('MANAGER_REQUIRED',1);define('PDIR','../../');require_once dirname(__FILE__).'/../../hclient/framecontent/initPageMin.php';
+define('MANAGER_REQUIRED',1);define('PDIR','../../');require_once __DIR__.'/../../hclient/framecontent/initPageMin.php';
 $enabled=SyncFeature::isEnabled();$config=$enabled?(new SyncConfig($system))->load(false):[];
 ?><!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
-<title>Synchronise with Master</title><?php includeJQuery();include_once dirname(__FILE__).'/../../hclient/framecontent/initPageCss.php';?>
+<title>Synchronise with Master</title><?php includeJQuery();include_once __DIR__.'/../../hclient/framecontent/initPageCss.php';?>
 <style>body{margin:18px 24px;color:#222}.controls{display:flex;gap:12px;align-items:center}#working{display:none}#summary,#error{display:none;margin-top:14px;padding:10px}#summary{background:#e6efc2;color:#264409}#error{background:#fbe3e4;color:#8a1f11}details{margin-top:10px}pre{white-space:pre-wrap;background:#f5f5f5;padding:10px}</style></head>
 <body class="popup ui-heurist-populate">
 <?php if(!$enabled):?><p><?=htmlspecialchars(HEURIST_EXPERIMENTAL_UNAVAILABLE_MESSAGE)?></p>

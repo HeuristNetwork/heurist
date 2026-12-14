@@ -35,8 +35,8 @@
 use hserv\utilities\USanitize;
 use hserv\utilities\Temporal;
 
-require_once dirname(__FILE__).'/../../autoload.php';
-require_once dirname(__FILE__).'/../../hserv/structure/dbsTerms.php';
+require_once __DIR__.'/../../autoload.php';
+require_once __DIR__.'/../../hserv/structure/dbsTerms.php';
 
 if(!defined('PDIR')) {
     define('PDIR', HEURIST_BASE_URL); //need for proper path to js and css '../../'
@@ -45,7 +45,7 @@ if(!defined('PDIR')) {
 $system = new hserv\System();
 
 if(!$system->init(@$_REQUEST['db'])){
-    include_once dirname(__FILE__).'/../../hclient/framecontent/infoPage.php';
+    include_once __DIR__.'/../../hclient/framecontent/infoPage.php';
     exit;
 }
 
@@ -86,13 +86,13 @@ if($useCache && !$forceCache){
     }
 }
 
-require_once dirname(__FILE__).'/RecordMediaRenderer.php';
-require_once dirname(__FILE__).'/../../hserv/records/search/recordFile.php';
-require_once dirname(__FILE__).'/../../hserv/records/search/recordSearch.php';
-require_once dirname(__FILE__).'/../../hserv/records/search/relationshipData.php';
-require_once dirname(__FILE__).'/../../hserv/structure/search/dbsData.php';
-require_once dirname(__FILE__).'/../../hserv/structure/dbsUsersGroups.php';
-require_once dirname(__FILE__).'/../../hserv/structure/dbsTerms.php';
+require_once __DIR__.'/RecordMediaRenderer.php';
+require_once __DIR__.'/../../hserv/records/search/recordFile.php';
+require_once __DIR__.'/../../hserv/records/search/recordSearch.php';
+require_once __DIR__.'/../../hserv/records/search/relationshipData.php';
+require_once __DIR__.'/../../hserv/structure/search/dbsData.php';
+require_once __DIR__.'/../../hserv/structure/dbsUsersGroups.php';
+require_once __DIR__.'/../../hserv/structure/dbsTerms.php';
 
 
 define('CSS_HIDDEN', 'display:none;');

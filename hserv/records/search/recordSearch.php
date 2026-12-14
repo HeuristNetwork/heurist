@@ -41,8 +41,8 @@ use hserv\entity\DbRecUploadedFiles;
 
 require_once 'recordFile.php';//it includes UFile.php
 require_once 'composeSql.php';
-require_once dirname(__FILE__).'/../../structure/search/dbsData.php';
-require_once dirname(__FILE__).'/../../structure/dbsTerms.php';
+require_once __DIR__.'/../../structure/search/dbsData.php';
+require_once __DIR__.'/../../structure/dbsTerms.php';
 
 define('MSG_SAVED_FILTER', 'Saved filter: ');
 define('MSG_MEMORY_LIMIT', ' records are in result of search query. Memory limit does not allow to retrieve all of them. Please filter to a smaller set of results.');
@@ -783,7 +783,7 @@ function recordSearchFacets($system, $params){
                 $select_field = "cast($select_field as DECIMAL)";
 
             /*}elseif($dt_type=="enum"){
-        
+
                 $select_field = 'dt0.rdi_Value';
                 $detail_link = ', recDetailsEnumIndex dt0';
                 $details_where = " AND (dt0.rdi_RecID=r0.rec_ID and dt0.rdi_DetailTypeID $compare_field) ";
@@ -803,7 +803,7 @@ function recordSearchFacets($system, $params){
                 $detail_link = '';
                 $details_where = '';
                 $qclauses["where"] = 'dt0.rdi_RecID IN ('.$recIDs.')';
-                
+
             }else */
             if(@$params['needcount']!=2){
 

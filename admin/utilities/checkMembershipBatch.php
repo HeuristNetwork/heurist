@@ -63,7 +63,7 @@ if (isset($argv)) {
 }
 
 // Define base directory
-define('HEURIST_DIR', dirname(__FILE__) . '/../../');
+define('HEURIST_DIR', __DIR__ . '/../../');
 
 // Import necessary utilities and functions
 use hserv\utilities\USystem;

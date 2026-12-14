@@ -19,7 +19,7 @@ use hserv\entity\DbSysWorkflowRules;
 use hserv\utilities\USanitize;
 use hserv\structure\ConceptCode;
 
-require_once dirname(__FILE__).'/../records/edit/recordTitleMask.php';
+require_once __DIR__.'/../records/edit/recordTitleMask.php';
 
 /**
 * Class DbDefRecTypes

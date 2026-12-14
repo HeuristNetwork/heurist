@@ -21,9 +21,9 @@ define('PDIR','../../');//need for proper path to js and css
 
 use hserv\entity\DbUsrTags;
 
-require_once dirname(__FILE__).'/../../hclient/framecontent/initPage.php';
-require_once dirname(__FILE__).'/../../hserv/utilities/testSimilarURLs.php';
-require_once dirname(__FILE__).'/../../hserv/records/edit/recordModify.php';
+require_once __DIR__.'/../../hclient/framecontent/initPage.php';
+require_once __DIR__.'/../../hserv/utilities/testSimilarURLs.php';
+require_once __DIR__.'/../../hserv/records/edit/recordModify.php';
 
 
 global $linkno, $disambiguate_rec_ids, $notes, $mysqli;

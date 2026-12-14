@@ -24,7 +24,7 @@ define('PDIR','../../');//need for proper path to js and css
 use hserv\utilities\USanitize;
 use hserv\structure\ConceptCode;
 
-require_once dirname(__FILE__).'/../../autoload.php';
+require_once __DIR__.'/../../autoload.php';
 
 header(CTYPE_JSON);
 

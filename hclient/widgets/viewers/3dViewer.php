@@ -14,10 +14,10 @@
 */
 use hserv\utilities\USanitize;
 
-require_once dirname(__FILE__).'/../../../autoload.php';
-require_once dirname(__FILE__).'/../../../hserv/records/search/recordFile.php';
+require_once __DIR__.'/../../../autoload.php';
+require_once __DIR__.'/../../../hserv/records/search/recordFile.php';
 
-define('ERROR_REDIR', dirname(__FILE__).'/../../framecontent/infoPage.php');
+define('ERROR_REDIR', __DIR__.'/../../framecontent/infoPage.php');
 
 /*
 Parameters:

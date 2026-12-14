@@ -93,8 +93,8 @@ use hserv\utilities\DbVerifyURLs;
 // Inherit concise error logging in the scheduled report workers.
 putenv('HEURIST_DAILY_CRON=1');
 
-require_once dirname(__FILE__).'/../../../autoload.php';
-require_once dirname(__FILE__).'/../../../hserv/records/search/recordFile.php';
+require_once __DIR__.'/../../../autoload.php';
+require_once __DIR__.'/../../../hserv/records/search/recordFile.php';
 
 //retrieve list of databases
 $system = new hserv\System();
@@ -218,7 +218,7 @@ foreach ($databases as $idx=>$db_name){
         // Report Schedule records (2-1105, plan 12) run in their own PHP process per
         // database: record type and field constants are defined once per process
         if(mysql__select_value($mysqli, 'SELECT rty_ID FROM defRecTypes WHERE rty_OriginatingDBID=2 AND rty_IDInOriginatingDB=1105')){
-            passthru(escapeshellarg(PHP_BINARY).' '.escapeshellarg(dirname(__FILE__).'/runReportSchedules.php')
+            passthru(escapeshellarg(PHP_BINARY).' '.escapeshellarg(__DIR__.'/runReportSchedules.php')
                 .' --db='.escapeshellarg($db_name));
         }
     }
@@ -421,7 +421,7 @@ if ($errors > 0 || $report_database_errors) {
 function exclusionList(){
 
     $res = array();
-    $fname = realpath(dirname(__FILE__)."/../../../../databases_exclude_cronjobs.txt");
+    $fname = realpath(__DIR__."/../../../../databases_exclude_cronjobs.txt");
     if($fname!==false && file_exists($fname)){
         $handle = @fopen($fname, "r");
         while (!feof($handle)) {

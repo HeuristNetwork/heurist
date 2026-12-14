@@ -73,7 +73,7 @@ if (@$argv) {
     $is_shell = false;
     //from browser
     define('OWNER_REQUIRED',1);
-    require_once dirname(__FILE__).'/../../hclient/framecontent/initPageMin.php';
+    require_once __DIR__.'/../../hclient/framecontent/initPageMin.php';
 
     $eol = "</div><br>";
     $tabs0 = '<div style="min-width:300px;display:inline-block;text-align:left">';
@@ -86,7 +86,7 @@ if (@$argv) {
 
 use hserv\utilities\USanitize;
 
-require_once dirname(__FILE__).'/../../autoload.php';
+require_once __DIR__.'/../../autoload.php';
 
 $sysadmin_pwd = USanitize::getAdminPwd();
 

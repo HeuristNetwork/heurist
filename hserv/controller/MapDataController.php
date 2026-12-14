@@ -85,7 +85,7 @@ class MapDataController
 
         // record_output.php expects these variables in include scope.
         $system = $this->system;
-        include dirname(__FILE__).'/record_output.php';
+        include __DIR__.'/record_output.php';
     }
 
     /**

@@ -19,11 +19,11 @@ use hserv\entity\DbRecUploadedFiles;
 use hserv\utilities\Temporal;
 require_once __DIR__.'/importDate.php';
 
-require_once dirname(__FILE__).'/../edit/recordModify.php';
-require_once dirname(__FILE__).'/../../utilities/geo/mapCoordinates.php';
-require_once dirname(__FILE__).'/../../utilities/geo/mapCoordConverter.php';
-require_once dirname(__FILE__).'/../../../vendor/autoload.php';//for geoPHP
-require_once dirname(__FILE__).'/../../../admin/verification/verifyValue.php';
+require_once __DIR__.'/../edit/recordModify.php';
+require_once __DIR__.'/../../utilities/geo/mapCoordinates.php';
+require_once __DIR__.'/../../utilities/geo/mapCoordConverter.php';
+require_once __DIR__.'/../../../vendor/autoload.php';//for geoPHP
+require_once __DIR__.'/../../../admin/verification/verifyValue.php';
 
 /**
  * SQL error message prefix for validation query failures.

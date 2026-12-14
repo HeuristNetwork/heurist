@@ -21,8 +21,8 @@ use hserv\utilities\Temporal;
 use hserv\utilities\DbUtils;
 
 require_once 'smartyInit.php';
-require_once dirname(__FILE__).'/../records/search/recordSearch.php';
-require_once dirname(__FILE__).'/../../vendor/ezyang/htmlpurifier/library/HTMLPurifier.auto.php';
+require_once __DIR__.'/../records/search/recordSearch.php';
+require_once __DIR__.'/../../vendor/ezyang/htmlpurifier/library/HTMLPurifier.auto.php';
 
 /**
  * Thrown to abort Smarty rendering when a user requests termination or a timeout is reached.
@@ -756,7 +756,7 @@ class ReportExecute
             $this->smarty->debugging = ($replevel==3);
         }
         if($replevel>0){
-            $this->smarty->debug_tpl = dirname(__FILE__).'/debug_html.tpl';
+            $this->smarty->debug_tpl = __DIR__.'/debug_html.tpl';
         }
 
     }

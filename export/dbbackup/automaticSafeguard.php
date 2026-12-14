@@ -8,8 +8,8 @@ if (PHP_SAPI !== 'cli' || count($argv) !== 2 || !preg_match('/^[A-Za-z0-9_]+$/',
     exit(1);
 }
 
-require_once dirname(__FILE__).'/../../autoload.php';
-require_once dirname(__FILE__).'/../../hserv/structure/dbsUsersGroups.php';
+require_once __DIR__.'/../../autoload.php';
+require_once __DIR__.'/../../hserv/structure/dbsUsersGroups.php';
 
 use hserv\utilities\SafeguardBackup;
 
@@ -93,7 +93,7 @@ try {
                 if (!$ownerEmail) {
                     throw new RuntimeException('The database owner has no email address');
                 }
-                require_once dirname(__FILE__).'/../../hserv/utilities/UMail.php';
+                require_once __DIR__.'/../../hserv/utilities/UMail.php';
                 if (!sendEmail($ownerEmail, 'Heurist database safeguard: '.$system->dbname(),
                     'Your database safeguard file is attached.', false, $archive)) {
                     throw new RuntimeException('Email delivery to the database owner failed');
@@ -158,7 +158,7 @@ if ($message !== '') {
     $config['notice'] = ['id' => bin2hex(random_bytes(8)), 'text' => $message, 'seen' => []];
     $system->settings->setDatabaseSetting('Safeguard backups', $config);
     if ($ownerEmail) {
-        require_once dirname(__FILE__).'/../../hserv/utilities/UMail.php';
+        require_once __DIR__.'/../../hserv/utilities/UMail.php';
         $attachment = null; // The selected email destination was handled and checkpointed above.
         if (!sendEmail($ownerEmail, 'Heurist database safeguard: '.$system->dbname(), $message, false, $attachment)) {
             $config['notice']['text'] .= ' Email delivery to the database owner failed.';

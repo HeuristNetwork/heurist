@@ -22,7 +22,7 @@
 
 use hserv\structure\ConceptCode;
 
-require_once dirname(__FILE__).'/../../../autoload.php';
+require_once __DIR__.'/../../../autoload.php';
 
 $isOutSideRequest = (strpos(strtolower(HEURIST_INDEX_BASE_URL), strtolower(HEURIST_SERVER_URL))===false);//this is reference server
 if($isOutSideRequest){ //this is request from outside - redirect to master index

@@ -38,15 +38,15 @@ use hserv\entity\DbAnnotations;
 use hserv\entity\DbIiifCanvas;
 use hserv\records\edit\RelationshipCalculation;
 
-require_once dirname(__FILE__).'/recordTitleMask.php';
-require_once dirname(__FILE__).'/../search/recordSearch.php';
-require_once dirname(__FILE__).'/../../structure/search/dbsData.php';
-require_once dirname(__FILE__).'/../../structure/dbsUsersGroups.php';
-require_once dirname(__FILE__).'/../../structure/dbsTerms.php';
+require_once __DIR__.'/recordTitleMask.php';
+require_once __DIR__.'/../search/recordSearch.php';
+require_once __DIR__.'/../../structure/search/dbsData.php';
+require_once __DIR__.'/../../structure/dbsUsersGroups.php';
+require_once __DIR__.'/../../structure/dbsTerms.php';
 
-require_once dirname(__FILE__).'/../../../hserv/records/indexing/elasticSearch.php';
+require_once __DIR__.'/../../../hserv/records/indexing/elasticSearch.php';
 
-require_once dirname(__FILE__).'/../../report/smartyInit.php';
+require_once __DIR__.'/../../report/smartyInit.php';
 
 
 global $useNewTemporalFormatInRecDetails;

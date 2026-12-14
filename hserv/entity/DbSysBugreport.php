@@ -24,7 +24,7 @@ use hserv\utilities\USystem;
 // This entity depends on record/file helper functions (e.g. recordSave, file registration helpers).
 // It is required here because this class both creates records and registers uploaded/downloaded files.
 // ---
-require_once dirname(__FILE__).'/../records/search/recordFile.php';
+require_once __DIR__.'/../records/search/recordFile.php';
 
 /**
 * Class DbSysBugreport

@@ -74,9 +74,9 @@ if (@$argv) {
 
 use hserv\utilities\USanitize;
 
-require_once dirname(__FILE__).'/../../autoload.php';
+require_once __DIR__.'/../../autoload.php';
 
-require_once dirname(__FILE__).'/../../hserv/records/search/recordFile.php';
+require_once __DIR__.'/../../hserv/records/search/recordFile.php';
 
 //retrieve list of databases
 $system = new hserv\System();
@@ -237,7 +237,7 @@ function purgeFtsIndex($table, $index, &$report ){
 function exclusionList(){
 
     $res = array();
-    $fname = realpath(dirname(__FILE__)."/../../../../databases_not_to_purge.txt");
+    $fname = realpath(__DIR__."/../../../../databases_not_to_purge.txt");
     if($fname!==false && file_exists($fname)){
 
         $handle = @fopen($fname, "r");

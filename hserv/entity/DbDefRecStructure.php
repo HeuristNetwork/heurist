@@ -16,7 +16,7 @@
 namespace hserv\entity;
 use hserv\entity\DbEntityBase;
 
-require_once dirname(__FILE__).'/../structure/dbsTerms.php';
+require_once __DIR__.'/../structure/dbsTerms.php';
 
 /**
 * Class DbDefRecStructure

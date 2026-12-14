@@ -18,9 +18,9 @@ use hserv\utilities\DbUtils;
 use hserv\utilities\Temporal;
 use hserv\structure\ConceptCode;
 
-require_once dirname(__FILE__).'/../../admin/verification/verifyValue.php';
-require_once dirname(__FILE__).'/../../admin/verification/verifyFieldTypes.php';
-require_once dirname(__FILE__)."/../utilities/geo/mapCoordinates.php";
+require_once __DIR__.'/../../admin/verification/verifyValue.php';
+require_once __DIR__.'/../../admin/verification/verifyFieldTypes.php';
+require_once __DIR__."/../utilities/geo/mapCoordinates.php";
 
 /**
 * Class DbVerify

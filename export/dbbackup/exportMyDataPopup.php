@@ -73,9 +73,9 @@ use hserv\utilities\DbExportROCrate;
 use hserv\utilities\SafeguardBackup;
 
 // Initialize the page (minimal version for popups)
-require_once dirname(__FILE__).'/../../hclient/framecontent/initPageMin.php';
+require_once __DIR__.'/../../hclient/framecontent/initPageMin.php';
 // For downloadFile function and other utilities
-require_once dirname(__FILE__).'/../../hserv/records/search/recordFile.php';
+require_once __DIR__.'/../../hserv/records/search/recordFile.php';
 
 // Define paths for various backup folders
 /**
@@ -156,7 +156,7 @@ if ($mode > 1) {
         <script type="text/javascript" src="<?php echo PDIR;?>hclient/core/utils_ui.js"></script>
 
         <!-- CSS -->
-        <?php include_once dirname(__FILE__).'/../../hclient/framecontent/initPageCss.php'; // Common CSS for Heurist pages ?>
+        <?php include_once __DIR__.'/../../hclient/framecontent/initPageCss.php'; // Common CSS for Heurist pages ?>
 
         <script type=text/javascript>
             /**
@@ -841,7 +841,7 @@ Use BZip format rather than Zip (BZip is more efficient for archiving, but Zip i
                 $_REQUEST['rev'] = 'no';   // Do not include reverse pointers
                 $_REQUEST['filename'] = '1'; // Save to file (flathml.php handles actual saving to FOLDER_BACKUP)
 
-                $to_include = dirname(__FILE__).'/../../export/xml/flathml.php';
+                $to_include = __DIR__.'/../../export/xml/flathml.php';
                 if (is_file($to_include)) {
                     include_once $to_include; // Execute HML export script
                 }

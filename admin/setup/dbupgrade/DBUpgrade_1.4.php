@@ -28,7 +28,7 @@ ini_set('max_execution_time', '0');
 
 use hserv\structure\ConceptCode;
 
-require_once dirname(__FILE__).'/../../../hserv/structure/import/dbsImport.php';
+require_once __DIR__.'/../../../hserv/structure/import/dbsImport.php';
 
     define('DBUPGRADE_1_4_DESCRIPTION', 'Modify tables: Records (rec_OriginatingDBID, rec_IDInOriginatingDB, rec_SyncState), '
         .'recUploadedFiles (ulf_OriginatingDBID, ulf_IDInOriginatingDB, ulf_SyncState). '

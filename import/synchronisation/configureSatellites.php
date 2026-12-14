@@ -4,7 +4,7 @@ use hserv\synchronisation\SyncFeature;
 
 define('MANAGER_REQUIRED', 1);
 define('PDIR', '../../');
-require_once dirname(__FILE__).'/../../hclient/framecontent/initPageMin.php';
+require_once __DIR__.'/../../hclient/framecontent/initPageMin.php';
 
 $enabled = SyncFeature::isEnabled();
 $dbname = $system->dbname();
@@ -17,7 +17,7 @@ $registeredID = (int)$system->settings->get('sys_dbRegisteredID');
     <meta name="robots" content="noindex,nofollow">
     <title>Master-satellite setup</title>
     <?php includeJQuery(); ?>
-    <?php include_once dirname(__FILE__).'/../../hclient/framecontent/initPageCss.php'; ?>
+    <?php include_once __DIR__.'/../../hclient/framecontent/initPageCss.php'; ?>
     <style>
         body { margin: 18px 24px; color: #222; }
         fieldset { margin: 14px 0; padding: 14px; max-width: 1100px; }

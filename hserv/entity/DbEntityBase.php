@@ -154,7 +154,7 @@ abstract class DbEntityBase
             $this->entityName = lcfirst(@$this->data['entity']);
         }
 
-        $entity_file = dirname(__FILE__).'/'.basename($this->entityName.'.json'); //HEURIST_DIR.'hserv/entity
+        $entity_file = __DIR__.'/'.basename($this->entityName.'.json'); //HEURIST_DIR.'hserv/entity
 
         if(file_exists($entity_file)){
 
@@ -176,7 +176,7 @@ abstract class DbEntityBase
 
         }else{
            $this->system->addError(HEURIST_SYSTEM_FATAL, 'Cannot find configuration for entity '
-                        .$this->entityName.' in '.dirname(__FILE__));
+                        .$this->entityName.' in '.__DIR__);
         }
     }
 
@@ -1021,7 +1021,7 @@ abstract class DbEntityBase
      */
     private function _readConfigLocale( $locale='en' ){
 
-        $entity_file = dirname(__FILE__).'/'.lcfirst(@$this->data['entity']) //HEURIST_DIR.'hserv/entity/'
+        $entity_file = __DIR__.'/'.lcfirst(@$this->data['entity']) //HEURIST_DIR.'hserv/entity/'
             .($locale=='en'?'':('_'.$locale)).'.json';
 
         if(file_exists($entity_file)){

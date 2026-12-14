@@ -15,7 +15,7 @@
 define('LOGIN_REQUIRED',1);
 define('PDIR','../../');
 
-require_once dirname(__FILE__).'/../../hclient/framecontent/initPage.php';
+require_once __DIR__.'/../../hclient/framecontent/initPage.php';
 ?>
 <script type="text/javascript" src="importBase.js"></script>
 <script type="text/javascript" src="importMedia.js"></script>

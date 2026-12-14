@@ -15,7 +15,7 @@
 */
 namespace hserv\utilities;
 
-require_once dirname(__FILE__).'/../../admin/utilities/checkMembershipLib.php';
+require_once __DIR__.'/../../admin/utilities/checkMembershipLib.php';
 
 /**
 * Class USystem
@@ -135,7 +135,7 @@ class USystem {
                 $host_params['server_name'] = $serverName;
             }
 
-            $dir = realpath(dirname(__FILE__).'/../../'); //@$_SERVER["DOCUMENT_ROOT"];
+            $dir = realpath(__DIR__.'/../../'); //@$_SERVER["DOCUMENT_ROOT"];
             $dir = str_replace('\\', '/', $dir);
             if( substr($dir, -1, 1) != '/' )  {
                 $dir .= '/';
@@ -198,7 +198,7 @@ class USystem {
 
         $wasExplicitInstallDir = false;
 
-        $path = realpath(dirname(__FILE__).'/../../');
+        $path = realpath(__DIR__.'/../../');
         $path = trim(str_replace('\\', '/', $path),'/');
         $parts = explode('/', $path);
         $version = end($parts) ?? '';
@@ -503,10 +503,10 @@ class USystem {
     public static function getHostLogoAndUrl($return_url = true){
 
         //host organization logo and url (specified in root installation folder next to heuristConfigIni.php)
-        $host_logo = realpath(dirname(__FILE__)."/../../../organisation_logo.jpg");
+        $host_logo = realpath(__DIR__."/../../../organisation_logo.jpg");
         $mime_type = 'jpg';
         if(!$host_logo || !file_exists($host_logo)){
-            $host_logo = realpath(dirname(__FILE__)."/../../../organisation_logo.png");
+            $host_logo = realpath(__DIR__."/../../../organisation_logo.png");
             $mime_type = 'png';
         }
         $host_url = null;
@@ -514,7 +514,7 @@ class USystem {
 
             !$return_url || $host_logo = defined('HEURIST_BASE_URL') ? HEURIST_BASE_URL.'?logo=host' : null;
 
-            $host_url = realpath(dirname(__FILE__)."/../../../organisation_url.txt");
+            $host_url = realpath(__DIR__."/../../../organisation_url.txt");
             if($host_url!==false && file_exists($host_url)){
                 $host_url = file_get_contents($host_url);
             }else{

@@ -17,7 +17,7 @@
 * @author      Ian Johnson     <ian.johnson.heurist@gmail.com>
 * @since       3.2.0
 */
-require_once dirname(__FILE__).'/../../../hclient/framecontent/initPageMin.php';
+require_once __DIR__.'/../../../hclient/framecontent/initPageMin.php';
 
 global $mysqli, $isHTML, $startToken, $endToken;
 

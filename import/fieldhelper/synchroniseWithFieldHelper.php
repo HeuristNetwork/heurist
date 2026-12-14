@@ -26,11 +26,11 @@ use hserv\utilities\USanitize;
 define('MANAGER_REQUIRED',1);
 define('PDIR','../../');//need for proper path to js and css
 
-require_once dirname(__FILE__).'/../../hclient/framecontent/initPageMin.php';
-require_once dirname(__FILE__).'/../../hserv/records/edit/recordModify.php';
-require_once dirname(__FILE__).'/../../hserv/records/search/recordFile.php';
+require_once __DIR__.'/../../hclient/framecontent/initPageMin.php';
+require_once __DIR__.'/../../hserv/records/edit/recordModify.php';
+require_once __DIR__.'/../../hserv/records/search/recordFile.php';
 
-require_once dirname(__FILE__).'/../../hserv/structure/import/dbsImport.php';
+require_once __DIR__.'/../../hserv/structure/import/dbsImport.php';
 
 $system->defineConstants();
 
@@ -109,7 +109,7 @@ $failed_exts = array();
         <script type="text/javascript" src="<?php echo PDIR;?>hclient/core/detectHeurist.js"></script>
 
         <!-- CSS -->
-        <?php include_once dirname(__FILE__).'/../../hclient/framecontent/initPageCss.php';?>
+        <?php include_once __DIR__.'/../../hclient/framecontent/initPageCss.php';?>
 
     </head>
     <body class="popup">

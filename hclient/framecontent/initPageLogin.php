@@ -50,7 +50,7 @@ $system->defineConstants();
     <script type="text/javascript" src="<?php echo PDIR;?>hclient/widgets/profile/profileLogin.js"></script>
     <script type="text/javascript" src="<?php echo PDIR;?>hclient/widgets/profile/profileEdit.js"></script>
 <?php
-    include_once dirname(__FILE__).'/initPageCss.php';
+    include_once __DIR__.'/initPageCss.php';
 
     $dbname = @$_REQUEST['db'];
     $dbname = (preg_match('/[\W]/', $dbname))?'':$dbname;

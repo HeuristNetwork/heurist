@@ -22,7 +22,7 @@ use hserv\utilities\USystem;
 define('MANAGER_REQUIRED',1);
 define('PDIR','../../');//need for proper path to js and css
 
-require_once dirname(__FILE__).'/../../hclient/framecontent/initPageMin.php';
+require_once __DIR__.'/../../hclient/framecontent/initPageMin.php';
 
 $post_max_size = USystem::getConfigBytes('post_max_size');
 $file_max_size = USystem::getConfigBytes('upload_max_filesize');
@@ -49,7 +49,7 @@ if(!($max_size>0)) {$max_size = 0;}
         <script type="text/javascript" src="<?php echo PDIR;?>hclient/core/detectHeurist.js"></script>
 
         <!-- CSS -->
-        <?php include_once dirname(__FILE__).'/../../hclient/framecontent/initPageCss.php';?>
+        <?php include_once __DIR__.'/../../hclient/framecontent/initPageCss.php';?>
 
         <!-- Demo styles -->
         <link rel="stylesheet" href="../../external/jquery-file-upload/css/demo.css">

@@ -31,7 +31,7 @@
 use hserv\utilities\FairScore;
 
 // Include the shared CLI setup script
-require_once dirname(__FILE__) . '/../../hserv/utilities/cli_bootstrap.php';
+require_once __DIR__ . '/../../hserv/utilities/cli_bootstrap.php';
 
 $cnt_done = 0;
 $cnt_errors = 0;

@@ -18,10 +18,10 @@ use hserv\structure\ConceptCode;
 use hserv\entity\DbDefCalcFunctions;
 use hserv\report\ReportTemplateMgr;
 
-require_once dirname(__FILE__).'/../search/dbsData.php';
-require_once dirname(__FILE__).'/../edit/saveStructureLib.php';
-require_once dirname(__FILE__).'/../../controller/entityScrudSrv.php';
-require_once dirname(__FILE__).'/../dbsTerms.php';
+require_once __DIR__.'/../search/dbsData.php';
+require_once __DIR__.'/../edit/saveStructureLib.php';
+require_once __DIR__.'/../../controller/entityScrudSrv.php';
+require_once __DIR__.'/../dbsTerms.php';
 
 define('IS_DBG', false);//debug log output
 

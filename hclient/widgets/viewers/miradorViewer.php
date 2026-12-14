@@ -127,7 +127,7 @@ $needsSystem = $validDatabaseName && (
 
 if($needsSystem){
 
-    require_once dirname(__FILE__).'/../../../autoload.php';
+    require_once __DIR__.'/../../../autoload.php';
 
     $system = new hserv\System();
     if( ! $system->init($dbname, true, false) ){
@@ -410,14 +410,14 @@ if(strpos($url, 'hserv/controller/record_output.php')!==false){
 
 $manifest_url = str_replace('&amp;','&',htmlspecialchars($url));
 
-$mirador4DistPath = dirname(__FILE__).'/../../bundles/heurist-mirador4';
+$mirador4DistPath = __DIR__.'/../../bundles/heurist-mirador4';
 $mirador4DistUrl = '../../bundles/heurist-mirador4/';
 $mirador4JsAsset = findMirador4DistAsset($mirador4DistPath, 'js');
 $mirador4CssAsset = findMirador4DistAsset($mirador4DistPath, 'css');
 $use_mirador4_bundle = $mirador4JsAsset !== null;
 
 $use_custom_mirador3 = !$use_mirador4_bundle
-    && file_exists(dirname(__FILE__).'/../../../external/mirador3/dist/main.js');
+    && file_exists(__DIR__.'/../../../external/mirador3/dist/main.js');
 ?>
 <!DOCTYPE html>
 <html lang="en">

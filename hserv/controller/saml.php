@@ -18,8 +18,8 @@
 * @author      Ian Johnson     <ian.johnson.heurist@gmail.com>
 * @since       6.6
 */
-require_once dirname(__FILE__).'/../../autoload.php';
-require_once dirname(__FILE__).'/../utilities/USaml.php';
+require_once __DIR__.'/../../autoload.php';
+require_once __DIR__.'/../utilities/USaml.php';
 
 $action = @$_REQUEST['a'];
 

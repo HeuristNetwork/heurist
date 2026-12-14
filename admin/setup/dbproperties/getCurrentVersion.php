@@ -18,7 +18,7 @@
 * @since       3.1.0
 */
 
-require_once dirname(__FILE__).'/../../../autoload.php';
+require_once __DIR__.'/../../../autoload.php';
 
 $rawdata = '';
 
