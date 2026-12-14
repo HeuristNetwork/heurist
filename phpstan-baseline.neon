@@ -1,6 +1,72 @@
 parameters:
 	ignoreErrors:
 		-
+			message: '#^Variable \$databases might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/describe/assessFAIR.php
+
+		-
+			message: '#^Variable \$eol might not be defined\.$#'
+			identifier: variable.undefined
+			count: 7
+			path: admin/describe/assessFAIR.php
+
+		-
+			message: '#^Variable \$mysqli might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: admin/describe/assessFAIR.php
+
+		-
+			message: '#^Variable \$upload_root might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: admin/describe/assessFAIR.php
+
+		-
+			message: '#^Variable \$passwordForDatabaseDeletion might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/describe/dbStatistics.php
+
+		-
+			message: '#^Variable \$system might not be defined\.$#'
+			identifier: variable.undefined
+			count: 5
+			path: admin/describe/dbStatistics.php
+
+		-
+			message: '#^Variable \$passwordForServerFunctions might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/describe/dbStatsBackground.php
+
+		-
+			message: '#^Variable \$http_response_header on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.variable
+			count: 1
+			path: admin/harvest/ApiClient.php
+
+		-
+			message: '#^Variable \$dbAdminPassword might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: admin/harvest/HarvestConfig.php
+
+		-
+			message: '#^Variable \$dbAdminUsername might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: admin/harvest/HarvestConfig.php
+
+		-
+			message: '#^Variable \$passwordForDatabaseAccess might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: admin/harvest/HarvestConfig.php
+
+		-
 			message: '#^Parameter \$set of function ensureUniqueConceptNameForInsert\(\) has invalid type SourceDataset\.$#'
 			identifier: class.notFound
 			count: 1
@@ -13,10 +79,82 @@ parameters:
 			path: admin/harvest/harvest_semantics_global.php
 
 		-
+			message: '#^Variable \$argv might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/setup/dboperations/dailyCronJobs.php
+
+		-
+			message: '#^Variable \$passwordForDatabaseDeletion might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/setup/dboperations/deleteDB.php
+
+		-
+			message: '#^Variable \$res in empty\(\) is never defined\.$#'
+			identifier: empty.variable
+			count: 1
+			path: admin/setup/dboperations/resetDB.php
+
+		-
+			message: '#^Variable \$database_id might not be defined\.$#'
+			identifier: variable.undefined
+			count: 6
+			path: admin/setup/dbproperties/getDatabaseURL.php
+
+		-
+			message: '#^Variable \$database_url might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/setup/dbproperties/getDatabaseURL.php
+
+		-
+			message: '#^Variable \$system might not be defined\.$#'
+			identifier: variable.undefined
+			count: 6
+			path: admin/setup/dbupgrade/DBUpgradeAll.php
+
+		-
+			message: '#^Variable \$system might not be defined\.$#'
+			identifier: variable.undefined
+			count: 10
+			path: admin/setup/dbupgrade/upgradeDatabase.php
+
+		-
+			message: '#^Constant HEURIST_SCRATCH_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/utilities/bulkEmailController.php
+
+		-
 			message: '#^Class BulkEmailSystem referenced with incorrect case\: bulkEmailSystem\.$#'
 			identifier: class.nameCase
 			count: 1
 			path: admin/utilities/bulkEmailCron.php
+
+		-
+			message: '#^Variable \$argv might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/utilities/bulkEmailCron.php
+
+		-
+			message: '#^Variable \$system might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/utilities/bulkEmailCron.php
+
+		-
+			message: '#^Variable \$passwordForServerFunctions might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/utilities/bulkEmailMain.php
+
+		-
+			message: '#^Variable \$system might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: admin/utilities/bulkEmailMain.php
 
 		-
 			message: '#^Access to an undefined property BulkEmailSystem\:\:\$rec_lastmod\.$#'
@@ -25,10 +163,106 @@ parameters:
 			path: admin/utilities/bulkEmailSystem.php
 
 		-
+			message: '#^Constant HEURIST_SCRATCH_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/utilities/bulkEmailSystem.php
+
+		-
 			message: '#^Undefined variable\: \$serverName$#'
 			identifier: variable.undefined
 			count: 1
 			path: admin/utilities/checkMembershipLib.php
+
+		-
+			message: '#^Variable \$serverName in isset\(\) is never defined\.$#'
+			identifier: isset.variable
+			count: 1
+			path: admin/utilities/checkMembershipLib.php
+
+		-
+			message: '#^Variable \$arg_no_action might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/utilities/cleanupFoldersDBs.php
+
+		-
+			message: '#^Variable \$argv might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/utilities/cleanupFoldersDBs.php
+
+		-
+			message: '#^Variable \$doc_line might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/utilities/cleanupFoldersDBs.php
+
+		-
+			message: '#^Variable \$passwordForServerFunctions might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/utilities/cleanupFoldersDBs.php
+
+		-
+			message: '#^Variable \$databases might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/utilities/downloadDBMetadata.php
+
+		-
+			message: '#^Variable \$eol might not be defined\.$#'
+			identifier: variable.undefined
+			count: 10
+			path: admin/utilities/downloadDBMetadata.php
+
+		-
+			message: '#^Variable \$mysqli might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/utilities/downloadDBMetadata.php
+
+		-
+			message: '#^Variable \$upload_root might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/utilities/downloadDBMetadata.php
+
+		-
+			message: '#^Variable \$chunks in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: admin/utilities/downloadInteractionLog.php
+
+		-
+			message: '#^Variable \$system might not be defined\.$#'
+			identifier: variable.undefined
+			count: 5
+			path: admin/utilities/downloadInteractionLog.php
+
+		-
+			message: '#^Variable \$argv might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/utilities/notifyDatabaseArchive.php
+
+		-
+			message: '#^Variable \$last_mod might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/utilities/notifyDatabaseArchive.php
+
+		-
+			message: '#^Variable \$argv might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/utilities/purgeFullTextIndexes.php
+
+		-
+			message: '#^Variable \$passwordForServerFunctions might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/utilities/purgeFullTextIndexes.php
 
 		-
 			message: '#^Array has 2 duplicate keys with value ''single\-transaction'' \(''single\-transaction'', ''single\-transaction''\)\.$#'
@@ -43,15 +277,231 @@ parameters:
 			path: admin/utilities/purgeInactiveDBs.php
 
 		-
+			message: '#^Variable \$argv might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/utilities/purgeInactiveDBs.php
+
+		-
+			message: '#^Variable \$passwordForServerFunctions might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/utilities/purgeInactiveDBs.php
+
+		-
 			message: '#^Function main invoked with 0 parameters, 1 required\.$#'
 			identifier: arguments.count
 			count: 1
 			path: admin/utilities/refreshMembershipList.php
 
 		-
+			message: '#^Variable \$argv might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/verification/RelationshipCalculationDatabaseTest.php
+
+		-
+			message: '#^Variable \$checks might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/verification/RelationshipCalculationDatabaseTest.php
+
+		-
+			message: '#^Variable \$field might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/verification/RelationshipCalculationDatabaseTest.php
+
+		-
+			message: '#^Variable \$id might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/verification/RelationshipCalculationDatabaseTest.php
+
+		-
+			message: '#^Variable \$title might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/verification/RelationshipCalculationDatabaseTest.php
+
+		-
+			message: '#^Variable \$type might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/verification/RelationshipCalculationDatabaseTest.php
+
+		-
+			message: '#^Variable \$system might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: admin/verification/checkSavedSearches.php
+
+		-
+			message: '#^Variable \$master_keep_ids might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/verification/combineDuplicateRecords.php
+
+		-
+			message: '#^Variable \$master_rec_type might not be defined\.$#'
+			identifier: variable.undefined
+			count: 5
+			path: admin/verification/combineDuplicateRecords.php
+
+		-
+			message: '#^Variable \$system might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: admin/verification/combineDuplicateRecords.php
+
+		-
+			message: '#^Variable \$temp might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: admin/verification/combineDuplicateRecords.php
+
+		-
+			message: '#^Variable \$passwordForServerFunctions might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/verification/convertTextFieldToFileField.php
+
+		-
+			message: '#^Variable \$system might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: admin/verification/convertTextFieldToFileField.php
+
+		-
+			message: '#^Variable \$system might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/verification/fieldsWithIndividualTermSelection.php
+
+		-
+			message: '#^Constant HEURIST_HTML_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/verification/fileLinkingError.php
+
+		-
+			message: '#^Constant HEURIST_HTML_URL not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/verification/fileLinkingError.php
+
+		-
+			message: '#^Variable \$system might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/verification/fileLinkingError.php
+
+		-
+			message: '#^Variable \$system might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: admin/verification/findMissedFileFolder.php
+
+		-
+			message: '#^Variable \$system might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: admin/verification/findOrphanedFileFolder.php
+
+		-
+			message: '#^Variable \$absolutePathsToRemoveFromWebPages might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: admin/verification/fixCmsAbsPaths.php
+
+		-
+			message: '#^Variable \$system might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/verification/fixCmsAbsPaths.php
+
+		-
+			message: '#^Constant HEURIST_FILESTORE_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: admin/verification/listUploadedFilesErrors.php
+
+		-
+			message: '#^Constant HEURIST_FILES_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/verification/listUploadedFilesErrors.php
+
+		-
+			message: '#^Variable \$filename might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/verification/listUploadedFilesErrors.php
+
+		-
+			message: '#^Variable \$system might not be defined\.$#'
+			identifier: variable.undefined
+			count: 5
+			path: admin/verification/listUploadedFilesErrors.php
+
+		-
+			message: '#^Variable \$databases might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/verification/listUploadedFilesMissed.php
+
+		-
+			message: '#^Variable \$passwordForServerFunctions might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/verification/listUploadedFilesMissed.php
+
+		-
+			message: '#^Variable \$system might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/verification/listUploadedFilesMissed.php
+
+		-
+			message: '#^Variable \$res might not be defined\.$#'
+			identifier: variable.undefined
+			count: 7
+			path: admin/verification/rebuildCalculatedFields.php
+
+		-
+			message: '#^Variable \$system might not be defined\.$#'
+			identifier: variable.undefined
+			count: 10
+			path: admin/verification/rebuildCalculatedFields.php
+
+		-
+			message: '#^Variable \$system might not be defined\.$#'
+			identifier: variable.undefined
+			count: 9
+			path: admin/verification/rebuildEntryMasks.php
+
+		-
+			message: '#^Variable \$system might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/verification/rebuildLuceneIndices.php
+
+		-
+			message: '#^Constant DT_NAME not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/verification/rebuildRecordTitles.php
+
+		-
 			message: '#^File ends with a trailing whitespace\. This may cause problems when running the code in the web browser\. Remove the closing \?\> mark or remove the whitespace\.$#'
 			identifier: whitespace.fileEnd
 			count: 1
+			path: admin/verification/rebuildRecordTitles.php
+
+		-
+			message: '#^Variable \$system might not be defined\.$#'
+			identifier: variable.undefined
+			count: 8
 			path: admin/verification/rebuildRecordTitles.php
 
 		-
@@ -61,10 +511,88 @@ parameters:
 			path: admin/verification/repairUploadedFiles.php
 
 		-
+			message: '#^Variable \$system might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/verification/verifyConceptCodes.php
+
+		-
+			message: '#^Variable \$system might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/verification/verifyConceptCodes2.php
+
+		-
+			message: '#^Variable \$terms in empty\(\) always exists and is always falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: admin/verification/verifyConceptCodes2.php
+
+		-
+			message: '#^Variable \$system might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/verification/verifyConceptCodes3.php
+
+		-
 			message: '#^Undefined variable\: \$mysqli$#'
 			identifier: variable.undefined
 			count: 2
 			path: admin/verification/verifyFieldTypes.php
+
+		-
+			message: '#^Variable \$system might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/verification/verifyFieldUsage.php
+
+		-
+			message: '#^Variable \$passwordForServerFunctions might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/verification/verifyForOrigin.php
+
+		-
+			message: '#^Variable \$query might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/verification/verifyForOrigin.php
+
+		-
+			message: '#^Variable \$system might not be defined\.$#'
+			identifier: variable.undefined
+			count: 6
+			path: admin/verification/verifyForOrigin.php
+
+		-
+			message: '#^Variable \$ti_dbid might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/verification/verifyForOrigin.php
+
+		-
+			message: '#^Variable \$ti_oid might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/verification/verifyForOrigin.php
+
+		-
+			message: '#^Variable \$defaultRootFileUploadPath might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/verification/verifyInstallation.php
+
+		-
+			message: '#^Variable \$defaultRootFileUploadURL might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/verification/verifyInstallation.php
+
+		-
+			message: '#^Variable \$passwordForServerFunctions might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/verification/verifyInstallation.php
 
 		-
 			message: '#^Array has 2 duplicate keys with value ''\#\.\<'' \(''\#\.\<'', ''\#\.\<''\)\.$#'
@@ -91,6 +619,96 @@ parameters:
 			path: admin/verification/verifyScripts.php
 
 		-
+			message: '#^Variable \$affected_recs might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: admin/verification/verifyScripts.php
+
+		-
+			message: '#^Variable \$cnt might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/verification/verifyScripts.php
+
+		-
+			message: '#^Variable \$cnt2 might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/verification/verifyScripts.php
+
+		-
+			message: '#^Variable \$list in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: admin/verification/verifyScripts.php
+
+		-
+			message: '#^Variable \$nvals might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/verification/verifyScripts.php
+
+		-
+			message: '#^Variable \$rec_id in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 1
+			path: admin/verification/verifyValue.php
+
+		-
+			message: '#^Variable \$temp in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: admin/verification/verifyValue.php
+
+		-
+			message: '#^Variable \$argv might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: export/dbbackup/automaticSafeguard.php
+
+		-
+			message: '#^Variable \$arg_database in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: export/dbbackup/buildArchivePackagesCMD.php
+
+		-
+			message: '#^Variable \$argv might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: export/dbbackup/buildArchivePackagesCMD.php
+
+		-
+			message: '#^Constant HEURIST_FILESTORE_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 11
+			path: export/dbbackup/exportMyDataPopup.php
+
+		-
+			message: '#^Variable \$system might not be defined\.$#'
+			identifier: variable.undefined
+			count: 51
+			path: export/dbbackup/exportMyDataPopup.php
+
+		-
+			message: '#^Variable \$system might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: export/json/recordTemplate.php
+
+		-
+			message: '#^Constant HEURIST_FILESTORE_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: export/publish/loadReports.php
+
+		-
+			message: '#^Constant HEURIST_SMARTY_TEMPLATES_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: export/publish/loadReports.php
+
+		-
 			message: '#^Array has 2 duplicate keys with value ''fc'' \(''fc'', ''fc''\)\.$#'
 			identifier: array.duplicateKey
 			count: 1
@@ -99,6 +717,42 @@ parameters:
 		-
 			message: '#^Array has 2 duplicate keys with value ''slb'' \(''slb'', ''slb''\)\.$#'
 			identifier: array.duplicateKey
+			count: 1
+			path: export/xml/flathml.php
+
+		-
+			message: '#^Constant DT_PRIMARY_RESOURCE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: export/xml/flathml.php
+
+		-
+			message: '#^Constant DT_RELATION_TYPE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: export/xml/flathml.php
+
+		-
+			message: '#^Constant DT_TARGET_RESOURCE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: export/xml/flathml.php
+
+		-
+			message: '#^Constant HEURIST_FILESTORE_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: export/xml/flathml.php
+
+		-
+			message: '#^Constant HEURIST_SCRATCH_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: export/xml/flathml.php
+
+		-
+			message: '#^Constant RT_RELATION not found\.$#'
+			identifier: constant.notFound
 			count: 1
 			path: export/xml/flathml.php
 
@@ -115,10 +769,448 @@ parameters:
 			path: export/xml/flathml.php
 
 		-
+			message: '#^Variable \$system might not be defined\.$#'
+			identifier: variable.undefined
+			count: 21
+			path: export/xml/flathml.php
+
+		-
+			message: '#^Constant HEURIST_FILESTORE_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: export/xml/hmlFilePackage.php
+
+		-
+			message: '#^Constant DT_DATE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: export/xml/kml.php
+
+		-
+			message: '#^Constant DT_END_DATE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: export/xml/kml.php
+
+		-
+			message: '#^Constant DT_FILE_RESOURCE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: export/xml/kml.php
+
+		-
+			message: '#^Constant DT_KML not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: export/xml/kml.php
+
+		-
+			message: '#^Constant DT_KML_FILE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: export/xml/kml.php
+
+		-
+			message: '#^Constant DT_START_DATE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: export/xml/kml.php
+
+		-
+			message: '#^Variable \$dt might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: export/xml/kml.php
+
+		-
+			message: '#^Variable \$system might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: hclient/framecontent/initPageLogin.php
+
+		-
+			message: '#^Variable \$passwordForServerFunctions might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hclient/framecontent/initPageMin.php
+
+		-
+			message: '#^Constant DT_ORIGINAL_RECORD_ID not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hclient/framecontent/recordEdit.php
+
+		-
 			message: '#^Function exist_similar not found\.$#'
 			identifier: function.notFound
 			count: 1
 			path: hclient/framecontent/recordEdit.php
+
+		-
+			message: '#^Variable \$system might not be defined\.$#'
+			identifier: variable.undefined
+			count: 5
+			path: hclient/framecontent/recordEdit.php
+
+		-
+			message: '#^Variable \$system might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hclient/framecontent/sendBulkEmail.php
+
+		-
+			message: '#^Constant HEURIST_FILESTORE_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hclient/framecontent/urlSubstitutions.php
+
+		-
+			message: '#^Variable \$edit_OldEditor might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: hclient/widgets/cms/cmsTemplate.php
+
+		-
+			message: '#^Variable \$hasAccess might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: hclient/widgets/cms/cmsTemplate.php
+
+		-
+			message: '#^Variable \$home_page_record_id might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: hclient/widgets/cms/cmsTemplate.php
+
+		-
+			message: '#^Variable \$image_banner might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hclient/widgets/cms/cmsTemplate.php
+
+		-
+			message: '#^Variable \$image_icon might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: hclient/widgets/cms/cmsTemplate.php
+
+		-
+			message: '#^Variable \$isWebPage might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hclient/widgets/cms/cmsTemplate.php
+
+		-
+			message: '#^Variable \$is_page_footer_fixed might not be defined\.$#'
+			identifier: variable.undefined
+			count: 5
+			path: hclient/widgets/cms/cmsTemplate.php
+
+		-
+			message: '#^Variable \$meta_description might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hclient/widgets/cms/cmsTemplate.php
+
+		-
+			message: '#^Variable \$meta_keywords might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hclient/widgets/cms/cmsTemplate.php
+
+		-
+			message: '#^Variable \$open_page_or_record_on_init might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hclient/widgets/cms/cmsTemplate.php
+
+		-
+			message: '#^Variable \$page_footer might not be defined\.$#'
+			identifier: variable.undefined
+			count: 5
+			path: hclient/widgets/cms/cmsTemplate.php
+
+		-
+			message: '#^Variable \$page_footer_height might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hclient/widgets/cms/cmsTemplate.php
+
+		-
+			message: '#^Variable \$page_header might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hclient/widgets/cms/cmsTemplate.php
+
+		-
+			message: '#^Variable \$page_header_menu might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hclient/widgets/cms/cmsTemplate.php
+
+		-
+			message: '#^Variable \$showWarnAboutPublic might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: hclient/widgets/cms/cmsTemplate.php
+
+		-
+			message: '#^Variable \$show_login_button might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: hclient/widgets/cms/cmsTemplate.php
+
+		-
+			message: '#^Variable \$system might not be defined\.$#'
+			identifier: variable.undefined
+			count: 6
+			path: hclient/widgets/cms/cmsTemplate.php
+
+		-
+			message: '#^Variable \$websiteScriptAndStyles_php might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hclient/widgets/cms/cmsTemplate.php
+
+		-
+			message: '#^Variable \$website_title_translated might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hclient/widgets/cms/cmsTemplate.php
+
+		-
+			message: '#^Variable \$edit_OldEditor might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: hclient/widgets/cms/templates/cmsTemplate_HamburgUniversity.php
+
+		-
+			message: '#^Variable \$hasAccess might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hclient/widgets/cms/templates/cmsTemplate_HamburgUniversity.php
+
+		-
+			message: '#^Variable \$home_page_record_id might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hclient/widgets/cms/templates/cmsTemplate_HamburgUniversity.php
+
+		-
+			message: '#^Variable \$image_altlogo_url might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: hclient/widgets/cms/templates/cmsTemplate_HamburgUniversity.php
+
+		-
+			message: '#^Variable \$mainmenu_content might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hclient/widgets/cms/templates/cmsTemplate_HamburgUniversity.php
+
+		-
+			message: '#^Variable \$meta_description might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hclient/widgets/cms/templates/cmsTemplate_HamburgUniversity.php
+
+		-
+			message: '#^Variable \$meta_keywords might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hclient/widgets/cms/templates/cmsTemplate_HamburgUniversity.php
+
+		-
+			message: '#^Variable \$open_page_or_record_on_init might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hclient/widgets/cms/templates/cmsTemplate_HamburgUniversity.php
+
+		-
+			message: '#^Variable \$show_login_button might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hclient/widgets/cms/templates/cmsTemplate_HamburgUniversity.php
+
+		-
+			message: '#^Variable \$system might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: hclient/widgets/cms/templates/cmsTemplate_HamburgUniversity.php
+
+		-
+			message: '#^Variable \$title_alt might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: hclient/widgets/cms/templates/cmsTemplate_HamburgUniversity.php
+
+		-
+			message: '#^Variable \$title_alt2 might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: hclient/widgets/cms/templates/cmsTemplate_HamburgUniversity.php
+
+		-
+			message: '#^Variable \$websiteScriptAndStyles_php might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hclient/widgets/cms/templates/cmsTemplate_HamburgUniversity.php
+
+		-
+			message: '#^Variable \$website_title_translated might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hclient/widgets/cms/templates/cmsTemplate_HamburgUniversity.php
+
+		-
+			message: '#^Variable \$edit_OldEditor might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hclient/widgets/cms/templates/cmsTemplate_ManuscriptaBibliaeHebraicae.php
+
+		-
+			message: '#^Variable \$hasAccess might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: hclient/widgets/cms/templates/cmsTemplate_ManuscriptaBibliaeHebraicae.php
+
+		-
+			message: '#^Variable \$home_page_record_id might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: hclient/widgets/cms/templates/cmsTemplate_ManuscriptaBibliaeHebraicae.php
+
+		-
+			message: '#^Variable \$image_icon might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: hclient/widgets/cms/templates/cmsTemplate_ManuscriptaBibliaeHebraicae.php
+
+		-
+			message: '#^Variable \$isWebPage might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hclient/widgets/cms/templates/cmsTemplate_ManuscriptaBibliaeHebraicae.php
+
+		-
+			message: '#^Variable \$meta_description might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hclient/widgets/cms/templates/cmsTemplate_ManuscriptaBibliaeHebraicae.php
+
+		-
+			message: '#^Variable \$meta_keywords might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hclient/widgets/cms/templates/cmsTemplate_ManuscriptaBibliaeHebraicae.php
+
+		-
+			message: '#^Variable \$open_page_or_record_on_init might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hclient/widgets/cms/templates/cmsTemplate_ManuscriptaBibliaeHebraicae.php
+
+		-
+			message: '#^Variable \$showWarnAboutPublic might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hclient/widgets/cms/templates/cmsTemplate_ManuscriptaBibliaeHebraicae.php
+
+		-
+			message: '#^Variable \$system might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: hclient/widgets/cms/templates/cmsTemplate_ManuscriptaBibliaeHebraicae.php
+
+		-
+			message: '#^Variable \$websiteScriptAndStyles_php might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hclient/widgets/cms/templates/cmsTemplate_ManuscriptaBibliaeHebraicae.php
+
+		-
+			message: '#^Variable \$website_title_translated might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hclient/widgets/cms/templates/cmsTemplate_ManuscriptaBibliaeHebraicae.php
+
+		-
+			message: '#^Constant DT_CMS_CSS not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hclient/widgets/cms/websiteRecord.php
+
+		-
+			message: '#^Constant DT_CMS_EXTFILES not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hclient/widgets/cms/websiteRecord.php
+
+		-
+			message: '#^Constant DT_CMS_KEYWORDS not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hclient/widgets/cms/websiteRecord.php
+
+		-
+			message: '#^Constant DT_CMS_PAGETITLE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hclient/widgets/cms/websiteRecord.php
+
+		-
+			message: '#^Constant DT_CMS_SCRIPT not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hclient/widgets/cms/websiteRecord.php
+
+		-
+			message: '#^Constant DT_EXTENDED_DESCRIPTION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hclient/widgets/cms/websiteRecord.php
+
+		-
+			message: '#^Constant DT_FILE_RESOURCE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hclient/widgets/cms/websiteRecord.php
+
+		-
+			message: '#^Constant DT_NAME not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: hclient/widgets/cms/websiteRecord.php
+
+		-
+			message: '#^Constant DT_SHORT_SUMMARY not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hclient/widgets/cms/websiteRecord.php
+
+		-
+			message: '#^Constant DT_SYMBOLOGY not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hclient/widgets/cms/websiteRecord.php
+
+		-
+			message: '#^Constant DT_THUMBNAIL not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hclient/widgets/cms/websiteRecord.php
+
+		-
+			message: '#^Constant RT_CMS_HOME not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: hclient/widgets/cms/websiteRecord.php
+
+		-
+			message: '#^Constant RT_CMS_PAGE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hclient/widgets/cms/websiteRecord.php
 
 		-
 			message: '#^File ends with a trailing whitespace\. This may cause problems when running the code in the web browser\. Remove the closing \?\> mark or remove the whitespace\.$#'
@@ -126,13 +1218,605 @@ parameters:
 			count: 1
 			path: hclient/widgets/cms/websiteRecord.php
 
+		-
+			message: '#^Variable \$default_CMS_Template might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hclient/widgets/cms/websiteRecord.php
 
+		-
+			message: '#^Variable \$system might not be defined\.$#'
+			identifier: variable.undefined
+			count: 15
+			path: hclient/widgets/cms/websiteRecord.php
+
+		-
+			message: '#^Constant DT_CMS_MENU not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: hclient/widgets/cms/websiteScriptAndStyles.php
+
+		-
+			message: '#^Constant DT_CMS_PAGETITLE not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: hclient/widgets/cms/websiteScriptAndStyles.php
+
+		-
+			message: '#^Constant DT_CMS_TARGET not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: hclient/widgets/cms/websiteScriptAndStyles.php
+
+		-
+			message: '#^Constant DT_CMS_TOP_MENU not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: hclient/widgets/cms/websiteScriptAndStyles.php
+
+		-
+			message: '#^Constant DT_EXTENDED_DESCRIPTION not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: hclient/widgets/cms/websiteScriptAndStyles.php
+
+		-
+			message: '#^Constant DT_NAME not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: hclient/widgets/cms/websiteScriptAndStyles.php
+
+		-
+			message: '#^Constant DT_SHORT_SUMMARY not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: hclient/widgets/cms/websiteScriptAndStyles.php
+
+		-
+			message: '#^Variable \$def_rec_id might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hclient/widgets/cms/websiteScriptAndStyles.php
+
+		-
+			message: '#^Variable \$edit_OldEditor might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: hclient/widgets/cms/websiteScriptAndStyles.php
+
+		-
+			message: '#^Variable \$external_files might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: hclient/widgets/cms/websiteScriptAndStyles.php
+
+		-
+			message: '#^Variable \$home_page_on_init might not be defined\.$#'
+			identifier: variable.undefined
+			count: 5
+			path: hclient/widgets/cms/websiteScriptAndStyles.php
+
+		-
+			message: '#^Variable \$image_altlogo might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hclient/widgets/cms/websiteScriptAndStyles.php
+
+		-
+			message: '#^Variable \$image_altlogo_url might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hclient/widgets/cms/websiteScriptAndStyles.php
+
+		-
+			message: '#^Variable \$image_banner might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hclient/widgets/cms/websiteScriptAndStyles.php
+
+		-
+			message: '#^Variable \$image_logo might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hclient/widgets/cms/websiteScriptAndStyles.php
+
+		-
+			message: '#^Variable \$isEmptyHomePage might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hclient/widgets/cms/websiteScriptAndStyles.php
+
+		-
+			message: '#^Variable \$isWebPage might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hclient/widgets/cms/websiteScriptAndStyles.php
+
+		-
+			message: '#^Variable \$open_page_or_record_on_init might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hclient/widgets/cms/websiteScriptAndStyles.php
+
+		-
+			message: '#^Variable \$page_header might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hclient/widgets/cms/websiteScriptAndStyles.php
+
+		-
+			message: '#^Variable \$record_view_smarty_template might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hclient/widgets/cms/websiteScriptAndStyles.php
+
+		-
+			message: '#^Variable \$record_view_target might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hclient/widgets/cms/websiteScriptAndStyles.php
+
+		-
+			message: '#^Variable \$show_pagetitle might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hclient/widgets/cms/websiteScriptAndStyles.php
+
+		-
+			message: '#^Variable \$system might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hclient/widgets/cms/websiteScriptAndStyles.php
+
+		-
+			message: '#^Variable \$title_alt might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hclient/widgets/cms/websiteScriptAndStyles.php
+
+		-
+			message: '#^Variable \$title_alt2 might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hclient/widgets/cms/websiteScriptAndStyles.php
+
+		-
+			message: '#^Variable \$website_custom_css might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hclient/widgets/cms/websiteScriptAndStyles.php
+
+		-
+			message: '#^Variable \$website_custom_javascript might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hclient/widgets/cms/websiteScriptAndStyles.php
+
+		-
+			message: '#^Variable \$website_custom_javascript_allowed might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hclient/widgets/cms/websiteScriptAndStyles.php
+
+		-
+			message: '#^Variable \$website_language_def might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hclient/widgets/cms/websiteScriptAndStyles.php
+
+		-
+			message: '#^Variable \$website_languages might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hclient/widgets/cms/websiteScriptAndStyles.php
+
+		-
+			message: '#^Variable \$website_languages_links might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hclient/widgets/cms/websiteScriptAndStyles.php
+
+		-
+			message: '#^Variable \$website_languages_options might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hclient/widgets/cms/websiteScriptAndStyles.php
+
+		-
+			message: '#^Variable \$website_title might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hclient/widgets/cms/websiteScriptAndStyles.php
+
+		-
+			message: '#^Constant RT_IIIF_ANNOTATION not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: hclient/widgets/viewers/miradorViewer.php
+
+		-
+			message: '#^Constant HEURIST_FILESTORE_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: hserv/System.php
+
+		-
+			message: '#^Variable \$potential_template in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: hserv/System.php
+
+		-
+			message: '#^Variable \$bugEmail might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/consts.php
+
+		-
+			message: '#^Variable \$dbAdminPassword might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/consts.php
+
+		-
+			message: '#^Variable \$dbAdminUsername might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/consts.php
+
+		-
+			message: '#^Variable \$dbHost might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/consts.php
+
+		-
+			message: '#^Variable \$dbPort might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/consts.php
+
+		-
+			message: '#^Variable \$dbPrefix might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/consts.php
+
+		-
+			message: '#^Variable \$heuristReferenceServer might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/consts.php
+
+		-
+			message: '#^Variable \$httpProxy might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: hserv/consts.php
+
+		-
+			message: '#^Variable \$httpProxyAuth might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: hserv/consts.php
+
+		-
+			message: '#^Variable \$infoEmail might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/consts.php
+
+		-
+			message: '#^Variable \$mailDomain might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/consts.php
+
+		-
+			message: '#^Variable \$sysAdminEmail might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/consts.php
+
+		-
+			message: '#^Variable \$version might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/consts.php
+
+		-
+			message: '#^Variable \$websiteThumbnailService might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/consts.php
+
+		-
+			message: '#^Variable \$m might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/controller/FrontController.php
+
+		-
+			message: '#^Variable \$system in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 1
+			path: hserv/controller/ReportController.php
+
+		-
+			message: '#^Variable \$mappedWebsite on left side of \?\? always exists and is always null\.$#'
+			identifier: nullCoalesce.variable
+			count: 1
+			path: hserv/controller/RequestRouter.php
+
+		-
+			message: '#^Variable \$system might not be defined\.$#'
+			identifier: variable.undefined
+			count: 35
+			path: hserv/controller/api.php
+
+		-
+			message: '#^Variable \$jwt_Secret might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/controller/auth.php
+
+		-
+			message: '#^Variable \$passwordForDatabaseDeletion might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/controller/databaseController.php
+
+		-
+			message: '#^Variable \$passwordForServerFunctions might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: hserv/controller/databaseController.php
+
+		-
+			message: '#^Variable \$res in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: hserv/controller/databaseController.php
+
+		-
+			message: '#^Constant HEURIST_THUMB_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: hserv/controller/fileDownload.php
+
+		-
+			message: '#^Constant HEURIST_TILESTACKS_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/controller/fileDownload.php
+
+		-
+			message: '#^Constant HEURIST_TILESTACKS_URL not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/controller/fileDownload.php
+
+		-
+			message: '#^Constant HEURIST_SCRATCH_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/controller/fileUpload.php
+
+		-
+			message: '#^Variable \$entity_name might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/controller/fileUpload.php
+
+		-
+			message: '#^Variable \$is_autodect_csv might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/controller/fileUpload.php
+
+		-
+			message: '#^Variable \$registerAtOnce might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/controller/fileUpload.php
+
+		-
+			message: '#^Variable \$syfstem might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/controller/fileUpload.php
+
+		-
+			message: '#^Variable \$temp_file_name might not be defined\.$#'
+			identifier: variable.undefined
+			count: 5
+			path: hserv/controller/fileUpload.php
+
+		-
+			message: '#^Variable \$tiledImageStack might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/controller/fileUpload.php
 
 		-
 			message: '#^Regex pattern is invalid\: Unknown modifier ''\\'' in pattern\: /\[\\\\/\\"\\r\\n\]\+/$#'
 			identifier: regexp.pattern
 			count: 1
 			path: hserv/controller/importController.php
+
+		-
+			message: '#^Variable \$passwordForServerFunctions might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/controller/indexController.php
+
+		-
+			message: '#^Variable \$glb_curl_error might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/controller/record_search.php
+
+		-
+			message: '#^Constant HEURIST_RTY_ICON not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/controller/rectype_relations.php
+
+		-
+			message: '#^Variable \$glb_curl_code might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/controller/sys_structure.php
+
+		-
+			message: '#^Variable \$glb_curl_error might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/controller/sys_structure.php
+
+		-
+			message: '#^Variable \$ids might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: hserv/controller/sys_structure.php
+
+		-
+			message: '#^Constant HEURIST_FILESTORE_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 11
+			path: hserv/controller/usr_info.php
+
+		-
+			message: '#^Variable \$exts might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/controller/usr_info.php
+
+		-
+			message: '#^Variable \$lib_path might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/controller/usr_info.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/controller/usr_info.php
+
+		-
+			message: '#^Constant HEURIST_DB_MYSQLPATH not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: hserv/dbaccess/utils_db.php
+
+		-
+			message: '#^Variable \$db_name in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 1
+			path: hserv/dbaccess/utils_db.php
+
+		-
+			message: '#^Variable \$is_date_simple might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: hserv/dbaccess/utils_db.php
+
+		-
+			message: '#^Variable \$isinsert might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/dbaccess/utils_db.php
+
+		-
+			message: '#^Variable \$keep_autocommit might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: hserv/dbaccess/utils_db.php
+
+		-
+			message: '#^Variable \$primary_field might not be defined\.$#'
+			identifier: variable.undefined
+			count: 7
+			path: hserv/dbaccess/utils_db.php
+
+		-
+			message: '#^Constant HEURIST_SCRATCH_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/entity/DbAnnotations.php
+
+		-
+			message: '#^Constant DT_DESCRIPTION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/entity/DbDefRecStructure.php
+
+		-
+			message: '#^Constant DT_NAME not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: hserv/entity/DbDefRecStructure.php
+
+		-
+			message: '#^Variable \$rectypes in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: hserv/entity/DbDefRecStructure.php
+
+		-
+			message: '#^Variable \$relmarker_filters in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: hserv/entity/DbDefRecStructure.php
+
+		-
+			message: '#^Variable \$res in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: hserv/entity/DbDefRecStructure.php
+
+		-
+			message: '#^Variable \$rty_ID in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 1
+			path: hserv/entity/DbDefRecStructure.php
+
+		-
+			message: '#^Constant RT_CMS_HOME not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: hserv/entity/DbDefRecTypes.php
+
+		-
+			message: '#^Constant RT_CMS_PAGE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/entity/DbDefRecTypes.php
+
+		-
+			message: '#^Constant DT_RELATION_TYPE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/entity/DbDefTerms.php
+
+		-
+			message: '#^Variable \$is_ids_only might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/entity/DbDefTerms.php
+
+		-
+			message: '#^Variable \$keep_autocommit might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/entity/DbDefTerms.php
+
+		-
+			message: '#^Constant HEURIST_FILESTORE_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: hserv/entity/DbEntityBase.php
 
 		-
 			message: '#^Method hserv\\entity\\DbEntitySearch\:\:getLimit\(\) should return string\|false but return statement is missing\.$#'
@@ -147,14 +1831,272 @@ parameters:
 			path: hserv/entity/DbEntitySearch.php
 
 		-
+			message: '#^Variable \$is_ids_only might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/entity/DbEntitySearch.php
+
+		-
+			message: '#^Constant DT_FILE_RESOURCE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/entity/DbIiifCanvas.php
+
+		-
+			message: '#^Constant DT_IIIF_ID not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/entity/DbIiifCanvas.php
+
+		-
+			message: '#^Constant DT_IIIF_CANVAS not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/entity/DbIiifManifest.php
+
+		-
+			message: '#^Variable \$sup_tables might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/entity/DbRecThreadedComments.php
+
+		-
+			message: '#^Variable \$sup_where might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/entity/DbRecThreadedComments.php
+
+		-
+			message: '#^Constant DT_FILE_EXT not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: hserv/entity/DbRecUploadedFiles.php
+
+		-
+			message: '#^Constant DT_FILE_FOLDER not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: hserv/entity/DbRecUploadedFiles.php
+
+		-
+			message: '#^Constant DT_FILE_NAME not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: hserv/entity/DbRecUploadedFiles.php
+
+		-
+			message: '#^Constant DT_FILE_RESOURCE not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: hserv/entity/DbRecUploadedFiles.php
+
+		-
+			message: '#^Constant DT_FILE_SIZE not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: hserv/entity/DbRecUploadedFiles.php
+
+		-
+			message: '#^Constant DT_NAME not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: hserv/entity/DbRecUploadedFiles.php
+
+		-
+			message: '#^Constant DT_SHORT_SUMMARY not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: hserv/entity/DbRecUploadedFiles.php
+
+		-
+			message: '#^Constant HEURIST_FILES_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/entity/DbRecUploadedFiles.php
+
+		-
+			message: '#^Constant HEURIST_SCRATCH_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 5
+			path: hserv/entity/DbRecUploadedFiles.php
+
+		-
+			message: '#^Constant HEURIST_THUMB_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: hserv/entity/DbRecUploadedFiles.php
+
+		-
+			message: '#^Constant HEURIST_TILESTACKS_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/entity/DbRecUploadedFiles.php
+
+		-
+			message: '#^Constant RT_MEDIA_RECORD not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: hserv/entity/DbRecUploadedFiles.php
+
+		-
+			message: '#^Variable \$file_data might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/entity/DbRecUploadedFiles.php
+
+		-
+			message: '#^Variable \$file_query might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/entity/DbRecUploadedFiles.php
+
+		-
+			message: '#^Variable \$old_md5 might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/entity/DbRecUploadedFiles.php
+
+		-
+			message: '#^Variable \$order in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: hserv/entity/DbRecUploadedFiles.php
+
+		-
+			message: '#^Variable \$rec_fields in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: hserv/entity/DbRecUploadedFiles.php
+
+		-
+			message: '#^Variable \$to_delete in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: hserv/entity/DbRecUploadedFiles.php
+
+		-
+			message: '#^Variable \$filename in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: hserv/entity/DbSysArchive.php
+
+		-
+			message: '#^Variable \$revisions in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: hserv/entity/DbSysArchive.php
+
+		-
+			message: '#^Variable \$url in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: hserv/entity/DbSysArchive.php
+
+		-
+			message: '#^Constant DT_EMAIL not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: hserv/entity/DbSysBugreport.php
+
+		-
+			message: '#^Constant DT_NAME not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: hserv/entity/DbSysBugreport.php
+
+		-
+			message: '#^Variable \$toEmailAddress in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: hserv/entity/DbSysBugreport.php
+
+		-
+			message: '#^Variable \$where in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: hserv/entity/DbSysGroups.php
+
+		-
+			message: '#^Variable \$where in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: hserv/entity/DbSysUsers.php
+
+		-
+			message: '#^Constant TRM_SWF not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/entity/DbSysWorkflowRules.php
+
+		-
+			message: '#^Variable \$order in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: hserv/entity/DbSysWorkflowRules.php
+
+		-
+			message: '#^Variable \$assignIDs in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: hserv/entity/DbUsrTags.php
+
+		-
 			message: '#^Access to an undefined property hserv\\filestore\\FilestoreHarvest\:\:\$rep_counter\.$#'
 			identifier: property.notFound
 			count: 1
 			path: hserv/filestore/FilestoreHarvest.php
 
 		-
+			message: '#^Variable \$allowed_system_folders in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: hserv/filestore/FilestoreHarvest.php
+
+		-
+			message: '#^Variable \$mediaFolders in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: hserv/filestore/FilestoreHarvest.php
+
+		-
+			message: '#^Constant DT_ANNOTATION_INFO not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/iiif/IiifPresentationService.php
+
+		-
+			message: '#^Constant DT_URL not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/iiif/IiifPresentationService.php
+
+		-
+			message: '#^Constant RT_ANNOTATION not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: hserv/iiif/IiifPresentationService.php
+
+		-
+			message: '#^Constant RT_IIIF_ANNOTATION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/iiif/IiifPresentationService.php
+
+		-
 			message: '#^Access to an undefined property hserv\\records\\batch\\RecordsBatchAction\:\:\$not_purify\.$#'
 			identifier: property.notFound
+			count: 1
+			path: hserv/records/batch/RecordsBatchAction.php
+
+		-
+			message: '#^Constant DT_CMS_EXTFILES not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/records/batch/RecordsBatchAction.php
+
+		-
+			message: '#^Variable \$inAccessibleRecCnt might not be defined\.$#'
+			identifier: variable.undefined
 			count: 1
 			path: hserv/records/batch/RecordsBatchAction.php
 
@@ -171,16 +2113,274 @@ parameters:
 			path: hserv/records/batch/field/RecordsBatchDetailReplace.php
 
 		-
+			message: '#^Constant DT_EXTENDED_DESCRIPTION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/records/batch/field/RecordsBatchDetailReplace.php
+
+		-
+			message: '#^Variable \$geoType might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/records/batch/field/RecordsBatchDetailReplace.php
+
+		-
+			message: '#^Variable \$geoValue might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/records/batch/field/RecordsBatchDetailReplace.php
+
+		-
+			message: '#^Variable \$res might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/records/batch/field/RecordsBatchDetailReplace.php
+
+		-
+			message: '#^Constant RT_IIIF_ANNOTATION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/records/batch/file/RecordsBatchCreateIiifAnnotationThumbnails.php
+
+		-
+			message: '#^Constant HEURIST_THUMB_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/records/batch/file/RecordsBatchResetThumbnails.php
+
+		-
+			message: '#^Variable \$dtlIDs in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: hserv/records/batch/file/RecordsBatchUploadToRepository.php
+
+		-
+			message: '#^Constant DT_CMS_EXTFILES not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/records/edit/recordModify.php
+
+		-
+			message: '#^Constant DT_CMS_MENU_FORMAT not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/records/edit/recordModify.php
+
+		-
+			message: '#^Constant DT_EXTENDED_DESCRIPTION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/records/edit/recordModify.php
+
+		-
+			message: '#^Constant DT_LANGUAGE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/records/edit/recordModify.php
+
+		-
+			message: '#^Constant DT_NAME not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/records/edit/recordModify.php
+
+		-
+			message: '#^Constant DT_PARENT_ENTITY not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/records/edit/recordModify.php
+
+		-
+			message: '#^Constant DT_PRIMARY_RESOURCE not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: hserv/records/edit/recordModify.php
+
+		-
+			message: '#^Constant DT_RELATION_TYPE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/records/edit/recordModify.php
+
+		-
+			message: '#^Constant DT_TARGET_RESOURCE not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: hserv/records/edit/recordModify.php
+
+		-
+			message: '#^Constant DT_WORKFLOW_STAGE not found\.$#'
+			identifier: constant.notFound
+			count: 4
+			path: hserv/records/edit/recordModify.php
+
+		-
+			message: '#^Constant RT_CMS_PAGE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/records/edit/recordModify.php
+
+		-
+			message: '#^Constant RT_IIIF_ANNOTATION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/records/edit/recordModify.php
+
+		-
+			message: '#^Constant RT_IIIF_CANVAS not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/records/edit/recordModify.php
+
+		-
+			message: '#^Constant RT_RELATION not found\.$#'
+			identifier: constant.notFound
+			count: 5
+			path: hserv/records/edit/recordModify.php
+
+		-
+			message: '#^Constant RT_TICKET not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: hserv/records/edit/recordModify.php
+
+		-
+			message: '#^Constant TRM_SWF_ADDED not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/records/edit/recordModify.php
+
+		-
+			message: '#^Constant TRM_SWF_IMPORT not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/records/edit/recordModify.php
+
+		-
 			message: '#^Result of function findAndUpdateAffectedCalcFields \(void\) is used\.$#'
 			identifier: function.void
 			count: 1
 			path: hserv/records/edit/recordModify.php
 
 		-
+			message: '#^Variable \$rectype_list in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: hserv/records/edit/recordModify.php
+
+		-
+			message: '#^Variable \$inner_field_name in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: hserv/records/edit/recordTitleMask.php
+
+		-
+			message: '#^Variable \$inner_rec_type in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: hserv/records/edit/recordTitleMask.php
+
+		-
+			message: '#^Variable \$inner_rectype_search might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: hserv/records/edit/recordTitleMask.php
+
+		-
+			message: '#^Variable \$matches in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: hserv/records/edit/recordTitleMask.php
+
+		-
 			message: '#^Access to an undefined property RecordsBatch\:\:\$not_purify\.$#'
 			identifier: property.notFound
 			count: 3
 			path: hserv/records/edit/recordsBatchOld.php
+
+		-
+			message: '#^Constant DT_CMS_EXTFILES not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/records/edit/recordsBatchOld.php
+
+		-
+			message: '#^Constant DT_EXTENDED_DESCRIPTION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/records/edit/recordsBatchOld.php
+
+		-
+			message: '#^Constant HEURIST_THUMB_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/records/edit/recordsBatchOld.php
+
+		-
+			message: '#^Variable \$dtlIDs in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: hserv/records/edit/recordsBatchOld.php
+
+		-
+			message: '#^Variable \$geoType might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/records/edit/recordsBatchOld.php
+
+		-
+			message: '#^Variable \$geoValue might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/records/edit/recordsBatchOld.php
+
+		-
+			message: '#^Variable \$inAccessibleRecCnt might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/records/edit/recordsBatchOld.php
+
+		-
+			message: '#^Variable \$res might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: hserv/records/edit/recordsBatchOld.php
+
+		-
+			message: '#^Constant DT_NAME not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: hserv/records/export/ExportRecords.php
+
+		-
+			message: '#^Constant DT_END_DATE not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: hserv/records/export/ExportRecordsGEOJSON.php
+
+		-
+			message: '#^Constant DT_PLACE_END2 not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/records/export/ExportRecordsGEOJSON.php
+
+		-
+			message: '#^Constant DT_PLACE_START2 not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/records/export/ExportRecordsGEOJSON.php
+
+		-
+			message: '#^Constant DT_START_DATE not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: hserv/records/export/ExportRecordsGEOJSON.php
+
+		-
+			message: '#^Constant RT_PLACE not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: hserv/records/export/ExportRecordsGEOJSON.php
 
 		-
 			message: '#^Instantiated class GeoJSON not found\.$#'
@@ -195,9 +2395,81 @@ parameters:
 			path: hserv/records/export/ExportRecordsHTML.php
 
 		-
+			message: '#^Constant RT_ANNOTATION not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: hserv/records/export/ExportRecordsIIIF.php
+
+		-
+			message: '#^Constant RT_IIIF_ANNOTATION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/records/export/ExportRecordsIIIF.php
+
+		-
+			message: '#^Constant DT_GEO_OBJECT not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: hserv/records/export/ExportRecordsJSON.php
+
+		-
+			message: '#^Constant DT_MAP_BOOKMARK not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: hserv/records/export/ExportRecordsJSON.php
+
+		-
+			message: '#^Constant DT_MAP_LAYER not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/records/export/ExportRecordsJSON.php
+
+		-
+			message: '#^Constant DT_NAME not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/records/export/ExportRecordsJSON.php
+
+		-
+			message: '#^Constant DT_ZOOM_KM_POINT not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: hserv/records/export/ExportRecordsJSON.php
+
+		-
+			message: '#^Constant RT_MAP_DOCUMENT not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: hserv/records/export/ExportRecordsJSON.php
+
+		-
+			message: '#^Constant RT_MAP_LAYER not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: hserv/records/export/ExportRecordsJSON.php
+
+		-
+			message: '#^Constant RT_TLCMAP_DATASET not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/records/export/ExportRecordsJSON.php
+
+		-
+			message: '#^Constant HEURIST_REF not found\.$#'
+			identifier: constant.notFound
+			count: 7
+			path: hserv/records/export/ExportRecordsRDF.php
+
+		-
 			message: '#^Undefined variable\: \$term_id$#'
 			identifier: variable.undefined
 			count: 1
+			path: hserv/records/export/ExportRecordsRDF.php
+
+		-
+			message: '#^Variable \$uri might not be defined\.$#'
+			identifier: variable.undefined
+			count: 7
 			path: hserv/records/export/ExportRecordsRDF.php
 
 		-
@@ -207,8 +2479,50 @@ parameters:
 			path: hserv/records/export/ExportRecordsROCRATE.php
 
 		-
+			message: '#^Constant DT_PARENT_ENTITY not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: hserv/records/export/RecordsExportCSV.php
+
+		-
+			message: '#^Variable \$csv_filename might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: hserv/records/export/RecordsExportCSV.php
+
+		-
+			message: '#^Variable \$defTerms might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: hserv/records/export/RecordsExportCSV.php
+
+		-
+			message: '#^Variable \$dt_type might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/records/export/RecordsExportCSV.php
+
+		-
+			message: '#^Variable \$out in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 1
+			path: hserv/records/export/RecordsExportCSV.php
+
+		-
 			message: '#^Access to an undefined static property ImportAction\:\:\$tot_count\.$#'
 			identifier: staticProperty.notFound
+			count: 1
+			path: hserv/records/import/importAction.php
+
+		-
+			message: '#^Constant HEURIST_FILESTORE_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/records/import/importAction.php
+
+		-
+			message: '#^Constant HEURIST_SCRATCH_DIR not found\.$#'
+			identifier: constant.notFound
 			count: 1
 			path: hserv/records/import/importAction.php
 
@@ -237,10 +2551,130 @@ parameters:
 			path: hserv/records/import/importAction.php
 
 		-
+			message: '#^Variable \$database_normal in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: hserv/records/import/importAction.php
+
+		-
+			message: '#^Variable \$details in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: hserv/records/import/importAction.php
+
+		-
+			message: '#^Variable \$ft_vals might not be defined\.$#'
+			identifier: variable.undefined
+			count: 6
+			path: hserv/records/import/importAction.php
+
+		-
+			message: '#^Variable \$new_terms in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: hserv/records/import/importAction.php
+
+		-
+			message: '#^Variable \$prev_counts might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/records/import/importAction.php
+
+		-
+			message: '#^Variable \$res in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: hserv/records/import/importAction.php
+
+		-
+			message: '#^Variable \$source_normal in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: hserv/records/import/importAction.php
+
+		-
+			message: '#^Constant DT_EXTENDED_DESCRIPTION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/records/import/importHeurist.php
+
+		-
+			message: '#^Constant DT_ORIGINAL_RECORD_ID not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/records/import/importHeurist.php
+
+		-
+			message: '#^Constant DT_THUMBNAIL not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/records/import/importHeurist.php
+
+		-
+			message: '#^Constant HEURIST_SCRATCH_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: hserv/records/import/importHeurist.php
+
+		-
+			message: '#^Constant RT_CMS_HOME not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/records/import/importHeurist.php
+
+		-
+			message: '#^Constant RT_MAP_DOCUMENT not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/records/import/importHeurist.php
+
+		-
 			message: '#^Method ImportHeurist\:\:validateEnumeration\(\) should return int\|false but return statement is missing\.$#'
 			identifier: return.missing
 			count: 1
 			path: hserv/records/import/importHeurist.php
+
+		-
+			message: '#^Variable \$dtl_UploadedFileID in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: hserv/records/import/importHeurist.php
+
+		-
+			message: '#^Variable \$idx_term_nosel might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: hserv/records/import/importHeurist.php
+
+		-
+			message: '#^Variable \$idx_term_tree might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: hserv/records/import/importHeurist.php
+
+		-
+			message: '#^Constant DT_EXTENDED_DESCRIPTION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/records/import/importParser.php
+
+		-
+			message: '#^Constant DT_GEO_OBJECT not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: hserv/records/import/importParser.php
+
+		-
+			message: '#^Constant DT_NAME not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/records/import/importParser.php
+
+		-
+			message: '#^Constant HEURIST_SCRATCH_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 10
+			path: hserv/records/import/importParser.php
 
 		-
 			message: '#^Instantiated class KML not found\.$#'
@@ -252,6 +2686,18 @@ parameters:
 			message: '#^Instantiated class WKT not found\.$#'
 			identifier: class.notFound
 			count: 1
+			path: hserv/records/import/importParser.php
+
+		-
+			message: '#^Variable \$err_encoding in empty\(\) always exists and is always falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: hserv/records/import/importParser.php
+
+		-
+			message: '#^Variable \$prepared_filename might not be defined\.$#'
+			identifier: variable.undefined
+			count: 5
 			path: hserv/records/import/importParser.php
 
 		-
@@ -267,6 +2713,66 @@ parameters:
 			path: hserv/records/indexing/elasticSearch.php
 
 		-
+			message: '#^Constant DT_END_DATE not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: hserv/records/map/MapDataSourceService.php
+
+		-
+			message: '#^Constant DT_EXTENDED_DESCRIPTION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/records/map/MapDataSourceService.php
+
+		-
+			message: '#^Constant DT_GEO_OBJECT not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/records/map/MapDataSourceService.php
+
+		-
+			message: '#^Constant DT_NAME not found\.$#'
+			identifier: constant.notFound
+			count: 5
+			path: hserv/records/map/MapDataSourceService.php
+
+		-
+			message: '#^Constant DT_START_DATE not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: hserv/records/map/MapDataSourceService.php
+
+		-
+			message: '#^Constant HEURIST_SCRATCH_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 6
+			path: hserv/records/map/MapDataSourceService.php
+
+		-
+			message: '#^Constant HEURIST_SCRATCH_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: hserv/records/map/MapShapefileService.php
+
+		-
+			message: '#^Variable \$field_name might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: hserv/records/search/composeSql.php
+
+		-
+			message: '#^Variable \$lang in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: hserv/records/search/composeSql.php
+
+		-
+			message: '#^Variable \$negate might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/records/search/composeSql.php
+
+		-
 			message: '#^Function tagWhereExp not found\.$#'
 			identifier: function.notFound
 			count: 2
@@ -277,6 +2783,66 @@ parameters:
 			identifier: return.missing
 			count: 1
 			path: hserv/records/search/composeSqlOld.php
+
+		-
+			message: '#^Variable \$limit might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/records/search/composeSqlOld.php
+
+		-
+			message: '#^Variable \$list_ids in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: hserv/records/search/composeSqlOld.php
+
+		-
+			message: '#^Constant DT_NAME not found\.$#'
+			identifier: constant.notFound
+			count: 4
+			path: hserv/records/search/recordFile.php
+
+		-
+			message: '#^Constant DT_THUMBNAIL not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/records/search/recordFile.php
+
+		-
+			message: '#^Constant HEURIST_FILESTORE_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 4
+			path: hserv/records/search/recordFile.php
+
+		-
+			message: '#^Constant HEURIST_FILES_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: hserv/records/search/recordFile.php
+
+		-
+			message: '#^Constant HEURIST_SCRATCH_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: hserv/records/search/recordFile.php
+
+		-
+			message: '#^Constant HEURIST_THUMB_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 4
+			path: hserv/records/search/recordFile.php
+
+		-
+			message: '#^Constant HEURIST_TILESTACKS_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: hserv/records/search/recordFile.php
+
+		-
+			message: '#^Constant RT_MEDIA_RECORD not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/records/search/recordFile.php
 
 		-
 			message: '#^Undefined variable\: \$all_fields$#'
@@ -291,6 +2857,114 @@ parameters:
 			path: hserv/records/search/recordFile.php
 
 		-
+			message: '#^Constant DT_CMS_CSS not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^Constant DT_CMS_MENU not found\.$#'
+			identifier: constant.notFound
+			count: 7
+			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^Constant DT_CMS_PAGETITLE not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^Constant DT_CMS_PAGETYPE not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^Constant DT_CMS_TARGET not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^Constant DT_CMS_TOP_MENU not found\.$#'
+			identifier: constant.notFound
+			count: 7
+			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^Constant DT_DATE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^Constant DT_END_DATE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^Constant DT_EXTENDED_DESCRIPTION not found\.$#'
+			identifier: constant.notFound
+			count: 10
+			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^Constant DT_GEO_OBJECT not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^Constant DT_NAME not found\.$#'
+			identifier: constant.notFound
+			count: 6
+			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^Constant DT_SHORT_SUMMARY not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^Constant DT_START_DATE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^Constant DT_THUMBNAIL not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^Constant RT_CMS_HOME not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^Constant RT_CMS_PAGE not found\.$#'
+			identifier: constant.notFound
+			count: 4
+			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^Constant RT_PLACE not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^Constant RT_RELATION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/records/search/recordSearch.php
+
+		-
 			message: '#^Function recordSearchMenuItems\(\) should return array\|false but return statement is missing\.$#'
 			identifier: return.missing
 			count: 1
@@ -303,8 +2977,116 @@ parameters:
 			path: hserv/records/search/recordSearch.php
 
 		-
+			message: '#^Variable \$compare_field might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^Variable \$constr_rty_ids in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^Variable \$dty_id on left side of \?\?\= always exists and is not nullable\.$#'
+			identifier: nullCoalesce.variable
+			count: 1
+			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^Variable \$response might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^Variable \$ruf_entity might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^Variable \$start_interval0 might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^Variable \$third_element might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/records/search/recordSearch.php
+
+		-
+			message: '#^Constant DT_END_DATE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/records/search/relationshipData.php
+
+		-
+			message: '#^Constant DT_INTERPRETATION_REFERENCE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/records/search/relationshipData.php
+
+		-
+			message: '#^Constant DT_NAME not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/records/search/relationshipData.php
+
+		-
+			message: '#^Constant DT_PRIMARY_RESOURCE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/records/search/relationshipData.php
+
+		-
+			message: '#^Constant DT_RELATION_TYPE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/records/search/relationshipData.php
+
+		-
+			message: '#^Constant DT_SHORT_SUMMARY not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/records/search/relationshipData.php
+
+		-
+			message: '#^Constant DT_START_DATE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/records/search/relationshipData.php
+
+		-
+			message: '#^Constant DT_TARGET_RESOURCE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/records/search/relationshipData.php
+
+		-
+			message: '#^Constant RT_RELATION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/records/search/relationshipData.php
+
+		-
 			message: '#^Access to an undefined property hserv\\report\\ReportExecute\:\:\$testForWidgetTemplate\.$#'
 			identifier: property.notFound
+			count: 2
+			path: hserv/report/ReportExecute.php
+
+		-
+			message: '#^Constant DT_CMS_CSS not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: hserv/report/ReportExecute.php
+
+		-
+			message: '#^Constant DT_CMS_EXTFILES not found\.$#'
+			identifier: constant.notFound
 			count: 2
 			path: hserv/report/ReportExecute.php
 
@@ -321,6 +3103,30 @@ parameters:
 			path: hserv/report/ReportExecute.php
 
 		-
+			message: '#^Variable \$dt might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: hserv/report/ReportExecute.php
+
+		-
+			message: '#^Variable \$external_files in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: hserv/report/ReportExecute.php
+
+		-
+			message: '#^Variable \$open_tags might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/report/ReportExecute.php
+
+		-
+			message: '#^Variable \$parts in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: hserv/report/ReportExecute.php
+
+		-
 			message: '#^Instantiated class GeoJSON not found\.$#'
 			identifier: class.notFound
 			count: 1
@@ -331,6 +3137,162 @@ parameters:
 			identifier: return.missing
 			count: 1
 			path: hserv/report/ReportRecord.php
+
+		-
+			message: '#^Variable \$json might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/report/ReportRecord.php
+
+		-
+			message: '#^Constant DT_FILE_NAME not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/report/ReportTemplateMgr.php
+
+		-
+			message: '#^Constant RT_PRESENTATION_SET not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/report/ReportTemplateMgr.php
+
+		-
+			message: '#^Variable \$label in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 1
+			path: hserv/structure/dbsTerms.php
+
+		-
+			message: '#^Constant HEURIST_FILESTORE_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/structure/dbsUsersGroups.php
+
+		-
+			message: '#^Variable \$query1 might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/structure/dbsUsersGroups.php
+
+		-
+			message: '#^Variable \$res in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: hserv/structure/dbsUsersGroups.php
+
+		-
+			message: '#^Constant DT_NAME not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: hserv/structure/edit/saveStructureLib.php
+
+		-
+			message: '#^Constant DT_SHORT_SUMMARY not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: hserv/structure/edit/saveStructureLib.php
+
+		-
+			message: '#^Variable \$termID might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/structure/edit/saveStructureLib.php
+
+		-
+			message: '#^Variable \$system might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: hserv/structure/export/getDBStructureAsSQL.php
+
+		-
+			message: '#^Variable \$system might not be defined\.$#'
+			identifier: variable.undefined
+			count: 5
+			path: hserv/structure/export/getDBStructureAsXML.php
+
+		-
+			message: '#^Constant HEURIST_FILESTORE_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/structure/import/dbsImport.php
+
+		-
+			message: '#^Variable \$conceptCode might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/structure/import/dbsImport.php
+
+		-
+			message: '#^Variable \$defs might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: hserv/structure/import/dbsImport.php
+
+		-
+			message: '#^Variable \$idx_ccode might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: hserv/structure/import/dbsImport.php
+
+		-
+			message: '#^Variable \$missing_conceptID might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/structure/import/dbsImport.php
+
+		-
+			message: '#^Variable \$recId might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/structure/import/dbsImport.php
+
+		-
+			message: '#^Constant END_TOKEN not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: hserv/structure/import/importDefintions.php
+
+		-
+			message: '#^Constant START_TOKEN not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: hserv/structure/import/importDefintions.php
+
+		-
+			message: '#^Variable \$splittedData3 might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/structure/import/importDefintions.php
+
+		-
+			message: '#^Constant DT_RELATION_TYPE not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: hserv/structure/search/dbsData.php
+
+		-
+			message: '#^Variable \$constraints in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: hserv/structure/search/dbsDataTree.php
+
+		-
+			message: '#^Variable \$rectype_ids in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: hserv/structure/search/dbsDataTree.php
+
+		-
+			message: '#^Constructor of class hserv\\synchronisation\\SatelliteSyncService has an unused parameter \$unused\.$#'
+			identifier: constructor.unusedParameter
+			count: 1
+			path: hserv/synchronisation/SatelliteSyncService.php
+
+		-
+			message: '#^Constructor of class hserv\\synchronisation\\SyncTransaction has an unused parameter \$unusedJournalFlag\.$#'
+			identifier: constructor.unusedParameter
+			count: 1
+			path: hserv/synchronisation/SyncTransaction.php
 
 		-
 			message: '#^Undefined variable\: \$pre_query$#'
@@ -345,9 +3307,63 @@ parameters:
 			path: hserv/utilities/DbExecuteScript.php
 
 		-
+			message: '#^Variable \$filesize might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: hserv/utilities/DbExecuteScript.php
+
+		-
+			message: '#^Variable \$param_foffset in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 1
+			path: hserv/utilities/DbExecuteScript.php
+
+		-
+			message: '#^Variable \$param_start in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 2
+			path: hserv/utilities/DbExecuteScript.php
+
+		-
+			message: '#^Variable \$pre_query in isset\(\) is never defined\.$#'
+			identifier: isset.variable
+			count: 1
+			path: hserv/utilities/DbExecuteScript.php
+
+		-
+			message: '#^Constant HEURIST_FILE_WRITE_ERROR not found\.$#'
+			identifier: constant.notFound
+			count: 4
+			path: hserv/utilities/DbRegis.php
+
+		-
+			message: '#^Variable \$data in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 1
+			path: hserv/utilities/DbRegis.php
+
+		-
+			message: '#^Constant HEURIST_DB_MYSQLDUMP not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: hserv/utilities/DbUtils.php
+
+		-
+			message: '#^Constant HEURIST_FILESTORE_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/utilities/DbUtils.php
+
+		-
 			message: '#^Call to an undefined static method geoPHP\:\:getAdapter\(\)\.$#'
 			identifier: staticMethod.notFound
 			count: 2
+			path: hserv/utilities/DbVerify.php
+
+		-
+			message: '#^Constant HEURIST_RTY_ICON not found\.$#'
+			identifier: constant.notFound
+			count: 3
 			path: hserv/utilities/DbVerify.php
 
 		-
@@ -375,11 +3391,52 @@ parameters:
 			path: hserv/utilities/DbVerifyURLs.php
 
 		-
+			message: '#^Constant HEURIST_HTTP_PROXY not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/utilities/DeepL.php
+
+		-
+			message: '#^Variable \$res in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: hserv/utilities/DeepL.php
+
+		-
+			message: '#^Variable \$dt in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: hserv/utilities/Temporal.php
+
+		-
+			message: '#^Constant HEURIST_FILESTORE_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 4
+			path: hserv/utilities/UFile.php
+
+		-
 			message: '#^Function folderSize\(\) should return int but return statement is missing\.$#'
 			identifier: return.missing
 			count: 1
 			path: hserv/utilities/UFile.php
 
+		-
+			message: '#^Variable \$comment in empty\(\) is never defined\.$#'
+			identifier: empty.variable
+			count: 1
+			path: hserv/utilities/UFile.php
+
+		-
+			message: '#^Variable \$comments in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: hserv/utilities/UFile.php
+
+		-
+			message: '#^Constant HEURIST_SCRATCH_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 4
+			path: hserv/utilities/UImage.php
 
 		-
 			message: '#^Undefined variable\: \$system$#'
@@ -392,6 +3449,150 @@ parameters:
 			identifier: class.notFound
 			count: 2
 			path: hserv/utilities/USaml.php
+
+		-
+			message: '#^Constant HEURIST_FILESTORE_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/utilities/UploadHandler.php
+
+		-
+			message: '#^Variable \$img_height might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: hserv/utilities/UploadHandler.php
+
+		-
+			message: '#^Variable \$argv might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/utilities/cli_bootstrap.php
+
+		-
+			message: '#^Constant phi0 not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/utilities/geo/mapCoordConverter.php
+
+		-
+			message: '#^Constant phi1 not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/utilities/geo/mapCoordConverter.php
+
+		-
+			message: '#^Constant phi2 not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/utilities/geo/mapCoordConverter.php
+
+		-
+			message: '#^Variable \$lev might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/utilities/geo/mapEncodePolyline.php
+
+		-
+			message: '#^Variable \$maxLoc might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: hserv/utilities/geo/mapEncodePolyline.php
+
+		-
+			message: '#^Variable \$out might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/utilities/geo/mapEncodePolyline.php
+
+		-
+			message: '#^Constant DT_CMS_CSS not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/web/WebSite.php
+
+		-
+			message: '#^Constant DT_CMS_EXTFILES not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/web/WebSite.php
+
+		-
+			message: '#^Constant DT_CMS_FOOTER not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/web/WebSite.php
+
+		-
+			message: '#^Constant DT_CMS_FOOTER_FIXED not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/web/WebSite.php
+
+		-
+			message: '#^Constant DT_CMS_HEADER not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/web/WebSite.php
+
+		-
+			message: '#^Constant DT_CMS_KEYWORDS not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/web/WebSite.php
+
+		-
+			message: '#^Constant DT_CMS_SCRIPT not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/web/WebSite.php
+
+		-
+			message: '#^Constant DT_FILE_RESOURCE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/web/WebSite.php
+
+		-
+			message: '#^Constant DT_NAME not found\.$#'
+			identifier: constant.notFound
+			count: 5
+			path: hserv/web/WebSite.php
+
+		-
+			message: '#^Constant DT_QUERY_STRING not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: hserv/web/WebSite.php
+
+		-
+			message: '#^Constant DT_SHORT_SUMMARY not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: hserv/web/WebSite.php
+
+		-
+			message: '#^Constant DT_THUMBNAIL not found\.$#'
+			identifier: constant.notFound
+			count: 4
+			path: hserv/web/WebSite.php
+
+		-
+			message: '#^Constant RT_CMS_HOME not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: hserv/web/WebSite.php
+
+		-
+			message: '#^Constant RT_CMS_PAGE not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: hserv/web/WebSite.php
+
+		-
+			message: '#^Constant TRM_NO not found\.$#'
+			identifier: constant.notFound
+			count: 4
+			path: hserv/web/WebSite.php
 
 		-
 			message: '#^Method hserv\\web\\WebSite\:\:execute\(\) should return bool but return statement is missing\.$#'
@@ -412,6 +3613,66 @@ parameters:
 			path: hserv/web/WebSite.php
 
 		-
+			message: '#^Variable \$website_language_def might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: hserv/web/WebSite.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 6
+			path: hserv/web/WebSiteInfo.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: hserv/web/WebSiteScripts.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 13
+			path: hserv/web/WebSiteTemplate.php
+
+		-
+			message: '#^Constant DT_DATE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: import/biblio/syncZotero.php
+
+		-
+			message: '#^Constant DT_NAME not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: import/biblio/syncZotero.php
+
+		-
+			message: '#^Constant DT_ORIGINAL_RECORD_ID not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: import/biblio/syncZotero.php
+
+		-
+			message: '#^Constant HEURIST_HTTP_PROXY not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: import/biblio/syncZotero.php
+
+		-
+			message: '#^Constant RT_ORGANISATION not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: import/biblio/syncZotero.php
+
+		-
+			message: '#^Constant RT_PERSON not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: import/biblio/syncZotero.php
+
+		-
 			message: '#^Instantiated class phpZotero not found\.$#'
 			identifier: class.notFound
 			count: 1
@@ -424,13 +3685,571 @@ parameters:
 			path: import/biblio/syncZotero.php
 
 		-
+			message: '#^Variable \$mapping_dt in empty\(\) always exists and is always falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: import/biblio/syncZotero.php
+
+		-
+			message: '#^Variable \$mapping_errors in empty\(\) always exists and is always falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: import/biblio/syncZotero.php
+
+		-
+			message: '#^Variable \$mapping_rt_errors2 in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: import/biblio/syncZotero.php
+
+		-
+			message: '#^Variable \$successful_rows in empty\(\) always exists and is always falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: import/biblio/syncZotero.php
+
+		-
+			message: '#^Variable \$system might not be defined\.$#'
+			identifier: variable.undefined
+			count: 32
+			path: import/biblio/syncZotero.php
+
+		-
+			message: '#^Variable \$transfer_errors in empty\(\) always exists and is always falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: import/biblio/syncZotero.php
+
+		-
+			message: '#^Variable \$unresolved_pointers in empty\(\) always exists and is always falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: import/biblio/syncZotero.php
+
+		-
+			message: '#^Variable \$user_Name on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.variable
+			count: 1
+			path: import/biblio/syncZotero.php
+
+		-
+			message: '#^Constant HEURIST_FILESTORE_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 5
+			path: import/fieldhelper/synchroniseWithFieldHelper.php
+
+		-
+			message: '#^Constant RT_MEDIA_RECORD not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: import/fieldhelper/synchroniseWithFieldHelper.php
+
+		-
+			message: '#^Variable \$dirs in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: import/fieldhelper/synchroniseWithFieldHelper.php
+
+		-
+			message: '#^Variable \$failed_exts in empty\(\) always exists and is always falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: import/fieldhelper/synchroniseWithFieldHelper.php
+
+		-
+			message: '#^Variable \$files in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: import/fieldhelper/synchroniseWithFieldHelper.php
+
+		-
+			message: '#^Variable \$out might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: import/fieldhelper/synchroniseWithFieldHelper.php
+
+		-
+			message: '#^Variable \$rtDefines might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: import/fieldhelper/synchroniseWithFieldHelper.php
+
+		-
+			message: '#^Variable \$system might not be defined\.$#'
+			identifier: variable.undefined
+			count: 11
+			path: import/fieldhelper/synchroniseWithFieldHelper.php
+
+		-
+			message: '#^Constant DT_EXTENDED_DESCRIPTION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: import/hyperlinks/importHyperlinks.php
+
+		-
+			message: '#^Constant DT_NAME not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: import/hyperlinks/importHyperlinks.php
+
+		-
+			message: '#^Constant RT_INTERNET_BOOKMARK not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: import/hyperlinks/importHyperlinks.php
+
+		-
+			message: '#^Variable \$error might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: import/hyperlinks/importHyperlinks.php
+
+		-
+			message: '#^Variable \$ignore might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: import/hyperlinks/importHyperlinks.php
+
+		-
+			message: '#^Variable \$notes_src_str might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: import/hyperlinks/importHyperlinks.php
+
+		-
+			message: '#^Variable \$src might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: import/hyperlinks/importHyperlinks.php
+
+		-
+			message: '#^Variable \$srcname might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: import/hyperlinks/importHyperlinks.php
+
+		-
+			message: '#^Variable \$success might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: import/hyperlinks/importHyperlinks.php
+
+		-
+			message: '#^Variable \$system might not be defined\.$#'
+			identifier: variable.undefined
+			count: 9
+			path: import/hyperlinks/importHyperlinks.php
+
+		-
+			message: '#^Variable \$urls might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: import/hyperlinks/importHyperlinks.php
+
+		-
+			message: '#^Variable \$system might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: import/synchronisation/configureSatellites.php
+
+		-
+			message: '#^Variable \$system might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: import/synchronisation/synchroniseWithMaster.php
+
+		-
+			message: '#^Constant HEURIST_FILESTORE_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 7
+			path: import/utilities/manageFilesUpload.php
+
+		-
+			message: '#^Constant HEURIST_THUMB_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: import/utilities/manageFilesUpload.php
+
+		-
+			message: '#^Variable \$allowed_exts might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: import/utilities/manageFilesUpload.php
+
+		-
+			message: '#^Variable \$dirs might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: import/utilities/manageFilesUpload.php
+
+		-
+			message: '#^Variable \$system might not be defined\.$#'
+			identifier: variable.undefined
+			count: 6
+			path: import/utilities/manageFilesUpload.php
+
+		-
+			message: '#^Variable \$experimental might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: index.php
+
+		-
+			message: '#^Variable \$system might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: index.php
+
+		-
+			message: '#^Variable \$bugEmail might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: movetoparent/heuristConfigIni.php
+
+		-
+			message: '#^Variable \$dbAdminPassword might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: movetoparent/heuristConfigIni.php
+
+		-
+			message: '#^Variable \$dbAdminUsername might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: movetoparent/heuristConfigIni.php
+
+		-
+			message: '#^Variable \$dbHost might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: movetoparent/heuristConfigIni.php
+
+		-
+			message: '#^Variable \$defaultRootFileUploadPath might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: movetoparent/heuristConfigIni.php
+
+		-
+			message: '#^Variable \$defaultRootFileUploadURL might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: movetoparent/heuristConfigIni.php
+
+		-
+			message: '#^Variable \$heuristBaseURL might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: movetoparent/heuristConfigIni.php
+
+		-
+			message: '#^Variable \$heuristBaseURL_pro might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: movetoparent/heuristConfigIni.php
+
+		-
+			message: '#^Variable \$httpProxy might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: movetoparent/heuristConfigIni.php
+
+		-
+			message: '#^Variable \$httpProxyAuth might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: movetoparent/heuristConfigIni.php
+
+		-
+			message: '#^Variable \$indexServerAddress might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: movetoparent/heuristConfigIni.php
+
+		-
+			message: '#^Variable \$indexServerPort might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: movetoparent/heuristConfigIni.php
+
+		-
+			message: '#^Variable \$infoEmail might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: movetoparent/heuristConfigIni.php
+
+		-
+			message: '#^Variable \$mailDomain might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: movetoparent/heuristConfigIni.php
+
+		-
+			message: '#^Variable \$needEncodeRecordDetails might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: movetoparent/heuristConfigIni.php
+
+		-
+			message: '#^Variable \$passwordForDatabaseCreation might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: movetoparent/heuristConfigIni.php
+
+		-
+			message: '#^Variable \$passwordForDatabaseDeletion might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: movetoparent/heuristConfigIni.php
+
+		-
+			message: '#^Variable \$passwordForReservedChanges might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: movetoparent/heuristConfigIni.php
+
+		-
+			message: '#^Variable \$passwordForServerFunctions might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: movetoparent/heuristConfigIni.php
+
+		-
+			message: '#^Variable \$serverName might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: movetoparent/heuristConfigIni.php
+
+		-
+			message: '#^Variable \$sysAdminEmail might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: movetoparent/heuristConfigIni.php
+
+		-
+			message: '#^Variable \$websiteThumbnailPassword might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: movetoparent/heuristConfigIni.php
+
+		-
+			message: '#^Variable \$websiteThumbnailService might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: movetoparent/heuristConfigIni.php
+
+		-
+			message: '#^Variable \$websiteThumbnailUsername might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: movetoparent/heuristConfigIni.php
+
+		-
+			message: '#^Variable \$websiteThumbnailXsize might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: movetoparent/heuristConfigIni.php
+
+		-
+			message: '#^Variable \$websiteThumbnailYsize might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: movetoparent/heuristConfigIni.php
+
+		-
+			message: '#^Variable \$redirect might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: redirects/resolver.php
+
+		-
+			message: '#^Variable \$argv might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: server_management/nightly_scripts/nightly_procedures.php
+
+		-
+			message: '#^Variable \$argv in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: server_management/utility_oddments_experiments/win_to_nix.php
+
+		-
+			message: '#^Variable \$argv might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: server_management/utility_oddments_experiments/win_to_nix.php
+
+		-
+			message: '#^Offset ''values'' on array\{recordId\: int, created\: bool, issues\: array\<int, array\>\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: srv/Records/Actions/FieldValueAction.php
+
+		-
 			message: '#^Instantiated class GeoJSON not found\.$#'
 			identifier: class.notFound
 			count: 1
 			path: srv/Records/Map/GeoJsonGeometryConverter.php
 
 		-
+			message: '#^Variable \$url might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: srv/Records/Presentation/MapPresentationService.php
+
+		-
+			message: '#^Variable \$dt in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: srv/Utilities/Temporal.php
+
+		-
+			message: '#^Variable \$timespan in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: srv/Utilities/Temporal.php
+
+		-
+			message: '#^Anonymous function has an unused use \$context\.$#'
+			identifier: closure.unusedUse
+			count: 1
+			path: srv/Website/PageRenderer.php
+
+		-
+			message: '#^Variable \$list in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 1
+			path: startup/listDatabases.php
+
+		-
+			message: '#^Variable \$system might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: viewers/map/map.php
+
+		-
+			message: '#^Constant DT_DATE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: viewers/record/renderRecordData.php
+
+		-
+			message: '#^Constant DT_END_DATE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: viewers/record/renderRecordData.php
+
+		-
+			message: '#^Constant DT_INTERPRETATION_REFERENCE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: viewers/record/renderRecordData.php
+
+		-
+			message: '#^Constant DT_NAME not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: viewers/record/renderRecordData.php
+
+		-
+			message: '#^Constant DT_PRIMARY_RESOURCE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: viewers/record/renderRecordData.php
+
+		-
+			message: '#^Constant DT_RELATION_TYPE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: viewers/record/renderRecordData.php
+
+		-
+			message: '#^Constant DT_SHORT_SUMMARY not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: viewers/record/renderRecordData.php
+
+		-
+			message: '#^Constant DT_START_DATE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: viewers/record/renderRecordData.php
+
+		-
+			message: '#^Constant DT_TARGET_RESOURCE not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: viewers/record/renderRecordData.php
+
+		-
+			message: '#^Constant HEURIST_RTY_ICON not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: viewers/record/renderRecordData.php
+
+		-
+			message: '#^Constant RT_IIIF_ANNOTATION not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: viewers/record/renderRecordData.php
+
+		-
+			message: '#^Constant RT_RELATION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: viewers/record/renderRecordData.php
+
+		-
 			message: '#^Instantiated class DbRecUploadedFiles not found\.$#'
 			identifier: class.notFound
 			count: 1
 			path: viewers/record/renderRecordData.php
+
+		-
+			message: '#^Variable \$bibInfo might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: viewers/record/renderRecordData.php
+
+		-
+			message: '#^Variable \$font_families in empty\(\) always exists and is always falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: viewers/record/renderRecordData.php
+
+		-
+			message: '#^Variable \$relfields_details in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: viewers/record/renderRecordData.php
+
+		-
+			message: '#^Variable \$tags in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: viewers/record/renderRecordData.php
+
+		-
+			message: '#^Constant HEURIST_RTY_ICON not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: viewers/visualize/databaseSummary.php
+
+		-
+			message: '#^Variable \$system might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: viewers/visualize/databaseSummary.php
+
+		-
+			message: '#^Variable \$isDatabaseStructure might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: viewers/visualize/visualize.php
+
+		-
+			message: '#^Variable \$isMinimalVersion might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: viewers/visualize/visualize.php
