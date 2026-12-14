@@ -105,8 +105,8 @@ switch ($cfgVersion) {
   default:
     if (!@$dbHost) {$dbHost= "";}// Optional, blank = localhost for single tier, or set IP of MySQL server
     //if (!@$dbHost) {$dbPort= null;}// Optional, default 3306
-    if(!@$dbAdminUsername) {$dbAdminUsername = getenv("DB_ADMIN_USERNAME") ?getenv("DB_ADMIN_USERNAME") : "";}// required
-    if(!@$dbAdminPassword) {$dbAdminPassword = getenv("DB_ADMIN_PASSWORD") ?getenv("DB_ADMIN_PASSWORD") : "";}// required
+    if(!@$dbAdminUsername) {$dbAdminUsername = getenv("DB_ADMIN_USERNAME") ?: "";}// required
+    if(!@$dbAdminPassword) {$dbAdminPassword = getenv("DB_ADMIN_PASSWORD") ?: "";}// required
 
     // [FOLDERS]
     // REQUIRED: defines URL of Heurist filestore (contains files associated with databases)

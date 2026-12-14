@@ -330,7 +330,7 @@ class DbVerifyURLs {
     }
 
     private function saveResultFile(){
-        $this->system->settings->setDatabaseSetting('Invalid URLs', $this->results?$this->results:[]);
+        $this->system->settings->setDatabaseSetting('Invalid URLs', $this->results ?: []);
     }
 
     //

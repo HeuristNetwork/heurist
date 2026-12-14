@@ -875,7 +875,7 @@ function findRelatedRecords($qrec_ids, &$recSet, $depth, $rtyIDs, $relTermIDs) {
                 array('byInvRelType' => array(), 'byRecIDs' => array(), 'relRecIDs' => array());//create an entry
             }
 
-            $inverse = $row['invRelType'] ? $row['invRelType'] : "-" . $row['relType'];
+            $inverse = $row['invRelType'] ?: "-" . $row['relType'];
             if (!@$recSet['relatedSet'][$row['trgRecID']]['revRelLinks']['byInvRelType'][$inverse]) {
                 $recSet['relatedSet'][$row['trgRecID']]['revRelLinks']['byInvRelType'][$inverse] = array($row['srcRecID']);
             } elseif (!in_array($row['srcRecID'], $recSet['relatedSet'][$row['trgRecID']]['revRelLinks']['byInvRelType'][$inverse])) {
@@ -1477,7 +1477,7 @@ function outputRecord($recID, $depth, $outputStub = false, $parentID = null){
     }
 
     if(!$rectype_templates){
-        $recAttr['visibility'] = ($record['rec_NonOwnerVisibility'] ? $record['rec_NonOwnerVisibility'] : 'viewable');
+        $recAttr['visibility'] = ($record['rec_NonOwnerVisibility'] ?: 'viewable');
         $recAttr['visnote'] = ($record['rec_NonOwnerVisibility']=='hidden' ? 'owner group only'
             : (($record['rec_NonOwnerVisibility']=='public') ? 'no login required' : 'logged in users') );
         $recAttr['selected'] = (in_array($record['rec_ID'], $selectedIDs) ? 'yes' : 'no');
@@ -1797,7 +1797,7 @@ function outputDetail($dt, $value, $rt, $depth = 0, $outputStub = null) {
             $file_nonce = @$file['ulf_ObfuscatedFileID'];
 
             $file_URL   = HEURIST_BASE_URL_PRO.'?db='.$system->dbname().'&file='.$file_nonce; //download
-            $file['URL'] = $external_url?$external_url:$file_URL;
+            $file['URL'] = $external_url ?: $file_URL;
 
             //including resources disabled since 2016-12-13
             if (false && @$_REQUEST['includeresources'] == '1' && @$_REQUEST['mode'] == '1') {

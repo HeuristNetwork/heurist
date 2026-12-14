@@ -1473,7 +1473,7 @@ class ReportRecord
 
         $file_URL   = HEURIST_BASE_URL.'?db='.$this->system->dbname()."&file=$file_nonce"; //download
 
-        $link = '<a target="_surf" href="'.htmlspecialchars($external_url?$external_url:$file_URL).'">';
+        $link = '<a target="_surf" href="'.htmlspecialchars($external_url ?: $file_URL).'">';
 
         $link .= '<span style="padding-left: 16px;background-image: url('  //class="external-link" 
                 .HEURIST_BASE_URL.'hclient/assets/external_link_16x16.gif);vertical-align: bottom;"></span>';
@@ -1489,7 +1489,7 @@ class ReportRecord
 
         $link .= '<span>'.htmlspecialchars(($originalFileName && $originalFileName!=ULF_REMOTE)
                             ?$originalFileName
-                            :($external_url?$external_url:$file_URL)).'</span></a> '
+                            :($external_url ?: $file_URL)).'</span></a> '
                 .($fileSize>0?'[' .htmlspecialchars($fileSize) . 'kB]':'');
 
         return $link;

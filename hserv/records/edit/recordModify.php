@@ -2556,7 +2556,7 @@ function executeSmarty($system, $smarty, $params, $mode=null, $heuristRec=null){
 
   if(!is_array($record_ids) || empty($record_ids)) {return '';}
 
-  $mode = $mode ?$mode:'eval:';//string: - use complied or eval: - compile every time
+  $mode = $mode ?: 'eval:';//string: - use complied or eval: - compile every time
 
   /*
   $template_folder = $smarty->getTemplateDir();

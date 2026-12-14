@@ -214,7 +214,7 @@ class IiifManifestImporter{
         }
 
         $external = $row[3];
-        $rawUrl = $external ? $external : HEURIST_BASE_URL.'?db='.$this->system->dbname().'&file='.$row[1];
+        $rawUrl = $external ?: HEURIST_BASE_URL.'?db='.$this->system->dbname().'&file='.$row[1];
 
         return array(
             'ulf_ID' => intval($row[0]),

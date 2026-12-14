@@ -387,7 +387,7 @@ class UploadHandler
     }
 
     protected function get_upload_path($file_name = null, $subfolder = null, $version = null) {
-        $file_name = $file_name ? $file_name : '';
+        $file_name = $file_name ?: '';
         if (empty($version)) {
             $version_path = '';
         } else {
@@ -1472,7 +1472,7 @@ class UploadHandler
                     $file->size_total = $file->size;
                 }
             } else {
-                $failed_versions[$version ? $version : 'original'] = $res;
+                $failed_versions[$version ?: 'original'] = $res;
             }
         }
         if (!empty($failed_versions)) {
@@ -1927,7 +1927,7 @@ class UploadHandler
 
 
                     //Artem Osmakov - get subfolder name by replacing Ё to /
-                    $file_name = ($file_name ? $file_name : $upload['name'][$index]);
+                    $file_name = ($file_name ?: $upload['name'][$index]);
 
                     $subfolder_name = '';
                     if(strpos($file_name,'Ё')>0){
@@ -1955,7 +1955,7 @@ class UploadHandler
                         $file_name,
                         $origial_filename, //original name
                         $subfolder_name,
-                        $size ? $size : $upload['size'][$index],
+                        $size ?: $upload['size'][$index],
                         $upload['type'][$index],
                         $upload['error'][$index],
                         $index,
@@ -1977,10 +1977,10 @@ class UploadHandler
                 $files[] = $this->handle_file_upload(
                     $tmp_file,
                     //$prefix.USanitize::sanitizeFileName($file_name ? $file_name : (isset($upload['name']) ?$upload['name'] : null), false),
-                    $file_name ? $file_name : (isset($upload['name']) ?$upload['name'] : null),
+                    $file_name ?: (isset($upload['name']) ?$upload['name'] : null),
                     (isset($upload['name']) ? $upload['name'] : null), //original name
                     '',
-                    $size ? $size : (isset($upload['size']) ?
+                    $size ?: (isset($upload['size']) ?
                             $upload['size'] : $this->get_server_var('CONTENT_LENGTH')),
                     isset($upload['type']) ?
                             $upload['type'] : $this->get_server_var('CONTENT_TYPE'),

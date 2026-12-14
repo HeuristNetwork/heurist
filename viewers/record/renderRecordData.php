@@ -1686,7 +1686,7 @@ function print_private_details(array $bib) {
                 <div class=detailRow>
                     <div class=detailType>Rating</div>
                     <div class=detail>
-                        <!-- <span class=label>Rating:</span> --> <?= $rating_label? $rating_label : 'none' ?>
+                        <!-- <span class=label>Rating:</span> --> <?= $rating_label ?: 'none' ?>
                     </div>
                 </div>
 
@@ -2154,7 +2154,7 @@ function print_public_details(array $bib) {
                     }
 
 
-                    $bd['val'] = '<a target="_surf" href="'.htmlspecialchars($external_url?$external_url:$file_URL).'">';
+                    $bd['val'] = '<a target="_surf" href="'.htmlspecialchars($external_url ?: $file_URL).'">';
 
                     /* 2022-06 Moved file desc to popup linked from 'credits'
                     if($file_description!=null && $file_description!=''){
@@ -2171,7 +2171,7 @@ function print_public_details(array $bib) {
 
                     $bd['val'] .= '<span>'.htmlspecialchars(($originalFileName && $originalFileName!=ULF_REMOTE)
                                         ?$originalFileName
-                                        :($external_url?$external_url:$file_URL)).'</span></a> '
+                                        :($external_url ?: $file_URL)).'</span></a> '
                             .($fileSize>0?'[' .htmlspecialchars($fileSize) . 'kB]':'');
 
                 }

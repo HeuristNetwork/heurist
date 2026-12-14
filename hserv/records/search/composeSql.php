@@ -312,7 +312,7 @@ function parse_query_to_json($query){
                  $subq = preg_replace_callback($regex_remove_parenthesis, function($m) {return '';}, $subq);
 
                  $r = parse_query_to_json($subq);
-                 $subres[] = ($r)?$r:array();
+                 $subres[] = $r ?: array();
             }
 
             $query = preg_replace_callback($regex_get_subquery,
@@ -3674,7 +3674,7 @@ QUERY;
 
         if(is_string($this->value) && trim($this->value)=='') {return "!=''";}//find any non empty value
 
-        $eq = ($this->negate)? '!=' : (($this->lessthan) ? $this->lessthan : (($this->greaterthan) ? $this->greaterthan : '='));
+        $eq = ($this->negate)? '!=' : ($this->lessthan ?: ($this->greaterthan ?: '='));
 
         $res = '';
 
