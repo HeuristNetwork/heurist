@@ -2,7 +2,7 @@ includes:
 	- phpstan-baseline.neon
 
 parameters:
-    level: 0
+    level: 4
     scanDirectories:
         - vendor
     bootstrapFiles:
@@ -11,6 +11,7 @@ parameters:
         - vendor
         - external (?)
         - data (?)
+        - node_modules (?)
         - hserv/controller/LookupController.php # throws error in phpstan due to mysql connection
     paths:
         - .
