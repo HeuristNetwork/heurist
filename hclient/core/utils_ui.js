@@ -3715,7 +3715,7 @@ window.hWin.HEURIST4.ui = {
                 if(order == 1){
                     return a_displayname.localeCompare(b_displayname);
                 }else{
-                    return (a_dtls['rst_DisplayOrder']<b_dtls['rst_DisplayOrder'])?-1:1;
+                    return Number.parseInt(a_dtls['rst_DisplayOrder'], 10) < Number.parseInt(b_dtls['rst_DisplayOrder'], 10) ? -1 : 1;
                 }
             }, true);
         }

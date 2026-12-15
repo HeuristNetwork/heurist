@@ -393,9 +393,9 @@ $.widget( "heurist.manageDefRecStructure", $.heurist.manageEntity, {
         //order by rts_DisplayOrder
         let _order = recset.getOrder();
         _order.sort(function(a,b){  
-            return (recset.fld( recset.getById(a), 'rst_DisplayOrder')
-                    <recset.fld( recset.getById(b), 'rst_DisplayOrder'))
-                            ?-1:1;
+            return Number.parseInt(recset.fld( recset.getById(a), 'rst_DisplayOrder'), 10)
+                < Number.parseInt(recset.fld( recset.getById(b), 'rst_DisplayOrder'), 10)
+                ? -1 : 1;
         });
         recset.setOrder( _order );
         

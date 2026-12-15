@@ -3324,7 +3324,7 @@ $Db.rty(rectypeID, 'rty_Name') + ' is defined as a child of <b>'+names.join(', '
             //create UI from rfr 
             
             //sort by order
-            s_fields.sort(function(a,b){ return a['rst_DisplayOrder']<b['rst_DisplayOrder']?-1:1});
+            s_fields.sort((a,b) => { return Number.parseInt(a['rst_DisplayOrder']) < Number.parseInt(b['rst_DisplayOrder']) ? -1 : 1 });
 
             let group_fields = null;
             let hasField = false; // check for any fields
