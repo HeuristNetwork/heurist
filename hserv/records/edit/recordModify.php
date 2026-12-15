@@ -3505,7 +3505,7 @@ $dtl_Value = preg_replace('#<([A-Z][A-Z0-9]*)(\s*)(?:(?:(?:(?!'.$allowed2.$regex
  *               - `$geoWKT`: (string) The validated Well-Known Text string (e.g., "POINT(1 2)").
  *               On failure, returns `[false, string $errorMessage]`.
  */
-function prepareGeoValue(\mysqli $mysqli, string $dtl_Value){
+function prepareGeoValue($mysqli, $dtl_Value){
 
     $invalid = 'Invalid data value (neither WKT nor GeoJSON), please edit';
     if(!is_string($dtl_Value)) return [false, $invalid];
