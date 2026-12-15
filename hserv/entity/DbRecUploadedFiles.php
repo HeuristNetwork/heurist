@@ -1283,7 +1283,7 @@ class DbRecUploadedFiles extends DbEntityBase
                     $where_clause = "";
                     if($id_type == 'ulf_ID' || $id_type == 'ulf_ObfuscatedFileID'){
 
-                        if($id_type == 'ulf_ID' && (!is_numeric($id) || intval($id) <= 0)){
+                        if($id_type == 'ulf_ID' && !isPositiveInt($id)){
                             $ret[] = 'Invalid File ID provided';
                             continue;
                         }elseif($id_type == 'ulf_ObfuscatedFileID' && !preg_match('/^[a-z0-9]+$/', $id)){
@@ -1291,7 +1291,7 @@ class DbRecUploadedFiles extends DbEntityBase
                             continue;
                         }
 
-                        $id = $id_type == 'ulf_ID' ? intval($id) : $mysqli->real_escape_string($id);
+                        $id = $id_type == 'ulf_ID' ? \intval($id) : $mysqli->real_escape_string($id);
                         $where_clause = "$id_type = '$id'";
                     }elseif($id_type == 'ulf_FullPath'){
 
@@ -1312,7 +1312,7 @@ class DbRecUploadedFiles extends DbEntityBase
                         break;
                     }
 
-                    $file_query = "SELECT ulf_ID, ulf_Description, ulf_Caption, ulf_Copyright, ulf_Copyowner, ulf_WhoCanSee FROM recUploadedFiles WHERE $where_clause";
+                    $file_query = "SELECT ulf_ID, ulf_Description, ulf_Caption, ulf_Copyright, ulf_Copyowner, ulf_WhoCanView FROM recUploadedFiles WHERE $where_clause";
                     $ulf_row = mysql__select_row_assoc($mysqli, $file_query);
 
                     if(!$ulf_row){
@@ -1329,7 +1329,7 @@ class DbRecUploadedFiles extends DbEntityBase
                                 if($import_type == 1){ // retain existing value
                                     unset($file_details[$field]);
                                 }else{ // 2 - append value
-                                    $file_details[$field] = $field == 'ulf_WhoCanSee' ? $value : $ulf_row[$field] . " ;" . $value;
+                                    $file_details[$field] = $field == 'ulf_WhoCanView' ? $value : $ulf_row[$field] . " ;" . $value;
                                 }
                             }
                         }
@@ -1341,25 +1341,25 @@ class DbRecUploadedFiles extends DbEntityBase
                     }
 
                     // Validate WhoCanSee value
-                    if(array_key_exists('ulf_WhoCanSee', $file_details)){
+                    if(array_key_exists('ulf_WhoCanView', $file_details)){
 
-                        $file_details['ulf_WhoCanSee'] = $file_details['ulf_WhoCanSee'] ?? 'public';
+                        $file_details['ulf_WhoCanView'] = $file_details['ulf_WhoCanView'] ?? 'public';
 
-                        switch($file_details['ulf_WhoCanSee']){
+                        switch($file_details['ulf_WhoCanView']){
                             case 'public':
                             case 'anyone':
                             case 'visible':
                             case 'viewable':
-                                $file_details['ulf_WhoCanSee'] = 'viewable';
+                                $file_details['ulf_WhoCanView'] = 'viewable';
                                 break;
                             case 'hidden':
                             case 'private':
                             case 'loginonly':
                             case 'loginrequired':
-                                $file_details['ulf_WhoCanSee'] = 'loginrequired';
+                                $file_details['ulf_WhoCanView'] = 'loginrequired';
                                 break;
                             default:
-                                $file_details['ulf_WhoCanSee'] = 'viewable';
+                                $file_details['ulf_WhoCanView'] = 'viewable';
                                 break;
                         }
                     }
