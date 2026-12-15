@@ -5116,8 +5116,8 @@ $.widget( "heurist.editing_input", {
                 // Update file visibility
                 let is_public = value.ulf_WhoCanView != 'loginrequired';
                 let vis_title = is_public ? 'File is publicly viewable' : 'File is for logged-in users only';
-                let vis_icon = is_public ? 'ui-icon-eye-open' : 'ui-icon-eye-crossed'; // ui-icon-unlocked ui-icon-locked
-                ele.parent().find('.file-vis').removeClass('ui-icon-eye-open ui-icon-eye-crossed').addClass(vis_icon).attr('title', window.hWin.HR(vis_title));
+                let vis_icon = is_public ? 'fa-lock-open' : 'fa-lock'; // ui-icon-unlocked ui-icon-locked
+                ele.parent().find('.file-vis').removeClass('fa-lock fa-lock-open').addClass(vis_icon).attr('title', window.hWin.HR(vis_title));
 
                 window.hWin.HEURIST4.ui.setValueAndWidth(ele, rec_Title, 10);
 
@@ -7837,7 +7837,7 @@ $.widget( "heurist.editing_input", {
             style: 'position: absolute; margin: 5px 0px 0px 8px; cursor: hand;'
         }).insertBefore( $input );
 
-        $('<span>', {class: 'file-vis ui-icon', style: 'position: absolute; margin: 3px 0px 0px -24px'}).insertAfter( $input );
+        $('<span>', {class: 'file-vis ui-icon', style: 'position: absolute; margin: 6.5px 0px 0px -17px'}).insertAfter( $input );
 
         let $imageContainer = this._getInlineImageContainer();
         if(!$imageContainer || $imageContainer.length === 0){
@@ -8313,7 +8313,7 @@ $.widget( "heurist.editing_input", {
         if(window.hWin.HEURIST4.util.isPositiveInt(rtyID) && window.hWin.HEURIST4.util.isPositiveInt(dtyID)){
 
             let $showAllImages = $('<span>', {
-                class: 'showAllImages smallbutton ui-icon ui-icon-eye-open',
+                class: 'showAllImages smallbutton fa-solid fa-images',
                 title: 'Turn on/off display of thumbnail images (applies to this field for all records)',
                 style: 'cursor: pointer;'
             }).appendTo(this.element.find('.editint-inout-repeat-container'));
