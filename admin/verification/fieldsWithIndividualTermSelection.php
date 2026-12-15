@@ -23,8 +23,8 @@
 define('OWNER_REQUIRED',1);
 define('PDIR','../../');//need for proper path to js and css
 
-require_once dirname(__FILE__).'/../../hclient/framecontent/initPageMin.php';
-require_once dirname(__FILE__).'/../../hserv/structure/search/dbsData.php';
+require_once __DIR__.'/../../hclient/framecontent/initPageMin.php';
+require_once __DIR__.'/../../hserv/structure/search/dbsData.php';
 
 $mysqli = $system->getMysqli();
 

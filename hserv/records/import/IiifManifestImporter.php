@@ -10,8 +10,8 @@ use hserv\entity\DbIiifCanvas;
 use hserv\entity\DbRecUploadedFiles;
 use hserv\records\import\IiifAnnotationImportWriter;
 
-require_once dirname(__FILE__).'/../edit/recordModify.php';
-require_once dirname(__FILE__).'/IiifAnnotationImportWriter.php';
+require_once __DIR__.'/../edit/recordModify.php';
+require_once __DIR__.'/IiifAnnotationImportWriter.php';
 
 set_time_limit(0);
 

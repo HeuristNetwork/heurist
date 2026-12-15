@@ -26,7 +26,7 @@
 */
 use hserv\utilities\USanitize;
 
-require_once dirname(__FILE__).'/../../vendor/autoload.php';
+require_once __DIR__.'/../../vendor/autoload.php';
 
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
@@ -330,7 +330,7 @@ function sendEmailToAdmin($title, $message, $is_global){
             $folder .= $system->dbname().'/';
         }
     }else{
-        $folder = dirname(__FILE__).'/../../../'; //$defaultRootFileUploadPath;
+        $folder = __DIR__.'/../../../'; //$defaultRootFileUploadPath;
     }
 
     $fname = $folder."lastWarningSent.ini";

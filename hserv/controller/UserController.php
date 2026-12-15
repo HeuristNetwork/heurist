@@ -19,7 +19,7 @@ namespace hserv\controller;
 use hserv\System;
 use hserv\utilities\USanitize;
 
-require_once dirname(__FILE__).'/../structure/dbsUsersGroups.php';
+require_once __DIR__.'/../structure/dbsUsersGroups.php';
 
 /**
  * Handles authenticated user preference operations.

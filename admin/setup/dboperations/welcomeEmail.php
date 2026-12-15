@@ -49,7 +49,7 @@ function sendEmailNewDatabase($user_record, $database_name, $source_database){
     */
 
     //send an email with attachment
-    $message = file_get_contents(dirname(__FILE__).'/welcomeEmail.html');
+    $message = file_get_contents(__DIR__.'/welcomeEmail.html');
 
     $message =  substr($message,strpos($message,'<body>')+6);
     $message =  substr($message,0,strpos($message,'</body>')-1);
@@ -72,7 +72,7 @@ function sendEmailNewDatabase($user_record, $database_name, $source_database){
                     .'Getting up to speed with your Heurist database ('.$database_name.') on '.HEURIST_SERVER_NAME;
 
     return sendEmail(array($user_record['ugr_eMail'],HEURIST_MAIL_TO_ADMIN), $email_title, $message,
-                                                    true, dirname(__FILE__).'/Heurist Welcome attachment.pdf');
+                                                    true, __DIR__.'/Heurist Welcome attachment.pdf');
 }
 
 /**

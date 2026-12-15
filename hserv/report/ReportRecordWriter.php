@@ -22,8 +22,8 @@ namespace hserv\report;
 use Heurist\Reports\ReportRecordWriterInterface;
 use hserv\structure\ConceptCode;
 
-require_once dirname(__FILE__).'/../records/edit/recordModify.php';
-require_once dirname(__FILE__).'/../structure/import/dbsImport.php';
+require_once __DIR__.'/../records/edit/recordModify.php';
+require_once __DIR__.'/../structure/import/dbsImport.php';
 
 /**
  * Installs report definitions and converts the old schedules.

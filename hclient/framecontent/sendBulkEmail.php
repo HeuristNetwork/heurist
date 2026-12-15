@@ -68,7 +68,7 @@ if(isset($_POST['data'])) {
     <!-- CSS -->
     <?php
 
-    include_once dirname(__FILE__).'/initPageCss.php';
+    include_once __DIR__.'/initPageCss.php';
     includeJQuery();
 
     ?>

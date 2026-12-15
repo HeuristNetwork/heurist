@@ -17,7 +17,7 @@ use hserv\utilities\USystem;
 define('MANAGER_REQUIRED',1);
 define('PDIR','../../');
 
-require_once dirname(__FILE__).'/../../hclient/framecontent/initPage.php';
+require_once __DIR__.'/../../hclient/framecontent/initPage.php';
 
 $post_max_size = USystem::getConfigBytes('post_max_size');
 $file_max_size = USystem::getConfigBytes('upload_max_filesize');

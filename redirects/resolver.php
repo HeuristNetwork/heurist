@@ -297,11 +297,11 @@ $requestUri:
             }
 
             //$_SERVER["REQUEST_URI"] = $host_params['install_dir'];
-            $rewrite_path = dirname(__FILE__).'/../index.php';
+            $rewrite_path = __DIR__.'/../index.php';
 
         }
         else {
-            require_once dirname(__FILE__).'/../hserv/dbaccess/utils_db.php';
+            require_once __DIR__.'/../hserv/dbaccess/utils_db.php';
 
             $redirect = $host_params['baseURL'];
 
@@ -318,10 +318,10 @@ $requestUri:
                     $params['recID'] = intval($requestUri[3]);
 
                     if($action=='view'){
-                        $rewrite_path = dirname(__FILE__).'/../viewers/record/viewRecord.php';
+                        $rewrite_path = __DIR__.'/../viewers/record/viewRecord.php';
                     }else{
                         define('PDIR', $host_params['baseURL']);
-                        $rewrite_path = dirname(__FILE__).'/../hclient/framecontent/recordEdit.php';
+                        $rewrite_path = __DIR__.'/../hclient/framecontent/recordEdit.php';
                     }
 
                 }else{
@@ -401,7 +401,7 @@ $requestUri:
                         $params['w'] = 'a';
                         $params['q'] = urldecode($query);
                         $params['template'] = urldecode($requestUri[3]);
-                        $rewrite_path = dirname(__FILE__).'/../index.php';
+                        $rewrite_path = __DIR__.'/../index.php';
 
                     }else{
                         $error_msg = 'Query or Record ID is not defined';
@@ -494,9 +494,9 @@ if($isMediaRequest){
 $database_url = null;
 
 if ($database_id>0) {
-    include_once dirname(__FILE__).'/../hserv/utilities/DbRegis.php';
+    include_once __DIR__.'/../hserv/utilities/DbRegis.php';
 
-    require_once dirname(__FILE__).'/../autoload.php';
+    require_once __DIR__.'/../autoload.php';
 
     if(!isset($system)){
         $system = new hserv\System();//to keep error

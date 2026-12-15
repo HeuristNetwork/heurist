@@ -17,7 +17,7 @@
 
 print '<!DOCTYPE html>';
 define('PDIR','../../');//need for proper path to js and css
-require_once dirname(__FILE__).'/../../hclient/framecontent/initPage.php';
+require_once __DIR__.'/../../hclient/framecontent/initPage.php';
 ?>
         <style>
 
@@ -263,7 +263,7 @@ require_once dirname(__FILE__).'/../../hclient/framecontent/initPage.php';
                     <?php
                         $isDatabaseStructure = 1;
                         $isMinimalVersion = intval(@$_REQUEST['mini']);
-                        include_once dirname(__FILE__).'/visualize.php';
+                        include_once __DIR__.'/visualize.php';
                     ?>
                 </div>
             </div>

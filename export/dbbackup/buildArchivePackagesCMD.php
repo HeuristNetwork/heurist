@@ -120,8 +120,8 @@ use hserv\utilities\DbUtils;
 use hserv\utilities\UArchive;
 use hserv\utilities\DbExportTSV;
 
-require_once dirname(__FILE__).'/../../autoload.php';
-require_once dirname(__FILE__).'/../../hserv/records/search/recordFile.php';
+require_once __DIR__.'/../../autoload.php';
+require_once __DIR__.'/../../hserv/records/search/recordFile.php';
 
 // --- System Initialization ---
 $system = new hserv\System();
@@ -289,7 +289,7 @@ foreach ($arg_database as $idx => $db_name) {
     if (!$arg_skip_hml) {
         echo('hml.. ');
 
-       $hmlscript = realpath(dirname(__FILE__).'/../xml/flathml.php');
+       $hmlscript = realpath(__DIR__.'/../xml/flathml.php');
        $cmd = escapeshellcmd('php -f '.$hmlscript);
        $cmd = $cmd." -- -db $db_name -backup 1"; // -backup 1 tells flathml to save to standard backup location
 

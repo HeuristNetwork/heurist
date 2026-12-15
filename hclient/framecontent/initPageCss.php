@@ -38,6 +38,6 @@ if(isset($system) && $system->isInited()){
 <style id="heurist_color_theme">
 <?php
 //was PDIR.
-    include_once dirname(__FILE__).'/initPageTheme.php';
+    include_once __DIR__.'/initPageTheme.php';
 ?>
 </style>

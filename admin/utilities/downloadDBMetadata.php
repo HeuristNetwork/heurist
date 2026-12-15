@@ -32,8 +32,8 @@
 */
 
 // Include the shared CLI setup script and specific Mail utility
-require_once dirname(__FILE__) . '/../../hserv/utilities/cli_bootstrap.php';
-require_once dirname(__FILE__) . '/../../hserv/utilities/UMail.php';
+require_once __DIR__ . '/../../hserv/utilities/cli_bootstrap.php';
+require_once __DIR__ . '/../../hserv/utilities/UMail.php';
 
 $cnt_updated = 0;
 $cnt_skipped = 0;

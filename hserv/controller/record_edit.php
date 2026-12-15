@@ -18,8 +18,8 @@
     //ini_set('max_execution_time', '0');
     set_time_limit(120);
 
-    require_once dirname(__FILE__).'/../../autoload.php';
-    require_once dirname(__FILE__).'/../records/edit/recordModify.php';
+    require_once __DIR__.'/../../autoload.php';
+    require_once __DIR__.'/../records/edit/recordModify.php';
 
     use hserv\records\export\ExportRecordsHTML;
 

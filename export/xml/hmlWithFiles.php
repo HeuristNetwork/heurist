@@ -7,4 +7,4 @@ $_REQUEST['include_uploaded_files'] = '1';
 unset($_REQUEST['file']);
 unset($_REQUEST['filename']);
 
-require dirname(__FILE__).'/flathml.php';
+require __DIR__.'/flathml.php';

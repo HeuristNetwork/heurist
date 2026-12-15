@@ -23,7 +23,7 @@
 use hserv\structure\ConceptCode;
 
 require_once 'initPage.php';
-require_once dirname(__FILE__).'/../../hserv/utilities/testSimilarURLs.php';
+require_once __DIR__.'/../../hserv/utilities/testSimilarURLs.php';
 
     $params = array();
 

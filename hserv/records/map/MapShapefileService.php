@@ -22,8 +22,8 @@ use Shapefile\Shapefile;
 use Shapefile\ShapefileException;
 use Shapefile\ShapefileReader;
 
-require_once dirname(__FILE__).'/../../../vendor/gasparesganga/php-shapefile/src/Shapefile/ShapefileAutoloader.php';
-require_once dirname(__FILE__).'/../../utilities/geo/mapSimplify.php';
+require_once __DIR__.'/../../../vendor/gasparesganga/php-shapefile/src/Shapefile/ShapefileAutoloader.php';
+require_once __DIR__.'/../../utilities/geo/mapSimplify.php';
 
 \Shapefile\ShapefileAutoloader::register();
 

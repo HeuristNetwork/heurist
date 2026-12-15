@@ -41,14 +41,14 @@ use hserv\structure\ConceptCode;
 if (!array_key_exists('rectype_ids', $_REQUEST)) {
     // REMARK: This diverts execution to a different script for actual record export.
     // The rest of this script (template generation) will not run.
-    require_once dirname(__FILE__).'/../../hserv/controller/record_output.php';
+    require_once __DIR__.'/../../hserv/controller/record_output.php';
     exit;
 }
 
 // Standard Heurist includes
-require_once dirname(__FILE__).'/../../autoload.php';
-require_once dirname(__FILE__).'/../../hserv/structure/search/dbsData.php'; // For dbs_GetRectypeStructures
-require_once dirname(__FILE__).'/../../hserv/records/search/recordSearch.php'; // For recordTemplateByRecTypeID
+require_once __DIR__.'/../../autoload.php';
+require_once __DIR__.'/../../hserv/structure/search/dbsData.php'; // For dbs_GetRectypeStructures
+require_once __DIR__.'/../../hserv/records/search/recordSearch.php'; // For recordTemplateByRecTypeID
 
 // Initialize Heurist system if not already done (e.g., if PDIR is not defined)
 if (!defined('PDIR')) {
@@ -228,7 +228,7 @@ foreach ($rectype_ids as $rty_ID) {
         }
 
         $recTypeTemplates .= <<<OUTPUT
-        
+
                     ]
                 }
         OUTPUT;

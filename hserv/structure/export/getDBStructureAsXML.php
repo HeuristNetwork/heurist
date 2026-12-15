@@ -18,7 +18,7 @@
 */
 use hserv\structure\ConceptCode;
 
-require_once dirname(__FILE__).'/../../../hclient/framecontent/initPageMin.php';
+require_once __DIR__.'/../../../hclient/framecontent/initPageMin.php';
 
 header("Content-Type: application/xml");
 

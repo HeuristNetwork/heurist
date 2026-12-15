@@ -21,10 +21,10 @@ use hserv\utilities\DbUtils;
 use hserv\utilities\USanitize;
 use hserv\entity\DbRecUploadedFiles;
 
-require_once dirname(__FILE__).'/../edit/recordModify.php';
-require_once dirname(__FILE__).'/../edit/recordsBatch.php';
-require_once dirname(__FILE__).'/../../structure/import/dbsImport.php';
-require_once dirname(__FILE__).'/../../../admin/verification/verifyValue.php';
+require_once __DIR__.'/../edit/recordModify.php';
+require_once __DIR__.'/../edit/recordsBatch.php';
+require_once __DIR__.'/../../structure/import/dbsImport.php';
+require_once __DIR__.'/../../../admin/verification/verifyValue.php';
 
 
 /**

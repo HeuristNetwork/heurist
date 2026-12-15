@@ -1141,7 +1141,7 @@ $mysqli->kill($thread_id);
             }else{ //3d party function that uses PDO
 
                 if(!function_exists('execute_db_script')){
-                        include_once dirname(__FILE__).'/../utilities/DbExecuteScript.php';// used to load procedures/triggers
+                        include_once __DIR__.'/../utilities/DbExecuteScript.php';// used to load procedures/triggers
                 }
                 if(db_script($database_name_full, $script_file, false)){
                         $res = true;

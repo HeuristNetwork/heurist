@@ -19,7 +19,7 @@ use hserv\utilities\DbUtils;
 use hserv\utilities\USanitize;
 use hserv\structure\ConceptCode;
 
-require_once dirname(__FILE__).'/../records/edit/recordModify.php';
+require_once __DIR__.'/../records/edit/recordModify.php';
 
 /**
 * Class DbRegis

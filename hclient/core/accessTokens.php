@@ -15,7 +15,7 @@
 * @since 6.0
 */
 
-$parentIni = dirname(__FILE__)."/../../../heuristConfigIni.php";
+$parentIni = __DIR__."/../../../heuristConfigIni.php";
 
 // parent directory configuration file is optional, hence include not require
 $accessToken_MapBox = '';

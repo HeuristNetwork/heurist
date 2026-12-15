@@ -33,9 +33,9 @@ print $lnbr.'Fix files';
 print $lnbr.'Search files';
 }
 
-print $lnbr.'Check folder :'.realpath(dirname(__FILE__));
+print $lnbr.'Check folder :'.realpath(__DIR__);
 
-$directory = new \RecursiveDirectoryIterator(realpath(dirname(__FILE__)));
+$directory = new \RecursiveDirectoryIterator(realpath(__DIR__));
 $iterator = new \RecursiveIteratorIterator($directory);
 
 $total = 0;

@@ -28,8 +28,8 @@
 
 use hserv\structure\ConceptCode;
 
-require_once dirname(__FILE__).'/../../../hserv/structure/dbsUsersGroups.php';
-require_once dirname(__FILE__).'/../../../hserv/structure/import/dbsImport.php';
+require_once __DIR__.'/../../../hserv/structure/dbsUsersGroups.php';
+require_once __DIR__.'/../../../hserv/structure/import/dbsImport.php';
 
     function updateDatabseTo_v1_3_19($system, $dbname=null){
 

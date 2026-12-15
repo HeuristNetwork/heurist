@@ -8,8 +8,8 @@
  */
 namespace hserv\utilities;
 
-require_once dirname(__FILE__).'/../structure/dbsUsersGroups.php';
-require_once dirname(__FILE__).'/UFile.php';
+require_once __DIR__.'/../structure/dbsUsersGroups.php';
+require_once __DIR__.'/UFile.php';
 
 class SafeguardBackup
 {

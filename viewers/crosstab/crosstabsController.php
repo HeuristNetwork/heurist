@@ -24,8 +24,8 @@
 * @author      Ian Johnson <ian.johnson.heurist@gmail.com>
 * @since       3.1.0
 */
-require_once dirname(__FILE__).'/../../autoload.php';
-require_once dirname(__FILE__).'/../../hserv/records/search/recordSearch.php';
+require_once __DIR__.'/../../autoload.php';
+require_once __DIR__.'/../../hserv/records/search/recordSearch.php';
 
 $system = new hserv\System();
 if( !$system->init(@$_REQUEST['db']) ){

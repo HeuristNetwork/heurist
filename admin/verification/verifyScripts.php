@@ -28,9 +28,9 @@ ini_set('max_execution_time', '0');
 
 define('PDIR','../../');//need for proper path to js and css
 
-require_once dirname(__FILE__).'/../../hclient/framecontent/initPageMin.php';
-require_once dirname(__FILE__).'/../../hserv/utilities/DbExecuteScript.php';
-require_once dirname(__FILE__).'/../setup/dbupgrade/DBUpgrade_1.3.0_to_1.3.19.php';
+require_once __DIR__.'/../../hclient/framecontent/initPageMin.php';
+require_once __DIR__.'/../../hserv/utilities/DbExecuteScript.php';
+require_once __DIR__.'/../setup/dbupgrade/DBUpgrade_1.3.0_to_1.3.19.php';
 
 global $mysqli, $databases;
 

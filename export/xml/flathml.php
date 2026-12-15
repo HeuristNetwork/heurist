@@ -105,9 +105,9 @@ if (isset($argv)) {
 use hserv\structure\ConceptCode;
 use hserv\utilities\Temporal;
 
-require_once dirname(__FILE__).'/../../autoload.php';
-require_once dirname(__FILE__).'/../../hserv/structure/search/dbsData.php';
-require_once dirname(__FILE__).'/../../hserv/records/search/recordSearch.php';
+require_once __DIR__.'/../../autoload.php';
+require_once __DIR__.'/../../hserv/structure/search/dbsData.php';
+require_once __DIR__.'/../../hserv/records/search/recordSearch.php';
 
 
 if(@$_REQUEST['postdata']){
@@ -277,7 +277,7 @@ if(@$_REQUEST['filename']==1 && file_exists(HEURIST_FILESTORE_DIR.DIR_BACKUP)){
 }
 
 if ($package_uploaded_files && !$intofile) {
-    require_once dirname(__FILE__).'/hmlFilePackage.php';
+    require_once __DIR__.'/hmlFilePackage.php';
     $output_file = tempnam(HEURIST_SCRATCHSPACE_DIR, 'hml');
     $output_file_fd = $output_file === false ? false : fopen($output_file, 'w');
     if ($output_file_fd === false) {

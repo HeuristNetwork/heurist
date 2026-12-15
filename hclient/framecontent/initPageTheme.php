@@ -32,7 +32,7 @@ Resource selector (in edit form)  bg: #F4F2F4 - can be changed to button light g
 Select linked record button   bg:#f0ecf0 - can be changed to button light gray or pressed button (light blue)
 Scrollbar tracks and thumbs  rgba(0,0,0,0.3)/#bac4cb
 */
-require_once dirname(__FILE__).'/../../autoload.php';
+require_once __DIR__.'/../../autoload.php';
 
 global $ut;
 

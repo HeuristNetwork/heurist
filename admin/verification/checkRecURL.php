@@ -26,7 +26,7 @@ define('PDIR','../../');
 
 use hserv\utilities\DbVerifyURLs;
 
-require_once dirname(__FILE__).'/../../autoload.php';
+require_once __DIR__.'/../../autoload.php';
 
 $list_only = (@$_REQUEST['list']==1);
 

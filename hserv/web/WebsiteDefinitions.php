@@ -25,7 +25,7 @@ use Heurist\Website\WebsiteDefinitionsInterface;
 use hserv\entity\DbDefRecStructure;
 use hserv\structure\ConceptCode;
 
-require_once dirname(__FILE__).'/../structure/import/dbsImport.php';
+require_once __DIR__.'/../structure/import/dbsImport.php';
 
 /** Legacy writer of the website v4 definitions. */
 final class WebsiteDefinitions implements WebsiteDefinitionsInterface

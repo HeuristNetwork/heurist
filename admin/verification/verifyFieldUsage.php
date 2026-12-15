@@ -17,7 +17,7 @@ define('PDIR', '../../'); // need for proper path to js and css
 
 $conceptID = trim($_POST['code'] ?? '');
 
-require_once dirname(__FILE__).'/../../hclient/framecontent/initPageMin.php';
+require_once __DIR__.'/../../hclient/framecontent/initPageMin.php';
 ?>
 <!DOCTYPE html>
 <html lang="en">

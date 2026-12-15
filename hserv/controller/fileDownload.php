@@ -40,8 +40,8 @@
 use hserv\utilities\USanitize;
 use hserv\utilities\USystem;
 
-require_once dirname(__FILE__).'/../../autoload.php';
-require_once dirname(__FILE__).'/../records/search/recordFile.php';
+require_once __DIR__.'/../../autoload.php';
+require_once __DIR__.'/../records/search/recordFile.php';
 
     $req_params = USanitize::sanitizeInputArray();
 

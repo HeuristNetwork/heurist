@@ -18,18 +18,18 @@
  * @author      Ian Johnson ian.johnson.heurist@gmail.com
  * @since       3.0.0
  */
-require_once dirname(__FILE__).'/../../autoload.php';
-require_once dirname(__FILE__).'/../../hserv/records/search/recordSearch.php';
+require_once __DIR__.'/../../autoload.php';
+require_once __DIR__.'/../../hserv/records/search/recordSearch.php';
 
 $system = new hserv\System();
 
 global $globalMessage;
 
 if(!defined('ERROR_INCLUDE')){
-    define('ERROR_INCLUDE', dirname(__FILE__).'/../../hclient/framecontent/infoPage.php');
+    define('ERROR_INCLUDE', __DIR__.'/../../hclient/framecontent/infoPage.php');
 }
 
-define('ERROR_INCLUDE2', dirname(__FILE__).'/../../hclient/framecontent/infoMessage.php');
+define('ERROR_INCLUDE2', __DIR__.'/../../hclient/framecontent/infoMessage.php');
 
 if(!$system->init(@$_REQUEST['db'])){
     $globalMessage = $system->getErrorMsg();

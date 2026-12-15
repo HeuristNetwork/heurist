@@ -22,7 +22,7 @@
 use hserv\utilities\USanitize;
 use hserv\utilities\USystem;
 
-require_once dirname(__FILE__) . '/../../autoload.php';
+require_once __DIR__ . '/../../autoload.php';
 
 /*
 if(defined('IS_INDEX_PAGE')){
@@ -34,7 +34,7 @@ if(defined('IS_INDEX_PAGE')){
 if (!defined('PDIR')) {
     define('PDIR', '../../');
 }//need for proper path to js and css
-define('ERROR_REDIR', dirname(__FILE__) . '/../../hclient/framecontent/infoPage.php');
+define('ERROR_REDIR', __DIR__ . '/../../hclient/framecontent/infoPage.php');
 
 
 $error_msg = '';
@@ -57,11 +57,11 @@ if (!$isSystemInited) {
     if (defined('IS_INDEX_PAGE')) {
 
         if (isset($_REQUEST['db'])) {
-            $treatWronDatabase = dirname(__FILE__) . '/../../hclient/framecontent/dbNotFound.php';
+            $treatWronDatabase = __DIR__ . '/../../hclient/framecontent/dbNotFound.php';
         } else {
             //redirects to startup page - list of all databases
             $_REQUEST['list'] = 1;
-            $treatWronDatabase = dirname(__FILE__) . '/../../startup/index.php';
+            $treatWronDatabase = __DIR__ . '/../../startup/index.php';
         }
     }
 
@@ -82,10 +82,10 @@ if (defined('IS_INDEX_PAGE')) {
 
     if (version_compare(HEURIST_MIN_DBVERSION, $current_db_version) > 0) {
         //try automatic upgrade, otherwise (too old or failure) - verbose upgrade
-        include_once dirname(__FILE__) . '/../../admin/setup/dbupgrade/DBUpgrade.php';
+        include_once __DIR__ . '/../../admin/setup/dbupgrade/DBUpgrade.php';
         $upgrade_res = doUpgradeDatabase($system);
         if ($upgrade_res['status'] != 'upgraded' && $upgrade_res['status'] != 'uptodate') {
-            include_once dirname(__FILE__) . '/../../admin/setup/dbupgrade/upgradeDatabase.php';
+            include_once __DIR__ . '/../../admin/setup/dbupgrade/upgradeDatabase.php';
             exit;
         }
     }
@@ -183,7 +183,7 @@ if (defined('LOGIN_REQUIRED') && !$system->hasAccess()) {
         && 'nonmember' == USystem::checkAssociationMembership($system, ASSOC_MEMBERSHIP_REQUIRED)) {
 
     $is_error = false;
-    $message = file_get_contents(dirname(__FILE__) . '/../../admin/verification/association_membership.html');
+    $message = file_get_contents(__DIR__ . '/../../admin/verification/association_membership.html');
     if (preg_match('/<div id="content">(.*?)<\/div>/is', $message, $matches)) {
         $message = $matches[0];
     }
@@ -289,7 +289,7 @@ if (!$invalid_access && (defined('CREATE_RECORDS') || defined('DELETE_RECORDS'))
 <script type="text/javascript" src="<?php echo PDIR;?>hclient/core/utilsCollection.js"></script>
 
 <!-- CSS -->
-<?php include_once dirname(__FILE__) . '/initPageCss.php';?>
+<?php include_once __DIR__ . '/initPageCss.php';?>
 
 <script type="text/javascript">
 

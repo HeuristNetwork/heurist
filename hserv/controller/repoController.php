@@ -83,8 +83,8 @@ see dbsUserGroups.php for repository credentials methods
     user_saveRepositoryCredentials - Saves repository credentials in ugr_Preferences
 
 */
-require_once dirname(__FILE__).'/../../autoload.php';
-require_once dirname(__FILE__).'/../structure/dbsUsersGroups.php';
+require_once __DIR__.'/../../autoload.php';
+require_once __DIR__.'/../structure/dbsUsersGroups.php';
 use hserv\utilities\SafeguardBackup;
 
 $need_compress = false;
@@ -199,7 +199,7 @@ if(!$system->init(@$_REQUEST['db'])){
                     $attempt = strtotime($config['last_attempt'] ?? '') ?: 0;
                     if($due && $attempt + 3600 <= time()){
                         $php = PHP_BINDIR.'/php';
-                        $worker = dirname(__FILE__).'/../../export/dbbackup/automaticSafeguard.php';
+                        $worker = __DIR__.'/../../export/dbbackup/automaticSafeguard.php';
                         if(is_executable($php) && function_exists('exec')){
                             $config['last_attempt'] = gmdate('c');
                             if($system->settings->setDatabaseSetting('Safeguard backups', $config)){

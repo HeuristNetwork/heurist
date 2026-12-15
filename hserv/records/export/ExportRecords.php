@@ -17,10 +17,10 @@ namespace hserv\records\export;
 
 use hserv\utilities\USanitize;
 
-require_once dirname(__FILE__).'/../../../vendor/autoload.php';//for geoPHP and EasyRdf
-require_once dirname(__FILE__).'/../../utilities/geo/mapSimplify.php';
-require_once dirname(__FILE__).'/../../utilities/geo/mapCoordConverter.php';
-require_once dirname(__FILE__).'/../../structure/dbsTerms.php';
+require_once __DIR__.'/../../../vendor/autoload.php';//for geoPHP and EasyRdf
+require_once __DIR__.'/../../utilities/geo/mapSimplify.php';
+require_once __DIR__.'/../../utilities/geo/mapCoordConverter.php';
+require_once __DIR__.'/../../structure/dbsTerms.php';
 
 /**
 * Class ExportRecords

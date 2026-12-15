@@ -17,7 +17,7 @@
 */
 
 define('PDIR','../../');//need for proper path to js and css
-require_once dirname(__FILE__).'/../../hclient/framecontent/initPage.php';
+require_once __DIR__.'/../../hclient/framecontent/initPage.php';
 ?>
 <script src='selectLinkField.js'></script>
 

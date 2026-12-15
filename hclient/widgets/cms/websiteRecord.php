@@ -99,9 +99,9 @@ if(!defined('PDIR')) {
     define('PDIR','../../../');//need for proper path to js and css
 }
 
-require_once dirname(__FILE__).'/../../framecontent/initPageMin.php';//without client hapi
-require_once dirname(__FILE__).'/../../../hserv/records/search/recordSearch.php';
-require_once dirname(__FILE__).'/../../../hserv/structure/dbsUsersGroups.php';
+require_once __DIR__.'/../../framecontent/initPageMin.php';//without client hapi
+require_once __DIR__.'/../../../hserv/records/search/recordSearch.php';
+require_once __DIR__.'/../../../hserv/structure/dbsUsersGroups.php';
 
 
 /*

@@ -19,7 +19,7 @@
  */
 
 define('PDIR', '../../'); //need for proper path to js and css
-require_once dirname(__FILE__).'/../../hclient/framecontent/initPage.php';
+require_once __DIR__.'/../../hclient/framecontent/initPage.php';
 if(isLocalHost()){
 ?>
     <link rel="stylesheet" href="<?php echo PDIR;?>external/leaflet/leaflet.css"/>

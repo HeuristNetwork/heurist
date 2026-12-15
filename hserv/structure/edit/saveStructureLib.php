@@ -33,8 +33,8 @@
 */
 use hserv\structure\ConceptCode;
 
-require_once dirname(__FILE__).'/../../records/edit/recordTitleMask.php';
-require_once dirname(__FILE__).'/../../records/edit/recordModify.php';//to delete temporary records
+require_once __DIR__.'/../../records/edit/recordTitleMask.php';
+require_once __DIR__.'/../../records/edit/recordModify.php';//to delete temporary records
 
 global $rtyColumnNames, $rstColumnNames, $rcsColumnNames, $dtyColumnNames, $rtgColumnNames, $dtgColumnNames, $trmColumnNames;
 

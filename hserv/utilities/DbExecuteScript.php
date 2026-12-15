@@ -152,7 +152,7 @@ function db_script($db_name, $filename, $verbose = false){
 
     // Where to put the upload files into (default: bigdump folder)
 
-    $upload_dir = dirname(__FILE__);
+    $upload_dir = __DIR__;
 
     // *******************************************************************************************
     // If not familiar with PHP please don't change anything below this line

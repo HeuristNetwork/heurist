@@ -20,10 +20,10 @@ namespace hserv\entity;
 use hserv\entity\DbEntityBase;
 use hserv\structure\ConceptCode;
 
-require_once dirname(__FILE__).'/../records/edit/recordModify.php';
-require_once dirname(__FILE__).'/../structure/import/dbsImport.php';
-require_once dirname(__FILE__).'/../structure/dbsTerms.php';
-require_once dirname(__FILE__).'/../utilities/ULocale.php';
+require_once __DIR__.'/../records/edit/recordModify.php';
+require_once __DIR__.'/../structure/import/dbsImport.php';
+require_once __DIR__.'/../structure/dbsTerms.php';
+require_once __DIR__.'/../utilities/ULocale.php';
 
 /**
  * Base class for special user-defined record types such as IIIF Manifest,

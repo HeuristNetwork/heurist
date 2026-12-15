@@ -14,7 +14,7 @@
 
 if(!defined('PDIR')){
     define('PDIR','../');
-    require_once dirname(__FILE__).'/../autoload.php';
+    require_once __DIR__.'/../autoload.php';
 }
 
 $is_json = @$_REQUEST['format'] == 'json';
@@ -91,7 +91,7 @@ if($is_json){
         <link rel=icon href="<?php echo PDIR?>favicon.ico" type="image/x-icon">
 
         <!-- CSS -->
-        <?php include_once dirname(__FILE__).'/../hclient/framecontent/initPageCss.php';?>
+        <?php include_once __DIR__.'/../hclient/framecontent/initPageCss.php';?>
 
         <script type="text/javascript">
         </script>

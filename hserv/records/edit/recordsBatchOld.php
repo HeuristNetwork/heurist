@@ -24,12 +24,12 @@ use hserv\utilities\Temporal;
 use hserv\entity\DbRecUploadedFiles;
 
 // Include Composer autoloader if not already done.
-require_once dirname(__FILE__).'/../../../vendor/autoload.php';
+require_once __DIR__.'/../../../vendor/autoload.php';
 
-require_once dirname(__FILE__).'/recordModify.php';
-require_once dirname(__FILE__).'/recordTitleMask.php';
-require_once dirname(__FILE__).'/../search/recordSearch.php';
-require_once dirname(__FILE__).'/../../structure/dbsUsersGroups.php';
+require_once __DIR__.'/recordModify.php';
+require_once __DIR__.'/recordTitleMask.php';
+require_once __DIR__.'/../search/recordSearch.php';
+require_once __DIR__.'/../../structure/dbsUsersGroups.php';
 
 define('DEBUG_RUN', false);
 define('ERR_REC_MODDATE','Cannot update record modification date. ');

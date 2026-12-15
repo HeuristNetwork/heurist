@@ -15,7 +15,7 @@
 * @todo move controller
 */
 
-require_once dirname(__FILE__).'/../../autoload.php';
+require_once __DIR__.'/../../autoload.php';
 
 $session = new \hserv\session\SessionStore();
 

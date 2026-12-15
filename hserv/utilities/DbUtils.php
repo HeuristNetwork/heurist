@@ -20,7 +20,7 @@ use hserv\utilities\UArchive;
 use Ifsnop\Mysqldump\Mysqldump;
 
 require_once 'DbExecuteScript.php';
-require_once dirname(__FILE__).'/../structure/import/importDefintions.php';
+require_once __DIR__.'/../structure/import/importDefintions.php';
 
 
 /**
@@ -1132,7 +1132,7 @@ class DbUtils {
             if(!$res){
                 folderDelete($database_folder);
             }else{
-                $path = realpath(dirname(__FILE__).'/../../../');
+                $path = realpath(__DIR__.'/../../../');
                 $now = getNow();
                 fileAdd("{$database_name} # restored {$now->format('Y-m-d')}\n",
                             $path.'/databases_not_to_purge.txt');

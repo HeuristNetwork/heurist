@@ -29,8 +29,8 @@ define('PDIR','../../');//need for proper path to js and css
 
 use hserv\utilities\DbUtils;
 
-require_once dirname(__FILE__).'/../../hclient/framecontent/initPageMin.php';
-require_once dirname(__FILE__).'/../../hserv/records/edit/recordModify.php';
+require_once __DIR__.'/../../hclient/framecontent/initPageMin.php';
+require_once __DIR__.'/../../hserv/records/edit/recordModify.php';
 
 //
 // options:

@@ -18,8 +18,8 @@
 use hserv\utilities\USanitize;
 use Heurist\Runtime\ServiceFactory;
 
-require_once dirname(__FILE__).'/../../autoload.php';
-$composerAutoload = dirname(__FILE__).'/../../vendor/autoload.php';
+require_once __DIR__.'/../../autoload.php';
+$composerAutoload = __DIR__.'/../../vendor/autoload.php';
 if(is_readable($composerAutoload)){
     require_once $composerAutoload;
 }

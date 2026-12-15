@@ -123,9 +123,9 @@ use hserv\utilities\DbUtils;
 use hserv\utilities\UArchive;
 use hserv\utilities\USanitize;
 
-require_once dirname(__FILE__).'/../../autoload.php';
+require_once __DIR__.'/../../autoload.php';
 
-require_once dirname(__FILE__).'/../../hserv/records/search/recordFile.php';
+require_once __DIR__.'/../../hserv/records/search/recordFile.php';
 
 //retrieve list of databases
 $system = new hserv\System();
@@ -133,7 +133,7 @@ $system = new hserv\System();
 if(!$is_shell){
     $sysadmin_pwd = USanitize::getAdminPwd();
     if($system->verifyActionPassword( $sysadmin_pwd, $passwordForServerFunctions) ){
-        include_once dirname(__FILE__).'/../../hclient/framecontent/infoPage.php';
+        include_once __DIR__.'/../../hclient/framecontent/infoPage.php';
 
 
         exit;
@@ -682,7 +682,7 @@ function exclusion_list(){
     global $arg_no_action;
 
     $res = array();
-    $fname_ = dirname(__FILE__)."/../../../databases_not_to_purge.txt";
+    $fname_ = __DIR__."/../../../databases_not_to_purge.txt";
 
     $fname = realpath($fname_);
     if($fname==false || !file_exists($fname)){

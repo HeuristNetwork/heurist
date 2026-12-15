@@ -221,7 +221,7 @@ class ReportTemplateMgr
 
         try {
             if ($template_file == null || $template_file == '') {
-                $template_file = dirname(__FILE__) . DIRECTORY_SEPARATOR . 'template.tpl';
+                $template_file = __DIR__ . DIRECTORY_SEPARATOR . 'template.tpl';
                 if (!file_exists($template_file)) {
                     throw new \Exception("Template example file not found");
                 }
@@ -608,7 +608,7 @@ class ReportTemplateMgr
         $filename = null;
 
         if ($for_cms) {
-            $path = realpath(dirname(__FILE__) . '/../../hclient/widgets/cms/templates/snippets/');
+            $path = realpath(__DIR__ . '/../../hclient/widgets/cms/templates/snippets/');
             if ($path) {
                 $filename = $path . DIRECTORY_SEPARATOR . basename($for_cms);
             }

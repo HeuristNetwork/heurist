@@ -34,7 +34,7 @@
 use hserv\utilities\UImage;
 use hserv\utilities\USanitize;
 
-require_once dirname(__FILE__).'/../../autoload.php';
+require_once __DIR__.'/../../autoload.php';
 require_once 'entityScrudSrv.php';
 
 /*
@@ -60,7 +60,7 @@ if($error!==null){
     if(!$entity_name){ //print error as text
         print htmlspecialchars($error);
     }else{
-        _download_file(dirname(__FILE__).'/../../hclient/assets/100x100.gif', 'image/gif');
+        _download_file(__DIR__.'/../../hclient/assets/100x100.gif', 'image/gif');
     }
     exit;
 }
@@ -177,7 +177,7 @@ if($filename){ // Private import files require the uploading user and session.
             if($entity_name && ($default_mode=='view' || $default_mode==2)) //get entity default icon or thumb
             {
                 //at the moment we don't have full images that describe entity - only icons and thumbs
-                $filename = dirname(__FILE__).'/../../hclient/assets/'
+                $filename = __DIR__.'/../../hclient/assets/'
                                 .$entity_name.(($viewmode=='icon')?'':'_thumb').'.png';
 
                 if(file_exists($filename) && !is_dir($filename)){
@@ -187,13 +187,13 @@ if($filename){ // Private import files require the uploading user and session.
             }
 
             if ($default_mode=='edit' || $default_mode==1){ //show invitation to add image
-                _download_file(dirname(__FILE__).'/../../hclient/assets/100x100click.png', $content_type);
+                _download_file(__DIR__.'/../../hclient/assets/100x100click.png', $content_type);
             }else {
                 $content_type = 'image/gif';
                 if($viewmode == 'icon'){
-                    _download_file(dirname(__FILE__).'/../../hclient/assets/16x16.gif', $content_type);
+                    _download_file(__DIR__.'/../../hclient/assets/16x16.gif', $content_type);
                 }else{
-                    _download_file(dirname(__FILE__).'/../../hclient/assets/100x100.gif', $content_type);
+                    _download_file(__DIR__.'/../../hclient/assets/100x100.gif', $content_type);
                 }
             }
 

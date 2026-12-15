@@ -73,8 +73,8 @@ if(isset($argv)){
 
 define('PDIR','../../');//need for proper path to js and css
 
-require_once dirname(__FILE__).'/../../autoload.php';
-require_once dirname(__FILE__).'/../../hclient/framecontent/initPageMin.php';
+require_once __DIR__.'/../../autoload.php';
+require_once __DIR__.'/../../hclient/framecontent/initPageMin.php';
 require_once 'verifyValue.php';
 
 use hserv\utilities\DbVerify;

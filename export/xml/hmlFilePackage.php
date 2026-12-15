@@ -3,7 +3,7 @@
  * Utility functions for adding the local files emitted by an HML export to a ZIP package.
  */
 
-require_once dirname(__FILE__).'/../../hserv/records/search/recordFile.php';
+require_once __DIR__.'/../../hserv/records/search/recordFile.php';
 
 /**
  * Create a ZIP containing an HML file and the local uploaded files represented in it.

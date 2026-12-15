@@ -28,7 +28,7 @@
 * @since       3.1
 */
 
-require_once dirname(__FILE__).'/../../../hserv/utilities/DbExecuteScript.php';
+require_once __DIR__.'/../../../hserv/utilities/DbExecuteScript.php';
 
 // databases older than this version can be upgraded in manual (verbose) mode only
 // since recreateRecDetailsDateIndex takes considerable time with extensive report
@@ -96,7 +96,7 @@ function doUpgradeDatabase($system, $dbname=null, $verbose=false, $manual=false)
         return $res;
     }
 
-    $dir = dirname(__FILE__).'/';
+    $dir = __DIR__.'/';
     $is_success = true;
 
     try{
@@ -228,7 +228,7 @@ function __dbUpgradePrint($report, $verbose){
  */
 function __dbUpgradeExecuteScript($system, $filename){
 
-    $upgradeDir = realpath(dirname(__FILE__));
+    $upgradeDir = realpath(__DIR__);
     $scriptPath = realpath($filename);
 
     if (

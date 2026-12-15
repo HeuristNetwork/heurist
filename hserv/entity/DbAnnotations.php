@@ -20,7 +20,7 @@ use hserv\utilities\UImage;
 use hserv\iiif\IiifAnnotationJson;
 use hserv\records\import\IiifAnnotationImportWriter;
 
-require_once dirname(__FILE__).'/../records/import/IiifAnnotationImportWriter.php';
+require_once __DIR__.'/../records/import/IiifAnnotationImportWriter.php';
 
 /**
 * Class DbAnnotations

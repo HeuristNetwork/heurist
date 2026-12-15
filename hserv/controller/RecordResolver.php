@@ -261,7 +261,7 @@ final class RecordResolver
             header('Content-Type: text/html; charset=utf-8');
 
             $globalMessage = self::formatResolverErrorMessage($error);
-            include_once dirname(__FILE__).'/../../hclient/framecontent/infoMessage.php';
+            include_once __DIR__.'/../../hclient/framecontent/infoMessage.php';
 /*            
             header('Content-Type: text/html; charset=utf-8');
             echo '<!doctype html><html><head><meta charset="utf-8"><title>Heurist resolver error</title></head><body>';

@@ -22,10 +22,10 @@ use hserv\utilities\USanitize;
 use hserv\utilities\UArchive;
 use hserv\records\map\MapShapefileService;
 
-require_once dirname(__FILE__).'/../search/recordSearch.php';
-require_once dirname(__FILE__).'/../import/importParser.php';
-require_once dirname(__FILE__).'/../../utilities/geo/mapSimplify.php';
-require_once dirname(__FILE__).'/../../../vendor/autoload.php';
+require_once __DIR__.'/../search/recordSearch.php';
+require_once __DIR__.'/../import/importParser.php';
+require_once __DIR__.'/../../utilities/geo/mapSimplify.php';
+require_once __DIR__.'/../../../vendor/autoload.php';
 
 /**
  * Single public service for file-backed map data.

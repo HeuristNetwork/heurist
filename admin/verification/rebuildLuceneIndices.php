@@ -20,8 +20,8 @@
 
     define('PDIR','../../');//need for proper path to js and css
 
-    require_once dirname(__FILE__).'/../../hclient/framecontent/initPageMin.php';
-    require_once dirname(__FILE__).'/../../hserv/records/indexing/elasticSearch.php';
+    require_once __DIR__.'/../../hclient/framecontent/initPageMin.php';
+    require_once __DIR__.'/../../hserv/records/indexing/elasticSearch.php';
 ?>
 <!DOCTYPE html>
 <html lang="en">

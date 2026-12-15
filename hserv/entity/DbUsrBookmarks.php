@@ -16,7 +16,7 @@
 namespace hserv\entity;
 use hserv\entity\DbEntityBase;
 
-require_once dirname(__FILE__).'/../records/search/recordFile.php';
+require_once __DIR__.'/../records/search/recordFile.php';
 
 /**
 * Class DbUsrBookmarks

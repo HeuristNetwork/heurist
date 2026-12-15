@@ -33,7 +33,7 @@
 use hserv\controller\FrontController;
 use hserv\utilities\USanitize;
 
-require_once dirname(__FILE__).'/../../autoload.php';
+require_once __DIR__.'/../../autoload.php';
 $params = USanitize::sanitizeInputArray();
 $params['controller'] = 'ReportController';
 if(!isset($params['id'])){

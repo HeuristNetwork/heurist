@@ -79,11 +79,11 @@ ini_set('max_execution_time', '0');
 define('MANAGER_REQUIRED',1);
 define('PDIR','../../');//need for proper path to js and css
 
-require_once dirname(__FILE__).'/../../hclient/framecontent/initPageMin.php';
-require_once dirname(__FILE__).'/../../hserv/structure/search/dbsData.php';
-require_once dirname(__FILE__).'/../../hserv/records/edit/recordModify.php';
-require_once dirname(__FILE__).'/../../hserv/structure/import/dbsImport.php';
-require_once dirname(__FILE__).'/../../external/php/phpZotero.php';
+require_once __DIR__.'/../../hclient/framecontent/initPageMin.php';
+require_once __DIR__.'/../../hserv/structure/search/dbsData.php';
+require_once __DIR__.'/../../hserv/records/edit/recordModify.php';
+require_once __DIR__.'/../../hserv/structure/import/dbsImport.php';
+require_once __DIR__.'/../../external/php/phpZotero.php';
 require_once __DIR__.'/zoteroSyncStatus.php';
 require_once __DIR__.'/zoteroCollections.php';
 require_once __DIR__.'/../../hserv/structure/import/importHierarchicalTerms.php';
@@ -198,7 +198,7 @@ if(!$syncingStep){
         <script type="text/javascript" src="<?php echo PDIR;?>hclient/widgets/admin/progressReport.js"></script>
 
         <!-- CSS -->
-        <?php include_once dirname(__FILE__).'/../../hclient/framecontent/initPageCss.php';?>
+        <?php include_once __DIR__.'/../../hclient/framecontent/initPageCss.php';?>
 
         <style type="text/css">
             .tbl-head > td:nth-child(1) {

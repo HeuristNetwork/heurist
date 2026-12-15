@@ -17,7 +17,7 @@ use hserv\utilities\DbRegis;
 use hserv\utilities\USanitize;
 use hserv\System;
 
-require_once dirname(__FILE__).'/../../autoload.php';
+require_once __DIR__.'/../../autoload.php';
 
     $isOutSideRequest = (strpos(strtolower(HEURIST_INDEX_BASE_URL), strtolower(HEURIST_SERVER_URL))===false);//this is NOT reference server
 

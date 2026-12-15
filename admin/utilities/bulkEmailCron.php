@@ -26,7 +26,7 @@ if (php_sapi_name() !== 'cli') {
     exit(1);
 }
 
-require_once dirname(__FILE__).'/../../autoload.php';
+require_once __DIR__.'/../../autoload.php';
 
 require_once "bulkEmailSystem.php";
 

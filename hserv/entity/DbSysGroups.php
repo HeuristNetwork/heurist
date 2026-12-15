@@ -24,8 +24,8 @@ use hserv\entity\DbEntityBase;
 * managing user memberships and roles within these groups.
 *
 */
-require_once dirname(__FILE__).'/../records/edit/recordModify.php';//for recordDelete
-require_once dirname(__FILE__).'/../records/search/recordFile.php';
+require_once __DIR__.'/../records/edit/recordModify.php';//for recordDelete
+require_once __DIR__.'/../records/search/recordFile.php';
 
 
 class DbSysGroups extends DbEntityBase
