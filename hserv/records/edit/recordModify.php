@@ -3486,14 +3486,8 @@ $dtl_Value = preg_replace('#<([A-Z][A-Z0-9]*)(\s*)(?:(?:(?:(?!'.$allowed2.$regex
  * It expects the input `$dtl_Value` to be either a full WKT string (e.g., "POINT (1 2)")
  * or a shorthand Heurist geo string (e.g., "p 1 2").
  *
- * @param \mysqli $mysqli The mysqli connection object.
- * @param string $dtl_Value The geographic value string.
- * @return array An array `[$geoType, $geoWKT]` on success, where `$geoType` is the shorthand
- *               (p, l, pl, c, r, m) and `$geoWKT` is the WKT string.
- *               Returns `[false, 'Error message']` on failure (e.g., invalid WKT or unrecognized shorthand).
- *
  * @param \mysqli $mysqli The mysqli connection object, used to validate the WKT via `ST_GeomFromText` and `ST_asWKT`.
- * @param string $dtl_Value The geographic value string. This can be:
+ * @param mixed $dtl_Value The geographic value string. This can be:
  *                          - A full WKT string, e.g., "POINT (1 2)", "POLYGON ((0 0, 1 1, 0 1, 0 0))".
  *                          - A Heurist shorthand, e.g., "p 1 2" (for POINT), "l 1 2, 3 4" (for LINESTRING),
  *                            "pl 0 0, 1 1, 0 1, 0 0" (for POLYGON), "m ..." (for MULTI* or GEOMETRYCOLLECTION),
