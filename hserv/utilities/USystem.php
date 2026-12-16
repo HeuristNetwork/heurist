@@ -973,7 +973,7 @@ class USystem {
 
     /**
      * Gets the latest Heurist code version from the main server and compares it with the local version.
-     * Caches the fetched server version for 24 hours in a file (`_latestVersionReceived.ini`) to reduce server requests.
+     * Caches the fetched server version for 24 hours in a file (`_EXPECTED_VERSIONS.ini`) to reduce server requests.
      * Distinguishes between alpha and stable release channels.
      *
      * @return string The latest known code version from the main server (e.g., "4.1.0"), or "unknown" if fetching fails.
@@ -997,7 +997,7 @@ class USystem {
         //old way $key = $getAlpha ? 'alpha' : 'stable';
         $dayAgo = time() - 24 * 60 * 60;
 
-        $fileName = HEURIST_FILESTORE_ROOT."_latestVersionReceived.ini";
+        $fileName = HEURIST_FILESTORE_ROOT."__EXPECTED_VERSIONS.ini";
 
         $versionDetails = [];
         $lastVersion = 'unknown';
@@ -1102,7 +1102,7 @@ class USystem {
             return $response;
         }
 
-        $fname = HEURIST_FILESTORE_ROOT."_latestVersionReceived.ini";
+        $fname = HEURIST_FILESTORE_ROOT."__EXPECTED_VERSIONS.ini";
         $versionNumbers = [];
         array_push($versionNumbers, explode('.', HEURIST_VERSION)[0]);// Check using current major version
 
