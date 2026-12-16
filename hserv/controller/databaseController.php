@@ -372,7 +372,7 @@ $sErrorMsg = "Sorry, the database $db_source must be registered with an ID less 
                 // Perform owner and pointer checks before action
                 $sourceSystem = new hserv\System();
                 $sourceSystem->init($db_source, true);
-                $dbVerify = new DbVerify($sourceSystem);
+                $dbVerify = new DbVerify($sourceSystem, true);
                 $ownerResults = $dbVerify->check_owner_ref(['fix' => 1]);
                 $pointerResults = $dbVerify->check_pointer_targets(['fix' => 1]);
 
@@ -389,7 +389,15 @@ $sErrorMsg = "Sorry, the database $db_source must be registered with an ID less 
                         $sErrorMsg .= !$ownerResults['status'] ? "{$ownerMsg}." : "{$pointerMsg}.";
                     }
 
-                    $sErrorMsg .= '<br>. Please run Admin > Verify integrity to see the specific issues.';
+                    $sErrorMsg .= '<br>.Please run Admin > Verify integrity to see the specific issues.';
+
+                    if(!$ownerResults['status']){
+                        $sErrorMsg .= "<br><br>Ownership Issues:<br>{$ownerResults['message']}";
+                    }
+                    if(!$pointerResults['status']){
+                        $sErrorMsg .= "<br><br>Pointer Issues:<br>{$pointerResults['message']}";
+                    }
+
                     $system->addError(HEURIST_ACTION_BLOCKED, $sErrorMsg);
 
                     $allow_action = false;
