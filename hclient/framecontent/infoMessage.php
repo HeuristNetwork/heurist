@@ -2,12 +2,21 @@
 if(!isset($globalMessage)){
     $globalMessage = '<p>Unknown error</p>';
 }
+if(!isset($globalMessageTitle)){
+    $globalMessageTitle = 'Information';
+}
+if(!isset($globalMessageType)){
+    $globalMessageType = 'Message';
+}
+
+$globalMessageTitle = strip_tags($globalMessageTitle, 'b,i,u,strong,em,span');
+$globalMessageType = strip_tags($globalMessageType);
 ?>
 <!doctype html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <title>HEURIST — Message</title>
+    <title>HEURIST — <?php echo $globalMessageType; ?></title>
 
     <link rel="stylesheet" href="<?php echo HEURIST_BASE_URL;?>hclient/assets/css/heurist.css">
     <link rel="icon" href="<?php echo HEURIST_BASE_URL;?>favicon.ico" type="image/x-icon">
@@ -39,7 +48,7 @@ if(!isset($globalMessage)){
         <div class="main" style="margin:12px 0">
 
             <div class="section-title">
-                <div>Information <!-- <span class="badge fail">MSG</span> --></div>
+                <div><?php echo $globalMessageTitle; ?></div>
             </div>
 
             <div class="section-sub">

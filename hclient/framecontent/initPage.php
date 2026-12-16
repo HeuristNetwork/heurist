@@ -54,11 +54,28 @@ if (!$isSystemInited) {
 
     $treatWronDatabase = ERROR_REDIR;
 
+    $globalMessage = null;
+    $globalMessageTitle = null;
+    $globalMessageType = null;
+
     if (defined('IS_INDEX_PAGE')) {
 
-        if (isset($_REQUEST['db'])) {
-            $treatWronDatabase = __DIR__ . '/../../hclient/framecontent/dbNotFound.php';
-        } else {
+        $error = $system->getError();
+        if(!empty($error)){
+
+            $isDatabaseMissingIssue = strpos($error['message'], 'requested database') !== false || strpos($error['message'], 'open database') !== false;
+            if($isDatabaseMissingIssue && isset($_REQUEST['db'])){
+                $treatWronDatabase = __DIR__ . '/../../hclient/framecontent/dbNotFound.php';
+            }else{
+
+                $globalMessage = $error['message'];
+                $globalMessageTitle = $error['error_title'] ?? null;
+                $globalMessageType = 'Startup Error';
+
+                $treatWronDatabase = __DIR__ . '/../../hclient/framecontent/infoMessage.php';
+            }
+
+        }else{
             //redirects to startup page - list of all databases
             $_REQUEST['list'] = 1;
             $treatWronDatabase = __DIR__ . '/../../startup/index.php';
