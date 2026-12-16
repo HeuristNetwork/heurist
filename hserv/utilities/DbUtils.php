@@ -349,7 +349,7 @@ class DbUtils {
                 if(self::setSessionVal(5)) {return false;} //database folder deleted
 
                 //add to log file
-                $filename = HEURIST_FILESTORE_ROOT.'DELETED_DATABASES_LOG.csv';
+                $filename = HEURIST_FILESTORE_ROOT.'_DELETED_DATABASES_LOG.csv';
                 $fp = fopen($filename, 'a');//open for add
                 if($fp){
                     $row = array($database_name,

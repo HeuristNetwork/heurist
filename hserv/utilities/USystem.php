@@ -633,7 +633,7 @@ class USystem {
     //======================= daily actions =================================
     /**
      * Executes daily maintenance scripts/tasks.
-     * Uses a flag file (e.g., "once_per_day_YYYY-MM-DD") in HEURIST_FILESTORE_ROOT to ensure tasks run only once per day.
+     * Uses a flag file (e.g., "_FLAG_ONCE_PER_DAY_YYYY-MM-DD") in HEURIST_FILESTORE_ROOT to ensure tasks run only once per day.
      * Removes flag files for previous days.
      * Tasks include sending daily error reports, checking Heurist version, and updating DeepL languages.
      * @param \hserv\System $system Initialised Heurist system instance
@@ -642,29 +642,24 @@ class USystem {
     public static function executeScriptOncePerDay($system){
 
         $now = getNow();
-        $flag_file = HEURIST_FILESTORE_ROOT.'once_per_day_'.$now->format('Y-m-d');
+        $flag_file = HEURIST_FILESTORE_ROOT.'_FLAG_ONCE_PER_DAY_'.$now->format('Y-m-d');
 
         if(file_exists($flag_file)){
             return;
         }
 
-        file_put_contents($flag_file,'1');
+        file_put_contents($flag_file,'# File exists if executeScriptOncePerDay() has been run on the date indicated');
 
-        //remove flag files for previous days
+        // Remove flag files for previous 10 days
         for($i=1;$i<10;$i++){
             $d = getNow();
-            $yesterday = $d->sub(new \DateInterval('P'.sprintf('%02d', $i).'D'));
-            $arc_flagfile = HEURIST_FILESTORE_ROOT.'once_per_day_'.$yesterday->format('Y-m-d');
-            $arc_flagfile2 = HEURIST_FILESTORE_ROOT.'flag_'.$yesterday->format('Y-m-d');
-            //if yesterday log file exists
+            $yesterday = $d->sub(new \DateInterval('P'.$i.'D'));
+            $arc_flagfile = HEURIST_FILESTORE_ROOT.'_FLAG_ONCE_PER_DAY_'.$yesterday->format('Y-m-d');
+            
             if(file_exists($arc_flagfile)){
                 unlink($arc_flagfile);
             }
-            if(file_exists($arc_flagfile2)){
-                unlink($arc_flagfile2);
-            }
         }
-
         //add functions for other daily tasks
         self::sendDailyErrorReport();
         self::heuristVersionCheck();// Check if different local and server code versions are different
