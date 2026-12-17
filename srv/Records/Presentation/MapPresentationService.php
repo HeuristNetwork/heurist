@@ -179,9 +179,31 @@ class MapPresentationService
                 'maxZoom' => $effectiveMaxZoom,
                 'minimumZoomKm' => $this->numberOrNull($this->layers->value($layer, 'DT_MAXIMUM_ZOOM')),
                 'maximumZoomKm' => $this->numberOrNull($this->layers->value($layer, 'DT_MINIMUM_ZOOM')),
-                'popupTemplate' => $this->scalar($this->layers->value($layer, 'DT_SMARTY_TEMPLATE'))
+                'popupTemplate' => $this->scalar($this->layers->value($layer, 'DT_SMARTY_TEMPLATE')),
+                'legendVisibility' => $this->legendVisibility($this->layers->value($layer, 'DT_LEGEND_OUT_ZOOM'))
             )
         );
+    }
+
+    /**
+     * Visibility of a layer in the legend (DT_LEGEND_OUT_ZOOM).
+     *
+     * @param mixed $value Term id.
+     * @return string|null `disabled` or `hidden` while the layer is out of its zoom range, `never`: always hidden;
+     *                     null: always shown.
+     */
+    private function legendVisibility($value): ?string
+    {
+        $termId = intval($value);
+        if($termId < 1){ return null; }
+        foreach(array(
+            'TRM_LEGEND_OUT_ZOOM_DISABLED' => 'disabled',
+            'TRM_LEGEND_OUT_ZOOM_HIDDEN' => 'hidden',
+            'TRM_LEGEND_ALWAYS_HIDDEN' => 'never'
+        ) as $constant => $visibility){
+            if($this->layers->codeId($constant) === $termId){ return $visibility; }
+        }
+        return null;
     }
 
     /**

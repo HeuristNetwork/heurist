@@ -254,6 +254,7 @@ final class SystemConstants
         'TRM_LEGEND_OUT_ZOOM_HIDDEN' => array('trm', '3-5081'), // Legend item becomes hidden
         'TRM_LEGEND_OUT_ZOOM_DISABLED' => array('trm', '3-5082'), // Legend item becomes disabled (greyed out)
         // only in srv (not in hserv/consts.php)
+        'TRM_LEGEND_ALWAYS_HIDDEN' => array('trm', '2-10647'), // Map layer never shown in the legend (2026-12-17)
         'TRM_YES' => array('trm', '2-532'), // General 'Yes' term
         // file types (2026-10-27): extensions in groups; subsets by reference for tiled images and reports
         'TRM_FILE_EXT' => array('trm', '2-533'), // vocabulary of DT_FILE_EXT
