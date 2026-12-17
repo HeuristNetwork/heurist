@@ -15,7 +15,6 @@
 <div class="ent_wrapper">
     <div class="ui-heurist-header"></div>
     <div class="ent_content_full" style="top:0px;bottom:0px">
-
 <ul>
 
 <li>
@@ -25,7 +24,6 @@
        Server usage statistics
     </a>
 </li>
-
 <li>
     <a href="admin/describe/dbStatistics.php?csv=1"
         target="_blank" id="linkStat"
@@ -35,7 +33,14 @@
     </a>
     <label>&nbsp;&nbsp;&nbsp;( Calculate disk usage<input type="checkbox" onkeypress="{void(0)}" onclick="{let ele = document.getElementById('linkStat'); ele.href='admin/describe/dbStatistics.php?csv=1'+(this.checked?'&folder_size=1':'')}" /> )</label>
 </li>
-
+<li>
+    <a href="admin/describe/serverActivityReport.php"
+        target="_blank"
+        data-header="Administration &gt; Server activity report"
+        title="Generate a diagnostic report to assist in resolving server and application issues">
+        Server activity log (for issue resolution)
+    </a>
+</li>
 <li>
     <a href="admin/utilities/purgeInactiveDBs.php"
         target="_blank"
@@ -46,7 +51,6 @@
 </li>
 
 <hr>
-
 <li>
     <a href="admin/utilities/bulkEmailMain.php"
         data-header="Administration &gt; Mass user email system"
@@ -54,7 +58,6 @@
         Bulk email all / selected users
     </a>
 </li>
-
 <li>
     <a href="admin/verification/listUserAccounts.php"
         data-header="Administration &gt; List all users across all databases on server"
@@ -70,7 +73,6 @@
 </li>
 
 <hr>
-
 <li>
     <a href="admin/verification/verifyAllDatabases.php"
         data-header="Administration &gt; Verify integrity for all databases"
@@ -78,7 +80,6 @@
         Verify Integrity for all databases
     </a>
 </li>
-
 <li>
     <a href="admin/verification/findMissedFileFolder.php"
         data-header="Administration &gt; Missing or inaccessible file upload folders">
@@ -92,7 +93,6 @@
         Orphaned file upload folders
     </a>
 </li>
-
 <li>
     <a href="admin/utilities/cleanupFoldersDBs.php?purge=1"
         target="_blank"
@@ -108,7 +108,6 @@
         Find uploaded files missing from database directory
     </a>
 </li>
-
 <li>
     <a href="admin/verification/fixCmsAbsPaths.php"
         data-header="Administration &gt; Fix absolute paths in web page content">
@@ -124,7 +123,6 @@
         Check saved searches
     </a>
 </li>
-
 <li>
     <a href="admin/verification/verifyConceptCodes3.php"
         data-header="Administration &gt; Missing concept codes in registered databases"
@@ -132,38 +130,34 @@
         Missing concept codes in registered databases
     </a>
 </li>
-
 <li>
     <a href="admin/verification/verifyConceptCodes2.php"
         target="_blank"
         data-header="Administration &gt; Missing ID-in-originating-database values"
         title="Generate a server-wide report of Heurist definitions where OriginatingDBID is set, but IDInOriginatingDB is missing, zero or invalid. This identifies inconsistent concept-code links to originating databases.">
         Missing ID-in-originating-database values where OriginatingDBID is set
-    </a>    
+    </a>
 </li>
-
 <li>
     <a href="admin/verification/verifyConceptCodes.php"
         target="_blank"
         data-header="Administration &gt; Duplicate concept codes within databases"
         title="Generate a server-wide report of duplicated concept codes within each Heurist database. The report identifies record types, detail types and terms that share the same OriginatingDBID and IDInOriginatingDB combination, which can make definition matching ambiguous.">
         Duplicate concept codes within databases
-    </a>    
+    </a>
 </li>
-
 <li>
-    
+
     <a href="#" id="fieldUsage"
         target="_blank"
         data-header="Administration &gt; Field usage by concept code"
         title="Search all Heurist databases for use of a detail field identified by concept code. The report resolves the local field ID in each database and shows both record-structure usage and actual value occurrences.">
         Field usage by concept code
     </a>
-    
+
 </li>
 
 <hr>
-
 <li>
     <a href="admin/verification/verifyInstallation.php"
         data-user-admin-status="1"
@@ -173,7 +167,7 @@
         Verify installation
     </a>
 </li>
-<li>   
+<li>
     <a href="admin/utilities/updateAlphaBetaTestCode.php?code=alpha"
         data-size="medium"
         data-header="Administration &gt; Update hx-alpha code"
@@ -181,16 +175,14 @@
         Update hx-alpha code
     </a>
 </li>
-
-<li>   
+<li>
     <a href="admin/utilities/updateAlphaBetaTestCode.php?code=beta"
         data-size="medium"
         data-header="Administration &gt; Update hx-beta code"
         title="Update hx-beta code on this server from HeuristRef.net">
         Update hx-beta code
     </a>
-</li>   
-
+</li>
 <li>
     <a href="admin/utilities/updateAlphaBetaTestCode.php?code=test"
         data-size="medium"
@@ -201,7 +193,6 @@
 </li>
 
 </ul>
-
     </div>
     <div class="ui-dialog-buttonpane ui-widget-content ui-helper-clearfix popup_buttons_div" style="display:none;padding:13px">
             <div class="ui-dialog-buttonset">
