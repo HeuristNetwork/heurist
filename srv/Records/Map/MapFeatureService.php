@@ -74,7 +74,9 @@ final class MapFeatureService
     public function createStream(array $params): MapFeatureStream
     {
         $selection = $this->selector->parse($params['geofields'] ?? $params['geoFields'] ?? null);
-        $extent = $this->normalizeExtent($params['extent'] ?? null);
+        $network = $this->networkSelections($params, $selection);
+        // a network needs every place of a record: a place outside the extent would break its path
+        $extent = $network !== null ? null : $this->normalizeExtent($params['extent'] ?? null);
         $query = $params['query'] ?? $params['q'] ?? null;
         if(($query === null || $query === '') && isset($params['ids'])){
             $query = array(array('ids'=>$params['ids']));
@@ -93,14 +95,16 @@ final class MapFeatureService
             'detail'=>'ids'
         ));
         $searchResult = $this->search->search($request);
-        $this->validateGeoFields(array_merge(
-            array_map(static function($id){
-                return array('fieldId'=>$id, 'pathCode'=>null);
-            }, $selection['native']),
-            array_map(static function($field){
-                return array('fieldId'=>$field['fieldId'], 'pathCode'=>$field['code']);
-            }, $selection['linked'])
-        ));
+        foreach($network ?? array($selection) as $part){
+            $this->validateGeoFields(array_merge(
+                array_map(static function($id){
+                    return array('fieldId'=>$id, 'pathCode'=>null);
+                }, $part['native']),
+                array_map(static function($field){
+                    return array('fieldId'=>$field['fieldId'], 'pathCode'=>$field['code']);
+                }, $part['linked'])
+            ));
+        }
 
         $mode = $this->outputMode($params);
         $state = array();
@@ -110,7 +114,8 @@ final class MapFeatureService
             'extent'=>$extent,
             'properties'=>$this->time !== null && $this->boolean($params['when'] ?? false)
                 ? function(array $topIds): array { return $this->whenProperties($topIds); } : null,
-            'story'=>$this->boolean($params['story'] ?? false) ? $this->storyDefinitions() : null
+            'story'=>$this->boolean($params['story'] ?? false) ? $this->storyDefinitions() : null,
+            'network'=>$network
         ), $state);
 
         $meta = function() use ($searchResult, $mode, $extent, &$state): array {
@@ -143,7 +148,9 @@ final class MapFeatureService
      * @param array $options mode ("records"|"features"), simplify (bool), extent (array|null),
      *        properties (callable fn(array $topIds): array<int,array> - extra feature
      *        properties per record id), onBatch (callable fn(int $done) - after each batch),
-     *        story (storyDefinitions() or null - places by role of story elements, plan 27q4 §12).
+     *        story (storyDefinitions() or null - places by role of story elements, plan 27q4 §12),
+     *        network (networkSelections() or null - places by role of any record, plan 27q4 §24: in "records" mode one
+     *        feature per record with `story`, in "features" mode the individual features with `_role`).
      * @param array $state Filled while iterating: returnedRecords, returnedFeatures,
      *        records and paths of linked geometry (for the metadata).
      * @return \Generator<array> Features.
@@ -156,6 +163,9 @@ final class MapFeatureService
         $extraProperties = is_callable($options['properties'] ?? null) ? $options['properties'] : null;
         $onBatch = is_callable($options['onBatch'] ?? null) ? $options['onBatch'] : null;
         $story = is_array($options['story'] ?? null) ? $options['story'] : null;
+        $network = is_array($options['network'] ?? null) ? $options['network'] : null;
+        // the fields to read, by role of a network; without one a single part
+        $parts = $network ?? array(''=>$selection);
         $done = 0;
         $state = array(
             'returnedRecords'=>count($ids),
@@ -164,11 +174,13 @@ final class MapFeatureService
             'paths'=>array()
         );
         $pathIds = array();
-        foreach($selection['linked'] as $field){
-            if(!isset($pathIds[$field['traversal']])){
-                $id = (string)(count($pathIds)+1);
-                $pathIds[$field['traversal']] = $id;
-                $state['paths'][$id] = $field['traversal'];
+        foreach($parts as $part){
+            foreach($part['linked'] as $field){
+                if(!isset($pathIds[$field['traversal']])){
+                    $id = (string)(count($pathIds)+1);
+                    $pathIds[$field['traversal']] = $id;
+                    $state['paths'][$id] = $field['traversal'];
+                }
             }
         }
 
@@ -184,115 +196,146 @@ final class MapFeatureService
             // story elements: their places by role and their Animation and Styles; one feature per element
             $stories = $story !== null ? $this->storyProperties($topRecords, $story, $simplify) : array();
             foreach($stories as $storyId=>$storyValue){
-                if(isset($topById[$storyId])){ $topById[$storyId]['story'] = $storyValue; }
+                if(!isset($topById[$storyId])){ continue; }
+                if($network === null){
+                    $topById[$storyId]['story'] = $storyValue;
+                }elseif($mode === 'features' && $storyValue['settings'] !== null){
+                    // the element's own Animation and Styles go with its individual features
+                    $topById[$storyId]['_settings'] = $storyValue['settings'];
+                }
             }
+            $places = array();
 
-            $nativeFields = $selection['native'];
-            if($selection['allNative']){
-                $nativeFields = array_values(array_unique(array_merge(
-                    $nativeFields,
-                    $this->data->findFieldIdsByType($topIds, 'geo')
-                )));
-            }
-            $nativeValues = $this->data->loadFieldValues(
-                $topIds, $nativeFields, array('extent'=>$extent)
-            );
-            foreach($topIds as $topId){
-                foreach($nativeFields as $fieldId){
-                    $index = 0;
-                    foreach($nativeValues[$topId][$fieldId] ?? array() as $value){
-                        $geometry = $this->geometry($value, $simplify);
-                        if($geometry === null){ continue; }
-                        $index++;
-                        if($mode === 'features'){
-                            $state['returnedFeatures']++;
-                            yield $this->feature(
-                                (string)$topId.':'.$fieldId.':'.$index,
-                                $topById[$topId] ?? array('rec_ID'=>(string)$topId),
-                                $geometry
-                            );
-                        }else{
-                            $geometries[$topId][] = $geometry;
-                        }
-                    }
+            foreach($parts as $role=>$part){
+                $roleProperty = $network !== null ? array('_role'=>$role) : array();
+                $suffix = $network !== null ? ':'.$role : '';
+                $nativeFields = $part['native'];
+                if($part['allNative']){
+                    $nativeFields = array_values(array_unique(array_merge(
+                        $nativeFields,
+                        array_diff($this->data->findFieldIdsByType($topIds, 'geo'), $part['excluded'] ?? array())
+                    )));
                 }
-            }
-
-            $linkedByTraversal = array();
-            foreach($selection['linked'] as $field){
-                $linkedByTraversal[$field['traversal']][] = $field;
-            }
-            foreach($linkedByTraversal as $traversal=>$fields){
-                $graph = $this->expansion->expand(new ExpansionRequest(
-                    $topIds,
-                    $this->expansionRules($traversal, $extent),
-                    array('includeHeaders'=>true)
-                ));
-                $graphArray = $graph->toArray();
-                $recordTypes = array();
-                foreach($graphArray['records'] as $record){
-                    $recordId = intval($record['rec_ID']);
-                    $recordTypes[$recordId] = intval($record['rec_RecTypeID'] ?? 0);
-                    $state['records'][$recordId] = array(
-                        'rec_ID'=>(string)$recordId,
-                        'rec_RecTypeID'=>(string)($record['rec_RecTypeID'] ?? ''),
-                        'rec_Title'=>$record['rec_Title'] ?? null
-                    );
-                }
-                $internalPathId = null;
-                foreach($graph->getPaths() as $id=>$code){
-                    if($code === $traversal){ $internalPathId = (string)$id; }
-                }
-                if($internalPathId === null){ continue; }
-                $occurrences = $graph->getOccurrences($internalPathId);
-                $owners = array();
-                foreach($occurrences as $occurrence){
-                    $chain = $occurrence['recordIds'] ?? array();
-                    if(!empty($chain)){ $owners[intval(end($chain))] = intval(end($chain)); }
-                }
-                foreach($fields as $field){
-                    $values = $this->data->loadFieldValues(
-                        array_values($owners),
-                        array($field['fieldId']),
-                        array('extent'=>$extent)
-                    );
-                    $occurrenceIndex = 0;
-                    foreach($occurrences as $occurrence){
-                        $topId = intval($occurrence['top'] ?? 0);
-                        $chain = array_values(array_map('intval', $occurrence['recordIds'] ?? array()));
-                        if(empty($chain) || !isset($topById[$topId])){ continue; }
-                        $ownerId = intval(end($chain));
-                        foreach($values[$ownerId][$field['fieldId']] ?? array() as $value){
+                $nativeValues = $this->data->loadFieldValues(
+                    $topIds, $nativeFields, array('extent'=>$extent)
+                );
+                foreach($topIds as $topId){
+                    foreach($nativeFields as $fieldId){
+                        $index = 0;
+                        foreach($nativeValues[$topId][$fieldId] ?? array() as $value){
                             $geometry = $this->geometry($value, $simplify);
                             if($geometry === null){ continue; }
-                            $occurrenceIndex++;
+                            $index++;
                             if($mode === 'features'){
-                                $properties = $topById[$topId];
-                                unset($properties['details']);
-                                $properties['_geoRecordID'] = (string)$ownerId;
-                                $properties['_geoRecordTypeID'] = (string)($recordTypes[$ownerId] ?? '');
-                                $properties['_geoFieldID'] = (string)$field['fieldId'];
-                                $properties['_path'] = array(
-                                    'id'=>$pathIds[$traversal],
-                                    'recordIDs'=>array_map('strval', $chain)
-                                );
                                 $state['returnedFeatures']++;
                                 yield $this->feature(
-                                    (string)$topId.':'.$pathIds[$traversal].':'.$ownerId
-                                        .':'.$field['fieldId'].':'.$occurrenceIndex,
-                                    $properties,
+                                    (string)$topId.':'.$fieldId.':'.$index.$suffix,
+                                    ($topById[$topId] ?? array('rec_ID'=>(string)$topId)) + $roleProperty,
                                     $geometry
                                 );
+                            }elseif($network !== null){
+                                $places[$topId][$role][] = $geometry;
                             }else{
                                 $geometries[$topId][] = $geometry;
                             }
                         }
                     }
                 }
+
+                $linkedByTraversal = array();
+                foreach($part['linked'] as $field){
+                    $linkedByTraversal[$field['traversal']][] = $field;
+                }
+                foreach($linkedByTraversal as $traversal=>$fields){
+                    $graph = $this->expansion->expand(new ExpansionRequest(
+                        $topIds,
+                        $this->expansionRules($traversal, $extent),
+                        array('includeHeaders'=>true)
+                    ));
+                    $graphArray = $graph->toArray();
+                    $recordTypes = array();
+                    foreach($graphArray['records'] as $record){
+                        $recordId = intval($record['rec_ID']);
+                        $recordTypes[$recordId] = intval($record['rec_RecTypeID'] ?? 0);
+                        $state['records'][$recordId] = array(
+                            'rec_ID'=>(string)$recordId,
+                            'rec_RecTypeID'=>(string)($record['rec_RecTypeID'] ?? ''),
+                            'rec_Title'=>$record['rec_Title'] ?? null
+                        );
+                    }
+                    $internalPathId = null;
+                    foreach($graph->getPaths() as $id=>$code){
+                        if($code === $traversal){ $internalPathId = (string)$id; }
+                    }
+                    if($internalPathId === null){ continue; }
+                    $occurrences = $graph->getOccurrences($internalPathId);
+                    $owners = array();
+                    foreach($occurrences as $occurrence){
+                        $chain = $occurrence['recordIds'] ?? array();
+                        if(!empty($chain)){ $owners[intval(end($chain))] = intval(end($chain)); }
+                    }
+                    foreach($fields as $field){
+                        $values = $this->data->loadFieldValues(
+                            array_values($owners),
+                            array($field['fieldId']),
+                            array('extent'=>$extent)
+                        );
+                        $occurrenceIndex = 0;
+                        foreach($occurrences as $occurrence){
+                            $topId = intval($occurrence['top'] ?? 0);
+                            $chain = array_values(array_map('intval', $occurrence['recordIds'] ?? array()));
+                            if(empty($chain) || !isset($topById[$topId])){ continue; }
+                            $ownerId = intval(end($chain));
+                            foreach($values[$ownerId][$field['fieldId']] ?? array() as $value){
+                                $geometry = $this->geometry($value, $simplify);
+                                if($geometry === null){ continue; }
+                                $occurrenceIndex++;
+                                if($mode === 'features'){
+                                    $properties = $topById[$topId];
+                                    unset($properties['details']);
+                                    $properties['_geoRecordID'] = (string)$ownerId;
+                                    $properties['_geoRecordTypeID'] = (string)($recordTypes[$ownerId] ?? '');
+                                    $properties['_geoFieldID'] = (string)$field['fieldId'];
+                                    $properties['_path'] = array(
+                                        'id'=>$pathIds[$traversal],
+                                        'recordIDs'=>array_map('strval', $chain)
+                                    );
+                                    $state['returnedFeatures']++;
+                                    yield $this->feature(
+                                        (string)$topId.':'.$pathIds[$traversal].':'.$ownerId
+                                            .':'.$field['fieldId'].':'.$occurrenceIndex.$suffix,
+                                        $properties + $roleProperty,
+                                        $geometry
+                                    );
+                                }elseif($network !== null){
+                                    $places[$topId][$role][] = $geometry;
+                                }else{
+                                    $geometries[$topId][] = $geometry;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            if($network !== null && $mode === 'records'){
+                // a record with a network is one feature: all its places, `story` with them by role
+                foreach($topIds as $topId){
+                    // a story element without places of the network: those of its type
+                    $own = $places[$topId] ?? null;
+                    $value = ($own ?? ($stories[$topId] ?? array())) + array('begin'=>array(), 'transition'=>array(), 'end'=>array());
+                    $value['settings'] = $stories[$topId]['settings'] ?? null;
+                    $all = array_merge($value['begin'], $value['transition'], $value['end']);
+                    if(empty($all)){ continue; }
+                    $properties = $topById[$topId] ?? array('rec_ID'=>(string)$topId);
+                    $properties['story'] = $value;
+                    $state['returnedFeatures']++;
+                    yield $this->feature((string)$topId, $properties, $this->combine($all));
+                }
             }
 
             // a story element (story=1) is one feature in both modes: all its places, `story` with them by role
-            foreach($stories as $storyId=>$storyValue){
+            foreach($network === null ? $stories : array() as $storyId=>$storyValue){
                 if(!isset($topById[$storyId])){ continue; }
                 $all = array_merge($geometries[$storyId] ?? array(), $storyValue['begin'], $storyValue['transition'], $storyValue['end']);
                 unset($geometries[$storyId]);
@@ -317,6 +360,34 @@ final class MapFeatureService
                 call_user_func($onBatch, $done);
             }
         }
+    }
+
+    /**
+     * The places by role of a network on the map (plan 27q4 §24): `geofields` gives the begin places, `transitionfields`
+     * and `endfields` the others. Null without one of these two and without `network=1`.
+     *
+     * @param array $params Request parameters.
+     * @param array $begin MapFieldSelector::parse() result of `geofields`.
+     * @return array<string,array>|null Selections by role (begin, transition, end).
+     */
+    private function networkSelections(array $params, array $begin): ?array
+    {
+        $roles = array('begin'=>$begin);
+        $used = array();
+        foreach(array('transition'=>'transitionfields', 'end'=>'endfields') as $role=>$name){
+            $value = $params[$name] ?? null;
+            $codes = is_array($value) ? $value : explode(',', (string)$value);
+            $codes = array_values(array_filter($codes, static function($code){
+                return is_array($code) || trim((string)$code) !== '';
+            }));
+            if(empty($codes)){ continue; }
+            $roles[$role] = $this->selector->parse($codes);
+            $used = array_merge($used, $roles[$role]['native']);
+        }
+        if(count($roles) === 1 && !$this->boolean($params['network'] ?? false)){ return null; }
+        // "every own geo field" as the begin: not those of the other roles
+        $roles['begin']['excluded'] = $used;
+        return $roles;
     }
 
     /**

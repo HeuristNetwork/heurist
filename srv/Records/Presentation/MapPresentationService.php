@@ -30,8 +30,6 @@ use Heurist\Runtime\RuntimeContext;
  */
 class MapPresentationService
 {
-    /** Concept code of the field Animation and Styles (story elements, plan 27q4 §12). */
-    private const STORY_STYLES_FIELD = '2-1090';
 
     private RuntimeContext $runtime;
     private PresentationRecordRepository $documents;
@@ -153,8 +151,7 @@ class MapPresentationService
         $style = $this->buildStyle($this->layers->value($layer, 'DT_SYMBOLOGY'));
         // Animation and Styles (2-1090) of the layer: connection and styles of its story elements (plan 27q4 §12);
         // the text as stored, the client reads it as the field of a story element
-        $storyField = $this->definitions->localId('dty', self::STORY_STYLES_FIELD);
-        $storyStyles = $storyField > 0 ? $this->scalar($this->layers->value($layer, $storyField)) : null;
+        $storyStyles = $this->scalar($this->layers->value($layer, 'DT_ANIMATION_STYLES'));
 
         return array(
             'format' => 'heurist-map-layer',
@@ -360,6 +357,12 @@ class MapPresentationService
                 false
             );
             $source['geoOutputMode'] = $featureMode ? 'features' : 'records';
+
+            // network on the map: only a Query Source has it (2-1090 of a layer styles its story elements)
+            if($this->layers->codeId('RT_QUERY_SOURCE') === intval($record['rec_RecTypeID'] ?? 0)){
+                $network = QuerySourcePresentationService::parseNetwork($this->layers->value($record, 'DT_ANIMATION_STYLES'));
+                if($network !== null){ $source['network'] = $network; }
+            }
 
             $url = $this->layers->value($record, 'DT_SERVICE_URL');
             if($url !== null){

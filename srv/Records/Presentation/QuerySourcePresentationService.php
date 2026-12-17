@@ -52,12 +52,9 @@ class QuerySourcePresentationService
         $fields = $this->parseFields(
             $this->querySources->value($querySource, 'DT_TABLE_FIELDS')
         );
-        $geofields = $this->parseFields(
-            $this->querySources->value($querySource, 'DT_GEO_FIELDS')
-        );
-        $timefields = $this->parseFields(
-            $this->querySources->value($querySource, 'DT_TIMELINE_FIELDS')
-        );
+        // repeatable fields, one path per value (older records: one JSON or comma-separated value)
+        $geofields = $this->parseRepeatedFields($this->querySources->values($querySource, 'DT_GEO_FIELDS'));
+        $timefields = $this->parseRepeatedFields($this->querySources->values($querySource, 'DT_TIMELINE_FIELDS'));
 
                 $title = (string)($this->querySources->value($querySource, 'DT_NAME') ?? $querySource['rec_Title'] ?? '');
 
@@ -89,10 +86,37 @@ class QuerySourcePresentationService
                 ),
                 'geoOutputMode'=>$this->termBoolean(
                     $this->querySources->value($querySource, 'DT_GEO_OUTPUTMODE'), false
-                ) ? 'features' : 'records'
+                ) ? 'features' : 'records',
+                'network'=>self::parseNetwork($this->querySources->value($querySource, 'DT_ANIMATION_STYLES'))
             ),
             'rules'=>$this->parseRules($this->querySources->value($querySource, 'DT_EXPANSION_RULES'))
         );
+    }
+
+    /**
+     * Network on the map (field Animation and Styles 2-1090 of a Query Source, plan 27q4 §24): transition and end
+     * places, connection and symbology by role.
+     *
+     * @param mixed $value Field value (JSON text).
+     * @return array|null The settings as stored, null when empty or not a JSON object.
+     */
+    public static function parseNetwork($value): ?array
+    {
+        if(!is_string($value) || trim($value) === ''){ return null; }
+        $network = json_decode($value, true);
+        return is_array($network) && !empty($network) && !array_key_exists(0, $network) ? $network : null;
+    }
+
+    /** Field definitions of a repeatable field: those of every value, no path twice. */
+    private function parseRepeatedFields(array $values): array
+    {
+        $result = array();
+        foreach($values as $value){
+            foreach($this->parseFields($value) as $definition){
+                $result[$definition['field']] = $result[$definition['field']] ?? $definition;
+            }
+        }
+        return array_values($result);
     }
 
     private function termBoolean($value, bool $default): bool

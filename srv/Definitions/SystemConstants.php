@@ -115,6 +115,8 @@ final class SystemConstants
         'DT_GEO_OBJECT' => array('dty', '2-28'), //extent
         'DT_IS_LOADED_BY_EXTENT' => array('dty', '2-1160'), //is layer loads features for current extent only
         'DT_GEO_FIELDS' => array('dty', '2-1161'),
+        // story elements and Map layers; a Query Source: the network on the map (plan 27q4 §24)
+        'DT_ANIMATION_STYLES' => array('dty', '2-1090'),
         'DT_GEO_OUTPUTMODE' => array('dty', '2-1162'), //combined map features per record or individual features
         'DT_EXPANSION_RULES' => array('dty', '2-1163'),
         'DT_TABLE_FIELDS' => array('dty', '2-1164'),
