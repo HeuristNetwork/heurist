@@ -398,7 +398,7 @@ if (!$invalid_access && (defined('CREATE_RECORDS') || defined('DELETE_RECORDS'))
     }
 
 
-    window.hWin.heuristSyncInfo = <?php echo json_encode($heuristSyncDisplay, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_INVALID_UTF8_SUBSTITUTE); ?>;
+    window.heuristSyncInfo = <?php echo json_encode($heuristSyncDisplay, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_INVALID_UTF8_SUBSTITUTE); ?>;
 
     window.onAboutInit = null;
     window.onPageInit = null; // User-defined page initialization function
