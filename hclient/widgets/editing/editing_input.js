@@ -2187,11 +2187,12 @@ $.widget( "heurist.editing_input", {
                     .addClass('smallicon ui-icon ui-icon-image show-onhover')
                     .css({
                         'margin-top': '2px',
-                        'cursor': 'pointer'
+                        cursor: 'pointer',
+                        display: 'inline-block'
                     })
                     .appendTo( $inputdiv )
                     .hide();
-                    
+
                     if(that.child_terms==null){
                         
                         const vocab_id = that.f('rst_FilteredJsonTermIDTree');    
@@ -4671,20 +4672,15 @@ $.widget( "heurist.editing_input", {
         }
         btn_field_visibility.hide();
 
-        let chbox_field_visibility = $( '<div><span class="smallicon ui-icon ui-icon-check-off" style="font-size:1em"></span> '
-                    +'Hide this value from public<div>', 
-                    {title: 'Per record visibility'})
-                    .addClass('field-visibility2 graytext')
-                    .attr('data-input-id', $input.attr('id'))
-                    .css({
-                        'margin-top': '2px',
-                        'cursor': 'pointer',
-                        'font-size': '10px',
-                        'font-style': 'italic',
-                        'padding-left': '10px'
-                    })
-                    .appendTo( $inputdiv )
-                    .hide();   //$inputdiv.find('.smallicon:first')
+        let chbox_field_visibility = $('<div>', {
+            title: 'Per record visibility',
+            class: 'field-visibility2 graytext',
+            'data-input-id': $input.attr('id'),
+            style: 'margin-top: 2px; cursor: pointer; font-size: 10px; font-style: italic; padding-left: 10px;',
+            html: '<span class="smallicon ui-icon ui-icon-check-off" style="font-size:1em"></span> Hide this value from public'
+        })
+        .appendTo( $inputdiv )
+        .hide();
 
         this._on(chbox_field_visibility, {
             'click': function(e){
@@ -4696,7 +4692,8 @@ $.widget( "heurist.editing_input", {
                 let btn = this.element.find('span.field-visibility[data-input-id="'+chbox.attr('data-input-id')+'"]');
                 
                 btn.trigger('click');
-            }});
+            }
+        });
 
         this._on(btn_field_visibility, {
             'click': function(e){
@@ -7296,7 +7293,6 @@ $.widget( "heurist.editing_input", {
             });//each
         }
 
-        
         if(that.input_cell.find('.ui-icon-image').length>0){ //if edit allowed
             this._checkTermsWithImages();    
         }
