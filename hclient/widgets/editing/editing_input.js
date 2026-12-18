@@ -7389,9 +7389,10 @@ $.widget( "heurist.editing_input", {
 
             const term = terms_list[i];
             let [trm_id, trm_label, trm_desc] = window.hWin.HEURIST4.util.isPositiveInt(term)
-                ? [terms_list[i], $Db.trm(term, 'trm_Label'), '']
+                ? [terms_list[i], $Db.trm(term, 'trm_Label'), $Db.trm(term, 'trm_Description')]
                 : [term['key'], term['title'], term['description']];
 
+            trm_desc = trm_desc || '';
             let isChecked = (values && values.includes(trm_id)) ? true : false;
 
             let $btn = $('<input>', {'type': this.enum_buttons, 'title': trm_label, 'value': trm_id, 'data-id': trm_id, 'checked': isChecked, name: this.options.dtID})
@@ -7455,17 +7456,43 @@ $.widget( "heurist.editing_input", {
                     that.onChange();
                 });
 
-            const $input = $('<label>', {'title': window.hWin.HEURIST4.util.stripTags(trm_label), append: [$btn, trm_label]})
+            const term_description = window.hWin.HEURIST4.util.stripTags(trm_desc || trm_label);
+            const $input = $('<label>', {title: term_description, append: [$btn]})
                     .addClass('truncate enum_input')
                     .css({
                         'max-width': '120px',
-                        'display': 'inline-block',
-                        'margin-right': '15px'
+                        'display': 'inline-flex',
+                        'flex-direction': 'column',
+                        'align-items': 'center',
+                        'vertical-align': 'top',
+                        'text-align': 'center',
+                        'white-space': 'normal',
+                        'margin-right': '15px',
+                        'margin-bottom': '8px'
                     })
                     .appendTo($inputdiv);
-            if(!window.hWin.HEURIST4.util.isempty(trm_desc)){
-                $('<div>', {class: 'heurist-helper1', append: trm_desc, style: 'margin-bottom: 10px;'}).insertAfter($input);
+
+            // Display the vocabulary thumbnail above the term label.
+            if(window.hWin.HEURIST4.util.isPositiveInt(trm_id)){
+                window.hWin.HAPI4.checkImage('defTerms', trm_id, 'thumb', function(response){
+                    if(response.status == window.hWin.ResponseStatus.OK && response.data == 'ok'){
+                        const image_url = window.hWin.HAPI4.getImageUrl('defTerms', trm_id, 'thumb', null, null, true);
+                        $('<img>', {
+                            src: image_url,
+                            alt: window.hWin.HEURIST4.util.stripTags(trm_label),
+                            css: {
+                                width: '120px',
+                                height: '120px',
+                                objectFit: 'contain',
+                                display: 'block',
+                                margin: '0 auto 4px'
+                            }
+                        }).prependTo($input);
+                    }
+                });
             }
+
+            $('<span>', {text: trm_label}).appendTo($input);
 
             if(!window.hWin.HEURIST4.util.isPositiveInt(term)){ // for entity, not a record
                 $input.css('max-width', '');
