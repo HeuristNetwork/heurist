@@ -800,9 +800,6 @@ $.widget( "heurist.manageDefTerms", $.heurist.manageEntity, {
                 pagesize: 999999
             };
 
-            this.options.trm_VocabularyID = this.options.initial_filter;
-           
-
             if( !window.hWin.HEURIST4.util.isempty(this.options.select_mode_reference) ){
                 this.searchForm.css('height','7.5em');
                 this.recordList.css('top','8.5em');

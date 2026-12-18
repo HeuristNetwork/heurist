@@ -343,13 +343,13 @@ $.widget( "heurist.editing_input", {
      */
     child_terms: null, // array of child terms for current vocabulary 
     /**
-     * Internal flag for enum fields to indicate if any of the terms have associated images,
+     * Internal array for enum fields with associated images,
      * which might affect UI elements like a "select by picture" button.
      * @private
-     * @type {boolean}
-     * @default false
+     * @type {Array<int>}
+     * @default []
      */
-    _enumsHasImages: false, 
+    _enumsHasImages: [], 
     
     /**
      * Flag indicating if the values in a multi-value field are sortable via drag-and-drop.
@@ -2199,7 +2199,7 @@ $.widget( "heurist.editing_input", {
                         that.child_terms = $Db.trm_TreeData(vocab_id, 'set');
 
                         that._checkTermsWithImages(); //show hide $btn_termsel
-                    }else if(that._enumsHasImages){
+                    }else if(that._enumsHasImages.length > 0){
                         $btn_termsel.show();
                     }
 
@@ -2217,7 +2217,7 @@ $.widget( "heurist.editing_input", {
                             title: dlg_title,
                             hide_searchForm: true,
                             select_mode: selectmode, 
-                            view_mode: 'icons',
+                            view_mode: 'thumbs',
                             initial_filter: vocab_id,
                             default_palette_class: 'ui-heurist-populate',
                             onselect:function(event, data){
@@ -7153,11 +7153,14 @@ $.widget( "heurist.editing_input", {
     //
     // Keep the normal 20-value limit, with an explicit override below 100.
     // The override belongs to this field editor and does not change its definition.
-    _enumButtonsAllowed: function(vocab_id){
+    _enumButtonsAllowed: function(vocab_id, checkOnly = false){
         const count = this.child_terms.length;
         this.input_cell.find('.enum_buttons_warning').remove();
         if(count <= 20 || (count < 100 && this._enumButtonsOverride)){
             return true;
+        }
+        if(checkOnly){
+            return false;
         }
 
         const $warning = $('<div>', {'class': 'enum_buttons_warning'})
@@ -7230,7 +7233,7 @@ $.widget( "heurist.editing_input", {
                         }
 
                         if(that.btn_add){
-                            that.btn_add.hide(); // Hide repeat button, removeClass('smallbutton ui-icon-circlesmall-plus')
+                            that.btn_add.hide(); // Hide repeat button
                         }
                     }
                 });
@@ -7304,36 +7307,58 @@ $.widget( "heurist.editing_input", {
     //
     _checkTermsWithImages: function(){ 
                            
-        this._enumsHasImages = false;
-        
-        if(this.child_terms.length>0){
+        this._enumsHasImages = [];
 
-                let trm_img_req = {
-                    'a': 'search',
-                    'entity': 'defTerms',
-                    'details': 'list',
-                    'trm_ID': this.child_terms.join(','),
-                    'withimages': 1,
-                    'request_id': window.hWin.HEURIST4.util.random()
-                };
+        this.input_cell.find('.ui-icon-image').hide();
+        this.input_cell.find('.enum-image-thumb').hide().attr('src', '');
 
-                let that = this;
+        if(this.child_terms.length <= 0){
+            return;
+        }
 
-                window.hWin.HAPI4.EntityMgr.doRequest(trm_img_req, function(response){
-                    if(response.status == window.hWin.ResponseStatus.OK){
-                        let recset = new HRecordSet(response.data);
-                        that._enumsHasImages = (recset.length() > 0);
-                        if(that._enumsHasImages){
-                            that.input_cell.find('.ui-icon-image').show();
-                        }else{
-                            that.input_cell.find('.ui-icon-image').hide();
-                        }
+        let trm_img_req = {
+            'a': 'search',
+            'entity': 'defTerms',
+            'details': 'list',
+            'trm_ID': this.child_terms.join(','),
+            'withimages': 1,
+            'request_id': window.hWin.HEURIST4.util.random()
+        };
+
+        const vocabID = this.f('rst_FilteredJsonTermIDTree');
+
+        window.hWin.HAPI4.EntityMgr.doRequest(trm_img_req, (response) => {
+
+            if(response.status != window.hWin.ResponseStatus.OK){
+                return;
+            }
+
+            let recset = new HRecordSet(response.data);
+            this._enumsHasImages = recset.getIds();
+
+            this._enumsHasImages.length > 0 ? this.input_cell.find('.ui-icon-image').show() : this.input_cell.find('.ui-icon-image').hide();
+            let $toggleThumbnails = this.element.find('.editint-inout-repeat-container .toggle-enum-thumbnails');
+
+            if(this._enumButtonsAllowed(vocabID, true) && this._enumsHasImages.length > 0){
+
+                $toggleThumbnails.show();
+                const showThumbnail = $toggleThumbnails.hasClass('fa-solid');
+
+                for(const trmID of this._enumsHasImages){
+
+                    let $input = this.input_cell.find(`[data-id="${trmID}"]`).parent();
+
+                    $input.css('vertical-align', 'top');
+                    $input.find('.enum-image-thumb').attr('src', window.hWin.HAPI4.getImageUrl('defTerms', trmID));
+
+                    if(showThumbnail){
+                        $input.find('.enum-image-thumb').show();
                     }
-                });
-                
-          }
-
-          this.input_cell.find('.ui-icon-image').hide();
+                }
+            }else{
+                $toggleThumbnails.hide();
+            }
+        });
     },
 
     
@@ -7470,6 +7495,43 @@ $.widget( "heurist.editing_input", {
             if(!window.hWin.HEURIST4.util.isPositiveInt(term)){ // for entity, not a record
                 $input.css('max-width', '');
                 this.options.showclear_button = false;
+            }else{
+
+                $('<img>', {
+                    class: 'enum-image-thumb',
+                    style: 'display: block; padding: 0.5em 1em;'
+                })
+                .appendTo($input)
+                .hide();
+
+                let $toggleThumbnails = this.element.find('.editint-inout-repeat-container .toggle-enum-thumbnails');
+                if($toggleThumbnails.length === 0){
+
+                    $toggleThumbnails = $('<span>', {
+                        class: 'toggle-enum-thumbnails fa-regular fa-images',
+                        style: 'width: 16px;height: 16px;cursor: pointer;padding: 0.5em 1em;font-size: 12px;',
+                        title: window.hWin.HR('Show term images inline')
+                    }).appendTo(this.element.find('.editint-inout-repeat-container'));
+
+                    this.element.find('.editint-inout-repeat-container').css('vertical-align', 'top');
+
+                    this._on($toggleThumbnails, {
+                        click: () => {
+
+                            let $toggler = this.element.find('.editint-inout-repeat-container .toggle-enum-thumbnails');
+                            let isShowing = $toggler.hasClass('fa-solid');
+
+                            $toggler.toggleClass('fa-solid fa-regular');
+                            isShowing ? this.input_cell.find('.enum-image-thumb').hide() : this.input_cell.find('.enum-image-thumb[src]:not([src=""])').show();
+
+                            window.hWin.HAPI4.save_pref('editorShowEnumThumbs', isShowing ? 0 : 1);
+                        }
+                    });
+
+                    if(window.hWin.HAPI4.get_prefs_def('editorShowEnumThumbs', 0) == 1){
+                        $toggleThumbnails.trigger('click');
+                    }
+                }
             }
         }
 
@@ -8152,7 +8214,7 @@ $.widget( "heurist.editing_input", {
                 let imageUrl = this._isIiifImageFileValue(currentValue) ? this._iiifImageRasterUrlFromValue(currentValue, 'full') : '';
 
                 let url = `${window.hWin.HAPI4.baseURL}hclient/widgets/viewers/openSeadragonViewer.php?db=${window.hWin.HAPI4.database}`
-                    + (imageUrl ? `&image=${encodeURIComponent(imageUrl)}` : `&id=${fileID}`);
+                    + (imageUrl ? `&image=${encodeURIComponent(imageUrl)}` : `&ulfID=${fileID}`);
 
                 window.hWin.HEURIST4.msg.showDialog(url, {
                     dialogid: 'openseadragon-viewer', default_palette_class: 'ui-heurist-explore',
