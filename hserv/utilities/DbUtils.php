@@ -551,7 +551,6 @@ class DbUtils {
                 if(@$dump_options['no-create-db']){ unset($dump_options['no-create-db']);}
 
                 if (!isset($dump_options['extended-insert'])) {
-                    // was manually set to false in external/Mysqldump8.php
                     $dump_options['extended-insert'] = false;
                 }
 

@@ -39,7 +39,7 @@ final class StoryMapSettings
         'auto', 'star', 'pairs', 'change');
     /** Places kept on the map (storyMapModel.STORY_KEEPS). */
     public const KEEPS = array('none', 'past', 'all');
-    public const ANIMATION_PRESETS = array('none', 'fly', 'fly_fade', 'draw_path', 'follow_path', 'morph', 'custom');
+    public const ANIMATION_PRESETS = array('none', 'fly', 'fly_fade', 'fade_in_out', 'draw_path', 'follow_path', 'morph', 'custom');
     public const ANIMATION_ACTIONS = array('fly', 'fade_in', 'fade_out', 'style', 'draw_line', 'follow_path', 'morph');
     public const ANIMATION_SCOPES = array('begin', 'transition', 'end', 'line', 'all');
     /** Most story elements read for one topic. */
