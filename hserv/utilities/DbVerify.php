@@ -776,24 +776,8 @@ class DbVerify {
         $wasdeleted = 0;
         $mysqli = $this->mysqli;
 
-        if($this->isFixMode($params)){
-
-            $query = 'DELETE d from recDetails d
-            left join defDetailTypes dt on dt.dty_ID = d.dtl_DetailTypeID
-            left join Records b on b.rec_ID = d.dtl_Value and b.rec_FlagTemporary!=1
-            where dt.dty_Type = "resource"
-            and b.rec_ID is null';
-            $res = $mysqli->query( $query );
-            if(! $res )
-            {
-                $resMsg = errorDiv('Cannot delete invalid pointers from Records');
-                $resStatus = false;
-            }else{
-                $wasdeleted = $mysqli->affected_rows;
-            }
-        }
-
-        $res = $mysqli->query('select a.rec_ID, dty_ID, IF(rst_DisplayName IS NULL, dty_Name, rst_DisplayName) as dty_Name, a.rec_Title, a.rec_RecTypeID, dtl_Value
+        // Verify first. Do not run a cleanup DELETE when there are no invalid pointers.
+        $query = 'select a.rec_ID, dty_ID, IF(rst_DisplayName IS NULL, dty_Name, rst_DisplayName) as dty_Name, a.rec_Title, a.rec_RecTypeID, dtl_Value
             from recDetails
             left join defDetailTypes on dty_ID = dtl_DetailTypeID
             left join Records a on a.rec_ID = dtl_RecID and a.rec_FlagTemporary!=1
@@ -801,16 +785,64 @@ class DbVerify {
             left join defRecStructure on dty_ID = rst_DetailTypeID AND a.rec_RecTypeID = rst_RecTypeID
             where dty_Type = "resource"
             and a.rec_ID is not null
-            and b.rec_ID is null ORDER BY a.rec_ID');
+            and b.rec_ID is null ORDER BY a.rec_ID';
+
+        $res = $mysqli->query($query);
+        if(!$res){
+            $error = htmlspecialchars($mysqli->error, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+            error_log('DbVerify::check_pointer_targets() verification query failed: '.$mysqli->error);
+            return array(
+                'status' => false,
+                'message' => errorDiv('Cannot verify record pointer targets. Database error: '.$error)
+            );
+        }
+
         $bibs = array();
         while ($row = $res->fetch_assoc()) {
-            array_push($bibs, $row);
+            $bibs[] = $row;
         }
         $res->close();
 
+        if($this->isFixMode($params) && !empty($bibs)){
+
+            $fixQuery = 'DELETE d from recDetails d
+                left join defDetailTypes dt on dt.dty_ID = d.dtl_DetailTypeID
+                left join Records b on b.rec_ID = d.dtl_Value and b.rec_FlagTemporary!=1
+                where dt.dty_Type = "resource"
+                and b.rec_ID is null';
+
+            $fixRes = $mysqli->query($fixQuery);
+            if(!$fixRes){
+                $fixError = $mysqli->error;
+                error_log('DbVerify::check_pointer_targets() cleanup query failed: '.$fixError);
+                $resMsg = errorDiv('Cannot delete invalid pointers from Records. Database error: '
+                    .htmlspecialchars($fixError, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'));
+            }else{
+                $wasdeleted = $mysqli->affected_rows;
+            }
+
+            // Recheck after the attempted repair; the verification result is authoritative.
+            $res = $mysqli->query($query);
+            if(!$res){
+                $error = htmlspecialchars($mysqli->error, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+                error_log('DbVerify::check_pointer_targets() post-cleanup verification query failed: '.$mysqli->error);
+                return array(
+                    'status' => false,
+                    'message' => errorDiv('Cannot verify record pointer targets after cleanup. Database error: '.$error)
+                );
+            }
+
+            $bibs = array();
+            while ($row = $res->fetch_assoc()) {
+                $bibs[] = $row;
+            }
+            $res->close();
+        }
+
         if(empty($bibs)){
 
-            $resMsg = '<div><h3 class="res-valid">OK: All record pointers point to a valid record</h3></div>';
+            $resStatus = true;
+            $resMsg .= '<div><h3 class="res-valid">OK: All record pointers point to a valid record</h3></div>';
 
             if($wasdeleted>0){
                 $resMsg .= "<div>$wasdeleted invalid pointer(s) were removed from database</div>";
@@ -819,7 +851,7 @@ class DbVerify {
         else
         {
             $resStatus = false;
-            $resMsg = $this->simplifiedOutput ? '' : $resMsg;
+            $resMsg .= $this->simplifiedOutput ? '' : $resMsg;
 
             $this->_outStreamInit();
             fwrite($this->out, $resMsg);
@@ -830,7 +862,6 @@ class DbVerify {
 
             $resMsg = $this->_outStreamRes();
         }
-
 
         return array('status'=>$resStatus,'message'=>$resMsg);
     }
