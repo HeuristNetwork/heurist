@@ -356,59 +356,73 @@ function openSearchMenu(that, $select, has_filter=true, is_terms=false){
             });
         }
 
-        // Add a consistent thumbnail area to every selectable vocabulary term.
-        // Read the term ID from the menu item itself: the menu also contains filter
-        // and blank rows, so its index does not correspond to the source <option>.
+        // Check all selectable terms first. Only add thumbnail areas when at least
+        // one term has an image; if so, retain empty placeholders for the others.
+        // Read IDs from menu items because filter/blank rows are not source options.
+        const term_items = [];
         $menu.find('li.ui-menu-item').each(function(){
-
             const $item = $(this);
             const trm_id = $item.attr('data-hid');
-
-            if(!window.hWin.HEURIST4.util.isPositiveInt(trm_id)){
-                return;
+            if(window.hWin.HEURIST4.util.isPositiveInt(trm_id)){
+                term_items.push({
+                    id: trm_id,
+                    $wrapper: $item.find('.ui-menu-item-wrapper').first(),
+                    hasImage: false
+                });
             }
-
-            const $wrapper = $item.find('.ui-menu-item-wrapper').first();
-            const $image_box = $('<span>', {
-                class: 'term-thumbnail-box',
-                css: {
-                    position: 'absolute',
-                    right: '5px',
-                    top: '2px',
-                    width: '64px',
-                    height: '64px',
-                    boxSizing: 'border-box',
-                    border: '1px solid #b8b8b8',
-                    background: '#fff',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center'
-                }
-            }).appendTo($wrapper);
-
-            $wrapper.css({
-                position: 'relative',
-                paddingRight: '74px',
-                minHeight: '68px',
-                display: 'flex',
-                alignItems: 'center'
-            });
-
-            window.hWin.HAPI4.checkImage('defTerms', trm_id, 'thumb', function(response){
-                if(response.status == window.hWin.ResponseStatus.OK && response.data == 'ok'){
-                    const image_url = window.hWin.HAPI4.getImageUrl('defTerms', trm_id, 'thumb', null, null, true);
-                    $('<img>', {
-                        src: image_url,
-                        alt: '',
-                        css: {
-                            width: '100%',
-                            height: '100%',
-                            objectFit: 'contain'
-                        }
-                    }).appendTo($image_box);
-                }
-            });
         });
+
+        if(term_items.length > 0){
+            let checkedCount = 0;
+            term_items.forEach(function(term_item){
+                window.hWin.HAPI4.checkImage('defTerms', term_item.id, 'thumb', function(response){
+                    term_item.hasImage = response.status == window.hWin.ResponseStatus.OK && response.data == 'ok';
+                    checkedCount++;
+
+                    if(checkedCount == term_items.length && term_items.some(item => item.hasImage)){
+                        term_items.forEach(function(item){
+                            const $image_box = $('<span>', {
+                                class: 'term-thumbnail-box',
+                                css: {
+                                    position: 'absolute',
+                                    right: '5px',
+                                    top: '2px',
+                                    width: '64px',
+                                    height: '64px',
+                                    boxSizing: 'border-box',
+                                    border: '1px solid #b8b8b8',
+                                    background: '#fff',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center'
+                                }
+                            }).appendTo(item.$wrapper);
+
+                            item.$wrapper.css({
+                                position: 'relative',
+                                paddingRight: '74px',
+                                minHeight: '68px',
+                                display: 'flex',
+                                alignItems: 'center'
+                            });
+
+                            if(item.hasImage){
+                                const image_url = window.hWin.HAPI4.getImageUrl('defTerms', item.id, 'thumb', null, null, true);
+                                $('<img>', {
+                                    src: image_url,
+                                    alt: '',
+                                    css: {
+                                        width: '100%',
+                                        height: '100%',
+                                        objectFit: 'contain'
+                                    }
+                                }).appendTo($image_box);
+                            }
+                        });
+                    }
+                });
+            });
+        }
 
         let $trm_btns = $select.parents('.input-div').find('.btn_add_term');
         if($trm_btns.length > 0){
