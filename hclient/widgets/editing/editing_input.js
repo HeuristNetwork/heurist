@@ -7390,9 +7390,10 @@ $.widget( "heurist.editing_input", {
         const termImageItems = [];
         let completedTermImages = 0;
         let hasTermImages = false;
+        let termImageProbeReady = false;
 
         const finishTermImageProbe = function(){
-            if(completedTermImages !== termImageItems.length || !hasTermImages){
+            if(!termImageProbeReady || completedTermImages !== termImageItems.length || !hasTermImages){
                 return;
             }
 
@@ -7541,6 +7542,8 @@ $.widget( "heurist.editing_input", {
                 this.options.showclear_button = false;
             }
         }
+        termImageProbeReady = true;
+        finishTermImageProbe();
 
         let $other_btns = $inputdiv.find('.smallicon, .smallbutton');
 
