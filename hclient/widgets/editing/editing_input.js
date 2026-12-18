@@ -7472,7 +7472,23 @@ $.widget( "heurist.editing_input", {
                     })
                     .appendTo($inputdiv);
 
-            // Display the vocabulary thumbnail above the term label.
+            // Reserve the same thumbnail space for every term. Missing images
+            // remain visible as an empty outlined placeholder.
+            const $image_box = $('<span>', {
+                class: 'term-thumbnail-box',
+                css: {
+                    width: '120px',
+                    height: '120px',
+                    boxSizing: 'border-box',
+                    border: '1px solid #b8b8b8',
+                    background: '#fff',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    margin: '0 auto 4px'
+                }
+            }).prependTo($input);
+
             if(window.hWin.HEURIST4.util.isPositiveInt(trm_id)){
                 window.hWin.HAPI4.checkImage('defTerms', trm_id, 'thumb', function(response){
                     if(response.status == window.hWin.ResponseStatus.OK && response.data == 'ok'){
@@ -7481,13 +7497,11 @@ $.widget( "heurist.editing_input", {
                             src: image_url,
                             alt: window.hWin.HEURIST4.util.stripTags(trm_label),
                             css: {
-                                width: '120px',
-                                height: '120px',
-                                objectFit: 'contain',
-                                display: 'block',
-                                margin: '0 auto 4px'
+                                width: '100%',
+                                height: '100%',
+                                objectFit: 'contain'
                             }
-                        }).prependTo($input);
+                        }).appendTo($image_box);
                     }
                 });
             }
