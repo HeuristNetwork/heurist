@@ -142,9 +142,29 @@ $.widget( "heurist.controlPanel", {
             sUpdate = '&nbsp;<span class="ui-icon ui-icon-alert" style="width:16px;display:inline-block;vertical-align: middle;cursor:pointer"></span>';
         }
 
-        this.div_logo.find('div.version')
+        const $version = this.div_logo.find('div.version')
             .css('margin-right','-'+mr+'px')
             .html('<span>v'+window.hWin.HAPI4.sysinfo.version+sUpdate+'</span>');
+
+        // Show the code synchronisation time when syncInfo.json is available.
+        const syncInfo = window.hWin.heuristSyncInfo;
+        if (syncInfo && syncInfo.date) {
+            const tooltip = [syncInfo.reference, syncInfo.title, syncInfo.branch]
+                .filter(value => value)
+                .join(' — ');
+            $('<span>', {
+                class: 'sync-date',
+                title: tooltip,
+                css: {
+                    'display': 'inline-block',
+                    'margin-left': '7px',
+                    'font-size': '11px',
+                    'font-weight': 'normal',
+                    'white-space': 'nowrap',
+                    'cursor': 'help'
+                }
+            }).text(syncInfo.date).appendTo($version);
+        }
 
         // Bind click events for version alert and reload actions
         this._on( this.div_logo, {
