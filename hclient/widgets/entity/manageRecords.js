@@ -716,8 +716,9 @@ $.widget( "heurist.manageRecords", $.heurist.manageEntity, {
 
                 let display_order = '001';
                 $Db.rst(that._currentEditRecTypeID).each2((id, f) => {
-                    if(f['rst_DisplayOrder'] >= display_order){
-                        display_order = String(+f['rst_DisplayOrder'] + 1).padStart(3, 0);
+                    let rst_DisplayOrder = Number.parseInt(f['rst_DisplayOrder'], 10);
+                    if(rst_DisplayOrder >= Number.parseInt(display_order)){
+                        display_order = String(rst_DisplayOrder + 1).padStart(3, 0);
                     }
                 });
 

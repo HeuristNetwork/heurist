@@ -605,6 +605,7 @@ if(!$system->hasAccess()){
 
                     var group_name = group[0];
                     var order = group[1];
+                    let currentOrder = Number.parseInt(order, 10);
                     var sep_type = group[2];
                     let inner_group = sep_type == 'group' || sep_type == 'accordion_inner' || sep_type == 'expanded_inner' || sep_type == 'explanation';
                     if(!inner_group){
@@ -613,16 +614,16 @@ if(!$system->hasAccess()){
 
                     var next_group = groups[Number(idx)+1];
                     var key = (next_group == null) ? null : next_group[0];
-                    var next_order = (key == null) ? null : next_group[1];
+                    var next_order = (key == null) ? null : Number.parseInt(next_group[1], 10);
                     var $field_container = $('<fieldset>').attr('id', order);
 
                     $.each($data, function(idx, detail){
 
                         var $detail = $(detail);
-                        var detail_order = $detail.attr('data-order');
-                        if(detail_order < order){ // detail belongs in previous group
+                        var detail_order = Number.parseInt($detail.attr('data-order'), 10);
+                        if(detail_order < currentOrder){ // detail belongs in previous group
                             return;
-                        }else if(detail_order > order && (next_order == null || order < next_order)){
+                        }else if(detail_order > currentOrder && (next_order == null || currentOrder < next_order)){
                             $detail.appendTo($field_container);
                         }else{ // detail belongs in next group
                             return false;
