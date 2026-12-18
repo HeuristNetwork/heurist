@@ -766,7 +766,9 @@ window.hWin.HEURIST4.dbs = {
                             let nameB = b['name'].toLocaleUpperCase();
                             return nameA.localeCompare(nameB);
                         }else{
-                            return (a['display_order']<b['display_order'])?-1:1;
+                            let orderA = Number.parseInt(a['display_order'], 10);
+                            let orderB = Number.parseInt(b['display_order'], 10);
+                            return orderA < orderB ? -1 : 1;
                         }
                     });
 
@@ -855,56 +857,6 @@ window.hWin.HEURIST4.dbs = {
                 
                 $res['title'] = 'Any record type';
                 $res['type'] = 'rectype';
-                /* disabled
-                if(false && $mode==5 && $recursion_depth==0 && $recTypeId && $recTypeId.indexOf(',')>0){ //for faceted search
-                    $res['key'] = $recTypeId;
-                    $res['type'] = 'rectype';
-                    
-                    var recTypes = $recTypeId.split(',');
-                    
-                    $res['title'] = $Db.rty( recTypes[0],'rty_Name');
-                    
-                    var  $details = $Db.rst(recTypes[0]); 
-                     
-                    var $children_links = [];
-                    var $new_pointer_fields = [];
-
-                    $details.each2(function($dtID, $dtValue){
-                        
-                        if($dtValue['rst_RequirementType']!='forbidden'){
-
-                            var $dt_type = $Db.dty($dtID,'dty_Type');
-                            if($dt_type=='resource' || $dt_type=='relmarker'){
-                                    $new_pointer_fields.push( $dtID );
-                            }
-                            
-                            $res_dt = __getDetailSection(recTypes[0], $dtID, $recursion_depth, $mode, 
-                                                                    $fieldtypes, null, $new_pointer_fields);
-                            if($res_dt){
-                                
-                                var codes = $res_dt['code'].split(_separator);
-                                codes[0] = $recTypeId;
-                                $res_dt['code'] = codes.join(_separator);
-                                
-                                if($res_dt['type']=='resource' || $res_dt['type']=='relmarker'){
-                                    $children_links.push($res_dt);
-                                }else{
-                                    $children.push($res_dt);
-                                }
-                            }
-                        }
-                    });//for details
-                    
-                    //sort bt rst_DisplayOrder
-                    $children.sort(function(a,b){
-                        return (a['display_order']<b['display_order'])?-1:1;
-                    });
-                    
-                    //add record pointer and relation at the end of result array
-                    $children = $children.concat($children_links);                    
-                    
-                }*/
-                
             }
 
             if($dtl_fields.length > 0){
@@ -1151,7 +1103,7 @@ window.hWin.HEURIST4.dbs = {
             $res['type'] = $detailType;
             $res['name'] = $dt_label;
             
-            $res['display_order'] = $dt_display_order;
+            $res['display_order'] = Number.parseInt($dt_display_order, 10);
             
             $res['conceptCode'] = $dt_conceptcode;
             $res['dtyID_local'] = $dtID; //$Db.getLocalID('dty', $dt_conceptcode); for import

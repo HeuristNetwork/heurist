@@ -343,13 +343,13 @@ $.widget( "heurist.editing_input", {
      */
     child_terms: null, // array of child terms for current vocabulary 
     /**
-     * Internal flag for enum fields to indicate if any of the terms have associated images,
+     * Internal array for enum fields with associated images,
      * which might affect UI elements like a "select by picture" button.
      * @private
-     * @type {boolean}
-     * @default false
+     * @type {Array<int>}
+     * @default []
      */
-    _enumsHasImages: false, 
+    _enumsHasImages: [], 
     
     /**
      * Flag indicating if the values in a multi-value field are sortable via drag-and-drop.
@@ -2187,18 +2187,19 @@ $.widget( "heurist.editing_input", {
                     .addClass('smallicon ui-icon ui-icon-image show-onhover')
                     .css({
                         'margin-top': '2px',
-                        'cursor': 'pointer'
+                        cursor: 'pointer',
+                        display: 'inline-block'
                     })
                     .appendTo( $inputdiv )
                     .hide();
-                    
+
                     if(that.child_terms==null){
                         
                         const vocab_id = that.f('rst_FilteredJsonTermIDTree');    
                         that.child_terms = $Db.trm_TreeData(vocab_id, 'set');
 
                         that._checkTermsWithImages(); //show hide $btn_termsel
-                    }else if(that._enumsHasImages){
+                    }else if(that._enumsHasImages.length > 0){
                         $btn_termsel.show();
                     }
 
@@ -2216,7 +2217,7 @@ $.widget( "heurist.editing_input", {
                             title: dlg_title,
                             hide_searchForm: true,
                             select_mode: selectmode, 
-                            view_mode: 'icons',
+                            view_mode: 'thumbs',
                             initial_filter: vocab_id,
                             default_palette_class: 'ui-heurist-populate',
                             onselect:function(event, data){
@@ -4671,20 +4672,15 @@ $.widget( "heurist.editing_input", {
         }
         btn_field_visibility.hide();
 
-        let chbox_field_visibility = $( '<div><span class="smallicon ui-icon ui-icon-check-off" style="font-size:1em"></span> '
-                    +'Hide this value from public<div>', 
-                    {title: 'Per record visibility'})
-                    .addClass('field-visibility2 graytext')
-                    .attr('data-input-id', $input.attr('id'))
-                    .css({
-                        'margin-top': '2px',
-                        'cursor': 'pointer',
-                        'font-size': '10px',
-                        'font-style': 'italic',
-                        'padding-left': '10px'
-                    })
-                    .appendTo( $inputdiv )
-                    .hide();   //$inputdiv.find('.smallicon:first')
+        let chbox_field_visibility = $('<div>', {
+            title: 'Per record visibility',
+            class: 'field-visibility2 graytext',
+            'data-input-id': $input.attr('id'),
+            style: 'margin-top: 2px; cursor: pointer; font-size: 10px; font-style: italic; padding-left: 10px;',
+            html: '<span class="smallicon ui-icon ui-icon-check-off" style="font-size:1em"></span> Hide this value from public'
+        })
+        .appendTo( $inputdiv )
+        .hide();
 
         this._on(chbox_field_visibility, {
             'click': function(e){
@@ -4696,7 +4692,8 @@ $.widget( "heurist.editing_input", {
                 let btn = this.element.find('span.field-visibility[data-input-id="'+chbox.attr('data-input-id')+'"]');
                 
                 btn.trigger('click');
-            }});
+            }
+        });
 
         this._on(btn_field_visibility, {
             'click': function(e){
@@ -7156,11 +7153,14 @@ $.widget( "heurist.editing_input", {
     //
     // Keep the normal 20-value limit, with an explicit override below 100.
     // The override belongs to this field editor and does not change its definition.
-    _enumButtonsAllowed: function(vocab_id){
+    _enumButtonsAllowed: function(vocab_id, checkOnly = false){
         const count = this.child_terms.length;
         this.input_cell.find('.enum_buttons_warning').remove();
         if(count <= 20 || (count < 100 && this._enumButtonsOverride)){
             return true;
+        }
+        if(checkOnly){
+            return false;
         }
 
         const $warning = $('<div>', {'class': 'enum_buttons_warning'})
@@ -7233,7 +7233,7 @@ $.widget( "heurist.editing_input", {
                         }
 
                         if(that.btn_add){
-                            that.btn_add.hide(); // Hide repeat button, removeClass('smallbutton ui-icon-circlesmall-plus')
+                            that.btn_add.hide(); // Hide repeat button
                         }
                     }
                 });
@@ -7296,7 +7296,6 @@ $.widget( "heurist.editing_input", {
             });//each
         }
 
-        
         if(that.input_cell.find('.ui-icon-image').length>0){ //if edit allowed
             this._checkTermsWithImages();    
         }
@@ -7308,36 +7307,58 @@ $.widget( "heurist.editing_input", {
     //
     _checkTermsWithImages: function(){ 
                            
-        this._enumsHasImages = false;
-        
-        if(this.child_terms.length>0){
+        this._enumsHasImages = [];
 
-                let trm_img_req = {
-                    'a': 'search',
-                    'entity': 'defTerms',
-                    'details': 'list',
-                    'trm_ID': this.child_terms.join(','),
-                    'withimages': 1,
-                    'request_id': window.hWin.HEURIST4.util.random()
-                };
+        this.input_cell.find('.ui-icon-image').hide();
+        this.input_cell.find('.enum-image-thumb').hide().attr('src', '');
 
-                let that = this;
+        if(this.child_terms.length <= 0){
+            return;
+        }
 
-                window.hWin.HAPI4.EntityMgr.doRequest(trm_img_req, function(response){
-                    if(response.status == window.hWin.ResponseStatus.OK){
-                        let recset = new HRecordSet(response.data);
-                        that._enumsHasImages = (recset.length() > 0);
-                        if(that._enumsHasImages){
-                            that.input_cell.find('.ui-icon-image').show();
-                        }else{
-                            that.input_cell.find('.ui-icon-image').hide();
-                        }
+        let trm_img_req = {
+            'a': 'search',
+            'entity': 'defTerms',
+            'details': 'list',
+            'trm_ID': this.child_terms.join(','),
+            'withimages': 1,
+            'request_id': window.hWin.HEURIST4.util.random()
+        };
+
+        const vocabID = this.f('rst_FilteredJsonTermIDTree');
+
+        window.hWin.HAPI4.EntityMgr.doRequest(trm_img_req, (response) => {
+
+            if(response.status != window.hWin.ResponseStatus.OK){
+                return;
+            }
+
+            let recset = new HRecordSet(response.data);
+            this._enumsHasImages = recset.getIds();
+
+            this._enumsHasImages.length > 0 ? this.input_cell.find('.ui-icon-image').show() : this.input_cell.find('.ui-icon-image').hide();
+            let $toggleThumbnails = this.element.find('.editint-inout-repeat-container .toggle-enum-thumbnails');
+
+            if(this._enumButtonsAllowed(vocabID, true) && this._enumsHasImages.length > 0){
+
+                $toggleThumbnails.show();
+                const showThumbnail = $toggleThumbnails.hasClass('fa-solid');
+
+                for(const trmID of this._enumsHasImages){
+
+                    let $input = this.input_cell.find(`[data-id="${trmID}"]`).parent();
+
+                    $input.css('vertical-align', 'top');
+                    $input.find('.enum-image-thumb').attr('src', window.hWin.HAPI4.getImageUrl('defTerms', trmID));
+
+                    if(showThumbnail){
+                        $input.find('.enum-image-thumb').show();
                     }
-                });
-                
-          }
-
-          this.input_cell.find('.ui-icon-image').hide();
+                }
+            }else{
+                $toggleThumbnails.hide();
+            }
+        });
     },
 
     
@@ -7393,9 +7414,10 @@ $.widget( "heurist.editing_input", {
 
             const term = terms_list[i];
             let [trm_id, trm_label, trm_desc] = window.hWin.HEURIST4.util.isPositiveInt(term)
-                ? [terms_list[i], $Db.trm(term, 'trm_Label'), '']
+                ? [terms_list[i], $Db.trm(term, 'trm_Label'), $Db.trm(term, 'trm_Description')]
                 : [term['key'], term['title'], term['description']];
 
+            trm_desc = trm_desc || '';
             let isChecked = (values && values.includes(trm_id)) ? true : false;
 
             let $btn = $('<input>', {'type': this.enum_buttons, 'title': trm_label, 'value': trm_id, 'data-id': trm_id, 'checked': isChecked, name: this.options.dtID})
@@ -7459,21 +7481,98 @@ $.widget( "heurist.editing_input", {
                     that.onChange();
                 });
 
-            const $input = $('<label>', {'title': window.hWin.HEURIST4.util.stripTags(trm_label), append: [$btn, trm_label]})
+            const term_description = window.hWin.HEURIST4.util.stripTags(trm_desc || trm_label);
+            const $input = $('<label>', {title: term_description, append: [$btn]})
                     .addClass('truncate enum_input')
                     .css({
                         'max-width': '120px',
-                        'display': 'inline-block',
-                        'margin-right': '15px'
+                        'display': 'inline-flex',
+                        'flex-direction': 'column',
+                        'align-items': 'center',
+                        'vertical-align': 'top',
+                        'text-align': 'center',
+                        'white-space': 'normal',
+                        'margin-right': '15px',
+                        'margin-bottom': '8px'
                     })
                     .appendTo($inputdiv);
-            if(!window.hWin.HEURIST4.util.isempty(trm_desc)){
-                $('<div>', {class: 'heurist-helper1', append: trm_desc, style: 'margin-bottom: 10px;'}).insertAfter($input);
+
+            // Reserve the same thumbnail space for every term. Missing images
+            // remain visible as an empty outlined placeholder.
+            const $image_box = $('<span>', {
+                class: 'term-thumbnail-box',
+                css: {
+                    width: '120px',
+                    height: '120px',
+                    boxSizing: 'border-box',
+                    border: '1px solid #b8b8b8',
+                    background: '#fff',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    margin: '0 auto 4px'
+                }
+            }).prependTo($input);
+
+            if(window.hWin.HEURIST4.util.isPositiveInt(trm_id)){
+                window.hWin.HAPI4.checkImage('defTerms', trm_id, 'thumb', function(response){
+                    if(response.status == window.hWin.ResponseStatus.OK && response.data == 'ok'){
+                        const image_url = window.hWin.HAPI4.getImageUrl('defTerms', trm_id, 'thumb', null, null, true);
+                        $('<img>', {
+                            src: image_url,
+                            alt: window.hWin.HEURIST4.util.stripTags(trm_label),
+                            css: {
+                                width: '100%',
+                                height: '100%',
+                                objectFit: 'contain'
+                            }
+                        }).appendTo($image_box);
+                    }
+                });
             }
+
+            $('<span>', {text: trm_label}).appendTo($input);
 
             if(!window.hWin.HEURIST4.util.isPositiveInt(term)){ // for entity, not a record
                 $input.css('max-width', '');
                 this.options.showclear_button = false;
+            }else{
+
+                $('<img>', {
+                    class: 'enum-image-thumb',
+                    style: 'display: block; padding: 0.5em 1em;'
+                })
+                .appendTo($input)
+                .hide();
+
+                let $toggleThumbnails = this.element.find('.editint-inout-repeat-container .toggle-enum-thumbnails');
+                if($toggleThumbnails.length === 0){
+
+                    $toggleThumbnails = $('<span>', {
+                        class: 'toggle-enum-thumbnails fa-regular fa-images',
+                        style: 'width: 16px;height: 16px;cursor: pointer;padding: 0.5em 1em;font-size: 12px;',
+                        title: window.hWin.HR('Show term images inline')
+                    }).appendTo(this.element.find('.editint-inout-repeat-container'));
+
+                    this.element.find('.editint-inout-repeat-container').css('vertical-align', 'top');
+
+                    this._on($toggleThumbnails, {
+                        click: () => {
+
+                            let $toggler = this.element.find('.editint-inout-repeat-container .toggle-enum-thumbnails');
+                            let isShowing = $toggler.hasClass('fa-solid');
+
+                            $toggler.toggleClass('fa-solid fa-regular');
+                            isShowing ? this.input_cell.find('.enum-image-thumb').hide() : this.input_cell.find('.enum-image-thumb[src]:not([src=""])').show();
+
+                            window.hWin.HAPI4.save_pref('editorShowEnumThumbs', isShowing ? 0 : 1);
+                        }
+                    });
+
+                    if(window.hWin.HAPI4.get_prefs_def('editorShowEnumThumbs', 0) == 1){
+                        $toggleThumbnails.trigger('click');
+                    }
+                }
             }
         }
 
@@ -8156,7 +8255,7 @@ $.widget( "heurist.editing_input", {
                 let imageUrl = this._isIiifImageFileValue(currentValue) ? this._iiifImageRasterUrlFromValue(currentValue, 'full') : '';
 
                 let url = `${window.hWin.HAPI4.baseURL}hclient/widgets/viewers/openSeadragonViewer.php?db=${window.hWin.HAPI4.database}`
-                    + (imageUrl ? `&image=${encodeURIComponent(imageUrl)}` : `&id=${fileID}`);
+                    + (imageUrl ? `&image=${encodeURIComponent(imageUrl)}` : `&ulfID=${fileID}`);
 
                 window.hWin.HEURIST4.msg.showDialog(url, {
                     dialogid: 'openseadragon-viewer', default_palette_class: 'ui-heurist-explore',

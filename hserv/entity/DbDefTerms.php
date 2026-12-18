@@ -103,7 +103,7 @@ class DbDefTerms extends DbEntityBase
 
         if(@$this->data['withimages']==1){
 
-            $ids = $this->data['trm_ID'];
+            $ids = prepareIds($this->data['trm_ID']);
             $new_lib_dir = $this->system->getSysDir() . 'entity/defTerms/thumbnail/';
             $files = array();
 

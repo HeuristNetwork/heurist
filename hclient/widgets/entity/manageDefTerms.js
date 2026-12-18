@@ -800,9 +800,6 @@ $.widget( "heurist.manageDefTerms", $.heurist.manageEntity, {
                 pagesize: 999999
             };
 
-            this.options.trm_VocabularyID = this.options.initial_filter;
-           
-
             if( !window.hWin.HEURIST4.util.isempty(this.options.select_mode_reference) ){
                 this.searchForm.css('height','7.5em');
                 this.recordList.css('top','8.5em');
@@ -1173,7 +1170,7 @@ $.widget( "heurist.manageDefTerms", $.heurist.manageEntity, {
 
             html = '<div class="recordDiv densed '+sclass+(!(ref_lvl>0)?' rt_draggable':'')
             +'" '+sstyle+' recid="'+recID+'"'+parents+'>'
-            + ($Db.trm_HasChildren(recID)
+            + ($Db.trm_HasChildren(recID) && this.options.select_mode === 'manager'
                 ?this._defineActionButton(
                     {key:'expand',label:'Show/hide children',            
                         title:'', icon:'ui-icon-triangle-1-s', class: 'has_child_terms'},

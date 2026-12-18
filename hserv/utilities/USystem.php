@@ -655,7 +655,7 @@ class USystem {
             $d = getNow();
             $yesterday = $d->sub(new \DateInterval('P'.$i.'D'));
             $arc_flagfile = HEURIST_FILESTORE_ROOT.'_FLAG_ONCE_PER_DAY_'.$yesterday->format('Y-m-d');
-            
+
             if(file_exists($arc_flagfile)){
                 unlink($arc_flagfile);
             }
