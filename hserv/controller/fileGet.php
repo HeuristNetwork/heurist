@@ -215,7 +215,8 @@ function _download_file($filename, $content_type){
 
         $file_size = filesize($filename);
         $last_modified = filemtime($filename);
-        $etag = '"' . sha1($filename . '|' . $file_size . '|' . $last_modified) . '"';
+        $file_inode = fileinode($filename);
+        $etag = '"' . sha1($filename . '|' . $file_size . '|' . $last_modified . '|' . $file_inode) . '"';
 
         // Allow browser caching for entity images while retaining validators so
         // replaced thumbnails are picked up after a short freshness period.
@@ -226,7 +227,10 @@ function _download_file($filename, $content_type){
         $if_none_match = $_SERVER['HTTP_IF_NONE_MATCH'] ?? '';
         $if_modified_since = $_SERVER['HTTP_IF_MODIFIED_SINCE'] ?? '';
 
-        if($if_none_match === $etag ||
+        $etag_matches = $if_none_match === '*' ||
+            in_array($etag, array_map('trim', explode(',', $if_none_match)), true);
+
+        if($etag_matches ||
             (empty($if_none_match) && $if_modified_since && strtotime($if_modified_since) >= $last_modified)){
             http_response_code(304);
             return;
