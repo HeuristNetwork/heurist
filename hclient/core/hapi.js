@@ -70,8 +70,12 @@ function hAPI(_db, _oninit, _baseURL) { //, _currentUser
         _last_check_dbcache_relevance = 0,
 
         _use_debug = false,
-        
-       
+
+        // Cache vocabulary image-existence checks so selectors do not repeat
+        // one network request per term every time a record form is opened.
+        _termImageCheckCache = new Map(),
+        _termImageCheckPending = new Map(),
+
         actionHandler = null;
                 
 
@@ -1933,10 +1937,47 @@ Automatic translation
 
             } else {
 
-                let checkURL = window.hWin.HAPI4.getImageUrl(entityName, recID, version, 'check');
+                // Vocabulary thumbnails are checked by many record forms. Cache
+                // positive and negative results briefly, and coalesce concurrent
+                // checks for the same term into one request.
+                if(entityName === 'defTerms'){
+                    const cache_key = [_database, recID, version].join(':');
+                    const cached = _termImageCheckCache.get(cache_key);
 
+                    if(cached && cached.expires > Date.now()){
+                        if(callback) callback(cached.response);
+                        return;
+                    }
+
+                    if(_termImageCheckPending.has(cache_key)){
+                        if(callback) _termImageCheckPending.get(cache_key).push(callback);
+                        return;
+                    }
+
+                    _termImageCheckPending.set(cache_key, callback ? [callback] : []);
+
+                    const checkURL = window.hWin.HAPI4.getImageUrl(entityName, recID, version, 'check');
+                    window.hWin.HEURIST4.util.sendRequest(checkURL, null, null, function(response){
+
+                        if(response && response.status == window.hWin.ResponseStatus.OK &&
+                            (response.data == 'ok' || response.data == 'not found')){
+                            const ttl = response.data == 'ok' ? 300000 : 30000;
+                            _termImageCheckCache.set(cache_key, {
+                                response: response,
+                                expires: Date.now() + ttl
+                            });
+                        }
+
+                        const callbacks = _termImageCheckPending.get(cache_key) || [];
+                        _termImageCheckPending.delete(cache_key);
+                        callbacks.forEach(function(fn){ fn(response); });
+                    });
+
+                    return;
+                }
+
+                const checkURL = window.hWin.HAPI4.getImageUrl(entityName, recID, version, 'check');
                 window.hWin.HEURIST4.util.sendRequest(checkURL, null, null, callback);
-
             }
         }
 
