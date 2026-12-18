@@ -88,13 +88,16 @@ final class StoryMapSettings
         return $problems;
     }
 
-    /** story: {topicType, rule: {query, levels}, order: {by, dir, manual}, limit}. */
+    /** story: {single (no topic and no rule: the elements by the query of the record), topicType, rule: {query, levels}, order: {by, dir, manual}, limit}. */
     private static function story($story, array &$problems): void
     {
         if($story === null){ return; }
         if(!self::isObject($story)){
             $problems[] = 'story must be an object';
             return;
+        }
+        if(isset($story['single']) && !is_bool($story['single'])){
+            $problems[] = 'story.single must be true or false';
         }
         $rule = $story['rule'] ?? null;
         if($rule !== null){
@@ -127,7 +130,8 @@ final class StoryMapSettings
         if($manual === null){ return; }
         $fine = self::isObject($manual);
         foreach($fine ? $manual : array() as $topic => $ids){
-            if(!self::isId((string)$topic) || !is_array($ids) || !self::isList($ids)
+            // `single`: the order of a single story, which has no topic
+            if(($topic !== 'single' && !self::isId((string)$topic)) || !is_array($ids) || !self::isList($ids)
                 || count(array_filter($ids, array(self::class, 'isId'))) !== count($ids)){
                 $fine = false;
             }
@@ -160,9 +164,14 @@ final class StoryMapSettings
             return;
         }
         $background = $map['background'] ?? null;
-        if($background !== null && !(self::isObject($background) && self::isId($background['mapDocument'] ?? null)
+        // fromTopic: the map document linked to the story topic, then mapDocument is optional
+        $fromTopic = is_array($background) ? ($background['fromTopic'] ?? null) : null;
+        $mapDocument = is_array($background) ? ($background['mapDocument'] ?? null) : null;
+        if($background !== null && !(self::isObject($background)
+            && (self::isId($mapDocument) || ($mapDocument === null && $fromTopic === true))
+            && ($fromTopic === null || is_bool($fromTopic))
             && (!isset($background['timeFilter']) || is_bool($background['timeFilter'])))){
-            $problems[] = 'map.background must be a map document with an optional time filter';
+            $problems[] = 'map.background must be a map document (or fromTopic) with an optional time filter';
         }
         $places = $map['places'] ?? null;
         if($places !== null){
