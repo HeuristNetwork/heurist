@@ -147,7 +147,7 @@ $.widget( "heurist.controlPanel", {
             .html('<span>v'+window.hWin.HAPI4.sysinfo.version+sUpdate+'</span>');
 
         // Show the code synchronisation time when syncInfo.json is available.
-        const syncInfo = window.hWin.heuristSyncInfo;
+        const syncInfo = window.heuristSyncInfo;
         if (syncInfo && syncInfo.date) {
             const tooltip = [syncInfo.reference, syncInfo.title, syncInfo.branch]
                 .filter(value => value)
