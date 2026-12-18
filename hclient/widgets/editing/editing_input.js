@@ -7597,9 +7597,6 @@ $.widget( "heurist.editing_input", {
             }
         }
 
-        termImageProbeReady = true;
-        finishTermImageProbe();
-
         if(termImageItems.length > 0){
             termImageItems.forEach(function(entry){
                 window.hWin.HAPI4.checkImage('defTerms', entry.trm_id, 'thumb', function(response){
