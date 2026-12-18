@@ -7414,16 +7414,11 @@ $.widget( "heurist.editing_input", {
 
         $inputdiv.css({'max-width': (f_width + 20) + 'ex', 'min-width': f_width + 'ex'});
 
-        // Probe image URLs directly. No separate existence request is needed,
-        // and the stable URL allows the browser to cache the thumbnail.
-        // Empty boxes are added only when at least one term has an image.
         const termImageItems = [];
         let completedTermImages = 0;
-        let hasTermImages = false;
-        let termImageProbeReady = false;
-
-        const finishTermImageProbe = function(){
-            if(!termImageProbeReady || completedTermImages !== termImageItems.length || !hasTermImages){
+        const finishTermImageChecks = function(){
+            if(completedTermImages !== termImageItems.length ||
+                !termImageItems.some(entry => entry.hasImage)){
                 return;
             }
 
@@ -7443,12 +7438,17 @@ $.widget( "heurist.editing_input", {
                     }
                 }).prependTo(entry.$input);
 
-                if(entry.loaded){
-                    $(entry.image).css({
-                        width: '100%',
-                        height: '100%',
-                        objectFit: 'contain'
-                    }).attr('alt', entry.label).appendTo($image_box);
+                if(entry.hasImage){
+                    const image_url = window.hWin.HAPI4.getImageUrl('defTerms', entry.trm_id, 'thumb');
+                    $('<img>', {
+                        src: image_url,
+                        alt: entry.label,
+                        css: {
+                            width: '100%',
+                            height: '100%',
+                            objectFit: 'contain'
+                        }
+                    }).appendTo($image_box);
                 }
             });
         };
@@ -7540,28 +7540,16 @@ $.widget( "heurist.editing_input", {
                     })
                     .appendTo($inputdiv);
 
-            // Probe the thumbnail directly; the image object is reused in the UI.
+            // Collect terms for one existence pass. Add placeholders only if
+            // at least one term in this vocabulary has a thumbnail.
+            const imageEntry = {
+                $input: $input,
+                trm_id: trm_id,
+                label: window.hWin.HEURIST4.util.stripTags(trm_label),
+                hasImage: false
+            };
             if(window.hWin.HEURIST4.util.isPositiveInt(trm_id)){
-                const entry = {
-                    $input: $input,
-                    image: new Image(),
-                    label: window.hWin.HEURIST4.util.stripTags(trm_label),
-                    loaded: false
-                };
-                termImageItems.push(entry);
-
-                entry.image.onload = function(){
-                    entry.loaded = true;
-                    hasTermImages = true;
-                    completedTermImages++;
-                    finishTermImageProbe();
-                };
-                entry.image.onerror = function(){
-                    completedTermImages++;
-                    finishTermImageProbe();
-                };
-
-                entry.image.src = window.hWin.HAPI4.getImageUrl('defTerms', trm_id, 'thumb');
+                termImageItems.push(imageEntry);
             }
 
             $('<span>', {text: trm_label}).appendTo($input);
@@ -7611,6 +7599,16 @@ $.widget( "heurist.editing_input", {
 
         termImageProbeReady = true;
         finishTermImageProbe();
+
+        if(termImageItems.length > 0){
+            termImageItems.forEach(function(entry){
+                window.hWin.HAPI4.checkImage('defTerms', entry.trm_id, 'thumb', function(response){
+                    entry.hasImage = response.status == window.hWin.ResponseStatus.OK && response.data == 'ok';
+                    completedTermImages++;
+                    finishTermImageChecks();
+                });
+            });
+        }
 
         let $other_btns = $inputdiv.find('.smallicon, .smallbutton');
 
