@@ -356,59 +356,13 @@ function openSearchMenu(that, $select, has_filter=true, is_terms=false){
             });
         }
 
-        // Load thumbnail URLs directly. This removes the extra checkImage request
-        // per term and lets the browser cache the image itself. Add thumbnail areas
-        // only if at least one selectable term actually has an image.
+        // Check whether thumbnails exist. HAPI4 caches these checks briefly,
+        // while the actual stable image URLs are cached by the browser.
+        // Do not add any image layout if this vocabulary has no thumbnails.
         const term_items = [];
-        let completedCount = 0;
-        let hasAnyImage = false;
-        let imageProbeReady = false;
-
-        const finishImageProbe = function(){
-            if(!imageProbeReady || completedCount !== term_items.length || !hasAnyImage){
-                return;
-            }
-
-            term_items.forEach(function(item){
-                const $image_box = $('<span>', {
-                    class: 'term-thumbnail-box',
-                    css: {
-                        position: 'absolute',
-                        right: '5px',
-                        top: '2px',
-                        width: '64px',
-                        height: '64px',
-                        boxSizing: 'border-box',
-                        border: '1px solid #b8b8b8',
-                        background: '#fff',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center'
-                    }
-                }).appendTo(item.$wrapper);
-
-                item.$wrapper.css({
-                    position: 'relative',
-                    paddingRight: '74px',
-                    minHeight: '68px',
-                    display: 'flex',
-                    alignItems: 'center'
-                });
-
-                if(item.hasImage){
-                    $(item.image).css({
-                        width: '100%',
-                        height: '100%',
-                        objectFit: 'contain'
-                    }).appendTo($image_box);
-                }
-            });
-        };
-
         $menu.find('li.ui-menu-item').each(function(){
             const $item = $(this);
 
-            // The menu is reused when reopened; do not probe or append thumbnails twice.
             if($item.attr('data-term-image-probed')){
                 return;
             }
@@ -419,32 +373,64 @@ function openSearchMenu(that, $select, has_filter=true, is_terms=false){
             }
 
             $item.attr('data-term-image-probed', 1);
-
-            const item = {
+            term_items.push({
                 id: trm_id,
                 $wrapper: $item.find('.ui-menu-item-wrapper').first(),
-                image: new Image(),
                 hasImage: false
-            };
-            term_items.push(item);
-
-            item.image.onload = function(){
-                item.hasImage = true;
-                hasAnyImage = true;
-                completedCount++;
-                finishImageProbe();
-            };
-            item.image.onerror = function(){
-                completedCount++;
-                finishImageProbe();
-            };
-
-            // Stable URL: no random query parameter that defeats browser caching.
-            item.image.src = window.hWin.HAPI4.getImageUrl('defTerms', trm_id, 'thumb');
+            });
         });
 
-        imageProbeReady = true;
-        finishImageProbe();
+        if(term_items.length > 0){
+            let checkedCount = 0;
+            term_items.forEach(function(term_item){
+                window.hWin.HAPI4.checkImage('defTerms', term_item.id, 'thumb', function(response){
+                    term_item.hasImage = response.status == window.hWin.ResponseStatus.OK && response.data == 'ok';
+                    checkedCount++;
+
+                    if(checkedCount == term_items.length && term_items.some(item => item.hasImage)){
+                        term_items.forEach(function(item){
+                            const $image_box = $('<span>', {
+                                class: 'term-thumbnail-box',
+                                css: {
+                                    position: 'absolute',
+                                    right: '5px',
+                                    top: '2px',
+                                    width: '64px',
+                                    height: '64px',
+                                    boxSizing: 'border-box',
+                                    border: '1px solid #b8b8b8',
+                                    background: '#fff',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center'
+                                }
+                            }).appendTo(item.$wrapper);
+
+                            item.$wrapper.css({
+                                position: 'relative',
+                                paddingRight: '74px',
+                                minHeight: '68px',
+                                display: 'flex',
+                                alignItems: 'center'
+                            });
+
+                            if(item.hasImage){
+                                const image_url = window.hWin.HAPI4.getImageUrl('defTerms', item.id, 'thumb');
+                                $('<img>', {
+                                    src: image_url,
+                                    alt: '',
+                                    css: {
+                                        width: '100%',
+                                        height: '100%',
+                                        objectFit: 'contain'
+                                    }
+                                }).appendTo($image_box);
+                            }
+                        });
+                    }
+                });
+            });
+        }
 
         let $trm_btns = $select.parents('.input-div').find('.btn_add_term');
         if($trm_btns.length > 0){
