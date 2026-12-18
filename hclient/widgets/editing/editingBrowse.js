@@ -356,9 +356,56 @@ function openSearchMenu(that, $select, has_filter=true, is_terms=false){
             });
         }
 
-        // Add a consistent thumbnail area to every selectable vocabulary term.
-        // Read the term ID from the menu item itself: the menu also contains filter
-        // and blank rows, so its index does not correspond to the source <option>.
+        // Probe the thumbnails directly. This avoids a separate checkImage request
+        // for every term and lets the browser cache the actual image URL.
+        // Only add image layout/placeholders if at least one term has an image.
+        const termImageItems = [];
+        let completedTermImages = 0;
+        let hasTermImages = false;
+
+        const finishTermImageProbe = function(){
+            if(completedTermImages !== termImageItems.length || !hasTermImages){
+                return;
+            }
+
+            termImageItems.forEach(function(entry){
+
+                const $wrapper = entry.$item.find('.ui-menu-item-wrapper').first();
+                const $image_box = $('<span>', {
+                    class: 'term-thumbnail-box',
+                    css: {
+                        position: 'absolute',
+                        right: '5px',
+                        top: '2px',
+                        width: '64px',
+                        height: '64px',
+                        boxSizing: 'border-box',
+                        border: '1px solid #b8b8b8',
+                        background: '#fff',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center'
+                    }
+                }).appendTo($wrapper);
+
+                $wrapper.css({
+                    position: 'relative',
+                    paddingRight: '74px',
+                    minHeight: '68px',
+                    display: 'flex',
+                    alignItems: 'center'
+                });
+
+                if(entry.loaded){
+                    $(entry.image).css({
+                        width: '100%',
+                        height: '100%',
+                        objectFit: 'contain'
+                    }).appendTo($image_box);
+                }
+            });
+        };
+
         $menu.find('li.ui-menu-item').each(function(){
 
             const $item = $(this);
@@ -368,46 +415,27 @@ function openSearchMenu(that, $select, has_filter=true, is_terms=false){
                 return;
             }
 
-            const $wrapper = $item.find('.ui-menu-item-wrapper').first();
-            const $image_box = $('<span>', {
-                class: 'term-thumbnail-box',
-                css: {
-                    position: 'absolute',
-                    right: '5px',
-                    top: '2px',
-                    width: '64px',
-                    height: '64px',
-                    boxSizing: 'border-box',
-                    border: '1px solid #b8b8b8',
-                    background: '#fff',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center'
-                }
-            }).appendTo($wrapper);
+            const entry = {
+                $item: $item,
+                image: new Image(),
+                loaded: false
+            };
+            termImageItems.push(entry);
 
-            $wrapper.css({
-                position: 'relative',
-                paddingRight: '74px',
-                minHeight: '68px',
-                display: 'flex',
-                alignItems: 'center'
-            });
+            entry.image.onload = function(){
+                entry.loaded = true;
+                hasTermImages = true;
+                completedTermImages++;
+                finishTermImageProbe();
+            };
+            entry.image.onerror = function(){
+                completedTermImages++;
+                finishTermImageProbe();
+            };
 
-            window.hWin.HAPI4.checkImage('defTerms', trm_id, 'thumb', function(response){
-                if(response.status == window.hWin.ResponseStatus.OK && response.data == 'ok'){
-                    const image_url = window.hWin.HAPI4.getImageUrl('defTerms', trm_id, 'thumb', null, null, true);
-                    $('<img>', {
-                        src: image_url,
-                        alt: '',
-                        css: {
-                            width: '100%',
-                            height: '100%',
-                            objectFit: 'contain'
-                        }
-                    }).appendTo($image_box);
-                }
-            });
+            // Do not append a random query parameter: keep this URL stable so
+            // the browser can reuse the cached thumbnail on subsequent openings.
+            entry.image.src = window.hWin.HAPI4.getImageUrl('defTerms', trm_id, 'thumb');
         });
 
         let $trm_btns = $select.parents('.input-div').find('.btn_add_term');
@@ -1098,16 +1126,10 @@ function browseTerms(_editing_input, $input, value){
 
                         const ele_context = this;
 
-                        window.hWin.HAPI4.checkImage('defTerms', term_id, 'thumb', function(response){
+                        const image_url = window.hWin.HAPI4.getImageUrl('defTerms', term_id, 'thumb');
+                        details += `<br><br><img src="${image_url}" alt="" style="width:256px;height:256px;max-width:100%;object-fit:contain;display:block;" onerror="this.remove();" />`;
 
-                            if(response.status == window.hWin.ResponseStatus.OK && response.data == 'ok'){
-                                const image_url = window.hWin.HAPI4.getImageUrl('defTerms', term_id, 'thumb', null, null, true);
-                                details += `<br><br><img src='${image_url}' alt="" style="width:256px;height:256px;max-width:100%;object-fit:contain;display:block;" />`;
-                            }
-
-                            callback.call(ele_context, details);
-                        });
-
+                        callback.call(ele_context, details);
                         return '';
                     },
                     open: function(event, ui){ // Add custom CSS + class
