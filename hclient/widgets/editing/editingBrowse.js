@@ -407,11 +407,18 @@ function openSearchMenu(that, $select, has_filter=true, is_terms=false){
 
         $menu.find('li.ui-menu-item').each(function(){
             const $item = $(this);
-            const trm_id = $item.attr('data-hid');
 
+            // The menu is reused when reopened; do not probe or append thumbnails twice.
+            if($item.attr('data-term-image-probed')){
+                return;
+            }
+
+            const trm_id = $item.attr('data-hid');
             if(!window.hWin.HEURIST4.util.isPositiveInt(trm_id)){
                 return;
             }
+
+            $item.attr('data-term-image-probed', 1);
 
             const item = {
                 id: trm_id,
@@ -1127,8 +1134,13 @@ function browseTerms(_editing_input, $input, value){
 
                         const ele_context = this;
 
-                        const image_url = window.hWin.HAPI4.getImageUrl('defTerms', term_id, 'thumb');
-                        details += `<br><br><img src="${image_url}" alt="" style="width:256px;height:256px;max-width:100%;object-fit:contain;display:block;" onerror="this.remove();" />`;
+                        // Reuse the image already loaded for this menu item. Do not
+                        // request a default placeholder for terms without thumbnails.
+                        const $term_image = $target_ele.find('.term-thumbnail-box img').first();
+                        if($term_image.length > 0){
+                            const image_url = $term_image.attr('src');
+                            details += `<br><br><img src="${image_url}" alt="" style="width:256px;height:256px;max-width:100%;object-fit:contain;display:block;" />`;
+                        }
 
                         callback.call(ele_context, details);
                         return '';
