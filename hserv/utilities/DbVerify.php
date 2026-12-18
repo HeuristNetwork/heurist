@@ -851,7 +851,6 @@ class DbVerify {
         else
         {
             $resStatus = false;
-            $resMsg .= $this->simplifiedOutput ? '' : $resMsg;
 
             $this->_outStreamInit();
             fwrite($this->out, $resMsg);
