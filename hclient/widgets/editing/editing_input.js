@@ -7357,6 +7357,10 @@ $.widget( "heurist.editing_input", {
                 }
             }else{
                 $toggleThumbnails.hide();
+
+                // No terms have thumbnails: remove the placeholders created while
+                // building the buttons so the image area is not shown at all.
+                this.input_cell.find('.term-thumbnail-box').remove();
             }
         });
     },
