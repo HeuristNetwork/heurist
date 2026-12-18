@@ -74,6 +74,26 @@
                     }
                 },
                 {
+                    "dtID": "trm_Thumb",
+                    "dtFields":{
+                        "dty_Type":"file",
+                        "rst_DisplayName":"Thumbnail:",
+                        "rst_DisplayHelpText": "Image to represent this term. Uploaded image will be scaled to 400x400",
+                        "rst_FieldConfig":{"entity":"defTerms", "accept":".png,.jpg,.gif", "size":400},
+                        "dty_Role":"virtual"
+                    }
+                },
+                {
+                    "dtID": "trm_ID",
+                    "keyField": true,
+                    "dtFields":{
+                        "dty_Type":"integer",
+                        "dty_Role":"primary",
+                        "rst_DisplayName": "ID:",
+                        "rst_Display":"readonly"
+                    }
+                },
+                {
                     "dtID": "trm_Code",
                     "dtFields":{
                         "dty_Type":"freetext",
@@ -149,26 +169,6 @@
                             "rst_DisplayWidth":30,
                             "rst_DefaultValue":"open",
                             "rst_FieldConfig":["open","reserved","approved","pending"]
-                        }
-                    },
-                    {
-                        "dtID": "trm_Thumb",
-                        "dtFields":{
-                            "dty_Type":"file",
-                            "rst_DisplayName":"Thumbnail:",
-                            "rst_DisplayHelpText": "Image to represent this term. Uploaded image will be scaled to 400x400", 
-                            "rst_FieldConfig":{"entity":"defTerms", "accept":".png,.jpg,.gif", "size":400},
-                            "dty_Role":"virtual"
-                        }
-                    },
-                    {
-                        "dtID": "trm_ID",
-                        "keyField": true,
-                        "dtFields":{
-                            "dty_Type":"integer",
-                            "dty_Role":"primary",
-                            "rst_DisplayName": "ID:",
-                            "rst_Display":"readonly"
                         }
                     }
                 ]}                
