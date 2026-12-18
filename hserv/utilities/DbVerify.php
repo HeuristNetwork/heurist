@@ -790,7 +790,6 @@ class DbVerify {
         $res = $mysqli->query($query);
         if(!$res){
             $error = htmlspecialchars($mysqli->error, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-            error_log('DbVerify::check_pointer_targets() verification query failed: '.$mysqli->error);
             return array(
                 'status' => false,
                 'message' => errorDiv('Cannot verify record pointer targets. Database error: '.$error)
@@ -814,7 +813,6 @@ class DbVerify {
             $fixRes = $mysqli->query($fixQuery);
             if(!$fixRes){
                 $fixError = $mysqli->error;
-                error_log('DbVerify::check_pointer_targets() cleanup query failed: '.$fixError);
                 $resMsg = errorDiv('Cannot delete invalid pointers from Records. Database error: '
                     .htmlspecialchars($fixError, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'));
             }else{
@@ -825,7 +823,6 @@ class DbVerify {
             $res = $mysqli->query($query);
             if(!$res){
                 $error = htmlspecialchars($mysqli->error, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-                error_log('DbVerify::check_pointer_targets() post-cleanup verification query failed: '.$mysqli->error);
                 return array(
                     'status' => false,
                     'message' => errorDiv('Cannot verify record pointer targets after cleanup. Database error: '.$error)
