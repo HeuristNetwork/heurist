@@ -213,10 +213,28 @@ if($filename){ // Private import files require the uploading user and session.
  */
 function _download_file($filename, $content_type){
 
+        $file_size = filesize($filename);
+        $last_modified = filemtime($filename);
+        $etag = '"' . sha1($filename . '|' . $file_size . '|' . $last_modified) . '"';
+
+        // Allow browser caching for entity images while retaining validators so
+        // replaced thumbnails are picked up after a short freshness period.
+        header('Cache-Control: private, max-age=300, must-revalidate');
+        header('ETag: ' . $etag);
+        header('Last-Modified: ' . gmdate('D, d M Y H:i:s', $last_modified) . ' GMT');
+
+        $if_none_match = $_SERVER['HTTP_IF_NONE_MATCH'] ?? '';
+        $if_modified_since = $_SERVER['HTTP_IF_MODIFIED_SINCE'] ?? '';
+
+        if($if_none_match === $etag ||
+            (empty($if_none_match) && $if_modified_since && strtotime($if_modified_since) >= $last_modified)){
+            http_response_code(304);
+            return;
+        }
+
         ob_start();
         if($content_type) {header('Content-type: '.$content_type);}
-        header('Pragma: public');
-        header(CONTENT_LENGTH . filesize($filename));
+        header(CONTENT_LENGTH . $file_size);
         @ob_clean();
         flush();
         readfile($filename);
