@@ -129,5 +129,47 @@ if (( HAD_ERRORS != 0 )); then
   exit 1
 fi
 
+# Record the exact code version deployed by this successful synchronisation.
+# Write atomically so the application never reads a partially written JSON file.
+if ! command -v python3 >/dev/null 2>&1; then
+  echo "$LOG_PREFIX ERROR: python3 is required to write syncInfo.json." >&2
+  exit 1
+fi
+
+SYNC_COMMIT="$(git rev-parse HEAD)"
+SYNC_TITLE="$(git log -1 --format=%s)"
+SYNC_BRANCH="$(git branch --show-current)"
+SYNC_TIMESTAMP="$(date --iso-8601=seconds)"
+SYNC_INFO_FILE="$REPO_DIR/syncInfo.json"
+SYNC_INFO_TMP="$(mktemp "$REPO_DIR/.syncInfo.json.XXXXXX")"
+
+if ! python3 - "$SYNC_INFO_TMP" "$SYNC_TIMESTAMP" "$SYNC_BRANCH" "$SYNC_COMMIT" "$SYNC_TITLE" <<'PY'
+import json
+import os
+import sys
+
+path, synced_at, branch, reference, title = sys.argv[1:]
+data = {
+    "synced_at": synced_at,
+    "branch": branch,
+    "change_reference": reference,
+    "change_title": title,
+}
+with open(path, "w", encoding="utf-8") as output:
+    json.dump(data, output, ensure_ascii=False, indent=2)
+    output.write("\\n")
+os.chmod(path, 0o664)
+PY
+then
+  rm -f "$SYNC_INFO_TMP"
+  echo "$LOG_PREFIX ERROR: unable to write syncInfo.json." >&2
+  exit 1
+fi
+
+mv -f "$SYNC_INFO_TMP" "$SYNC_INFO_FILE"
+chown "$OWNER:$GROUP" "$SYNC_INFO_FILE"
+chmod 664 "$SYNC_INFO_FILE"
+
+echo "$LOG_PREFIX Wrote deployment metadata to $SYNC_INFO_FILE."
 echo "$LOG_PREFIX Sync completed successfully."
 exit 0
