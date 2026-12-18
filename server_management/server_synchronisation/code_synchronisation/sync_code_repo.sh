@@ -157,7 +157,7 @@ data = {
 }
 with open(path, "w", encoding="utf-8") as output:
     json.dump(data, output, ensure_ascii=False, indent=2)
-    output.write("\\n")
+    output.write("\n")
 os.chmod(path, 0o664)
 PY
 then
