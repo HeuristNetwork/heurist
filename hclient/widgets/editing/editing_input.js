@@ -7414,6 +7414,45 @@ $.widget( "heurist.editing_input", {
 
         $inputdiv.css({'max-width': (f_width + 20) + 'ex', 'min-width': f_width + 'ex'});
 
+        // Probe image URLs directly. No separate existence request is needed,
+        // and the stable URL allows the browser to cache the thumbnail.
+        // Empty boxes are added only when at least one term has an image.
+        const termImageItems = [];
+        let completedTermImages = 0;
+        let hasTermImages = false;
+        let termImageProbeReady = false;
+
+        const finishTermImageProbe = function(){
+            if(!termImageProbeReady || completedTermImages !== termImageItems.length || !hasTermImages){
+                return;
+            }
+
+            termImageItems.forEach(function(entry){
+                const $image_box = $('<span>', {
+                    class: 'term-thumbnail-box',
+                    css: {
+                        width: '120px',
+                        height: '120px',
+                        boxSizing: 'border-box',
+                        border: '1px solid #b8b8b8',
+                        background: '#fff',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        margin: '0 auto 4px'
+                    }
+                }).prependTo(entry.$input);
+
+                if(entry.loaded){
+                    $(entry.image).css({
+                        width: '100%',
+                        height: '100%',
+                        objectFit: 'contain'
+                    }).attr('alt', entry.label).appendTo($image_box);
+                }
+            });
+        };
+
         for(let i = 0; i < terms_list.length; i++){
 
             const term = terms_list[i];
@@ -7501,38 +7540,28 @@ $.widget( "heurist.editing_input", {
                     })
                     .appendTo($inputdiv);
 
-            // Reserve the same thumbnail space for every term. Missing images
-            // remain visible as an empty outlined placeholder.
-            const $image_box = $('<span>', {
-                class: 'term-thumbnail-box',
-                css: {
-                    width: '120px',
-                    height: '120px',
-                    boxSizing: 'border-box',
-                    border: '1px solid #b8b8b8',
-                    background: '#fff',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    margin: '0 auto 4px'
-                }
-            }).prependTo($input);
-
+            // Probe the thumbnail directly; the image object is reused in the UI.
             if(window.hWin.HEURIST4.util.isPositiveInt(trm_id)){
-                window.hWin.HAPI4.checkImage('defTerms', trm_id, 'thumb', function(response){
-                    if(response.status == window.hWin.ResponseStatus.OK && response.data == 'ok'){
-                        const image_url = window.hWin.HAPI4.getImageUrl('defTerms', trm_id, 'thumb', null, null, true);
-                        $('<img>', {
-                            src: image_url,
-                            alt: window.hWin.HEURIST4.util.stripTags(trm_label),
-                            css: {
-                                width: '100%',
-                                height: '100%',
-                                objectFit: 'contain'
-                            }
-                        }).appendTo($image_box);
-                    }
-                });
+                const entry = {
+                    $input: $input,
+                    image: new Image(),
+                    label: window.hWin.HEURIST4.util.stripTags(trm_label),
+                    loaded: false
+                };
+                termImageItems.push(entry);
+
+                entry.image.onload = function(){
+                    entry.loaded = true;
+                    hasTermImages = true;
+                    completedTermImages++;
+                    finishTermImageProbe();
+                };
+                entry.image.onerror = function(){
+                    completedTermImages++;
+                    finishTermImageProbe();
+                };
+
+                entry.image.src = window.hWin.HAPI4.getImageUrl('defTerms', trm_id, 'thumb');
             }
 
             $('<span>', {text: trm_label}).appendTo($input);
@@ -7579,6 +7608,9 @@ $.widget( "heurist.editing_input", {
                 }
             }
         }
+
+        termImageProbeReady = true;
+        finishTermImageProbe();
 
         let $other_btns = $inputdiv.find('.smallicon, .smallbutton');
 
