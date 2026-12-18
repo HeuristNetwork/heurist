@@ -362,9 +362,10 @@ function openSearchMenu(that, $select, has_filter=true, is_terms=false){
         const termImageItems = [];
         let completedTermImages = 0;
         let hasTermImages = false;
+        let termImageProbeReady = false;
 
         const finishTermImageProbe = function(){
-            if(completedTermImages !== termImageItems.length || !hasTermImages){
+            if(!termImageProbeReady || completedTermImages !== termImageItems.length || !hasTermImages){
                 return;
             }
 
@@ -437,6 +438,8 @@ function openSearchMenu(that, $select, has_filter=true, is_terms=false){
             // the browser can reuse the cached thumbnail on subsequent openings.
             entry.image.src = window.hWin.HAPI4.getImageUrl('defTerms', trm_id, 'thumb');
         });
+        termImageProbeReady = true;
+        finishTermImageProbe();
 
         let $trm_btns = $select.parents('.input-div').find('.btn_add_term');
         if($trm_btns.length > 0){
