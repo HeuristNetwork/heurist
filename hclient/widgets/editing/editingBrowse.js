@@ -356,27 +356,58 @@ function openSearchMenu(that, $select, has_filter=true, is_terms=false){
             });
         }
 
-        // Add term image to dropdown options
-        $menu.find('.ui-menu-item .ui-menu-item-wrapper').each(function(idx, option){
+        // Add a consistent thumbnail area to every selectable vocabulary term.
+        // Read the term ID from the menu item itself: the menu also contains filter
+        // and blank rows, so its index does not correspond to the source <option>.
+        $menu.find('li.ui-menu-item').each(function(){
 
-            let trm_id = $select.find(`option:nth-child(${idx+1})`).val();
+            const $item = $(this);
+            const trm_id = $item.attr('data-hid');
 
-            if(trm_id == 'select' || window.hWin.HEURIST4.util.isempty(trm_id)){
+            if(!window.hWin.HEURIST4.util.isPositiveInt(trm_id)){
                 return;
             }
 
-            let icon = window.hWin.HAPI4.getImageUrl('defTerms', trm_id, 'thumb', null, null, true);
+            const $wrapper = $item.find('.ui-menu-item-wrapper').first();
+            const $image_box = $('<span>', {
+                class: 'term-thumbnail-box',
+                css: {
+                    position: 'absolute',
+                    right: '5px',
+                    top: '2px',
+                    width: '64px',
+                    height: '64px',
+                    boxSizing: 'border-box',
+                    border: '1px solid #b8b8b8',
+                    background: '#fff',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center'
+                }
+            }).appendTo($wrapper);
 
-            icon = `<img src='${icon}' style='width:64px;height:64px;object-fit:contain;display:block;' />`;
+            $wrapper.css({
+                position: 'relative',
+                paddingRight: '74px',
+                minHeight: '68px',
+                display: 'flex',
+                alignItems: 'center'
+            });
 
-            $('<span>', {
-                style: 'position: absolute;right: 5px;top: 2px;'
-            }).html(icon).appendTo($(option).css({
-                'padding-right': '74px',
-                'min-height': '68px',
-                'display': 'flex',
-                'align-items': 'center'
-            }));
+            window.hWin.HAPI4.checkImage('defTerms', trm_id, 'thumb', function(response){
+                if(response.status == window.hWin.ResponseStatus.OK && response.data == 'ok'){
+                    const image_url = window.hWin.HAPI4.getImageUrl('defTerms', trm_id, 'thumb', null, null, true);
+                    $('<img>', {
+                        src: image_url,
+                        alt: '',
+                        css: {
+                            width: '100%',
+                            height: '100%',
+                            objectFit: 'contain'
+                        }
+                    }).appendTo($image_box);
+                }
+            });
         });
 
         let $trm_btns = $select.parents('.input-div').find('.btn_add_term');
@@ -390,7 +421,8 @@ function openSearchMenu(that, $select, has_filter=true, is_terms=false){
         $inpt.parents('.ui-menu-item-wrapper').removeClass('ui-menu-item-wrapper ui-state-active');
     }
 
-    // Alter width of menu for term fields
+    // Set menu width for term selectors, then use the remaining record-form
+    // height for the list. This applies to image-enabled enum selectors too.
     let enum_fld = $select.parents('.input-div').find('.enum-selector');
     if(enum_fld.length > 0){
 
@@ -400,32 +432,31 @@ function openSearchMenu(that, $select, has_filter=true, is_terms=false){
         if((width + 30) < 200){
             $menu.width(200);
         }else{
-            $menu.width(width+30); // make slightly bigger than needed to avoid resizing
+            $menu.width(width+30);
         }
-    }else{
-
-        setTimeout(() => {
-
-            // Increase max-height of menuWidget if there is space
-            const defMaxHeight = 220;
-            let $editor = $select.parents('.editForm.recordEditor');
-            let editorTop = $editor.length > 0 ? $editor.position().top : 0;
-
-            let menuTop = $menu.position().top;
-            let $widget = $select.hSelect('widget').is(':visible') ? $select.hSelect('widget') : $select.parents('.input-div').find('.sel_link2');
-            let widgetTop = $widget.position().top;
-
-            if($editor.length > 0 && menuTop > widgetTop){ // check that the editor container exists & that the menu is going downwards
-
-                let editorHeight = $editor.height();
-                let newHeight = editorHeight - menuTop - 20;
-
-                $menu.css('max-height', `${newHeight < defMaxHeight ? defMaxHeight : newHeight}px`);
-            }else{
-                $menu.css('max-height', `${defMaxHeight}px`);
-            }
-        }, 500);
     }
+
+    setTimeout(() => {
+        const defaultMaxHeight = 220;
+        const $editor = $select.parents('.editForm.recordEditor');
+
+        if($editor.length > 0){
+            const editorRect = $editor[0].getBoundingClientRect();
+            const menuRect = $menu[0].getBoundingClientRect();
+            const availableHeight = Math.floor(editorRect.bottom - menuRect.top - 20);
+            const maxHeight = Math.max(defaultMaxHeight, availableHeight);
+
+            $menu.css({
+                'max-height': `${maxHeight}px`,
+                'overflow-y': 'auto'
+            });
+        }else{
+            $menu.css({
+                'max-height': `${defaultMaxHeight}px`,
+                'overflow-y': 'auto'
+            });
+        }
+    }, 100);
 
     $inpt.trigger('select'); // auto focus + highlight existing search
 }
@@ -1028,29 +1059,28 @@ function browseTerms(_editing_input, $input, value){
         $menu.find('li.ui-menu-item')
              .on('mouseenter', (event) => { // create tooltip
 
-                let $target_ele = $(event.target);
+                // The event can originate from the text wrapper or thumbnail.
+                // data-hid belongs to the containing menu <li>, not event.target.
+                const $target_ele = $(event.target).closest('li.ui-menu-item');
+                const term_id = $target_ele.attr('data-hid');
 
-                if(($target_ele.children().length != 0 && $target_ele.find('img').length != 1) || $target_ele.find('div.ui-menu-item-wrapper').text() == '<blank>'){
+                if(!window.hWin.HEURIST4.util.isPositiveInt(term_id)){
                     return;
                 }
 
-                let term_id = $target_ele.attr('data-hid');
                 let details = '';
+                const term = $Db.trm(term_id);
 
-                if(window.hWin.HEURIST4.util.isPositiveInt(term_id)){
+                if(term && !window.hWin.HEURIST4.util.isempty(term.trm_Code)){
+                    details += "<div><b>Code:</b> " + window.hWin.HEURIST4.util.htmlEscape(term.trm_Code) + "</div>";
+                }
 
-                    let term = $Db.trm(term_id);
-                    if(term && !window.hWin.HEURIST4.util.isempty(term.trm_Code)){
-                        details += "<span style='text-align: center;'>Code &rArr; " + window.hWin.HEURIST4.util.htmlEscape(term.trm_Code) + "</span>";
-                    }
-
-                    if(term && !window.hWin.HEURIST4.util.isempty(term.trm_Description)){
-                        details += (details == '' ? '' : '<hr>') + "<span>" + window.hWin.HEURIST4.util.htmlEscape(term.trm_Description) + "</span>";
-                    }
+                if(term && !window.hWin.HEURIST4.util.isempty(term.trm_Description)){
+                    details += (details == '' ? '' : '<hr>') + "<div>" + window.hWin.HEURIST4.util.htmlEscape(term.trm_Description) + "</div>";
                 }
 
                 if(details == ''){
-                    details = "No Description Provided";
+                    details = "<div>No description provided.</div>";
                 }
 
                 $tooltip = $menu.tooltip({
@@ -1071,8 +1101,8 @@ function browseTerms(_editing_input, $input, value){
                         window.hWin.HAPI4.checkImage('defTerms', term_id, 'thumb', function(response){
 
                             if(response.status == window.hWin.ResponseStatus.OK && response.data == 'ok'){
-                                let image_url = window.hWin.HAPI4.getImageUrl('defTerms', term_id, 'thumb', null, null, true);
-                                details += `<br><br><img src='${image_url}' style='width:256px;height:256px;max-width:100%;object-fit:contain;display:block;' />`;
+                                const image_url = window.hWin.HAPI4.getImageUrl('defTerms', term_id, 'thumb', null, null, true);
+                                details += `<br><br><img src='${image_url}' alt="" style="width:256px;height:256px;max-width:100%;object-fit:contain;display:block;" />`;
                             }
 
                             callback.call(ele_context, details);
