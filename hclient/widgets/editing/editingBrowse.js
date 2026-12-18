@@ -365,11 +365,18 @@ function openSearchMenu(that, $select, has_filter=true, is_terms=false){
                 return;
             }
 
-            let icon = window.hWin.HAPI4.getImageUrl('defTerms', trm_id, 'icon', null, null, true);
+            let icon = window.hWin.HAPI4.getImageUrl('defTerms', trm_id, 'thumb', null, null, true);
 
-            icon = `<img src='${window.hWin.HAPI4.baseURL}hclient/assets/16x16.gif' style='background-image: url("${icon}");' />`;
+            icon = `<img src='${icon}' style='width:64px;height:64px;object-fit:contain;display:block;' />`;
 
-            $('<span>', {style: 'position: absolute;right: 5px;'}).html(icon).appendTo($(option).css('padding-right', '25px'));
+            $('<span>', {
+                style: 'position: absolute;right: 5px;top: 2px;'
+            }).html(icon).appendTo($(option).css({
+                'padding-right': '74px',
+                'min-height': '68px',
+                'display': 'flex',
+                'align-items': 'center'
+            }));
         });
 
         let $trm_btns = $select.parents('.input-div').find('.btn_add_term');
@@ -1033,16 +1040,12 @@ function browseTerms(_editing_input, $input, value){
                 if(window.hWin.HEURIST4.util.isPositiveInt(term_id)){
 
                     let term = $Db.trm(term_id);
-                    if(!window.hWin.HEURIST4.util.isempty(term.trm_Code)){
-                        details += "<span style='text-align: center;'>Code &rArr; " + term.trm_Code + "</span>";
+                    if(term && !window.hWin.HEURIST4.util.isempty(term.trm_Code)){
+                        details += "<span style='text-align: center;'>Code &rArr; " + window.hWin.HEURIST4.util.htmlEscape(term.trm_Code) + "</span>";
                     }
 
-                    if(!window.hWin.HEURIST4.util.isempty(term.trm_Description)){
-
-                        if(details == ''){
-                            details = "<span style='text-align: center;'>Code &rArr; N/A </span>";
-                        }
-                        details += "<hr><span>" + term.trm_Description + "</span>";
+                    if(term && !window.hWin.HEURIST4.util.isempty(term.trm_Description)){
+                        details += (details == '' ? '' : '<hr>') + "<span>" + window.hWin.HEURIST4.util.htmlEscape(term.trm_Description) + "</span>";
                     }
                 }
 
@@ -1065,12 +1068,11 @@ function browseTerms(_editing_input, $input, value){
 
                         const ele_context = this;
 
-                        window.hWin.HAPI4.checkImage('defTerms', term_id, 'icon', function(response){
+                        window.hWin.HAPI4.checkImage('defTerms', term_id, 'thumb', function(response){
 
                             if(response.status == window.hWin.ResponseStatus.OK && response.data == 'ok'){
-
-                                let icon = window.hWin.HAPI4.getImageUrl('defTerms', term_id, 'icon', null, null, true);
-                                details += `<br><br><img src='${window.hWin.HAPI4.baseURL}hclient/assets/16x16.gif' style='background-image: url("${icon}")' height=64 width=64 />`;
+                                let image_url = window.hWin.HAPI4.getImageUrl('defTerms', term_id, 'thumb', null, null, true);
+                                details += `<br><br><img src='${image_url}' style='width:256px;height:256px;max-width:100%;object-fit:contain;display:block;' />`;
                             }
 
                             callback.call(ele_context, details);
@@ -1080,7 +1082,8 @@ function browseTerms(_editing_input, $input, value){
                     },
                     open: function(event, ui){ // Add custom CSS + class
                         ui.tooltip.css({
-                            "width": "200px",
+                            "width": "280px",
+                            "max-width": "320px",
                             "background": "rgb(209, 231, 231)",
                             "font-size": "1.1em"
                         });
