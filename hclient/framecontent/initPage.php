@@ -110,14 +110,14 @@ $heuristSyncInfo = $_SESSION['heurist_sync_info'] ?? null;
 $heuristSyncDisplay = null;
 if (is_array($heuristSyncInfo)) {
     try {
-        $syncDate = new \\DateTimeImmutable($heuristSyncInfo['synced_at']);
+        $syncDate = new \DateTimeImmutable($heuristSyncInfo['synced_at']);
         $heuristSyncDisplay = [
             'date' => $syncDate->format('d M H:i'),
             'reference' => (string)($heuristSyncInfo['change_reference'] ?? ''),
             'title' => (string)($heuristSyncInfo['change_title'] ?? ''),
             'branch' => (string)($heuristSyncInfo['branch'] ?? '')
         ];
-    } catch (\\Throwable $e) {
+    } catch (\Throwable $e) {
         $heuristSyncDisplay = null;
     }
 }
