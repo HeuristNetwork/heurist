@@ -86,6 +86,43 @@ if (!$isSystemInited) {
     exit;
 }
 
+// Read the code synchronisation metadata once per session (refresh when the file changes).
+$syncInfoPath = dirname(__DIR__, 2) . '/syncInfo.json';
+if (session_status() === PHP_SESSION_ACTIVE) {
+    if (is_file($syncInfoPath)) {
+        $syncInfoMtime = filemtime($syncInfoPath);
+        if (!isset($_SESSION['heurist_sync_info_mtime'])
+            || $_SESSION['heurist_sync_info_mtime'] !== $syncInfoMtime) {
+            $syncInfoJson = file_get_contents($syncInfoPath);
+            $syncInfo = json_decode($syncInfoJson, true);
+            if (is_array($syncInfo) && !empty($syncInfo['synced_at'])) {
+                $_SESSION['heurist_sync_info'] = $syncInfo;
+                $_SESSION['heurist_sync_info_mtime'] = $syncInfoMtime;
+            } else {
+                unset($_SESSION['heurist_sync_info'], $_SESSION['heurist_sync_info_mtime']);
+            }
+        }
+    } else {
+        unset($_SESSION['heurist_sync_info'], $_SESSION['heurist_sync_info_mtime']);
+    }
+}
+$heuristSyncInfo = $_SESSION['heurist_sync_info'] ?? null;
+$heuristSyncDisplay = null;
+if (is_array($heuristSyncInfo)) {
+    try {
+        $syncDate = new \\DateTimeImmutable($heuristSyncInfo['synced_at']);
+        $heuristSyncDisplay = [
+            'date' => $syncDate->format('d M H:i'),
+            'reference' => (string)($heuristSyncInfo['change_reference'] ?? ''),
+            'title' => (string)($heuristSyncInfo['change_title'] ?? ''),
+            'branch' => (string)($heuristSyncInfo['branch'] ?? '')
+        ];
+    } catch (\\Throwable $e) {
+        $heuristSyncDisplay = null;
+    }
+}
+
+
 if (defined('IS_INDEX_PAGE')) {
 
     //verify database version against minimal required
@@ -360,6 +397,8 @@ if (!$invalid_access && (defined('CREATE_RECORDS') || defined('DELETE_RECORDS'))
 
     }
 
+
+    window.hWin.heuristSyncInfo = <?php echo json_encode($heuristSyncDisplay, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_INVALID_UTF8_SUBSTITUTE); ?>;
 
     window.onAboutInit = null;
     window.onPageInit = null; // User-defined page initialization function
