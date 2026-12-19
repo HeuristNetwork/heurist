@@ -143,8 +143,27 @@ $.widget( "heurist.controlPanel", {
         }
 
         const $version = this.div_logo.find('div.version')
-            .css('margin-right','-'+mr+'px')
-            .html('<span>v'+window.hWin.HAPI4.sysinfo.version+sUpdate+'</span>');
+            .css({
+                'display': 'flex',
+                'flex-direction': 'column',
+                'justify-content': 'center',
+                'align-items': 'flex-start',
+                'width': '48px',
+                'min-width': '48px',
+                'flex-shrink': '0',
+                'margin-right': '6px',
+                'transform': 'translateY(-1px)',
+                'white-space': 'nowrap',
+                'line-height': '10px'
+            })
+            .html('<span class="version-number">v'+window.hWin.HAPI4.sysinfo.version+sUpdate+'</span>');
+
+        $version.find('.version-number').css({
+            'display': 'block',
+            'font-size': '9px',
+            'font-weight': 'normal',
+            'white-space': 'nowrap'
+        });
 
         // Show the code synchronisation time when syncInfo.json is available.
         const syncInfo = window.heuristSyncInfo;
@@ -156,12 +175,13 @@ $.widget( "heurist.controlPanel", {
                 class: 'sync-date',
                 title: tooltip,
                 css: {
-                    'display': 'inline-block',
-                    'margin-left': '7px',
-                    'font-size': '11px',
+                    'display': 'block',
+                    'margin-left': '0',
+                    'font-size': '7px',
                     'font-weight': 'normal',
                     'white-space': 'nowrap',
-                    'cursor': 'help'
+                    'cursor': 'help',
+                    'line-height': '10px'
                 }
             }).text(syncInfo.date).appendTo($version);
         }
