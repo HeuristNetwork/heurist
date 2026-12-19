@@ -150,6 +150,9 @@ $.widget( "heurist.controlPanel", {
         // of the logo area, with the two lines left-aligned within the block.
         $version.find('.version-sync').css({
             'display': 'inline-block',
+            'position': 'relative',
+            'left': '10px',
+            'top': '5px',
             'text-align': 'left',
             'white-space': 'nowrap',
             'line-height': '10px',
