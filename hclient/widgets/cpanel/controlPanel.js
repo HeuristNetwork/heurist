@@ -143,20 +143,18 @@ $.widget( "heurist.controlPanel", {
         }
 
         const $version = this.div_logo.find('div.version')
-            .css({
-                'display': 'flex',
-                'flex-direction': 'column',
-                'justify-content': 'center',
-                'align-items': 'flex-start',
-                'width': '48px',
-                'min-width': '48px',
-                'flex-shrink': '0',
-                'margin-right': '6px',
-                'transform': 'translateY(-1px)',
-                'white-space': 'nowrap',
-                'line-height': '10px'
-            })
-            .html('<span class="version-number">v'+window.hWin.HAPI4.sysinfo.version+sUpdate+'</span>');
+            .css('margin-right','-'+mr+'px')
+            .html('<span class="version-sync"><span class="version-number">v'+window.hWin.HAPI4.sysinfo.version+sUpdate+'</span></span>');
+
+        // Keep the version block in its original position at the right edge
+        // of the logo area, with the two lines left-aligned within the block.
+        $version.find('.version-sync').css({
+            'display': 'inline-block',
+            'text-align': 'left',
+            'white-space': 'nowrap',
+            'line-height': '10px',
+            'vertical-align': 'top'
+        });
 
         $version.find('.version-number').css({
             'display': 'block',
@@ -183,7 +181,7 @@ $.widget( "heurist.controlPanel", {
                     'cursor': 'help',
                     'line-height': '10px'
                 }
-            }).text(syncInfo.date).appendTo($version);
+            }).text(syncInfo.date).appendTo($version.find('.version-sync'));
         }
 
         // Bind click events for version alert and reload actions
