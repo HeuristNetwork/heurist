@@ -86,29 +86,15 @@ if (!$isSystemInited) {
     exit;
 }
 
-// Read the code synchronisation metadata once per session (refresh when the file changes).
+// Deployment metadata belongs to this code installation, not the user session.
+// System::init() has already closed the session. Read the small JSON file
+// directly so the current deployment is shown even without an active session.
 $syncInfoPath = dirname(__DIR__, 2) . '/syncInfo.json';
-if (session_status() === PHP_SESSION_ACTIVE) {
-    if (is_file($syncInfoPath)) {
-        $syncInfoMtime = filemtime($syncInfoPath);
-        if (!isset($_SESSION['heurist_sync_info_mtime'])
-            || $_SESSION['heurist_sync_info_mtime'] !== $syncInfoMtime) {
-            $syncInfoJson = file_get_contents($syncInfoPath);
-            $syncInfo = json_decode($syncInfoJson, true);
-            if (is_array($syncInfo) && !empty($syncInfo['synced_at'])) {
-                $_SESSION['heurist_sync_info'] = $syncInfo;
-                $_SESSION['heurist_sync_info_mtime'] = $syncInfoMtime;
-            } else {
-                unset($_SESSION['heurist_sync_info'], $_SESSION['heurist_sync_info_mtime']);
-            }
-        }
-    } else {
-        unset($_SESSION['heurist_sync_info'], $_SESSION['heurist_sync_info_mtime']);
-    }
-}
-$heuristSyncInfo = $_SESSION['heurist_sync_info'] ?? null;
+$syncInfoJson = is_file($syncInfoPath) ? @file_get_contents($syncInfoPath) : false;
+$heuristSyncInfo = $syncInfoJson !== false ? json_decode($syncInfoJson, true) : null;
 $heuristSyncDisplay = null;
-if (is_array($heuristSyncInfo)) {
+if (is_array($heuristSyncInfo) && is_string($heuristSyncInfo['synced_at'] ?? null)
+    && trim($heuristSyncInfo['synced_at']) !== '') {
     try {
         $syncDate = new \DateTimeImmutable($heuristSyncInfo['synced_at']);
         $heuristSyncDisplay = [
