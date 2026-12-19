@@ -131,7 +131,7 @@ final class RecordQueryController
         if(strtolower(trim((string)($params['detail'] ?? ''))) === 'ranges'){
             // op=ranges (aggregate): record counts per range of one numeric or date field
             $options['field'] = $params['field'] ?? null;
-            foreach(array('groupby','ranges','match') as $key){
+            foreach(array('groupby', 'ranges', 'match') as $key){
                 if(array_key_exists($key, $params)){ $options[$key] = $params[$key]; }
             }
             return new SearchRequest($normalized, $options);
@@ -270,7 +270,7 @@ final class RecordQueryController
             'entity'=>$this->entity,
             'fields'=>array(
                 'headers'=>array_values(array_unique(array_merge(
-                    array('rec_ID','rec_RecTypeID','rec_Title'),
+                    array('rec_ID', 'rec_RecTypeID', 'rec_Title'),
                     $selection['headers'], $selection['virtuals'] ?? array()
                 ))),
                 'details'=>$assembler->fieldMetadata($selection, $records)

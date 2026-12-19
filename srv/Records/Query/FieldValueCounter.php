@@ -33,9 +33,9 @@ final class FieldValueCounter
 {
     public const MAX_LIMIT = 1000;
     private const ID_CHUNK_SIZE = 5000;
-    private const HEADER_FIELDS = array('rectype','owner','addedby','access','tag','title');
+    private const HEADER_FIELDS = array('rectype', 'owner', 'addedby', 'access', 'tag', 'title');
     private const DETAIL_TYPES = array(
-        'freetext','enum','relationtype','integer','float','year','date','boolean','resource','relmarker'
+        'freetext', 'enum', 'relationtype', 'integer', 'float', 'year', 'date', 'boolean', 'resource', 'relmarker'
     );
 
     /** @var QueryBuilder */

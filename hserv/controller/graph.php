@@ -25,7 +25,7 @@ if(is_readable($composerAutoload)){
 }
 
 $httpMethod = strtoupper((string)($_SERVER['REQUEST_METHOD'] ?? 'GET'));
-if(!in_array($httpMethod, array('GET','POST'), true)){
+if(!in_array($httpMethod, array('GET', 'POST'), true)){
     header('Allow: GET, POST');
     http_response_code(405);
     header(CTYPE_JSON);

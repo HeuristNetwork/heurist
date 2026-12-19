@@ -39,7 +39,7 @@ same('100', Calculation::selectTarget(array(
     candidate(2, 200, '2026-01-01 00:00:00', '2026-01-01 00:00:00')
 )), 'A date and the same date at midnight tie');
 same('200', Calculation::selectTarget(array(
-    candidate(1, 100, json_encode(array('start'=>array('earliest'=>'2025-01-01'),'end'=>array('latest'=>'2028-01-01')))),
+    candidate(1, 100, json_encode(array('start'=>array('earliest'=>'2025-01-01'), 'end'=>array('latest'=>'2028-01-01')))),
     candidate(2, 200, '2026-01-01')
 )), 'A date range uses its earliest bound');
 $ties = array(candidate(1, 100, '2026-01-01'), candidate(2, 200, '2026-01-01'));

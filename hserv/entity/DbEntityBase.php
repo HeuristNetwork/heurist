@@ -352,7 +352,7 @@ abstract class DbEntityBase
         if($entity_name!='defRecTypes'){
             $this->system->addError(HEURIST_INVALID_REQUEST, 'Entity parameter is wrong or not defined');
             $res = false;
-        }elseif($folder==null || !in_array($folder, array('datatable','csvexport','crosstabs'))){
+        }elseif($folder==null || !in_array($folder, array('datatable', 'csvexport', 'crosstabs'))){
             $this->system->addError(HEURIST_INVALID_REQUEST, 'Folder parameter is wrong or not defined');
             $res = false;
         }else{
@@ -377,7 +377,7 @@ abstract class DbEntityBase
                     }
                     $res = folderContent($dirs, 'cfg');
                 }else{
-                    $res = array('count'=>0,'reccount'=>0,'order'=>array());
+                    $res = array('count'=>0, 'reccount'=>0, 'order'=>array());
                 }
             }else{
                 $res = folderContent($path, 'cfg');
@@ -546,7 +546,7 @@ abstract class DbEntityBase
                 $res = $this->batch_action();
                 if($res &&
                     !(@$this->data['get_translations'] ||
-                    in_array($this->config['entityName'],array('defRecTypes','defDetailTypes','defTerms','defRecTypes'))))
+                    in_array($this->config['entityName'],array('defRecTypes', 'defDetailTypes', 'defTerms', 'defRecTypes'))))
                 {
                         $this->_cleanDbDefCache();
                 }
@@ -571,7 +571,7 @@ abstract class DbEntityBase
     private function _cleanDbDefCache(){
 
         if(is_array($this->config) &&
-            in_array($this->config['tablePrefix'], array('rty','dty','rst','trm','rtg','dtg','vcg','swf','cfn')))
+            in_array($this->config['tablePrefix'], array('rty', 'dty', 'rst', 'trm', 'rtg', 'dtg', 'vcg', 'swf', 'cfn')))
         { //affected entity
             $this->system->cleanDefCache();
         }

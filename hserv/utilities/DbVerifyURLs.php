@@ -241,7 +241,7 @@ class DbVerifyURLs {
 
         $this->results['record_bad'] = count($this->results['record']);
 
-        foreach(array('text','file') as $key){
+        foreach(array('text', 'file') as $key){
             $this->results[$key.'_bad'] = 0;
             if(array_key_exists($key, $this->results) && is_array($this->results[$key])){
                 foreach($this->results[$key] as $recId=>$fields){
@@ -273,14 +273,14 @@ class DbVerifyURLs {
         $csv_enclosure = '"';
 
         $fd = fopen(TEMP_MEMORY, 'w');//less than 1MB in memory otherwise as temp file
-        fputcsv($fd, array('rec_ID','dty_ID','URL'), $csv_delimiter, $csv_enclosure, '\\');
+        fputcsv($fd, array('rec_ID', 'dty_ID', 'URL'), $csv_delimiter, $csv_enclosure, '\\');
 
 
         foreach($this->results['record'] as $recId=>$url){
             fputcsv($fd, array($recId, 0, $url), $csv_delimiter, $csv_enclosure, '\\');
         }
 
-        foreach(array('text','file') as $key){
+        foreach(array('text', 'file') as $key){
             if(array_key_exists($key, $this->results) && is_array($this->results[$key])){
                 foreach($this->results[$key] as $recId=>$fields){
                     foreach($fields as $detailTypeId=>$urls){
@@ -319,7 +319,7 @@ class DbVerifyURLs {
     'file' => [],    // Broken external file URLs
     'curl' => ''     //fatal CURL error message - not used
 */        
-        foreach(array('record','text','file') as $key){
+        foreach(array('record', 'text', 'file') as $key){
             $this->results['session_processed_'.$key] = 0;
             $this->results['session_bad_'.$key] = 0;
             if(!array_key_exists($key, $this->results)){

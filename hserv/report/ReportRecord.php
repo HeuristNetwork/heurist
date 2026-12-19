@@ -1300,7 +1300,7 @@ class ReportRecord
         }
 
         //find record type structure
-        $defRecStructure = new DbDefRecStructure($this->system, array('details'=>'listshort','rst_RecTypeID'=>$rty_ID));
+        $defRecStructure = new DbDefRecStructure($this->system, array('details'=>'listshort', 'rst_RecTypeID'=>$rty_ID));
         $structure = $defRecStructure->search();
 
         if(!$structure || @$structure['reccount']==0){ //not found

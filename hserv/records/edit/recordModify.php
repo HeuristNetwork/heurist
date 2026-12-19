@@ -3046,7 +3046,7 @@ function _prepareDetails($system, $rectype, $record, $validation_mode, $recID, $
 
                         if($det_types[$dtyID]=="freetext"){ //remove non standard attributes
                         //(\w+)
-                        $allowed = array('src','class','style','href');
+                        $allowed = array('src', 'class', 'style', 'href');
                         $allowed2 = implode('=|',$allowed).'=';
                         $regex = ')[^>]))*((?:';
                         $allowed = implode('|',$allowed);
@@ -3080,16 +3080,12 @@ $dtl_Value = preg_replace('#<([A-Z][A-Z0-9]*)(\s*)(?:(?:(?:(?!'.$allowed2.$regex
                         $uninterpretable_marker = ' (ambiguous or uninterpretable)';
                         $is_marked_import_date = $modeImport>0 && is_string($dtl_Value)
                             && substr($dtl_Value, -strlen($uninterpretable_marker)) === $uninterpretable_marker;
-                        // MODIFIED for CSV import: ImportDate has already validated and
-                        // canonicalised JSON temporals. Re-parsing them here can fail in
-                        // the legacy Temporal parser and is unnecessary.
+                        // JSON temporals prepared by ImportDate have no estMinDate/estMaxDate:
+                        // they must be converted here as well, otherwise recDetailsDateIndex gets 0
+                        // and the record is not found or sorted by date. A failure is caught below.
                         $has_import_source_annotation = $modeImport>0
                             && @$dval['dtl_Annotation'] !== null;
-                        $trimmed_import_date = is_string($dtl_Value) ? ltrim($dtl_Value) : '';
-                        $is_prepared_import_temporal = $has_import_source_annotation
-                            && ($trimmed_import_date !== '')
-                            && ($trimmed_import_date[0] === '{' || $trimmed_import_date[0] === '[');
-                        if(!$is_marked_import_date && !$is_prepared_import_temporal){
+                        if(!$is_marked_import_date){
                             try{
                                 $dtl_Value = Temporal::getValueForRecDetails( $dtl_Value, $useNewTemporalFormatInRecDetails );
                             }catch(\Throwable $date_conversion_error){

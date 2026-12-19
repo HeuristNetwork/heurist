@@ -84,7 +84,7 @@ class UArchive {
                 }
 
                 $entry_idx = 0;
-                $do_not_compress = array('jpg','jpeg','jfif','jpe','gif','png','mp3','mp4','mpg','mpeg','tif','tiff','zip','gzip','kmz','tar');
+                $do_not_compress = array('jpg', 'jpeg', 'jfif', 'jpe', 'gif', 'png', 'mp3', 'mp4', 'mpg', 'mpeg', 'tif', 'tiff', 'zip', 'gzip', 'kmz', 'tar');
 
                 $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($source), \RecursiveIteratorIterator::SELF_FIRST);
 

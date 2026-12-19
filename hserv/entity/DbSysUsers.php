@@ -480,7 +480,7 @@ class DbSysUsers extends DbEntityBase
         $this->recordIDs = null; //reset to obtain ids from $data
 
         $this->foreignChecks = array(
-            array('SELECT FIND_IN_SET(2, "#IDS#")','Cannot remove "Database Owner" user'),
+            array('SELECT FIND_IN_SET(2, "#IDS#")', 'Cannot remove "Database Owner" user'),
             array('SELECT count(rec_ID) FROM Records WHERE rec_FlagTemporary=0 AND rec_OwnerUGrpID IN (#IDS#) LIMIT 1',
                 'Deleting User with existing Records not allowed')
         );

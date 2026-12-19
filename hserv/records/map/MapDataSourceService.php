@@ -80,7 +80,7 @@ class MapDataSourceService
         if($format === ''){
             $format = 'source';
         }
-        if(!in_array($format, array('geojson','rawfile','source'), true)){
+        if(!in_array($format, array('geojson', 'rawfile', 'source'), true)){
             throw new \InvalidArgumentException('Unsupported map data output format: '.$format);
         }
 
@@ -137,13 +137,13 @@ class MapDataSourceService
 
         $mime = strtolower(trim((string)$mimeType));
         if(in_array($mime, array('application/vnd.google-earth.kmz'), true)){ return 'kmz'; }
-        if(in_array($mime, array('application/zip','application/x-zip-compressed','multipart/x-zip'), true)){
+        if(in_array($mime, array('application/zip', 'application/x-zip-compressed', 'multipart/x-zip'), true)){
             return $preferKml ? 'kmz' : 'zip';
         }
-        if(in_array($mime, array('application/vnd.google-earth.kml+xml','application/kml+xml'), true)){ return 'kml'; }
-        if(in_array($mime, array('text/tab-separated-values','text/tsv','application/tsv'), true)){ return 'tsv'; }
-        if(in_array($mime, array('text/csv','application/csv','application/vnd.ms-excel'), true)){ return 'csv'; }
-        if(in_array($mime, array('application/geo+json','application/json','text/geojson'), true)){ return 'geojson'; }
+        if(in_array($mime, array('application/vnd.google-earth.kml+xml', 'application/kml+xml'), true)){ return 'kml'; }
+        if(in_array($mime, array('text/tab-separated-values', 'text/tsv', 'application/tsv'), true)){ return 'tsv'; }
+        if(in_array($mime, array('text/csv', 'application/csv', 'application/vnd.ms-excel'), true)){ return 'csv'; }
+        if(in_array($mime, array('application/geo+json', 'application/json', 'text/geojson'), true)){ return 'geojson'; }
 
         if(is_string($content) && $content !== ''){
             $trimmed = ltrim($content);
@@ -158,8 +158,8 @@ class MapDataSourceService
                     && (
                         isset($json['features'])
                         || in_array($json['type'] ?? null, array(
-                            'FeatureCollection','Feature','Point','MultiPoint',
-                            'LineString','MultiLineString','Polygon','MultiPolygon',
+                            'FeatureCollection', 'Feature', 'Point', 'MultiPoint',
+                            'LineString', 'MultiLineString', 'Polygon', 'MultiPolygon',
                             'GeometryCollection'
                         ), true)
                     )
@@ -214,10 +214,10 @@ class MapDataSourceService
 
         return array(
             'longitude' => $find(array(
-                'longitude','long','lon','lng','longitud','x','easting','east'
+                'longitude', 'long', 'lon', 'lng', 'longitud', 'x', 'easting', 'east'
             )),
             'latitude' => $find(array(
-                'latitude','lattitude','lat','latitud','y','northing','north'
+                'latitude', 'lattitude', 'lat', 'latitud', 'y', 'northing', 'north'
             ))
         );
     }
@@ -408,7 +408,7 @@ class MapDataSourceService
         if(empty($mapping[DT_NAME])){
             $mapping[DT_NAME] = $this->detectHeader(
                 $parsed['fields'],
-                array('name','title','label')
+                array('name', 'title', 'label')
             );
         }
 

@@ -233,7 +233,7 @@ final class RecordResolver
                 $fmt = 'html';
             }
         }
-        if(!in_array($fmt, array('html','xml','json'), true)){
+        if(!in_array($fmt, array('html', 'xml', 'json'), true)){
             $fmt = 'html';
         }
 

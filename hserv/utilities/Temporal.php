@@ -164,7 +164,7 @@ class Temporal {
                 return null;
             }
 
-            $res = array($minmax[0],'','',$minmax[1],$this->toReadableExt('',true), 0, 0, 0);
+            $res = array($minmax[0], '', '', $minmax[1], $this->toReadableExt('',true), 0, 0, 0);
 
             $date = $this->tDate;
 
@@ -265,7 +265,7 @@ class Temporal {
                             if(@$timespan['timestamp']){
                                 $timespan['timestamp']['circa'] = true;
                             }elseif(@$timespan['start']){
-                                $timespan = array('timestamp' => array('in'=>$timespan['start']['earliest'],'type'=>'s', 'circa'=>true));
+                                $timespan = array('timestamp' => array('in'=>$timespan['start']['earliest'], 'type'=>'s', 'circa'=>true));
                             }
                         }
                     }
@@ -292,7 +292,7 @@ class Temporal {
                                 || strtolower($matches[0][0])=='avant');
 
                             if(@$timespan['start']){
-                                $timespan = array('timestamp' => array('in'=>$is_before?$timespan['start']['earliest']:$timespan['end']['latest'],'type'=>'s'));
+                                $timespan = array('timestamp' => array('in'=>$is_before?$timespan['start']['earliest']:$timespan['end']['latest'], 'type'=>'s'));
                             }
 
                             if(@$timespan['timestamp']){
@@ -310,7 +310,7 @@ class Temporal {
 
                 if(!$timespan){
 
-                    $seps = array('à','.','/','to',',');
+                    $seps = array('à', '.', '/', 'to', ',');
 
                     if(preg_match('/à|\.|\/|to|,/i', $value)){
 
@@ -353,11 +353,11 @@ class Temporal {
                         }
                     }
 
-                    $seps = array('à','.','/','to','-',',');
+                    $seps = array('à', '.', '/', 'to', '-', ',');
 
                     if($matches && is_array(@$matches[0]) && count($matches[0])==3 && in_array($matches[0][1],$seps) ){
 
-                        $values = array($matches[0][0],$matches[0][2]);
+                        $values = array($matches[0][0], $matches[0][2]);
 
                         if( (strlen($values[0])>2 && strlen($values[1])>2)
                         || $is_for_search ) {
@@ -467,7 +467,7 @@ class Temporal {
 
                         break;
                     case 'f'://fuzzy
-                        $timespan = array('timestamp'=>array('in'=>@$tDate['DAT'],'deviation'=>$tDate['RNG'], 'type'=>'f'));
+                        $timespan = array('timestamp'=>array('in'=>@$tDate['DAT'], 'deviation'=>$tDate['RNG'], 'type'=>'f'));
 
                         break;
                     case 'c'://carbon

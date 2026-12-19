@@ -205,7 +205,7 @@ class ReportExecute
         $this->system->session()->close();
 
         $this->outputmode = isset($params['mode']) ? preg_replace('/[^a-z]/', "", $params["mode"]) : 'html';
-        $allowed_exts = array('html','js','txt','text','csv','xml','json','css');
+        $allowed_exts = array('html', 'js', 'txt', 'text', 'csv', 'xml', 'json', 'css');
         $idx = array_search($this->outputmode, $allowed_exts);
         $this->outputmode = ($idx>=0)?$allowed_exts[intval($idx)]:'html';
 

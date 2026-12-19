@@ -53,18 +53,18 @@ final class QueryValueResolver
             $value = $predicate[$key];
             list($base, $suffix) = $this->parser->predicateParts($key);
 
-            if(in_array($base, array('t','type','typeid','typename'), true)){
+            if(in_array($base, array('t', 'type', 'typeid', 'typename'), true)){
                 $value = $this->resolveRecordTypes($value);
-            }elseif(in_array($base, array('user','usr','ws','workset','owner','workgroup','wg','addedby'), true)){
+            }elseif(in_array($base, array('user', 'usr', 'ws', 'workset', 'owner', 'workgroup', 'wg', 'addedby'), true)){
                 $value = $this->resolveUser($value);
-            }elseif(in_array($base, array('sortby','sort','s'), true)){
+            }elseif(in_array($base, array('sortby', 'sort', 's'), true)){
                 $value = $this->resolveSortFields($value, $types);
             }
 
             if($this->isFieldPredicate($base) && $suffix !== ''){
                 list($fieldName, $qualifier) = $this->splitFieldSuffix($suffix);
                 // geo:within / geo:intersects carry a match mode, not a field name
-                $isGeoMode = $base === 'geo' && in_array(strtolower($fieldName), array('within','intersects'), true);
+                $isGeoMode = $base === 'geo' && in_array(strtolower($fieldName), array('within', 'intersects'), true);
                 if(!ctype_digit($fieldName) && !$isGeoMode){
                     $fieldId = $this->resolveField($fieldName, $types);
                     $suffix = (string)$fieldId.($qualifier === '' ? '' : ':'.$qualifier);
@@ -89,7 +89,7 @@ final class QueryValueResolver
                 }
             }
 
-            if(in_array($base, array('all','any','not'), true) && is_array($value)){
+            if(in_array($base, array('all', 'any', 'not'), true) && is_array($value)){
                 $value = $this->resolveGroup($this->parser->normalizeQueryArray($value), $types);
             }elseif($this->isNestedLink($base, $value)){
                 $value = $this->resolveGroup($this->parser->normalizeQueryArray($value), array());
@@ -105,7 +105,7 @@ final class QueryValueResolver
         foreach($group as $predicate){
             $key = (string)array_keys($predicate)[0];
             list($base) = $this->parser->predicateParts($key);
-            if(in_array($base, array('t','type','typeid','typename'), true)){
+            if(in_array($base, array('t', 'type', 'typeid', 'typename'), true)){
                 $resolved = $this->resolveRecordTypes($predicate[$key]);
                 if(is_string($resolved) && strpos($resolved, '-') === 0){ continue; } // excluded types
                 $types = array_merge($types, is_array($resolved) ? $resolved : array($resolved));
@@ -135,7 +135,7 @@ final class QueryValueResolver
                 continue;
             }
             $rows = $this->definitions->findRectypes($item);
-            $row = $this->uniqueMatch($rows, 'record type', $item, 0, array(1,2));
+            $row = $this->uniqueMatch($rows, 'record type', $item, 0, array(1, 2));
             $ids[] = intval($row[0]);
         }
         $ids = array_values(array_unique($ids));
@@ -150,7 +150,7 @@ final class QueryValueResolver
         if(empty($rows) && !empty($recordTypes)){
             throw new QueryValidationException('Field "'.$name.'" is not present in record type(s) '.implode(', ', $recordTypes));
         }
-        $row = $this->uniqueMatch($rows, 'field', $name, 0, array(1,2));
+        $row = $this->uniqueMatch($rows, 'field', $name, 0, array(1, 2));
         return $this->cache[$cacheKey] = intval($row[0]);
     }
 
@@ -163,7 +163,7 @@ final class QueryValueResolver
         }
         $negative = strpos($item, '-') === 0;
         $lookup = $negative ? substr($item, 1) : $item;
-        if($lookup === '' || ctype_digit($lookup) || in_array(strtolower($lookup), array('current','currentuser','current_user'), true)){
+        if($lookup === '' || ctype_digit($lookup) || in_array(strtolower($lookup), array('current', 'currentuser', 'current_user'), true)){
             return $value;
         }
         $rows = UserGroupRepository::shared($this->database)->findByName($lookup);
@@ -215,7 +215,7 @@ final class QueryValueResolver
         // no such term: the compiler compares the labels and finds no records - an empty
         // result, not an invalid query (2026-10-17)
         if(empty($rows)){ return $value; }
-        $row = $this->uniqueMatch($rows, 'term for field '.$fieldId, $label, 0, array(1,2));
+        $row = $this->uniqueMatch($rows, 'term for field '.$fieldId, $label, 0, array(1, 2));
         return $operator === '' ? intval($row[0]) : $operator.(string)intval($row[0]);
     }
 
@@ -285,10 +285,10 @@ final class QueryValueResolver
     }
     private function isFieldPredicate(string $base): bool
     {
-        return in_array($base, array('f','field','fc','count','cnt','geo','file','lt','linked_to','linkedto','lf','linked_from','linkedfrom','rt','related_to','relatedto','rf','related_from','relatedfrom','related','relf','r'), true);
+        return in_array($base, array('f', 'field', 'fc', 'count', 'cnt', 'geo', 'file', 'lt', 'linked_to', 'linkedto', 'lf', 'linked_from', 'linkedfrom', 'rt', 'related_to', 'relatedto', 'rf', 'related_from', 'relatedfrom', 'related', 'relf', 'r'), true);
     }
     private function isNestedLink(string $base, $value): bool
     {
-        return is_array($value) && in_array($base, array('lt','linked_to','linkedto','lf','linked_from','linkedfrom','rt','related_to','relatedto','rf','related_from','relatedfrom','related','links','connected'), true);
+        return is_array($value) && in_array($base, array('lt', 'linked_to', 'linkedto', 'lf', 'linked_from', 'linkedfrom', 'rt', 'related_to', 'relatedto', 'rf', 'related_from', 'relatedfrom', 'related', 'links', 'connected'), true);
     }
 }

@@ -674,30 +674,30 @@ class System {
         //const name, description, allow webaccess, for backup
         $folders = array();
 
-        $folders['filethumbs']   = array('THUMB','used to store thumbnails for uploaded files', $allowWebAccessThumbnails, true);
-        $folders['hml-output']   = array('HML','used to write published records as hml files', true);
-        $folders['html-output']  = array('HTML','used to write published records as generic html files', true);
-        $folders['smarty-templates']  = array('SMARTY_TEMPLATES','', false, true);
-        $folders['settings']      = array('SETTING','', false, true);
+        $folders['filethumbs']   = array('THUMB', 'used to store thumbnails for uploaded files', $allowWebAccessThumbnails, true);
+        $folders['hml-output']   = array('HML', 'used to write published records as hml files', true);
+        $folders['html-output']  = array('HTML', 'used to write published records as generic html files', true);
+        $folders['smarty-templates']  = array('SMARTY_TEMPLATES', '', false, true);
+        $folders['settings']      = array('SETTING', '', false, true);
         // do not create constant (if name is empty)
-        $folders['xsl-templates'] = array('XSL_TEMPLATES','', false, true);
+        $folders['xsl-templates'] = array('XSL_TEMPLATES', '', false, true);
         $folders['prepared-parameters'] = ['PREPARED_PARAMS', 'prepared parameters that will be used more than once (either permanent or long-lived)', false, true];
 
 
         if(!$is_for_backup)
         {
-            $folders['file_uploads'] = array('FILES','used to store uploaded files by default');
+            $folders['file_uploads'] = array('FILES', 'used to store uploaded files by default');
             //besides we have HEURIST_SCRATCHSPACE_DIR == sys temp dir
-            $folders['scratch']      = array('SCRATCH','used to store temporary files', false);
+            $folders['scratch']      = array('SCRATCH', 'used to store temporary files', false);
 
-            $folders['generated-reports'] = array(null,'used to write generated reports');
-            $folders['entity']        = array(null,'used to store icons and images for record types users,groups,terms', $allowWebAccessEntityFiles);
-            $folders['backup']        = array(null,'used to write files for user data dump');
-            $folders['uploaded_tilestacks'] = array('TILESTACKS','used to store uploaded map tiles', true, false);
+            $folders['generated-reports'] = array(null, 'used to write generated reports');
+            $folders['entity']        = array(null, 'used to store icons and images for record types users,groups,terms', $allowWebAccessEntityFiles);
+            $folders['backup']        = array(null, 'used to write files for user data dump');
+            $folders['uploaded_tilestacks'] = array('TILESTACKS', 'used to store uploaded map tiles', true, false);
             //since 2023-06-02 $folders['documentation'] = array('','', false, false);
-            $folders['faims']    = array('','');
-            $folders['blurredimagescache'] = array(null,'(for blurred due to visibility settings)', true, false);
-            $folders['webimagecache'] = array(null,'(for cached web images)', true, false);
+            $folders['faims']    = array('', '');
+            $folders['blurredimagescache'] = array(null, '(for blurred due to visibility settings)', true, false);
+            $folders['webimagecache'] = array(null, '(for cached web images)', true, false);
         }
 
 
@@ -1145,7 +1145,7 @@ class System {
         .' <'.@$this->currentUser['ugr_eMail'].'>';
 
         //clear sensetive info
-        $sensetive = array('pwd','','chpwd','create_pwd','usrPassword','password');
+        $sensetive = array('pwd', '', 'chpwd', 'create_pwd', 'usrPassword', 'password');
         array_walk($sensetive,function($key){
             if(array_key_exists($key,$_REQUEST)){
                 unset($_REQUEST[$key]);
@@ -1286,7 +1286,7 @@ class System {
      */
     public function getTotalRecordsAndDashboard(){
 
-        if( !$this->mysqli ){ return array(0,0,0); }
+        if( !$this->mysqli ){ return array(0, 0, 0); }
 
 
         $db_total_records = 0;

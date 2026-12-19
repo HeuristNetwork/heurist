@@ -370,7 +370,7 @@ class DbVerify {
         }
 
         // Return the status and message as an associative array.
-        return array('status'=>$resStatus,'message'=>$resMsg);
+        return array('status'=>$resStatus, 'message'=>$resMsg);
     }
 
     /**
@@ -553,7 +553,7 @@ class DbVerify {
             }
         }
 
-        return array('status'=>$resStatus,'message'=>$resMsg);
+        return array('status'=>$resStatus, 'message'=>$resMsg);
     }
 
     /**
@@ -602,7 +602,7 @@ class DbVerify {
 
                 $resMsg = $k.' field'.($k>1?'s have':' has')
                 .' been repaired. If you have unsaved data in an edit form, save your changes and reload the page to apply revised/corrected field definitions';
-                return array('status'=>true,'message'=>DIV_S.$resMsg.$resMsgSuccess);
+                return array('status'=>true, 'message'=>DIV_S.$resMsg.$resMsgSuccess);
 
             } catch (\Exception $e) {
                 $resMsg = '<div class="error">SQL error updating field type '.$e->getMessage().DIV_E;
@@ -648,7 +648,7 @@ class DbVerify {
 
         foreach ($fieldList as $row) {
             $query="UPDATE defDetailTypes SET $column=? WHERE dty_ID=".intval($row['dty_ID']);
-            $res = mysql__exec_param_query($this->mysqli, $query, array('s',$row[$validField]), true );
+            $res = mysql__exec_param_query($this->mysqli, $query, array('s', $row[$validField]), true );
             if(is_string($res)){
                 throw new \Exception($row['dty_ID'] . ". Error: $res");
             }
@@ -757,7 +757,7 @@ class DbVerify {
             $resMsg = '<h3 class="res-valid">OK: All default values in record type structures are valid</h3>';
         }
 
-        return array('status'=>$resStatus,'message'=>$resMsg);
+        return array('status'=>$resStatus, 'message'=>$resMsg);
     }
 
 
@@ -859,7 +859,7 @@ class DbVerify {
             $resMsg = $this->_outStreamRes();
         }
 
-        return array('status'=>$resStatus,'message'=>$resMsg);
+        return array('status'=>$resStatus, 'message'=>$resMsg);
     }
 
     /**
@@ -910,7 +910,7 @@ class DbVerify {
             $resMsg = $this->_outStreamRes();
         }
 
-        return array('status'=>$resStatus,'message'=>$resMsg);
+        return array('status'=>$resStatus, 'message'=>$resMsg);
     }
 
 
@@ -1237,7 +1237,7 @@ ORDER BY child.dtl_RecID";
 
         }
 
-        return array('status'=>$resStatus,'message'=>$resMsg);
+        return array('status'=>$resStatus, 'message'=>$resMsg);
     }
 
     /**
@@ -1312,7 +1312,7 @@ ORDER BY child.dtl_RecID";
             $resMsg = $this->_outStreamRes();
         }
 
-        return array('status'=>$resStatus,'message'=>$resMsg);
+        return array('status'=>$resStatus, 'message'=>$resMsg);
     }
 
     /**
@@ -1391,7 +1391,7 @@ ORDER BY child.dtl_RecID";
         }
 
 
-        return array('status'=>$resStatus,'message'=>$resMsg);
+        return array('status'=>$resStatus, 'message'=>$resMsg);
     }
 
     /**
@@ -1441,7 +1441,7 @@ ORDER BY child.dtl_RecID";
 
         }
 
-        return array('status'=>$resStatus,'message'=>$resMsg);
+        return array('status'=>$resStatus, 'message'=>$resMsg);
     }
 
     /**
@@ -1655,7 +1655,7 @@ ORDER BY child.dtl_RecID";
             $resMsg = $this->_outStreamRes();
         }
 
-        return array('status'=>$resStatus,'message'=>$resMsg);
+        return array('status'=>$resStatus, 'message'=>$resMsg);
     }
 
     /**
@@ -1721,7 +1721,7 @@ ORDER BY child.dtl_RecID";
         }
 
 
-        return array('status'=>$resStatus,'message'=>$resMsg);
+        return array('status'=>$resStatus, 'message'=>$resMsg);
     }
 
     /**
@@ -1742,8 +1742,8 @@ ORDER BY child.dtl_RecID";
         $mysqli = $this->mysqli;
 
 
-        $invalidChars = array(chr(0),chr(1),chr(2),chr(3),chr(4),chr(5),chr(6),chr(7),chr(8),chr(11),chr(12),chr(14),chr(15),chr(16),chr(17),chr(18),chr(19),chr(20),chr(21),chr(22),chr(23),chr(24),chr(25),chr(26),chr(27),chr(28),chr(29),chr(30),chr(31));// invalid chars that need to be stripped from the data.
-        $replacements = array("?","?","?","?","?","?","?","?","?","?","?","?","?","?","?","?","?","?","?","?","?","?","?"," ","?","?","?","?","?");
+        $invalidChars = array(chr(0), chr(1), chr(2), chr(3), chr(4), chr(5), chr(6), chr(7), chr(8), chr(11), chr(12), chr(14), chr(15), chr(16), chr(17), chr(18), chr(19), chr(20), chr(21), chr(22), chr(23), chr(24), chr(25), chr(26), chr(27), chr(28), chr(29), chr(30), chr(31));// invalid chars that need to be stripped from the data.
+        $replacements = array("?", "?", "?", "?", "?", "?", "?", "?", "?", "?", "?", "?", "?", "?", "?", "?", "?", "?", "?", "?", "?", "?", "?", " ", "?", "?", "?", "?", "?");
         $charlist = implode('',$invalidChars);
 
         $now = date(DATE_8601);
@@ -1871,7 +1871,7 @@ ORDER BY child.dtl_RecID";
 
         if($this->keep_autocommit===true) {$mysqli->autocommit(true);}
 
-        return array('status'=>$resStatus,'message'=>$resMsg);
+        return array('status'=>$resStatus, 'message'=>$resMsg);
     }
 
     /**
@@ -2490,7 +2490,7 @@ ORDER BY child.dtl_RecID";
                     if($new_val != $org_val){ // update existing value
 
                         $upd_query = 'UPDATE recDetails SET dtl_Value = ? WHERE dtl_ID = ' . intval($row['dtl_ID']);
-                        mysql__exec_param_query($mysqli,$upd_query,array('s',$new_val));
+                        mysql__exec_param_query($mysqli,$upd_query,array('s', $new_val));
 
                         if($fixed_multi && !in_array($rec_id, $fixed2)){
                             $fixed2[] = $rec_id;
@@ -3013,7 +3013,7 @@ FIXMSG
                         if($row['new_value']!=null && $row['new_value']!=''){
 
                             $query = 'update recDetails set dtl_Value=? where dtl_ID='.intval($row['dtl_ID']);
-                            mysql__exec_param_query($mysqli, $query, array('s',$row['new_value']), false );
+                            mysql__exec_param_query($mysqli, $query, array('s', $row['new_value']), false );
 
                             $row['dtl_Value'] .= " <span style=\"color:green\">changed to {$row['new_value']}</span>";
                         }else{

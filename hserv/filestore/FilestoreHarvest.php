@@ -49,7 +49,7 @@ class FilestoreHarvest
 
         $this->rep_counter = null;
         $this->rep_issues = null;
-        $this->reg_info = array('reg'=>array(),'nonreg'=>array());
+        $this->reg_info = array('reg'=>array(), 'nonreg'=>array());
     }
 
     //
@@ -202,7 +202,7 @@ class FilestoreHarvest
      */
     public function doHarvest($dirs_and_exts, $is_report, $imode, $allowed_system_folders=null) {
 
-        $this->reg_info = array('reg'=>array(),'nonreg'=>array());
+        $this->reg_info = array('reg'=>array(), 'nonreg'=>array());
 
         if($allowed_system_folders==null){
             $allowed_system_folders = ['file_uploads'];

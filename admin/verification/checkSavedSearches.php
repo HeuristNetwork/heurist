@@ -39,7 +39,7 @@ $mysqli = $system->getMysqli();
 $databases = mysql__getdatabases4($mysqli);
 
 // Generic record fields
-$rec_meta = array('title','typeid','typename','added','modified','addedby','url','notes','owner','access','tag');
+$rec_meta = array('title', 'typeid', 'typename', 'added', 'modified', 'addedby', 'url', 'notes', 'owner', 'access', 'tag');
 
 $databases = array_map('htmlentities', $databases);
 

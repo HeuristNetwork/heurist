@@ -69,7 +69,7 @@ function heurist_legacy_contains_sql($db, $column, $text, $table){
         return null;
     }
 
-    if(!in_array($table, array('Records','recDetails'), true)) { return null; }
+    if(!in_array($table, array('Records', 'recDetails'), true)) { return null; }
     $name = $table==='Records' ? 'rec_Title' : 'dtl_Value';
     if(!preg_match('/(?:^|\.)'.preg_quote($name, '/').'$/', $column)){ return null; }
     $key = $table.'.'.$name;
@@ -82,7 +82,7 @@ function heurist_legacy_contains_sql($db, $column, $text, $table){
     }
     if(!$indexCache[$key]){ return null; }
     preg_match_all('/(\w+)/u', trim($text), $matches);
-    $stopwords = array('a','about','an','are','as','at','be','by','com','de','en','for','from','how','i','in','is','it','la','of','on','or','that','the','this','to','und','was','what','when','where','who','will','with','www');
+    $stopwords = array('a', 'about', 'an', 'are', 'as', 'at', 'be', 'by', 'com', 'de', 'en', 'for', 'from', 'how', 'i', 'in', 'is', 'it', 'la', 'of', 'on', 'or', 'that', 'the', 'this', 'to', 'und', 'was', 'what', 'when', 'where', 'who', 'will', 'with', 'www');
     $words = array();
     foreach($matches[0] as $word){
         $len = strlen($word);
@@ -419,7 +419,7 @@ function parse_query($search_domain, $text, $sort_order, $parentquery, $currUser
     // divide the query into dbl-quoted and other (note a dash(-) in front of a string is preserved and means negate)
     preg_match_all('/(-?"[^"]+")|([^" ]+)/',$text,$matches);
     $preProcessedQuery = "";
-    $connectors = array(":",">","<","=",",");
+    $connectors = array(":", ">", "<", "=", ",");
     foreach ($matches[0] as $queryPart) {
         //if the query part is not a dbl-quoted string (ignoring a preceeding dash and spaces)
         //necessary since we want double quotes to allow all characters
@@ -671,7 +671,7 @@ class Query {
                 // Negation for visibility types is noted as not implemented in the original comment.
                 $visibility_type = substr($visibility_type, 1);
             }
-            if(in_array($visibility_type,array('viewable','hidden','pending','public')))
+            if(in_array($visibility_type,array('viewable', 'hidden', 'pending', 'public')))
             {
                 $this->recVisibilityType = $visibility_type;
             }
@@ -1281,10 +1281,10 @@ class SortPhrase {
                         return array("$bd_name.dtl_Value".$scending, "$bd_name.dtl_Value".$scending,
                             "left join recDetails $bd_name on $bd_name.dtl_RecID=rec_ID and dtl_DetailTypeID=$field_id ");
                     } elseif($baseType == "integer"){//sort field is an integer so need to cast in order to get numeric sorting
-                        return array(" cast(dtl_Value as unsigned)".$scending,"dtl_Value is integer",
+                        return array(" cast(dtl_Value as unsigned)".$scending, "dtl_Value is integer",
                             "left join recDetails dtlInt on dtlInt.dtl_RecID=rec_ID and dtlInt.dtl_DetailTypeID=$field_id ");
                     } elseif($baseType == "float"){//sort field is an numeric so need to cast in order to get numeric sorting
-                        return array(" cast(dtl_Value as decimal)".$scending,"dtl_Value is decimal",
+                        return array(" cast(dtl_Value as decimal)".$scending, "dtl_Value is decimal",
                             "left join recDetails dtlInt on dtlInt.dtl_RecID=rec_ID and dtlInt.dtl_DetailTypeID=$field_id ");
                     } else {
                         // have to introduce a defDetailTypes join to ensure that we only use the linked resource's
@@ -1310,11 +1310,11 @@ class SortPhrase {
                             "left join defDetailTypes bdt$bd_name on bdt$bd_name.dty_Name='".$mysqli->real_escape_string($field_name)."' "
                             ."left join recDetails $bd_name on $bd_name.dtl_RecID=rec_ID and $bd_name.dtl_DetailTypeID=bdt$bd_name.dty_ID ");
                     } elseif($baseType == "integer"){//sort field is an integer so need to cast in order to get numeric sorting
-                        return array(" cast(dtl_Value as decimal)".$scending,"dtl_Value is decimal",
+                        return array(" cast(dtl_Value as decimal)".$scending, "dtl_Value is decimal",
                             "left join defDetailTypes bdtInt on bdtInt.dty_Name='".$mysqli->real_escape_string($field_name)."' "
                             ."left join recDetails dtlInt on dtlInt.dtl_RecID=rec_ID and dtlInt.dtl_DetailTypeID=bdtInt.dty_ID ");
                     } elseif($baseType == "float"){//sort field is an numeric so need to cast in order to get numeric sorting
-                        return array(" cast(dtl_Value as unsigned)".$scending,"dtl_Value is integer",
+                        return array(" cast(dtl_Value as unsigned)".$scending, "dtl_Value is integer",
                             "left join defDetailTypes bdtInt on bdtInt.dty_Name='".$mysqli->real_escape_string($field_name)."' "
                             ."left join recDetails dtlInt on dtlInt.dtl_RecID=rec_ID and dtlInt.dtl_DetailTypeID=bdtInt.dty_ID ");
                     } else {
@@ -2215,7 +2215,7 @@ class FieldPredicate extends Predicate {
 
             if(!$this->parent->negate && !$this->parent->exact
                 && !$this->parent->lessthan && !$this->parent->greaterthan
-                && in_array($this->field_type_value, array('freetext','blocktext'), true)){
+                && in_array($this->field_type_value, array('freetext', 'blocktext'), true)){
                 $ft = heurist_legacy_contains_sql($mysqli, 'rd.dtl_Value', $this->value, 'recDetails');
                 if($ft!==null){ $fieldname=''; $match_pred=$ft; }
             }

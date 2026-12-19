@@ -519,7 +519,7 @@ class DbsTerms
      */
     public function getSameLevelLabelsAndCodes($parent_id, $domain){
 
-        $lvl_src = array('code'=>array(),'label'=>array());
+        $lvl_src = array('code'=>array(), 'label'=>array());
 
         if($parent_id>0){
             $children = $this->treeData($parent_id, 3);//ids

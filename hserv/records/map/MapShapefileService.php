@@ -156,7 +156,7 @@ class MapShapefileService
         }
 
         try{
-            foreach(array('shp','dbf','shx') as $key){
+            foreach(array('shp', 'dbf', 'shx') as $key){
                 if(!empty($resolved[$key]) && is_file($resolved[$key])){
                     $zip->addFile($resolved[$key], basename($resolved[$key]));
                 }
@@ -269,7 +269,7 @@ class MapShapefileService
         foreach($files as $file){
             $result['cleanup'][] = $file;
             $ext = strtolower(pathinfo($file, PATHINFO_EXTENSION));
-            if(in_array($ext, array('shp','dbf','shx'), true) && $result[$ext] === null){
+            if(in_array($ext, array('shp', 'dbf', 'shx'), true) && $result[$ext] === null){
                 $result[$ext] = $file;
             }
         }

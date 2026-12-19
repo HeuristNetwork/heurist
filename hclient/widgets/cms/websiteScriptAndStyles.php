@@ -1741,8 +1741,8 @@ function _getMenuContent($parent_id, $menuitems, $lvl){
             $res = '';
             $resitems = array();
 
-            $fields = array(DT_NAME,DT_SHORT_SUMMARY,DT_CMS_TARGET, //DT_CMS_CSS,
-            DT_CMS_PAGETITLE,DT_EXTENDED_DESCRIPTION,DT_CMS_TOP_MENU,DT_CMS_MENU );
+            $fields = array(DT_NAME, DT_SHORT_SUMMARY, DT_CMS_TARGET, //DT_CMS_CSS,
+            DT_CMS_PAGETITLE, DT_EXTENDED_DESCRIPTION, DT_CMS_TOP_MENU, DT_CMS_MENU );
 
             foreach($menuitems as $page_id){
 

@@ -411,7 +411,7 @@ $reference_bdts = mysql__select_assoc2($mysqli,'select dty_ID, dty_Name from def
                                         }
                                         if(! @$temp) {$temp=$rd_temp;}
                                         elseif(!is_array($temp)){
-                                            $temp = array($temp,$rd_temp);
+                                            $temp = array($temp, $rd_temp);
                                         }else {array_push($temp,$rd_temp);}
                                     }
                                     $detail = detail_str($rd_type, $temp);
@@ -1147,7 +1147,7 @@ function do_fix_dupe()
 
         if ($new_title!=null) {
             $query = 'update Records set rec_Title=? where rec_ID=?';
-            mysql__exec_param_query($mysqli, $query, array('si',$new_title, $master_rec_id));
+            mysql__exec_param_query($mysqli, $query, array('si', $new_title, $master_rec_id));
         }
     }
     //reload with flag that operation is completed

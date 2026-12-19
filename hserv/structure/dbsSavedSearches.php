@@ -225,7 +225,7 @@
                     .' FROM usrSavedSearches WHERE svs_ID = '.$record['svs_ID'];
 
 
-                    $res= mysql__exec_param_query($mysqli, $query, array('s',$new_name));
+                    $res= mysql__exec_param_query($mysqli, $query, array('s', $new_name));
 
                     //$res = $mysqli->query($query);
 
@@ -234,7 +234,7 @@
                              .$record['svs_ID'].' in database', $mysqli->error);
                     }else{
                         return array('svs_ID'=>$mysqli->insert_id,
-                            'svs_Name'=>$new_name,'svs_Query'=>$row['svs_Query'],'svs_UGrpID'=>$row['svs_UGrpID']);
+                            'svs_Name'=>$new_name, 'svs_Query'=>$row['svs_Query'], 'svs_UGrpID'=>$row['svs_UGrpID']);
                     }
             }
 

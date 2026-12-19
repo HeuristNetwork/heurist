@@ -1136,7 +1136,7 @@ class HLimb {
      * (e.g., ' AND ', ' OR ', 'NOT ').
      * @var array<string, string>
      */
-    public $allowed = array('all'=>SQL_AND,'any'=>" OR ",'not'=>SQL_NOT);
+    public $allowed = array('all'=>SQL_AND, 'any'=>" OR ", 'not'=>SQL_NOT);
 
 
     /**
@@ -1492,17 +1492,17 @@ class HPredicate {
      * List of allowed predicate keywords. Used to validate `pred_type`.
      * @var array<string>
      */
-    public $allowed = array('t','type','typeid','typename',
-            'ids','id','title','added','modified','url','notes',
-            'after','before',
-            'addedby','owner','access',
-            'user','usr',
-            'f','field',
-            'count','cnt','fc','geo', 'file',
-            'lt','linked_to','linkedto','lf','linkedfrom','linked_from',
-            'related','rt','related_to','relatedto','rf','relatedfrom','related_from',
-            'links','plain',
-            'tag','keyword','kwd');
+    public $allowed = array('t', 'type', 'typeid', 'typename',
+            'ids', 'id', 'title', 'added', 'modified', 'url', 'notes',
+            'after', 'before',
+            'addedby', 'owner', 'access',
+            'user', 'usr',
+            'f', 'field',
+            'count', 'cnt', 'fc', 'geo', 'file',
+            'lt', 'linked_to', 'linkedto', 'lf', 'linkedfrom', 'linked_from',
+            'related', 'rt', 'related_to', 'relatedto', 'rf', 'relatedfrom', 'related_from',
+            'links', 'plain',
+            'tag', 'keyword', 'kwd');
 
     /**
      * Maps user-friendly term sub-field names (e.g., 'label', 'conceptid') to actual `defTerms` table column names.
@@ -1572,7 +1572,7 @@ class HPredicate {
         $key = explode(":", strtolower($key));
         $this->pred_type  = $key[0];
         // geo[:<id>]:within|intersects - the trailing part is the match mode, not a field id
-        if($this->pred_type=='geo' && count($key)>1 && in_array(end($key), array('within','intersects'))){
+        if($this->pred_type=='geo' && count($key)>1 && in_array(end($key), array('within', 'intersects'))){
             $this->geo_mode = array_pop($key);
         }
         $ll = count($key);
@@ -1987,7 +1987,7 @@ class HPredicate {
             // Preferred JSON-query viewport form:
             // {"geo":{"west":-16,"south":32,"east":40,"north":72}}
             if(is_array($this->value)){
-                $required = array('west','south','east','north');
+                $required = array('west', 'south', 'east', 'north');
                 foreach($required as $key){
                     if(!array_key_exists($key, $this->value) || !is_numeric($this->value[$key])){
                         $this->error_message = 'Invalid geo extent. Expected numeric west, south, east and north values.';
@@ -2235,7 +2235,7 @@ class HPredicate {
             // Use the indexed text predicate without materialising a potentially huge ID list.
             if(!$this->fulltext && !$this->negate && !$this->exact
                 && !$this->lessthan && !$this->greaterthan
-                && in_array($this->field_type, array('freetext','blocktext'), true)
+                && in_array($this->field_type, array('freetext', 'blocktext'), true)
                 && ($ft = heurist_legacy_contains_sql($mysqli, $p.'dtl_Value', $this->value, 'recDetails'))!==null){
                 $field_name = '';
                 $val = $ft;
@@ -3939,7 +3939,7 @@ QUERY;
                         if (preg_match_all($pattern, $this->value, $matches)) {
 //words less than 3 characters in length or greater than 84 characters in length do not appear in an InnoDB full-text search index
 //and stopwords
-$stopwords = array('a','about','an','are','as','at','be','by','com','de','en','for','from','how','i','in','is','it','la','of','on','or','that','the','the','this','to','und','was','what','when','where','who','will','with','www');
+$stopwords = array('a', 'about', 'an', 'are', 'as', 'at', 'be', 'by', 'com', 'de', 'en', 'for', 'from', 'how', 'i', 'in', 'is', 'it', 'la', 'of', 'on', 'or', 'that', 'the', 'the', 'this', 'to', 'und', 'was', 'what', 'when', 'where', 'who', 'will', 'with', 'www');
                                 $words = array();
                                 foreach($matches[0] as $word){
                                     $len = strlen($word);

@@ -534,7 +534,7 @@ final class MapFeatureService
 
     private function boolean($value): bool
     {
-        return in_array(strtolower(trim((string)$value)), array('1','true','yes','on'), true);
+        return in_array(strtolower(trim((string)$value)), array('1', 'true', 'yes', 'on'), true);
     }
 
     /** Add a viewport predicate to the terminal linked-record query. */
@@ -567,7 +567,7 @@ final class MapFeatureService
             $value = json_last_error()===JSON_ERROR_NONE ? $decoded : explode(',', $text);
         }
         if(is_array($value) && isset($value['west'],$value['south'],$value['east'],$value['north'])){
-            $values = array($value['west'],$value['south'],$value['east'],$value['north']);
+            $values = array($value['west'], $value['south'], $value['east'], $value['north']);
         }elseif(is_array($value) && count($value)===4){
             $values = array_values($value);
         }else{

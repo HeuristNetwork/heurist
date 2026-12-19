@@ -98,10 +98,10 @@
     //origin database and record types to check
     $origin_dbs = array();
     if(@$_REQUEST['biblio']==null || @$_REQUEST['biblio']!=0){
-        $origin_dbs['hdb_Heurist_Bibliographic'] = array('rty_RecTypeGroupID'=>array(7,9),'rty_ID'=>array());
+        $origin_dbs['hdb_Heurist_Bibliographic'] = array('rty_RecTypeGroupID'=>array(7, 9), 'rty_ID'=>array());
     }
     if(@$_REQUEST['spatial']==null || @$_REQUEST['spatial']!=0){
-        $origin_dbs['hdb_Heurist_Core_Definitions'] = array('rty_RecTypeGroupID'=>array(8),'rty_ID'=>array());
+        $origin_dbs['hdb_Heurist_Core_Definitions'] = array('rty_RecTypeGroupID'=>array(8), 'rty_ID'=>array());
     }
 
     $rty_CodesToCheck = array();//rty ids in origin db to be checked
@@ -243,7 +243,7 @@
             }else{
                 $res = false;
 
-                call_user_func_array(array($stmt, 'bind_param'), referenceValues(array('s',$rty_Name)));
+                call_user_func_array(array($stmt, 'bind_param'), referenceValues(array('s', $rty_Name)));
                 if($stmt->execute()){
                     $res = $stmt->get_result();
                 }

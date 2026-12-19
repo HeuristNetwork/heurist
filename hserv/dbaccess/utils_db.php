@@ -1526,7 +1526,7 @@ $mysqli->kill($thread_id);
                                         $query = 'UPDATE recDetails SET dtl_Value=? WHERE dtl_ID=?';
 
                                         $affected = mysql__exec_param_query($mysqli, $query,
-                                                        array('si',$dtl_NewValue_for_update, $dtl_ID),true);
+                                                        array('si', $dtl_NewValue_for_update, $dtl_ID),true);
 
                                         if(!($affected>0)){
                                             //fails update recDetails  recreateRecDetailsDateIndex
@@ -1797,7 +1797,7 @@ $mysqli->kill($thread_id);
      * @return bool True if the value represents true, false otherwise.
      */
     function is_true($val){
-        return $val===true || (is_string($val) && in_array(strtolower($val), array('y','yes','true','t','ok')));
+        return $val===true || (is_string($val) && in_array(strtolower($val), array('y', 'yes', 'true', 't', 'ok')));
     }
 
     /**
@@ -2167,13 +2167,13 @@ $mysqli->kill($thread_id);
     //
 
             $check_list = array(
-    'defcalcfunctions','defdetailtypegroups','defdetailtypes','deffileexttomimetype',
-    'defrecstructure','defrectypegroups','defrectypes','defterms','deftermslinks',
-    'deftranslations','defvocabularygroups','recdetails','recforwarding','records',
-    'recsimilarbutnotdupes','recuploadedfiles','sysarchive','sysidentification',
-    'sysugrps','sysusrgrplinks','usrbookmarks','usrrectaglinks','usrreminders',
-    'usrremindersblocklist','usrreportschedule','usrsavedsearches','usrtags',
-    'recdetailsdateindex','sysdashboard','sysworkflowrules','usrrecpermissions','usrworkingsubsets'
+    'defcalcfunctions', 'defdetailtypegroups', 'defdetailtypes', 'deffileexttomimetype',
+    'defrecstructure', 'defrectypegroups', 'defrectypes', 'defterms', 'deftermslinks',
+    'deftranslations', 'defvocabularygroups', 'recdetails', 'recforwarding', 'records',
+    'recsimilarbutnotdupes', 'recuploadedfiles', 'sysarchive', 'sysidentification',
+    'sysugrps', 'sysusrgrplinks', 'usrbookmarks', 'usrrectaglinks', 'usrreminders',
+    'usrremindersblocklist', 'usrreportschedule', 'usrsavedsearches', 'usrtags',
+    'recdetailsdateindex', 'sysdashboard', 'sysworkflowrules', 'usrrecpermissions', 'usrworkingsubsets'
     );
 
             $missed = array_diff($check_list, $list);

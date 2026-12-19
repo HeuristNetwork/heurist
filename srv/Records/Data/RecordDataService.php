@@ -79,13 +79,13 @@ final class RecordDataService
         if(empty($records)){ return array(); }
 
         $columns = array_values(array_unique(array_merge(
-            array('rec_ID','rec_RecTypeID','rec_Title'), $headers
+            array('rec_ID', 'rec_RecTypeID', 'rec_Title'), $headers
         )));
         foreach($this->records->headers($topIds, $columns) as $id=>$row){
             foreach($columns as $column){
                 if($column === 'rec_ID'){ continue; }
                 $records[$id][$column] = in_array($column, array(
-                    'rec_RecTypeID','rec_OwnerUGrpID','rec_AddedByUGrpID'
+                    'rec_RecTypeID', 'rec_OwnerUGrpID', 'rec_AddedByUGrpID'
                 ), true) && $row[$column] !== null
                     ? (string)$row[$column]
                     : $row[$column];

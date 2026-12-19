@@ -138,7 +138,7 @@ if(!$system->init(@$req_params['db'], $action != 'create' && $action != 'connect
                         }
 
                         //mandatory fields
-                        $fld_req = array('ugr_FirstName','ugr_LastName','ugr_eMail','ugr_Name','ugr_Password');
+                        $fld_req = array('ugr_FirstName', 'ugr_LastName', 'ugr_eMail', 'ugr_Name', 'ugr_Password');
                         foreach($fld_req as $name){
                             if(@$usr_owner[$name]==null || $usr_owner[$name]==''){
                                 $system->addError(HEURIST_INVALID_REQUEST, 'Mandatory data for your registration profile '

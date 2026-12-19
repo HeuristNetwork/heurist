@@ -95,8 +95,8 @@ final class SystemQueryBuilder
             $key = (string)array_keys($predicate)[0];
             $value = $predicate[$key];
             list($base, $suffix) = $this->parser->predicateParts($key);
-            if(in_array($base, array('sortby','sort','s'), true)){ continue; }
-            if(in_array($base, array('any','all','not'), true)){
+            if(in_array($base, array('sortby', 'sort', 's'), true)){ continue; }
+            if(in_array($base, array('any', 'all', 'not'), true)){
                 $nested = $this->parser->normalizeQueryArray($value);
                 $parts = $this->compileGroup($nested, $base === 'any' ? 'OR' : 'AND', $state);
                 $expression = '('.implode($base === 'any' ? ' OR ' : ' AND ', $parts).')';
@@ -282,7 +282,7 @@ final class SystemQueryBuilder
             }
             return;
         }
-        if(in_array($this->schema['type'], array('user','group'), true)){
+        if(in_array($this->schema['type'], array('user', 'group'), true)){
             // Database administrators see every user and group; other users
             // see only themselves and the groups they belong to.
             if($this->runtime->isAdmin || $this->runtime->isDbOwner){ return; }
@@ -333,7 +333,7 @@ final class SystemQueryBuilder
             foreach($query as $predicate){
                 $key = (string)array_keys($predicate)[0];
                 list($base) = $this->parser->predicateParts($key);
-                if(in_array($base, array('sortby','sort','s'), true)){ $sort = $predicate[$key]; break; }
+                if(in_array($base, array('sortby', 'sort', 's'), true)){ $sort = $predicate[$key]; break; }
             }
         }
         if($sort === null || $sort === '' || $sort === array()){

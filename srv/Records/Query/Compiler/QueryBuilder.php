@@ -185,7 +185,7 @@ final class QueryBuilder
         $withoutSort=array_values(array_filter($normalized,function($predicate): bool {
             $key=(string)array_keys($predicate)[0];
             list($base)=$this->parser->predicateParts($key);
-            return !in_array($base,array('sortby','sort','s'),true);
+            return !in_array($base,array('sortby', 'sort', 's'),true);
         }));
         $override=$context['sort']??null;
         if($override!==null && $override!=='' && $override!==array()){
@@ -199,8 +199,8 @@ final class QueryBuilder
         $conditions=array();
         foreach($group as $predicate){
             $key=(string)array_keys($predicate)[0];$value=$predicate[$key];list($base,$suffix)=$this->parser->predicateParts($key);
-            if(in_array($base,array('sortby','sort','s'),true)){continue;}
-            if(in_array($base,array('any','all','not'),true)){
+            if(in_array($base,array('sortby', 'sort', 's'),true)){continue;}
+            if(in_array($base,array('any', 'all', 'not'),true)){
                 $nested=$this->parser->normalizeQueryArray($value);
                 $parts=$this->compileGroup($nested,$base==='any'?'OR':'AND',$state,$recordAlias,$depth);
                 $expression='('.implode($base==='any'?' OR ':' AND ',$parts).')';
@@ -221,19 +221,19 @@ final class QueryBuilder
             list($fieldId,$termField)=$this->fields->fieldSuffixParts($suffix);
             return $this->fields->fieldCondition($fieldId,$value,$state,$r,$termField);
         }
-        if(in_array($base,array('fc','count','cnt'),true)){return $this->fields->fieldCountCondition(intval($suffix),$value,$state,$r);}
+        if(in_array($base,array('fc', 'count', 'cnt'),true)){return $this->fields->fieldCountCondition(intval($suffix),$value,$state,$r);}
         if($base==='geo'){return $this->fields->geoCondition($suffix,$value,$state,$r);}
         if($base==='file'){return $this->fields->fileCondition($suffix,$value,$state,$r);}
-        if(in_array($base,array('lt','linked_to','linkedto'),true)){
+        if(in_array($base,array('lt', 'linked_to', 'linkedto'),true)){
             if($this->fields->isLinkFieldPresenceTest($suffix,$value)){return $this->fields->fieldCondition(intval($suffix),$value,$state,$r);}
             return $this->compileResourceLink($r,'to',$suffix,$value,$state,$depth+1);
         }
-        if(in_array($base,array('lf','linked_from','linkedfrom'),true)){
+        if(in_array($base,array('lf', 'linked_from', 'linkedfrom'),true)){
             if($this->fields->isLinkFieldPresenceTest($suffix,$value)){return $this->fields->fieldCondition(intval($suffix),$value,$state,$r);}
             return $this->compileResourceLink($r,'from',$suffix,$value,$state,$depth+1);
         }
-        if(in_array($base,array('rt','related_to','relatedto'),true)){return $this->compileRelationships($r,'rt',$suffix,$value,$state,$depth+1);}
-        if(in_array($base,array('rf','related_from','relatedfrom'),true)){return $this->compileRelationships($r,'rf',$suffix,$value,$state,$depth+1);}
+        if(in_array($base,array('rt', 'related_to', 'relatedto'),true)){return $this->compileRelationships($r,'rt',$suffix,$value,$state,$depth+1);}
+        if(in_array($base,array('rf', 'related_from', 'relatedfrom'),true)){return $this->compileRelationships($r,'rf',$suffix,$value,$state,$depth+1);}
         if($base==='links'){return $this->compileAnyLink($r,$suffix,$value,$state,$depth+1);}
         if($base==='related'){return $this->compileRelationships($r,'related',$suffix,$value,$state,$depth+1);}
         if($base==='connected'){

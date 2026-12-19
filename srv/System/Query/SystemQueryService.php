@@ -152,7 +152,7 @@ final class SystemQueryService
     private function replaceType(array $query, string $entity, int $rectype, bool &$found): array
     {
         foreach($query as $key => $value){
-            if(is_string($key) && in_array(strtolower($key), array('t','type','typeid','typename'), true)){
+            if(is_string($key) && in_array(strtolower($key), array('t', 'type', 'typeid', 'typename'), true)){
                 $this->assertType((string)(is_array($value) ? reset($value) : $value), $entity);
                 $query[$key] = (string)$rectype;
                 $found = true;
@@ -333,7 +333,7 @@ final class SystemQueryService
             elseif(isset($schema['fields'][$field]) && empty($schema['fields'][$field]['queryOnly'])){ $fields[$field] = true; }
             elseif($field !== ''){ throw new QueryValidationException('Unknown '.$schema['type'].' output field: '.$field); }
         }
-        $outputs = array('rec_ID','rec_RecTypeID','rec_Title');
+        $outputs = array('rec_ID', 'rec_RecTypeID', 'rec_Title');
         foreach($headers as $name=>$unused){
             if(isset($schema['headers'][$name])){ $outputs[] = $schema['headers'][$name]['output']; }
         }
@@ -372,7 +372,7 @@ final class SystemQueryService
             foreach($selection['headers'] as $name){
                 if($name === 'type' || !isset($schema['headers'][$name])){ continue; }
                 $output = $schema['headers'][$name]['output'];
-                if(in_array($output, array('rec_ID','rec_Title'), true)){ continue; }
+                if(in_array($output, array('rec_ID', 'rec_Title'), true)){ continue; }
                 if(array_key_exists($output, $row)){ $record[$output] = $row[$output]; }
             }
             if(!empty($selection['fields'])){
@@ -449,14 +449,14 @@ final class SystemQueryService
             $key = (string)array_keys($predicate)[0];
             $value = $predicate[$key];
             $normalizedKey = strtolower($key);
-            if(in_array($normalizedKey, array('filtertype','f:filtertype','field:filtertype'), true)){
+            if(in_array($normalizedKey, array('filtertype', 'f:filtertype', 'field:filtertype'), true)){
                 if(!$conjunctive){
                     throw new QueryValidationException('filterType is supported only as an AND predicate');
                 }
                 foreach($this->normalizeLegacyFilterTypes($value) as $type){ $types[] = $type; }
                 continue;
             }
-            if(in_array($normalizedKey, array('all','any','not'), true) && is_array($value)){
+            if(in_array($normalizedKey, array('all', 'any', 'not'), true) && is_array($value)){
                 $predicate[$key] = $this->stripLegacyFilterTypePredicates(
                     $value, $types, $conjunctive && $normalizedKey === 'all'
                 );
@@ -472,7 +472,7 @@ final class SystemQueryService
         $result = array();
         foreach($values as $type){
             $type = strtolower(trim((string)$type));
-            if(!in_array($type, array('faceted','rules','filter'), true)){
+            if(!in_array($type, array('faceted', 'rules', 'filter'), true)){
                 throw new QueryValidationException('Unknown filterType: '.$type);
             }
             $result[] = $type;

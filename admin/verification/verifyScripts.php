@@ -464,7 +464,7 @@ function removeDuplicationValues(){
         $q = 'DELETE FROM recDetails WHERE dtl_RecID='.intval($row[0]).' AND dtl_DetailTypeID='.intval($row[1])
             .' AND dtl_Value=? LIMIT '.(intval($row[3])-1);
 
-        $ret = mysql__exec_param_query($mysqli,$q,array('s',$row[2],true));
+        $ret = mysql__exec_param_query($mysqli,$q,array('s', $row[2], true));
         if(is_string($ret)){
             print 'ERROR. '.$ret;
             break;

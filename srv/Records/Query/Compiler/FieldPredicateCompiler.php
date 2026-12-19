@@ -102,13 +102,13 @@ final class FieldPredicateCompiler
             $condition = $this->detailDateCondition($value, $state);
             return $alias.'.dtl_ID IN (SELECT di.rdi_DetailID FROM {dateIndex} di WHERE '.$condition.')';
         }
-        if(in_array($fieldType, array('integer','float','resource'), true)){
+        if(in_array($fieldType, array('integer', 'float', 'resource'), true)){
             return $this->numericCondition('CAST('.$column.' AS DECIMAL(65,20))', $value, $state);
         }
-        if(in_array($fieldType, array('enum','relationtype'), true)){
+        if(in_array($fieldType, array('enum', 'relationtype'), true)){
             return $this->termCondition($column, $value, $state, $termField);
         }
-        if(in_array($fieldType, array('freetext','blocktext'), true)){
+        if(in_array($fieldType, array('freetext', 'blocktext'), true)){
             return $this->languageTextCondition($column, $value, $state, $substring);
         }
         return $this->scalarCondition($column, $value, $state);
@@ -118,7 +118,7 @@ final class FieldPredicateCompiler
     public function languageTextCondition(string $column, $value, SqlBuildContext $state, bool $substring = false): string
     {
         $text = (string)$value; $prefix = '';
-        foreach(array('==','>=','<=','!=','>','<','=','@+','@-','@','-') as $candidate){
+        foreach(array('==', '>=', '<=', '!=', '>', '<', '=', '@+', '@-', '@', '-') as $candidate){
             if(strpos($text, $candidate) === 0){ $prefix = $candidate; $text = substr($text, strlen($candidate)); break; }
         }
         $language = null;
@@ -269,7 +269,7 @@ final class FieldPredicateCompiler
             $pattern = $this->likePattern(ltrim($text, '='));
             $operator = strpos($text, '=') === 0 ? '=' : 'LIKE';
             if($operator === '='){ $pattern = substr($text, 1); }
-            foreach(array(1,2,3) as $_){ $state->bind($pattern, 's'); }
+            foreach(array(1, 2, 3) as $_){ $state->bind($pattern, 's'); }
             $fileWhere = '(fu.ulf_OrigFileName '.$operator.' ? OR fu.ulf_ExternalFileReference '.$operator.' ? '
                 .'OR fu.ulf_Description '.$operator.' ?)';
         }
@@ -332,12 +332,12 @@ final class FieldPredicateCompiler
         // "west,south,east,north" (four numbers) is the text form of the extent object
         $parts = $text === '' ? array() : array_map('trim', explode(',', $text));
         if(count($parts) === 4 && count(array_filter($parts, 'is_numeric')) === 4){
-            $value = array_combine(array('west','south','east','north'), $parts);
+            $value = array_combine(array('west', 'south', 'east', 'north'), $parts);
             $text = '';
         }
         if($text === ''){
             if(is_array($value)){
-                foreach(array('west','south','east','north') as $key){
+                foreach(array('west', 'south', 'east', 'north') as $key){
                     if(!array_key_exists($key, $value) || !is_numeric($value[$key])){
                         throw new QueryValidationException('Invalid geo extent. Expected numeric west, south, east and north values');
                     }
@@ -534,7 +534,7 @@ final class FieldPredicateCompiler
     public function comparison(string $value): array
     {
         $value = trim($value);
-        foreach(array('>=','<=','<>','!=','>','<','=') as $operator){
+        foreach(array('>=', '<=', '<>', '!=', '>', '<', '=') as $operator){
             if(strpos($value, $operator) === 0){
                 $sqlOperator = $operator === '!=' ? '<>' : $operator;
                 return array($sqlOperator, substr($value, strlen($operator)));
@@ -618,7 +618,7 @@ final class FieldPredicateCompiler
         SqlBuildContext $state
     ): string {
         $fieldType = $this->fieldType($fieldId);
-        if(!in_array($fieldType, array('integer','float'), true)){
+        if(!in_array($fieldType, array('integer', 'float'), true)){
             throw new QueryValidationException('Field '.$fieldId.' is not numeric');
         }
         $state->bind($fieldId, 'i');
@@ -635,7 +635,7 @@ final class FieldPredicateCompiler
     /** Whether the detail definition is an integer or float field. */
     public function isNumericField(int $fieldId): bool
     {
-        return in_array($this->fieldType($fieldId), array('integer','float'), true);
+        return in_array($this->fieldType($fieldId), array('integer', 'float'), true);
     }
 
     /** Parse both low<>high and leading <>low/high or ><low/high forms. */
@@ -644,7 +644,7 @@ final class FieldPredicateCompiler
         if(preg_match('/^\s*(?:<>|><)\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+))\s*(?:\/|,|\bto\b)\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+))\s*$/iu', $text, $matches)){
             return array($matches[1], $matches[2]);
         }
-        foreach(array('<>','><') as $separator){
+        foreach(array('<>', '><') as $separator){
             if(($range = $this->splitRange($text, $separator)) !== null){ return $range; }
         }
         return null;
@@ -675,13 +675,13 @@ final class FieldPredicateCompiler
             $language = strtolower($matches[1]); $text = $matches[2];
         }
         $termField = $termField ?? 'label';
-        if(in_array($termField, array('concept','conceptid'), true)){
+        if(in_array($termField, array('concept', 'conceptid'), true)){
             // concept code to the local term id (DefinitionLookup, one rule); unknown: no match
             $state->bind($this->definitions->localId('trm', $text), 'i');
             $condition = $column.' = ?';
             return $negate ? 'NOT ('.$condition.')' : $condition;
         }
-        $termColumns = array('term'=>'trm_Label','label'=>'trm_Label','desc'=>'trm_Description','code'=>'trm_Code');
+        $termColumns = array('term'=>'trm_Label', 'label'=>'trm_Label', 'desc'=>'trm_Description', 'code'=>'trm_Code');
         $termColumn = $termColumns[$termField] ?? 'trm_Label';
         if($caseSensitive){
             $comparison = $this->caseSensitiveEquals($termColumn, $text, $state);
@@ -732,7 +732,7 @@ final class FieldPredicateCompiler
             $text = trim(substr($text, 2));
         }
         $operator = null;
-        foreach(array('>=','<=','>','<','=') as $candidate){
+        foreach(array('>=', '<=', '>', '<', '=') as $candidate){
             if(strpos($text, $candidate) === 0){ $operator = $candidate; $text = trim(substr($text, strlen($candidate))); break; }
         }
         // `2000/02` is a month, not the range 2000..02
@@ -796,7 +796,7 @@ final class FieldPredicateCompiler
     {
         $text = $this->normalizeRelativeDate(trim((string)$value)); $operator = null;
         // infix "from<>to" / "from><to" -> prefix "<>from/to" / "><from/to", which Temporal reads
-        foreach(array('<>','><') as $separator){
+        foreach(array('<>', '><') as $separator){
             if(strpos($text, $separator) > 0 && ($range = $this->splitRange($text, $separator)) !== null){
                 $text = $separator.$range[0].'/'.$range[1];
                 break;
@@ -805,7 +805,7 @@ final class FieldPredicateCompiler
         $within = strpos($text, '><') !== false;
         $overlap = strpos($text, '<>') !== false;
         if(!$within && !$overlap){
-            foreach(array('>=','<=','>','<','=') as $candidate){
+            foreach(array('>=', '<=', '>', '<', '=') as $candidate){
                 if(strpos($text, $candidate) === 0){ $operator = $candidate; $text = trim(substr($text, strlen($candidate))); break; }
             }
         }
@@ -876,9 +876,9 @@ final class FieldPredicateCompiler
     {
         preg_match_all('/(\w+)/u', $text, $matches);
         $stopwords = array(
-            'a','about','an','are','as','at','be','by','com','de','en','for','from','how','i',
-            'in','is','it','la','of','on','or','that','the','this','to','und','was','what',
-            'when','where','who','will','with','www'
+            'a', 'about', 'an', 'are', 'as', 'at', 'be', 'by', 'com', 'de', 'en', 'for', 'from', 'how', 'i',
+            'in', 'is', 'it', 'la', 'of', 'on', 'or', 'that', 'the', 'this', 'to', 'und', 'was', 'what',
+            'when', 'where', 'who', 'will', 'with', 'www'
         );
         $words = array();
         foreach($matches[0] ?? array() as $word){
@@ -894,7 +894,7 @@ final class FieldPredicateCompiler
     private function normalizeRelativeDate(string $value): string
     {
         $prefix = '';
-        foreach(array('><','<>','>=','<=','>','<','=') as $operator){
+        foreach(array('><', '<>', '>=', '<=', '>', '<', '=') as $operator){
             if(strpos($value, $operator) === 0){
                 $prefix = $operator; $value = trim(substr($value, strlen($operator))); break;
             }

@@ -37,8 +37,8 @@ use Heurist\Utilities\Temporal;
 final class FieldValueRange
 {
     public const ID_CHUNK_SIZE = 5000;
-    private const HEADER_FIELDS = array('added','modified');
-    private const NUMERIC_TYPES = array('integer','float','year');
+    private const HEADER_FIELDS = array('added', 'modified');
+    private const NUMERIC_TYPES = array('integer', 'float', 'year');
     /** A detail value that is a plain number (leading sign, optional fraction and exponent). */
     private const NUMERIC_PATTERN = '^[[:space:]]*[-+]?[0-9]+([.][0-9]+)?([eE][-+]?[0-9]+)?[[:space:]]*$';
     /** Numeric detail values compare like the record search's numeric predicates. */

@@ -256,7 +256,7 @@ class RecordsBatch
             $passedRecIDCnt = mysql__select_value($mysqli, $query);
 
             $this->result_data = array('passed'=>$passedRecIDCnt,
-                        'noaccess'=>0,'processed'=>0);
+                        'noaccess'=>0, 'processed'=>0);
 
             $this->recIDs = array('all');
 
@@ -3422,7 +3422,7 @@ class RecordsBatch
 
         $keep_autocommit = mysql__begin_transaction($mysqli);
 
-        $this->result_data = array('added'=>0,'exist'=>0,'records_updated'=>0);
+        $this->result_data = array('added'=>0, 'exist'=>0, 'records_updated'=>0);
 
         $res = true;
 

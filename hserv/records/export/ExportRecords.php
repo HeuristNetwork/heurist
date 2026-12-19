@@ -583,7 +583,7 @@ abstract class ExportRecords {
 
         foreach($this->rt_counts as $rtid => $cnt){
             //include record types that are in output - name, ccode and count
-            $this->rt_counts[$rtid] = array('name'=>$rectypes[$rtid][0],'code'=>$rectypes[$rtid][1],'count'=>$cnt);
+            $this->rt_counts[$rtid] = array('name'=>$rectypes[$rtid][0], 'code'=>$rectypes[$rtid][1], 'count'=>$cnt);
         }
         $database_info['rectypes'] = $this->rt_counts;
 

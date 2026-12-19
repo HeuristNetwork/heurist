@@ -108,7 +108,7 @@ class RecordsBatchCreateLinksByMatching extends RecordsBatchAction
 
             $keep_autocommit = mysql__begin_transaction($mysqli);
 
-            $this->result_data = array('added'=>0,'exist'=>0,'records_updated'=>0);
+            $this->result_data = array('added'=>0, 'exist'=>0, 'records_updated'=>0);
 
             $res = true;
 

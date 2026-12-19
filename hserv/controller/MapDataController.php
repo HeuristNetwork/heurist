@@ -48,7 +48,7 @@ class MapDataController
         try{
             $service = new MapDataSourceService($this->system);
             $simplify = !array_key_exists('simplify', $this->params)
-                || !in_array(strtolower((string)$this->params['simplify']), array('0','no','false'), true);
+                || !in_array(strtolower((string)$this->params['simplify']), array('0', 'no', 'false'), true);
 
             $result = $service->getData($recordId, $format, array(
                 'metadata' => !empty($this->params['metadata']),

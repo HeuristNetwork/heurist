@@ -1504,7 +1504,7 @@ public static function convertParsedToRecords($parsed, $mapping, $rec_RecTypeID=
 
     foreach($values as $idx=>$entry){
 
-        $record = array('rec_ID'=>'C'.$idx,'rec_RecTypeID'=>$rec_RecTypeID, 'rec_Title'=>'');
+        $record = array('rec_ID'=>'C'.$idx, 'rec_RecTypeID'=>$rec_RecTypeID, 'rec_Title'=>'');
 
         $detail = array();
         $lat  = null;

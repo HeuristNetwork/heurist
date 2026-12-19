@@ -95,7 +95,7 @@ final class RecordPredicateCompiler
             return $this->fields->scalarCondition($column, $value, $state);
         }
         $items = array_values(array_unique(array_map('strtolower', preg_split('/\s*,\s*/', $match[2]))));
-        $allowed = array('hidden','viewable','pending','public');
+        $allowed = array('hidden', 'viewable', 'pending', 'public');
         $unknown = array_diff($items, $allowed);
         if(!empty($unknown)){
             throw new QueryValidationException('Unknown visibility: '.implode(', ', $unknown));
@@ -112,7 +112,7 @@ final class RecordPredicateCompiler
             $item = trim((string)$item);
             if(strpos($item, '-') === 0){ $negate = true; $item = substr($item, 1); }
             if(ctype_digit($item)){ $ids[] = intval($item); continue; }
-            if(in_array(strtolower($item), array('current','currentuser','current_user'), true)){
+            if(in_array(strtolower($item), array('current', 'currentuser', 'current_user'), true)){
                 $ids[] = $this->resolveUserId('current', $state); continue;
             }
             if($item !== ''){ $names[] = $item; }

@@ -43,9 +43,9 @@ $is_csv = (@$_REQUEST['html']!=1);
         if (false === $fd) {
             die('Failed to create temporary file');
         }
-        $record_row = array('Database','Field','ID','Type','Vocab Cnt','Terms count','Exclusions Count','Records');
+        $record_row = array('Database', 'Field', 'ID', 'Type', 'Vocab Cnt', 'Terms count', 'Exclusions Count', 'Records');
         fputcsv($fd, $record_row, ',', '"', '\\');
-        $record_row = array('Term-list fields which use individual term selection','','','','','','','');
+        $record_row = array('Term-list fields which use individual term selection', '', '', '', '', '', '', '');
         fputcsv($fd, $record_row, ',', '"', '\\');
     }
 

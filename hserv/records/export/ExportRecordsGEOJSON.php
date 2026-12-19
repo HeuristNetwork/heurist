@@ -545,7 +545,7 @@ private function _getGeoJsonFeature($record, $extended=false, $simplify=false, $
 
             if(!isset($val)) {$val = '';}
 
-            $val = array('ID'=>$dty_ID,'value'=>$val);
+            $val = array('ID'=>$dty_ID, 'value'=>$val);
 
             if(is_array($value) && @$value['id']>0){ //resource (record poitner)
                 $val['resourceTitle']     = @$value['title'];
@@ -727,7 +727,7 @@ private function _getGeoJsonFeature($record, $extended=false, $simplify=false, $
     // $res['geometries_dty'] - dty_IDs
     if(is_array($geovalues)){
         if(count($geovalues)>1){
-            $res['geometry'] = array('type'=>'GeometryCollection','geometries'=>$geovalues);
+            $res['geometry'] = array('type'=>'GeometryCollection', 'geometries'=>$geovalues);
         }elseif(count($geovalues)==1){
             $res['geometry'] = $geovalues[0];
         }

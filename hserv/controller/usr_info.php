@@ -90,7 +90,7 @@
             }
         }else{
             //logged off
-            $res = array("currentUser"=>array('ugr_ID'=>0,'ugr_FullName'=>'Guest'));
+            $res = array("currentUser"=>array('ugr_ID'=>0, 'ugr_FullName'=>'Guest'));
         }
         $system->session()->close();
     }
@@ -391,7 +391,7 @@
         $mysqli = $system->getMysqli();
 
         //allowed actions for guest
-        $quest_allowed = array('login','reset_password','svs_savetree','svs_gettree','usr_save','svs_get');
+        $quest_allowed = array('login', 'reset_password', 'svs_savetree', 'svs_gettree', 'usr_save', 'svs_get');
 
         if ($action=="sysinfo") { //it call once on hapi.init on client side - so it always need to reload sysinfo
 
@@ -417,7 +417,7 @@
                     $exts = explode(',',$exts);
               }
               if(!is_array($exts) || empty($exts)){
-                    $exts = array('png','svg');
+                    $exts = array('png', 'svg');
               }
 
               $source = @$req_params['source'];
@@ -440,7 +440,7 @@
                 $exts = explode(',',@$req_params['exts']);
             }
             if(!is_array($exts) || empty($exts)){
-                $exts = array('png','svg');
+                $exts = array('png', 'svg');
             }
 
             $include_dates = false;
@@ -489,7 +489,7 @@
                   }
 
                   $res = folderTree($root_dir,
-                      array('systemFolders'=>$folders,'format'=>'fancy') );//see utils_file
+                      array('systemFolders'=>$folders, 'format'=>'fancy') );//see utils_file
                   $res = $res['children'];
               }else{
 

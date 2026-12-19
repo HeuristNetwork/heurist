@@ -135,7 +135,7 @@ function recordSearchDistinctValue($system, $params){
                     $offset = $offset+1000;
                 }//while
 
-                $response = array('status'=>HEURIST_OK, 'data'=> array('unique'=>count($values_unique),'total'=>$detail_count));
+                $response = array('status'=>HEURIST_OK, 'data'=> array('unique'=>count($values_unique), 'total'=>$detail_count));
             }
 
         }else{
@@ -177,7 +177,7 @@ function recordSearchDistinctValue($system, $params){
                 $detail_count = intval($res);
             }
 
-            $response = array('status'=>HEURIST_OK, 'data'=> array('unique'=>$unique_count,'total'=>$detail_count));
+            $response = array('status'=>HEURIST_OK, 'data'=> array('unique'=>$unique_count, 'total'=>$detail_count));
 
         }else{
             $response = $system->addError(HEURIST_INVALID_REQUEST, 'Count query parameters are invalid');
@@ -2021,8 +2021,8 @@ function recordSearchMenuItems($system, $menuitems, &$result, $find_root_menu=fa
 
                 if($isWebPage){
 
-                    $details = array(DT_NAME,DT_SHORT_SUMMARY,DT_CMS_TARGET,DT_CMS_CSS,
-                            DT_CMS_PAGETITLE,DT_EXTENDED_DESCRIPTION,DT_CMS_TOP_MENU,DT_CMS_MENU,DT_THUMBNAIL);
+                    $details = array(DT_NAME, DT_SHORT_SUMMARY, DT_CMS_TARGET, DT_CMS_CSS,
+                            DT_CMS_PAGETITLE, DT_EXTENDED_DESCRIPTION, DT_CMS_TOP_MENU, DT_CMS_MENU, DT_THUMBNAIL);
                     if(defined('DT_CMS_TOPMENUSELECTABLE')){
                         $details[] = DT_CMS_TOPMENUSELECTABLE;    
                     }
@@ -2035,7 +2035,7 @@ function recordSearchMenuItems($system, $menuitems, &$result, $find_root_menu=fa
                 }else{
                     //find parent home record
                     $res = recordSearchFindParent($system,
-                        $root_rec_id, RT_CMS_HOME, array(DT_CMS_MENU,DT_CMS_TOP_MENU));
+                        $root_rec_id, RT_CMS_HOME, array(DT_CMS_MENU, DT_CMS_TOP_MENU));
                 }
             }
             if($res===false){
@@ -2085,8 +2085,8 @@ function recordSearchMenuItems($system, $menuitems, &$result, $find_root_menu=fa
             return $result;
         }else{
 
-            $details = array(DT_NAME,DT_SHORT_SUMMARY,DT_CMS_TARGET,DT_CMS_CSS,DT_CMS_PAGETITLE,DT_EXTENDED_DESCRIPTION,
-                    DT_CMS_TOP_MENU,DT_CMS_MENU,DT_THUMBNAIL);
+            $details = array(DT_NAME, DT_SHORT_SUMMARY, DT_CMS_TARGET, DT_CMS_CSS, DT_CMS_PAGETITLE, DT_EXTENDED_DESCRIPTION,
+                    DT_CMS_TOP_MENU, DT_CMS_MENU, DT_THUMBNAIL);
             if(defined('DT_CMS_TOPMENUSELECTABLE')){
                 $details[] = DT_CMS_TOPMENUSELECTABLE;    
             }
@@ -2448,7 +2448,7 @@ function recordSearch($system, $params, $relation_query=null, $relation_query_co
         }
 
         //get date,year and geo fields from structure
-        $fieldtypes_ids = dbs_GetDetailTypes($system, array('date','year','geo'), 3);
+        $fieldtypes_ids = dbs_GetDetailTypes($system, array('date', 'year', 'geo'), 3);
         if(isEmptyArray($fieldtypes_ids)){
             //this case nearly impossible since system always has date and geo fields
             $fieldtypes_ids = array(DT_GEO_OBJECT, DT_DATE, DT_START_DATE, DT_END_DATE);//9,10,11,28';
@@ -2470,7 +2470,7 @@ function recordSearch($system, $params, $relation_query=null, $relation_query_co
             ($system->userGetPreference('deriveMapLocation', 1)==1);
         }
 
-    }elseif(  !in_array($params['detail'], array('count','count_by_rty','ids','header','timemap','detail','structure')) ){ //list of specific detailtypes
+    }elseif(  !in_array($params['detail'], array('count', 'count_by_rty', 'ids', 'header', 'timemap', 'detail', 'structure')) ){ //list of specific detailtypes
         //specific set of detail fields and header fields
         if(is_array($params['detail'])){
             $fieldtypes_ids = $params['detail'];

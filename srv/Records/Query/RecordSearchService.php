@@ -32,10 +32,10 @@ final class RecordSearchService
     private const SQL_CHUNK_SIZE = 500;
     private const MAX_PRECOMPUTED_CANDIDATES = 5000;
     private const MAX_QUERY_DEPTH = 20;
-    private const RESOURCE_TO = array('lt','linked_to','linkedto');
-    private const RESOURCE_FROM = array('lf','linked_from','linkedfrom');
-    private const RELATION_TO = array('rt','related_to','relatedto');
-    private const RELATION_FROM = array('rf','related_from','relatedfrom');
+    private const RESOURCE_TO = array('lt', 'linked_to', 'linkedto');
+    private const RESOURCE_FROM = array('lf', 'linked_from', 'linkedfrom');
+    private const RELATION_TO = array('rt', 'related_to', 'relatedto');
+    private const RELATION_FROM = array('rf', 'related_from', 'relatedfrom');
 
     private RuntimeContext $runtime;
     /** @var QueryBuilder */
@@ -79,21 +79,21 @@ final class RecordSearchService
         foreach($this->builder->normalize($query) as $predicate){
             $key = (string)array_keys($predicate)[0];
             list($base, $suffix) = $this->predicateParts($key);
-            if(in_array($base, array('lt','lf','rt','rf','links','related','connected'), true)){
+            if(in_array($base, array('lt', 'lf', 'rt', 'rf', 'links', 'related', 'connected'), true)){
                 if($anchor !== null){ throw new QueryValidationException('Exactly one traversal is required per expansion step'); }
                 $anchor = array($base, $suffix, $predicate[$key]);
             }else{ $targetQuery[] = $predicate; }
         }
         if($anchor === null){ throw new QueryValidationException('Expansion rule has no traversal'); }
         list($base, $suffix, $value) = $anchor;
-        $relation = in_array($base, array('rt','rf','related'), true);
+        $relation = in_array($base, array('rt', 'rf', 'related'), true);
         // Edge reads: pointers by direction; relationships by the legs shared with search
         // (RelationTermResolver). Here the outer record is the record found (child) and the
         // linked record is the seed: a leg with the outer record as stored source reads
         // from the seed as target.
         $passes = array();
         if(!$relation){
-            $directions = in_array($base, array('links','connected'), true) ? array('to','from')
+            $directions = in_array($base, array('links', 'connected'), true) ? array('to', 'from')
                 : array($base === 'lf' ? 'to' : 'from');
             foreach($directions as $direction){
                 $passes[] = array('relation'=>false, 'direction'=>$direction, 'types'=>null, 'seedTypes'=>null, 'childTypes'=>null);
@@ -422,7 +422,7 @@ final class RecordSearchService
                 }
             }
 
-            if(in_array($base, array('all','any','not'), true) && is_array($value)){
+            if(in_array($base, array('all', 'any', 'not'), true) && is_array($value)){
                 $predicate[$key] = $this->resolveSelectiveAnyFields($value, $context, $cache);
             }elseif($this->isNestedQueryPredicate($base, $value)){
                 $predicate[$key] = $this->resolveSelectiveAnyFields($value, $context, $cache);
@@ -537,8 +537,8 @@ final class RecordSearchService
     {
         if(!is_array($value) || $this->isIdList($value)){ return false; }
         return in_array($base, array(
-            'lt','linked_to','linkedto','lf','linked_from','linkedfrom',
-            'rt','related_to','relatedto','rf','related_from','relatedfrom','related','links','connected'
+            'lt', 'linked_to', 'linkedto', 'lf', 'linked_from', 'linkedfrom',
+            'rt', 'related_to', 'relatedto', 'rf', 'related_from', 'relatedfrom', 'related', 'links', 'connected'
         ), true);
     }
 
@@ -653,13 +653,13 @@ final class RecordSearchService
     private function traversalParentCandidates(array $complex, array $context, int $depth): ?array
     {
         $passes = array(
-            'lt'=>array(array(false,'to')), 'linked_to'=>array(array(false,'to')), 'linkedto'=>array(array(false,'to')),
-            'lf'=>array(array(false,'from')), 'linked_from'=>array(array(false,'from')), 'linkedfrom'=>array(array(false,'from')),
-            'rt'=>array(array(true,'to')), 'related_to'=>array(array(true,'to')), 'relatedto'=>array(array(true,'to')),
-            'rf'=>array(array(true,'from')), 'related_from'=>array(array(true,'from')), 'relatedfrom'=>array(array(true,'from')),
-            'links'=>array(array(false,'to'), array(false,'from')),
-            'related'=>array(array(true,'to'), array(true,'from')),
-            'connected'=>array(array(false,'to'), array(false,'from'), array(true,'to'), array(true,'from'))
+            'lt'=>array(array(false, 'to')), 'linked_to'=>array(array(false, 'to')), 'linkedto'=>array(array(false, 'to')),
+            'lf'=>array(array(false, 'from')), 'linked_from'=>array(array(false, 'from')), 'linkedfrom'=>array(array(false, 'from')),
+            'rt'=>array(array(true, 'to')), 'related_to'=>array(array(true, 'to')), 'relatedto'=>array(array(true, 'to')),
+            'rf'=>array(array(true, 'from')), 'related_from'=>array(array(true, 'from')), 'relatedfrom'=>array(array(true, 'from')),
+            'links'=>array(array(false, 'to'), array(false, 'from')),
+            'related'=>array(array(true, 'to'), array(true, 'from')),
+            'connected'=>array(array(false, 'to'), array(false, 'from'), array(true, 'to'), array(true, 'from'))
         );
         foreach($complex as $predicate){
             $key = (string)array_keys($predicate)[0];
@@ -1036,7 +1036,7 @@ final class RecordSearchService
         $key = (string)array_keys($predicate)[0];
         list($base) = $this->predicateParts($key);
         return in_array($base, array_merge(
-            array('all','any','not','related','r','relf','links','connected'),
+            array('all', 'any', 'not', 'related', 'r', 'relf', 'links', 'connected'),
             self::RESOURCE_TO, self::RESOURCE_FROM, self::RELATION_TO, self::RELATION_FROM
         ), true);
     }
@@ -1045,7 +1045,7 @@ final class RecordSearchService
     {
         $key = (string)array_keys($predicate)[0];
         list($base) = $this->predicateParts($key);
-        return in_array($base, array('sortby','sort','s'), true);
+        return in_array($base, array('sortby', 'sort', 's'), true);
     }
 
     private function containsRelationshipConstraint($value): bool

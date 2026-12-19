@@ -31,7 +31,7 @@ final class SortCompiler
         foreach($query as $predicate){
             $key = (string)array_keys($predicate)[0];
             list($base) = $this->parser->predicateParts($key);
-            if(in_array($base, array('sortby','sort','s'), true)){
+            if(in_array($base, array('sortby', 'sort', 's'), true)){
                 $value = $predicate[$key];
                 foreach(is_array($value) ? $value : explode(',', (string)$value) as $sort){
                     $sort = trim((string)$sort);

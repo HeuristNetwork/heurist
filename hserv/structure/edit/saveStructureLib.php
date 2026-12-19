@@ -847,17 +847,17 @@ function addDefaultFieldForNewRecordType($rtyID, $newfields)
         $need_sep = true;
 
         if(count($seps)==2){
-            $data['dtFields'][$seps[0]] = _getInitRty($ri, $di, $dt, $seps[0], array('optional',1,100,$order));
+            $data['dtFields'][$seps[0]] = _getInitRty($ri, $di, $dt, $seps[0], array('optional', 1, 100, $order));
             $data['dtFields'][$seps[0]][$ri['rst_DisplayName']] = 'Identification';
             $order = $order+10;
         }
 
         foreach($fields as $dty_ID){
             $data['dtFields'][$dty_ID] = _getInitRty($ri, $di, $dt, $dty_ID,
-                array((in_array($dty_ID, $reqs)?'required':'recommended'),1,100,$order));//req,minval,width
+                array((in_array($dty_ID, $reqs)?'required':'recommended'), 1, 100, $order));//req,minval,width
             $order = $order+10;
             if(count($seps)==2 && $need_sep){
-                $data['dtFields'][$seps[1]] = _getInitRty($ri, $di, $dt, $seps[1], array('optional',1,100,$order));
+                $data['dtFields'][$seps[1]] = _getInitRty($ri, $di, $dt, $seps[1], array('optional', 1, 100, $order));
                 $data['dtFields'][$seps[1]][$ri['rst_DisplayName']] = 'Description';
                 $order = $order+10;
                 $need_sep = false;
@@ -865,9 +865,9 @@ function addDefaultFieldForNewRecordType($rtyID, $newfields)
         }
     }else{
         $data['dtFields'] = array();
-        $data['dtFields'][DT_NAME]= _getInitRty($ri, $di, $dt, DT_NAME, array('required',1,100,$order));
+        $data['dtFields'][DT_NAME]= _getInitRty($ri, $di, $dt, DT_NAME, array('required', 1, 100, $order));
         $order = $order+10;
-        $data['dtFields'][DT_SHORT_SUMMARY]= _getInitRty($ri, $di, $dt, DT_SHORT_SUMMARY, array('recommended',1,100,$order));
+        $data['dtFields'][DT_SHORT_SUMMARY]= _getInitRty($ri, $di, $dt, DT_SHORT_SUMMARY, array('recommended', 1, 100, $order));
         $order = $order+10;
         //DT_CREATOR => _getInitRty($ri, $di, $dt, DT_CREATOR, array('optional',0,100)),
         //DT_THUMBNAIL => _getInitRty($ri, $di, $dt, DT_THUMBNAIL, array('recommended',1,100)),
@@ -2250,7 +2250,7 @@ function updateRelConstraint($srcID, $trgID, $terms){
 
     $res = $mysqli->query($query);
 
-    $parameters = array("s",$terms[3]);//notes will be parameter
+    $parameters = array("s", $terms[3]);//notes will be parameter
     $query = "";
 
     $isInsert = ($res==null || $res->num_rows<1);

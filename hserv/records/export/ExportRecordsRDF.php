@@ -419,7 +419,7 @@ protected function _outputFooter(){
 //svg -
 //png -
 
-        if($this->serial_format == null || !in_array($this->serial_format,array('rdfxml','json','ntriples','turtle'))){
+        if($this->serial_format == null || !in_array($this->serial_format,array('rdfxml', 'json', 'ntriples', 'turtle'))){
             $this->serial_format = 'rdfxml';
         }
 

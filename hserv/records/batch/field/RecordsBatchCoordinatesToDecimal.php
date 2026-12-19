@@ -68,8 +68,8 @@ class RecordsBatchCoordinatesToDecimal extends RecordsBatchAction
         }
         if($lat < 1 || $lon < 1 || $lat === $lon || $this->getDetailType($lat) !== 'freetext'
                 || $this->getDetailType($lon) !== 'freetext'
-                || !in_array($method, array('quadrant','indicators','sign'), true)
-                || ($method === 'quadrant' && !in_array($quadrant, array('NE','NW','SE','SW'), true))
+                || !in_array($method, array('quadrant', 'indicators', 'sign'), true)
+                || ($method === 'quadrant' && !in_array($quadrant, array('NE', 'NW', 'SE', 'SW'), true))
                 || ($method === 'indicators' && (count(array_unique($letters)) !== 4
                     || preg_match('/^[A-Z]{4}$/D', implode('', $letters)) !== 1))){
             $this->system->addError(HEURIST_INVALID_REQUEST, 'Choose two different single line text fields and valid coordinate options.');

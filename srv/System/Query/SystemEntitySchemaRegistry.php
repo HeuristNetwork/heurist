@@ -185,7 +185,7 @@ final class SystemEntitySchemaRegistry
         }
         if(!is_array($query)){ return null; }
         foreach($query as $key=>$value){
-            if(is_string($key) && in_array(strtolower($key), array('t','type','typeid','typename'), true)){
+            if(is_string($key) && in_array(strtolower($key), array('t', 'type', 'typeid', 'typename'), true)){
                 return is_array($value) ? reset($value) : $value;
             }
             if(is_array($value)){

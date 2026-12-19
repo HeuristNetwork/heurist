@@ -160,7 +160,7 @@ final class TimeDataService
         }, $fields));
         foreach($metadata as $definition){
             $type = strtolower((string)($definition['dty_Type'] ?? ''));
-            if(!in_array($type, array('date','year'), true)){
+            if(!in_array($type, array('date', 'year'), true)){
                 $name = $definition['dty_PathCode'] ?? $definition['dty_ID'] ?? '?';
                 throw new QueryValidationException('Timeline field is not a date/year field: '.$name);
             }

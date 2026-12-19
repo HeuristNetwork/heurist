@@ -220,8 +220,8 @@ class DbSysArchive extends DbEntityBase
 
                 if($details=='records_list'){
 
-                    $records[$arc_ID] = array($rec[0],$rec[1],$rec[2],$rec[3],$rec[4],$rec[6],$rec[11],$rec[12],
-                                    $arc_ID,$arcrow[3],$arcrow[6],$arcrow[8]);
+                    $records[$arc_ID] = array($rec[0], $rec[1], $rec[2], $rec[3], $rec[4], $rec[6], $rec[11], $rec[12],
+                                    $arc_ID, $arcrow[3], $arcrow[6], $arcrow[8]);
 
                 }else{
                     $records[$arc_ID] = $rec;

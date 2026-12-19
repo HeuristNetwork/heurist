@@ -34,7 +34,7 @@ if(@$_REQUEST['img']){ //IMAGE CAPTCHA
     imagejpeg($target_layer);
     imagedestroy($target_layer);
 }else{  //TRIVIA CAPTCHA
-    $planets = array('Sun','Jupiter','Saturn','Uranus','Neptune','Earth','Venus','Mars','Titan','Mercury','Moon','Europa','Triton','Pluto');
+    $planets = array('Sun', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Earth', 'Venus', 'Mars', 'Titan', 'Mercury', 'Moon', 'Europa', 'Triton', 'Pluto');
     $ran0 = random_int(0,13);
     $ran1 = random_int(1,9);
     $ran2 = random_int(1,9);
@@ -47,7 +47,7 @@ if(@$_REQUEST['img']){ //IMAGE CAPTCHA
     $value = $ran1." + ".$ran2." + 1 = ";
 
     if(array_key_exists('json',$_REQUEST)){ //returns both session id and value
-        $value = array('id'=>session_id(),'value'=>$value);
+        $value = array('id'=>session_id(), 'value'=>$value);
         header('Content-type: application/json;charset=UTF-8');
         print json_encode($value);
     }else{

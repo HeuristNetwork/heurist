@@ -182,7 +182,7 @@ class DbsImport {
         $this->prime_defType = $data['defType'];//'rectype','detailtype','term'
         $this->cloning_template = $this->prime_defType == 'all' && @$data['definitionID'] == 'all';
 
-        $allowed_types = array('rectype','detailtype','term','all');
+        $allowed_types = array('rectype', 'detailtype', 'term', 'all');
 
         if(!in_array($this->prime_defType, $allowed_types)){
             $this->system->addError(HEURIST_INVALID_REQUEST, $this->prime_defType." is not allowed type to be import");
@@ -621,7 +621,7 @@ class DbsImport {
 
 // II. Add new record type groups --------------------------------------------------------------------------------------
 
-$columnNames = array("rtg_Name","rtg_Order","rtg_Description");
+$columnNames = array("rtg_Name", "rtg_Order", "rtg_Description");
 $idx_rt_grp = $def_rts['commonNamesToIndex']['rty_RecTypeGroupID'];
 
 foreach ($this->imp_recordtypes as $recId){
@@ -779,7 +779,7 @@ foreach ($this->imp_recordtypes as $rtyID){
 
 // IV. Add new field type groups
 
-$columnNames = array("dtg_Name","dtg_Order","dtg_Description");
+$columnNames = array("dtg_Name", "dtg_Order", "dtg_Description");
 $idx_dt_grp = $def_dts['fieldNamesToIndex']['dty_DetailTypeGroupID'];
 
 foreach ($this->imp_fieldtypes as $ftId){
@@ -1988,7 +1988,7 @@ $mysqli->commit();
     //
     private function _importVocabularyGroups($src_vocab_ids){
 
-        $columnNames = array("vcg_Name","vcg_Domain","vcg_Order","vcg_Description");
+        $columnNames = array("vcg_Name", "vcg_Domain", "vcg_Order", "vcg_Description");
         $idx_vcg_grp = @$this->source_defs['terms']['fieldNamesToIndex']['trm_VocabularyGroupID'];
         $idx_parent = $this->source_defs['terms']['fieldNamesToIndex']['trm_ParentTermID'];
         $idx_label = $this->source_defs['terms']['fieldNamesToIndex']['trm_Label'];
@@ -2353,7 +2353,7 @@ $mysqli->commit();
             .$trg_terms['termsByDomainLookup'][$domain][$trg_id][$idx_name].TR_E;
         }
 
-        $resp =  array( 'report'=>array('rectypes'=>$sRectypes,'detailtypes'=>$sFields,'terms'=>$sTerms,'translations'=>$this->translations_report) );
+        $resp =  array( 'report'=>array('rectypes'=>$sRectypes, 'detailtypes'=>$sFields, 'terms'=>$sTerms, 'translations'=>$this->translations_report) );
 
         // Add updated and added values
         if($this->prime_defType == 'all'){

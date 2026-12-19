@@ -1208,8 +1208,8 @@ class DbDefTerms extends DbEntityBase
                 }
             }
 
-            return array('cnt_lang_missed'=>$cnt_lang_missed,'cnt_not_found'=>$cnt_not_found,
-                'cnt_added'=>$cnt_added,'cnt_updated'=>$cnt_updated,'cnt_error'=>$cnt_error);
+            return array('cnt_lang_missed'=>$cnt_lang_missed, 'cnt_not_found'=>$cnt_not_found,
+                'cnt_added'=>$cnt_added, 'cnt_updated'=>$cnt_updated, 'cnt_error'=>$cnt_error);
         }
 
     }

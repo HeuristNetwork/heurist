@@ -173,7 +173,7 @@ class Temporal {
                 return null;
             }
 
-            $res = array($minmax[0],'','',$minmax[1],$this->toReadableExt('',true,null,$language), 0, 0, 0);
+            $res = array($minmax[0], '', '', $minmax[1], $this->toReadableExt('',true,null,$language), 0, 0, 0);
 
             $date = $this->tDate;
 
@@ -274,7 +274,7 @@ class Temporal {
                             if(@$timespan['timestamp']){
                                 $timespan['timestamp']['circa'] = true;
                             }elseif(@$timespan['start']){
-                                $timespan = array('timestamp' => array('in'=>$timespan['start']['earliest'],'type'=>'s', 'circa'=>true));
+                                $timespan = array('timestamp' => array('in'=>$timespan['start']['earliest'], 'type'=>'s', 'circa'=>true));
                             }
                         }
                     }
@@ -301,7 +301,7 @@ class Temporal {
                                 || strtolower($matches[0][0])=='avant');
 
                             if(@$timespan['start']){
-                                $timespan = array('timestamp' => array('in'=>$is_before?$timespan['start']['earliest']:$timespan['end']['latest'],'type'=>'s'));
+                                $timespan = array('timestamp' => array('in'=>$is_before?$timespan['start']['earliest']:$timespan['end']['latest'], 'type'=>'s'));
                             }
 
                             if(@$timespan['timestamp']){
@@ -319,7 +319,7 @@ class Temporal {
 
                 if(!$timespan){
 
-                    $seps = array('à','.','/','to',',');
+                    $seps = array('à', '.', '/', 'to', ',');
 
                     if(preg_match('/à|\.|\/|to|,/i', $value)){
 
@@ -362,11 +362,11 @@ class Temporal {
                         }
                     }
 
-                    $seps = array('à','.','/','to','-',',');
+                    $seps = array('à', '.', '/', 'to', '-', ',');
 
                     if($matches && is_array(@$matches[0]) && count($matches[0])==3 && in_array($matches[0][1],$seps) ){
 
-                        $values = array($matches[0][0],$matches[0][2]);
+                        $values = array($matches[0][0], $matches[0][2]);
                         // "2026-07": a month, not the years 2026..7 (search mode accepts short parts)
                         $isMonth = $matches[0][1]==='-' && strlen(ltrim($values[0],'-'))>2
                             && preg_match('/^\d{1,2}$/', $values[1]) && intval($values[1])>=1 && intval($values[1])<=12;
@@ -479,7 +479,7 @@ class Temporal {
 
                         break;
                     case 'f'://fuzzy
-                        $timespan = array('timestamp'=>array('in'=>@$tDate['DAT'],'deviation'=>$tDate['RNG'], 'type'=>'f'));
+                        $timespan = array('timestamp'=>array('in'=>@$tDate['DAT'], 'deviation'=>$tDate['RNG'], 'type'=>'f'));
 
                         break;
                     case 'c'://carbon

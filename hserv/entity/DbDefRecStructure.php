@@ -108,7 +108,7 @@ class DbDefRecStructure extends DbEntityBase
             //here we check for an override in the recTypeStrucutre for ExtendedDescription which is a rectype specific ExtendedDescription, use detailType ExtendedDescription as default
             "if(rst_DisplayExtendedDescription is not null and CHAR_LENGTH(rst_DisplayExtendedDescription)>0,rst_DisplayExtendedDescription,dty_ExtendedDescription) as rst_DisplayExtendedDescription",
             "rst_RequirementType",
-            "rst_DisplayOrder", "rst_DisplayWidth", "rst_DisplayHeight", "rst_DefaultValue","rst_CalcFunctionID","rst_EntryMask",
+            "rst_DisplayOrder", "rst_DisplayWidth", "rst_DisplayHeight", "rst_DefaultValue", "rst_CalcFunctionID", "rst_EntryMask",
             //XXX "rst_RecordMatchOrder"
 
             "rst_NonOwnerVisibility", "rst_Status", "rst_MayModify", "rst_OriginatingDBID", "rst_MaxValues", "rst_MinValues",
@@ -120,7 +120,7 @@ class DbDefRecStructure extends DbEntityBase
             "dty_PtrTargetRectypeIDs as rst_PtrFilteredIDs",
             "rst_CreateChildIfRecPtr", "rst_PointerMode", "rst_PointerBrowseFilter",
             "rst_OrderForThumbnailGeneration", "rst_TermIDTreeNonSelectableIDs", "rst_Modified", "rst_LocallyModified",
-            "rst_SemanticReferenceURL","rst_TermsAsButtons",
+            "rst_SemanticReferenceURL", "rst_TermsAsButtons",
             "dty_TermIDTreeNonSelectableIDs",
             "dty_FieldSetRectypeID",
             "dty_Type");

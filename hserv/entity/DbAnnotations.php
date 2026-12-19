@@ -586,7 +586,7 @@ class DbAnnotations extends DbRecordTypeEntity
         }
 
         if($details==null){
-            $details = $this->loadRecordDetails($recID, array('DT_IIIF_CANVAS','DT_URL'));
+            $details = $this->loadRecordDetails($recID, array('DT_IIIF_CANVAS', 'DT_URL'));
         }
 
         $canvasRecID = intval($this->getFirstDetailValue($details, 'DT_IIIF_CANVAS'));

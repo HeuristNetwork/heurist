@@ -179,7 +179,7 @@ abstract class RecordsBatchAction
             $passedRecIDCnt = mysql__select_value($mysqli, $query);
 
             $this->result_data = array('passed'=>$passedRecIDCnt,
-                        'noaccess'=>0,'processed'=>0);
+                        'noaccess'=>0, 'processed'=>0);
 
             $this->recIDs = array('all');
 

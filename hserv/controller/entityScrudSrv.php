@@ -106,7 +106,7 @@ function entityRefreshDefs( $system, $entities, $need_config, $search_params=nul
 
                 $trm_IDs = mysql__select_list2($mysqli, 'SELECT dty_JsonTermIDTree FROM defDetailTypes where dty_ID in ('.implode(',',$dty_IDs).') AND dty_Type="enum"');
 
-                $entities = array('rty','dty','rst','swf');
+                $entities = array('rty', 'dty', 'rst', 'swf');
             }
         }else{
             $entities = array_keys($search_params);
@@ -115,7 +115,7 @@ function entityRefreshDefs( $system, $entities, $need_config, $search_params=nul
 
     }elseif($entities=='all' || $entities==null){
 
-        $entities = array('rty','dty','rst','trm','rtg','dtg','vcg','swf');
+        $entities = array('rty', 'dty', 'rst', 'trm', 'rtg', 'dtg', 'vcg', 'swf');
 
     }elseif(!is_array($entities)){
         $entities = explode(',',$entities);
@@ -132,7 +132,7 @@ function entityRefreshDefs( $system, $entities, $need_config, $search_params=nul
         if($entity_name == 'defRecStructure'){
             $details = 'list';
         }
-        $params = array('entity'=>$entity_name,'details'=>$details);
+        $params = array('entity'=>$entity_name, 'details'=>$details);
 
         if(@$search_criteria[$entity_name]){
             $params = array_merge($params, $search_criteria[$entity_name]);
@@ -214,7 +214,7 @@ function resolveEntityFilename($entity_name, $rec_id, $version, $db_name, $exten
     }else{
 
         if($db_name==null){
-            return array(null,null,null);
+            return array(null, null, null);
         }
 
         $path = '/entity/'.$entity_name.'/';
@@ -240,7 +240,7 @@ function resolveEntityFilename($entity_name, $rec_id, $version, $db_name, $exten
 
         $fname = HEURIST_FILESTORE_ROOT.basename($db_name).$path.intval($rec_id);
 
-        $exts = $extension?array($extension):array('png','jpg','svg','jpeg','jpe','jfif','gif');
+        $exts = $extension?array($extension):array('png', 'jpg', 'svg', 'jpeg', 'jpe', 'jfif', 'gif');
         foreach ($exts as $ext){
             if(file_exists($fname.'.'.$ext)){
                 if($ext=='jpg' || $ext=='jfif' || $ext=='jpe'){

@@ -272,7 +272,7 @@ class DbUtils {
             $filestore_dir = HEURIST_FILESTORE_ROOT.$database_name.'/';
             $folders_to_copy = folderSubs($filestore_dir, array('backup', 'scratch', 'documentation',
             //'uploaded_files', 'uploaded_tilestacks',
-            'rectype-icons','term-images','webimagecache','blurredimagescache'));
+            'rectype-icons', 'term-images', 'webimagecache', 'blurredimagescache'));
             foreach($folders_to_copy as $idx=>$folder_name){
                 $folder_name = realpath($folder_name);
                 if($folder_name!==false){
@@ -622,7 +622,7 @@ class DbUtils {
         $parts = $url ? parse_url($url) : false;
         $query = array();
         if($parts && isset($parts['query'])) parse_str($parts['query'], $query);
-        if(!$parts || !in_array($parts['scheme'] ?? '', array('http','https'), true)
+        if(!$parts || !in_array($parts['scheme'] ?? '', array('http', 'https'), true)
             || empty($parts['host']) || empty($query['db'])){
             self::$creationTemplateFallbackAvailable = true;
             self::$system->addError(HEURIST_ACTION_BLOCKED, 'Unable to resolve the selected template database. Please retry or use the default Core Definitions.');
@@ -950,7 +950,7 @@ class DbUtils {
 
         if ($check_exist_or_unique>0 && $error_msg==null) {
 
-            $resereved = array('deleted_databases','dbs_to_restore','aaa_logs','installation','tutorials','heurist','startup','matomo');
+            $resereved = array('deleted_databases', 'dbs_to_restore', 'aaa_logs', 'installation', 'tutorials', 'heurist', 'startup', 'matomo');
 
             if($check_exist_or_unique==1 &&
                 in_array( strtolower($database_name), $resereved ) ){
@@ -1718,15 +1718,15 @@ class DbUtils {
                 }
 
                 //$isCloneTemplate
-                $exception_for_clone_template = array('sysugrps','sysusrgrplinks',
-                'woot_chunkpermissions','woot_chunks','woot_recpermissions','woots',  //for clone templates
+                $exception_for_clone_template = array('sysugrps', 'sysusrgrplinks',
+                'woot_chunkpermissions', 'woot_chunks', 'woot_recpermissions', 'woots',  //for clone templates
                 'usrworkingsubsets', //'usrrecpermissions',
-                'usrreminders','usrremindersblocklist','recthreadedcomments','usrreportschedule','usrhyperlinkfilters', 'sysarchive');
+                'usrreminders', 'usrremindersblocklist', 'recthreadedcomments', 'usrreportschedule', 'usrhyperlinkfilters', 'sysarchive');
 
-                $data_tables = array('records','recdetails','reclinks','recdetailsdateindex',
-                'recsimilarbutnotdupes','recthreadedcomments','recuploadedfiles','usrbookmarks','usrrectaglinks',
-                'usrrecpermissions','usrworkingsubsets',
-                'usrreminders','usrremindersblocklist','sysarchive');
+                $data_tables = array('records', 'recdetails', 'reclinks', 'recdetailsdateindex',
+                'recsimilarbutnotdupes', 'recthreadedcomments', 'recuploadedfiles', 'usrbookmarks', 'usrrectaglinks',
+                'usrrecpermissions', 'usrworkingsubsets',
+                'usrreminders', 'usrremindersblocklist', 'sysarchive');
 
 
                 $tables = $mysqli->query("SHOW TABLES");//get all tables from target db

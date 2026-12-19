@@ -88,7 +88,7 @@
         $query = 'select * from '.$database_full
             .'sysUGrps where '.$field.' = ?';
 
-        $res = mysql__select_param_query($mysqli, $query, array('s',$value));
+        $res = mysql__select_param_query($mysqli, $query, array('s', $value));
 
         if($res){
             $user =$res->fetch_assoc();
@@ -471,7 +471,7 @@
         $mysqli = $system->getMysqli();
         $ugrID = $system->getUserId();
 
-        $exclude = array('a','db','DBGSESSID');//do not save these params
+        $exclude = array('a', 'db', 'DBGSESSID');//do not save these params
 
         //save into SESSION via UserSession wrapper
         $prefs = $system->userSession()->mergePreferences($params, $exclude);
@@ -813,13 +813,13 @@
 
         if(@$record['ugr_Type']=='user'){
             //required fields for user
-            $reqs = array('ugr_Name','ugr_eMail','ugr_FirstName','ugr_LastName','ugr_Organisation','ugr_Interests');
+            $reqs = array('ugr_Name', 'ugr_eMail', 'ugr_FirstName', 'ugr_LastName', 'ugr_Organisation', 'ugr_Interests');
             if(intval(@$record['ugr_ID'])<1){
                 array_push($reqs, 'ugr_Password');
             }
 
         }elseif (@$record['ugr_Type']=='workgroup'){
-            $reqs = array('ugr_Name','ugr_eMail');
+            $reqs = array('ugr_Name', 'ugr_eMail');
 
         }else{
             $system->addError(HEURIST_INVALID_REQUEST, "Wrong type for usergroup: ".@$record['ugr_Type']);

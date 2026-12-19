@@ -21,10 +21,10 @@ use Heurist\Records\Query\QueryValidationException;
 /** Expands rule branches one level at a time without per-parent queries. */
 final class ExpansionEngine
 {
-    private const RESOURCE_FORWARD = array('lf','linked_from','linkedfrom');
-    private const RESOURCE_REVERSE = array('lt','linked_to','linkedto');
-    private const RELATION_FORWARD = array('rf','related_from','relatedfrom');
-    private const RELATION_REVERSE = array('rt','related_to','relatedto');
+    private const RESOURCE_FORWARD = array('lf', 'linked_from', 'linkedfrom');
+    private const RESOURCE_REVERSE = array('lt', 'linked_to', 'linkedto');
+    private const RELATION_FORWARD = array('rf', 'related_from', 'relatedfrom');
+    private const RELATION_REVERSE = array('rt', 'related_to', 'relatedto');
     /** Undirected traversals: pointers, relationships, or both, in either direction. */
     private const UNDIRECTED = array('links', 'related', 'connected');
 
@@ -265,7 +265,7 @@ final class ExpansionEngine
                 if(!is_array($predicate) || count($predicate)!==1){ continue; }
                 $key = (string)array_keys($predicate)[0];
                 list($base) = $this->predicateParts($key);
-                if(in_array($base, array('t','type','typeid','typename'), true)){
+                if(in_array($base, array('t', 'type', 'typeid', 'typename'), true)){
                     $value = $predicate[$key];
                     $parentType = is_array($value) ? implode(',', $value) : (string)$value;
                     break;
@@ -276,7 +276,7 @@ final class ExpansionEngine
         foreach($query as $predicate){
             $key = (string)array_keys($predicate)[0];
             list($base) = $this->predicateParts($key);
-            if(in_array($base, array('t','type','typeid','typename'), true)){
+            if(in_array($base, array('t', 'type', 'typeid', 'typename'), true)){
                 $value = $predicate[$key];
                 $type = is_array($value) ? implode(',', $value) : (string)$value;
                 break;

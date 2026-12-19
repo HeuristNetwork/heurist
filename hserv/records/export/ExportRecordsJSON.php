@@ -757,7 +757,7 @@ private function _getJsonFeature($record, $extended_mode){
 
         foreach($field_details as $dtl_ID=>$value){ //for detail multivalues
 
-            $val = array('dty_ID'=>$dty_ID,'value'=>$value);
+            $val = array('dty_ID'=>$dty_ID, 'value'=>$value);
             $field_type = self::$defDetailtypes['typedefs'][$dty_ID]['commonFields'][$idx_dtype];
 
             if($extended_mode==2){ //extended - with concept codes and names/labels

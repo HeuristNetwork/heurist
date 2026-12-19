@@ -51,20 +51,20 @@ class HeuristSecurityPolicy extends Security {
                     'asort', 'array_merge', 'array_slice', 'array_values', 'cat',
                     'capitalize',
                     'count',
-                    'count_characters','count_words','count_paragraphs',
+                    'count_characters', 'count_words', 'count_paragraphs',
                     'date_format',
-                    'floatval','indent','is_numeric','json_encode',
-                    'lower','nl2br',
-                    'preg_match_all','print_r', 'printf','replace',
+                    'floatval', 'indent', 'is_numeric', 'json_encode',
+                    'lower', 'nl2br',
+                    'preg_match_all', 'print_r', 'printf', 'replace',
                     'range', 'regex_replace', 'round',
-                    'ksort','sort',
-                    'setlocale','spacify', 'strcmp',
+                    'ksort', 'sort',
+                    'setlocale', 'spacify', 'strcmp',
                     'strip', 'strstr', 'substr', 'strpos', 'string_format', 'strlen', 'strip_tags',
                     'arraysortby',
-                    'time','truncate',
-                    'translate','label','file_data',
-                    'out','wrap',  
-                    'upper','utf8_encode','wordwrap');
+                    'time', 'truncate',
+                    'translate', 'label', 'file_data',
+                    'out', 'wrap',  
+                    'upper', 'utf8_encode', 'wordwrap');
 
   /**
    * @var bool If true, allows access to superglobals like $_GET, $_POST, $_SERVER, etc., from templates. Default is true.
@@ -164,7 +164,7 @@ function smartyInit($system, $smarty_templates_dir=null){
                     'array_values',
                     'floatval', 'is_numeric', 'json_encode',
                     'nl2br',
-                    'preg_match_all','print_r','printf', 'range', 'round',
+                    'preg_match_all', 'print_r', 'printf', 'range', 'round',
                     'setlocale', 'strcmp', 'strpos', 'strstr', 'substr', 'strlen',
                     'time');
 

@@ -209,7 +209,7 @@
     }
 
     if(@$params['prefs']['csv_headeronly']===true){
-        $response = array('status'=>HEURIST_OK,'data'=>array());
+        $response = array('status'=>HEURIST_OK, 'data'=>array());
     }else{
 
 //    datatable -   datatable session id  - returns json suitable for datatable ui component

@@ -37,10 +37,10 @@ final class ExpansionResult
     /** Add one distinct directed graph edge. */
     public function addEdge(array $edge): void
     {
-        $parts=array(intval($edge['source']??0),intval($edge['target']??0),intval($edge['field']??0),intval($edge['relationship']??0));
+        $parts=array(intval($edge['source']??0), intval($edge['target']??0), intval($edge['field']??0), intval($edge['relationship']??0));
         if($parts[0]<1||$parts[1]<1){return;}
-        $this->edges[implode(':',$parts)]=array_filter(array('source'=>$parts[0],'target'=>$parts[1],
-            'field'=>$parts[2]?:null,'relationship'=>$parts[3]?:null),static fn($value)=>$value!==null);
+        $this->edges[implode(':',$parts)]=array_filter(array('source'=>$parts[0], 'target'=>$parts[1],
+            'field'=>$parts[2]?:null, 'relationship'=>$parts[3]?:null),static fn($value)=>$value!==null);
     }
 
     /** Register a compact path definition. */
@@ -54,7 +54,7 @@ final class ExpansionResult
     {
         $recordIds=array_values(array_filter(array_map('intval',$recordIds)));
         $key=$topId.':'.$pathId.':'.implode(',',$recordIds);
-        $this->occurrences[$key]=array('top'=>$topId,'path'=>$pathId,'recordIds'=>$recordIds);
+        $this->occurrences[$key]=array('top'=>$topId, 'path'=>$pathId, 'recordIds'=>$recordIds);
     }
 
     /** Return traversal occurrences, optionally restricted to one path. */
@@ -70,6 +70,6 @@ final class ExpansionResult
     /** Return the stable controller/presenter graph representation. */
     public function toArray(): array
     {
-        return array('records'=>array_values($this->records),'edges'=>array_values($this->edges),'paths'=>$this->paths);
+        return array('records'=>array_values($this->records), 'edges'=>array_values($this->edges), 'paths'=>$this->paths);
     }
 }

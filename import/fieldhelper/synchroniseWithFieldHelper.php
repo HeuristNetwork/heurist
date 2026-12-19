@@ -432,11 +432,11 @@ $failed_exts = array();
             $geoDT, $fileDT, $titleDT, $startdateDT, $enddateDT, $descriptionDT, $failed_exts;
 
             //add extension versions
-            extendMediaExts(array('jpg','jpeg','jfif','jpe'));
-            extendMediaExts(array('tif','tiff'));
-            extendMediaExts(array('mpg','mpeg'));
-            extendMediaExts(array('doc','docx'));
-            extendMediaExts(array('xls','xlsx'));
+            extendMediaExts(array('jpg', 'jpeg', 'jfif', 'jpe'));
+            extendMediaExts(array('tif', 'tiff'));
+            extendMediaExts(array('mpg', 'mpeg'));
+            extendMediaExts(array('doc', 'docx'));
+            extendMediaExts(array('xls', 'xlsx'));
 
             $rep_processed = 0;
             $rep_added = 0;

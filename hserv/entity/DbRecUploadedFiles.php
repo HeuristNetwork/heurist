@@ -888,7 +888,7 @@ class DbRecUploadedFiles extends DbEntityBase
                         //the file store, a script or .htaccess from the zip must never reach it (2026-10-28)
                         $unzip_error = null;
                         try{
-                            $cnt = UArchive::unzip($this->system, $tmp_name, $dest, array('png','jpg','jpeg','gif','webp'));
+                            $cnt = UArchive::unzip($this->system, $tmp_name, $dest, array('png', 'jpg', 'jpeg', 'gif', 'webp'));
                             if($cnt==0){
                                 $unzip_error = 'The zip file has no tile images (png, jpg, jpeg, gif, webp)';
                             }

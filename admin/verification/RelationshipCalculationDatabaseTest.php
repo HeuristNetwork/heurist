@@ -7,7 +7,7 @@ if (!in_array('--disposable-mysql', $argv, true)) {
 }
 require_once __DIR__.'/RelationshipCalculationTest.php';
 require_once dirname(__DIR__, 2).'/hserv/records/edit/recordModify.php';
-$GLOBALS['glb_lang_codes'] = array(array('a3'=>'eng','a2'=>'en'));
+$GLOBALS['glb_lang_codes'] = array(array('a3'=>'eng', 'a2'=>'en'));
 $GLOBALS['glb_lang_codes_index'] = array('ENG'=>'EN');
 
 use hserv\records\edit\RelationshipCalculation as Calculation;
@@ -58,8 +58,8 @@ class CalculationTestSystem {
     public function getUserGroupIds() { return array(); }
     public function getConstant($name) { return defined($name) ? constant($name) : null; }
     public function defineConstant($name) {
-        $codes = array('RT_RELATION'=>1,'DT_PRIMARY_RESOURCE'=>7,'DT_TARGET_RESOURCE'=>5,'DT_RELATION_TYPE'=>6,'DT_NAME'=>1,
-            'RT_CMS_HOME'=>99,'RT_CMS_PAGE'=>100,'DT_EXTENDED_DESCRIPTION'=>4);
+        $codes = array('RT_RELATION'=>1, 'DT_PRIMARY_RESOURCE'=>7, 'DT_TARGET_RESOURCE'=>5, 'DT_RELATION_TYPE'=>6, 'DT_NAME'=>1,
+            'RT_CMS_HOME'=>99, 'RT_CMS_PAGE'=>100, 'DT_EXTENDED_DESCRIPTION'=>4);
         if (!defined($name) && isset($codes[$name])) { define($name,$codes[$name]); }
         return defined($name);
     }
@@ -74,7 +74,7 @@ $stmt->bind_param('s', $formula); $stmt->execute();
 $db->query("INSERT INTO defRecStructure (rst_RecTypeID,rst_DetailTypeID,rst_DisplayName,rst_CalcFunctionID,rst_MaxValues) VALUES (104,1177,'Current Location',1,1),(115,1177,'Current Location',1,1)");
 $fixtureInsert = $db->prepare("INSERT INTO Records (rec_ID,rec_RecTypeID,rec_Title,rec_FlagTemporary,rec_OwnerUGrpID,rec_NonOwnerVisibility) VALUES (?,?,?,0,2,'public')");
 $fixtureInsert->bind_param('iis', $id, $type, $title);
-foreach (array(100=>104,101=>115,200=>114,201=>114,202=>114,300=>1,301=>1,302=>1,303=>1,304=>1) as $id=>$type) {
+foreach (array(100=>104, 101=>115, 200=>114, 201=>114, 202=>114, 300=>1, 301=>1, 302=>1, 303=>1, 304=>1) as $id=>$type) {
     $title = 'Fixture '.$id;
     $fixtureInsert->execute();
 }
@@ -93,9 +93,9 @@ same(array('100'), Calculation::sources($system,array(301)), 'Relationship sourc
 $before = Calculation::sources($system,array(301));
 $db->query('UPDATE recLinks SET rl_SourceID=101 WHERE rl_RelationID=301');
 same(array('101'), Calculation::sources($system,array(301)), 'Moved relationship exposes its new source');
-same(array('100','101'), array_merge($before,Calculation::sources($system,array(301))), 'Both old and new sources can refresh');
+same(array('100', '101'), array_merge($before,Calculation::sources($system,array(301))), 'Both old and new sources can refresh');
 $db->query('UPDATE recLinks SET rl_SourceID=100 WHERE rl_RelationID=301');
-$result = recordUpdateCalcFields($system,array(100,101),null,null,0,true);
+$result = recordUpdateCalcFields($system,array(100, 101),null,null,0,true);
 same(array(),$result['errors'],'Smarty formula evaluates without errors');
 same('201',mysql__select_value($db,'SELECT dtl_Value FROM recDetails WHERE dtl_RecID=100 AND dtl_DetailTypeID=1177'),'Calculated target is persisted');
 same('200',mysql__select_value($db,'SELECT dtl_Value FROM recDetails WHERE dtl_RecID=101 AND dtl_DetailTypeID=1177'),'Box calculated target is persisted');
@@ -119,7 +119,7 @@ Calculation::refresh($system,array(100));
 same(null,mysql__select_value($db,'SELECT dtl_Value FROM recDetails WHERE dtl_RecID=100 AND dtl_DetailTypeID=1177'),'Deleting all storage history clears the link');
 
 // Bad formula outputs must preserve the previous link, including target-type mismatches.
-foreach (array('999999','100','200,201','<a href="200">Location</a>') as $invalid) {
+foreach (array('999999', '100', '200,201', '<a href="200">Location</a>') as $invalid) {
     $formula = Calculation::REFRESH_MARKER.$invalid;
     $stmt = $db->prepare('UPDATE defCalcFunctions SET cfn_FunctionSpecification=? WHERE cfn_ID=1');
     $stmt->bind_param('s',$formula); $stmt->execute();
@@ -142,7 +142,7 @@ $definitions = new \Heurist\Definitions\DefinitionLookup($adapter);
 $store = new \Heurist\Records\Store\RecordStore($adapter);
 $output = '100';
 $modern = new \Heurist\Records\Edit\CalculatedFields($definitions,$store,
-    function($formula,$id) use (&$output) { return array('output'=>$output,'error'=>null); });
+    function($formula,$id) use (&$output) { return array('output'=>$output, 'error'=>null); });
 same(true,!empty($modern->update(101,115)),'New API also rejects a disallowed target type');
 same('200',mysql__select_value($db,'SELECT dtl_Value FROM recDetails WHERE dtl_RecID=101 AND dtl_DetailTypeID=1177'),'New API preserves the previous pointer on error');
 $output='200';
@@ -168,18 +168,18 @@ $stmt->bind_param('s',$formula); $stmt->execute();
 $system->defineConstant('RT_RELATION');
 $structureInsert = $db->prepare("INSERT INTO defRecStructure (rst_RecTypeID,rst_DetailTypeID,rst_DisplayName,rst_MaxValues) VALUES (1,?,'Relationship field',1)");
 $structureInsert->bind_param('i', $field);
-foreach (array(5,7,6,10,3) as $field) {
+foreach (array(5, 7, 6, 10, 3) as $field) {
     $structureInsert->execute();
 }
 $structureInsert->close();
 $db->query("INSERT INTO Records (rec_ID,rec_RecTypeID,rec_Title,rec_FlagTemporary,rec_OwnerUGrpID,rec_NonOwnerVisibility) VALUES (305,1,'New relationship',0,2,'public')");
-$saved=recordSave($system,array('ID'=>305,'RecTypeID'=>1,'FlagTemporary'=>0,'OwnerUGrpID'=>2,'NonOwnerVisibility'=>'public',
-    'no_validation'=>'ignore_all','details'=>array(7=>array('100'),5=>array('201'),6=>array('9878'),10=>array('2028-01-01'),3=>array('Test move'))));
+$saved=recordSave($system,array('ID'=>305, 'RecTypeID'=>1, 'FlagTemporary'=>0, 'OwnerUGrpID'=>2, 'NonOwnerVisibility'=>'public',
+    'no_validation'=>'ignore_all', 'details'=>array(7=>array('100'), 5=>array('201'), 6=>array('9878'), 10=>array('2028-01-01'), 3=>array('Test move'))));
 same(HEURIST_OK,$saved['status'],'A relationship edit succeeds');
 same('201',mysql__select_value($db,'SELECT dtl_Value FROM recDetails WHERE dtl_RecID=100 AND dtl_DetailTypeID=1177'),'A real save refreshes Current Location');
 same('201',mysql__select_value($db,'SELECT rl_TargetID FROM recLinks WHERE rl_SourceID=100 AND rl_DetailTypeID=1177'),'Production triggers maintain the calculated pointer index');
-$saved=recordSave($system,array('ID'=>305,'RecTypeID'=>1,'FlagTemporary'=>0,'OwnerUGrpID'=>2,'NonOwnerVisibility'=>'public',
-    'no_validation'=>'ignore_all','details'=>array(7=>array('101'),5=>array('201'),6=>array('9878'),10=>array('2028-01-01'),3=>array('Moved source'))));
+$saved=recordSave($system,array('ID'=>305, 'RecTypeID'=>1, 'FlagTemporary'=>0, 'OwnerUGrpID'=>2, 'NonOwnerVisibility'=>'public',
+    'no_validation'=>'ignore_all', 'details'=>array(7=>array('101'), 5=>array('201'), 6=>array('9878'), 10=>array('2028-01-01'), 3=>array('Moved source'))));
 same(HEURIST_OK,$saved['status'],'Changing a relationship source succeeds');
 same(null,mysql__select_value($db,'SELECT dtl_Value FROM recDetails WHERE dtl_RecID=100 AND dtl_DetailTypeID=1177'),'Changing a relationship source refreshes its previous source');
 same('201',mysql__select_value($db,'SELECT dtl_Value FROM recDetails WHERE dtl_RecID=101 AND dtl_DetailTypeID=1177'),'Changing a relationship source refreshes its new source');
@@ -188,8 +188,8 @@ $stmt=$db->prepare('UPDATE defCalcFunctions SET cfn_FunctionSpecification=? WHER
 $stmt->bind_param('s',$badFormula); $stmt->execute();
 $failed=false;
 try {
-    recordSave($system,array('ID'=>305,'RecTypeID'=>1,'FlagTemporary'=>0,'OwnerUGrpID'=>2,'NonOwnerVisibility'=>'public',
-        'no_validation'=>'ignore_all','details'=>array(7=>array('100'),5=>array('200'),6=>array('9878'),10=>array('2028-01-01'),3=>array('Must roll back'))));
+    recordSave($system,array('ID'=>305, 'RecTypeID'=>1, 'FlagTemporary'=>0, 'OwnerUGrpID'=>2, 'NonOwnerVisibility'=>'public',
+        'no_validation'=>'ignore_all', 'details'=>array(7=>array('100'), 5=>array('200'), 6=>array('9878'), 10=>array('2028-01-01'), 3=>array('Must roll back'))));
 } catch (RuntimeException $expected) {
     $failed=strpos($expected->getMessage(),'Cannot refresh relationship calculations')!==false;
 }
@@ -202,12 +202,12 @@ $deleted=recordDelete($system,array(305));
 same(HEURIST_OK,$deleted['status'],'A relationship delete succeeds');
 same(null,mysql__select_value($db,'SELECT dtl_Value FROM recDetails WHERE dtl_RecID=100 AND dtl_DetailTypeID=1177'),'A real deletion refreshes Current Location');
 same('200',mysql__select_value($db,'SELECT dtl_Value FROM recDetails WHERE dtl_RecID=101 AND dtl_DetailTypeID=1177'),'Deletion restores the remaining storage location');
-$created=recordSave($system,array('ID'=>0,'RecTypeID'=>1,'FlagTemporary'=>0,'OwnerUGrpID'=>2,'NonOwnerVisibility'=>'public',
-    'no_validation'=>'ignore_all','details'=>array(7=>array('100'),5=>array('202'),6=>array('9878'),10=>array('2029-01-01'),3=>array('New move'))));
+$created=recordSave($system,array('ID'=>0, 'RecTypeID'=>1, 'FlagTemporary'=>0, 'OwnerUGrpID'=>2, 'NonOwnerVisibility'=>'public',
+    'no_validation'=>'ignore_all', 'details'=>array(7=>array('100'), 5=>array('202'), 6=>array('9878'), 10=>array('2029-01-01'), 3=>array('New move'))));
 same(HEURIST_OK,$created['status'],'A new relationship can be saved');
 same('202',mysql__select_value($db,'SELECT dtl_Value FROM recDetails WHERE dtl_RecID=100 AND dtl_DetailTypeID=1177'),'Creating a relationship refreshes its source');
-$created=recordSave($system,array('ID'=>0,'RecTypeID'=>1,'FlagTemporary'=>0,'OwnerUGrpID'=>2,'NonOwnerVisibility'=>'public','AddedByImport'=>1,
-    'no_validation'=>'ignore_all','details'=>array(7=>array('101'),5=>array('202'),6=>array('9878'),10=>array('2030-01-01'),3=>array('Imported move'))));
+$created=recordSave($system,array('ID'=>0, 'RecTypeID'=>1, 'FlagTemporary'=>0, 'OwnerUGrpID'=>2, 'NonOwnerVisibility'=>'public', 'AddedByImport'=>1,
+    'no_validation'=>'ignore_all', 'details'=>array(7=>array('101'), 5=>array('202'), 6=>array('9878'), 10=>array('2030-01-01'), 3=>array('Imported move'))));
 same(HEURIST_OK,$created['status'],'An imported relationship can be saved');
 same('202',mysql__select_value($db,'SELECT dtl_Value FROM recDetails WHERE dtl_RecID=101 AND dtl_DetailTypeID=1177'),'Imported relationships refresh their source');
 $deleted=recordDelete($system,array(202));
@@ -220,12 +220,12 @@ $formula=file_get_contents(dirname(__DIR__, 2).'/documentation/examples/current-
 $stmt=$db->prepare('UPDATE defCalcFunctions SET cfn_FunctionSpecification=? WHERE cfn_ID=1');
 $stmt->bind_param('s',$formula); $stmt->execute();
 $db->query("INSERT INTO recDetails (dtl_RecID,dtl_DetailTypeID,dtl_Value) VALUES (100,1177,'201')");
-$result=recordUpdateCalcFields($system,array(100,1100),null,null,0,true);
+$result=recordUpdateCalcFields($system,array(100, 1100),null,null,0,true);
 same(array(),$result['errors'],'The supplied preservation formula evaluates');
 same('201',mysql__select_value($db,'SELECT dtl_Value FROM recDetails WHERE dtl_RecID=100 AND dtl_DetailTypeID=1177'),'No history preserves the existing location');
 same(null,mysql__select_value($db,'SELECT dtl_Value FROM recDetails WHERE dtl_RecID=1100 AND dtl_DetailTypeID=1177'),'No history and no existing location remains empty');
-$created=recordSave($system,array('ID'=>0,'RecTypeID'=>1,'FlagTemporary'=>0,'OwnerUGrpID'=>2,'NonOwnerVisibility'=>'public',
-    'no_validation'=>'ignore_all','details'=>array(7=>array('100'),5=>array('200'),6=>array('9878'),10=>array('2031-01-01'),3=>array('Preservation example'))));
+$created=recordSave($system,array('ID'=>0, 'RecTypeID'=>1, 'FlagTemporary'=>0, 'OwnerUGrpID'=>2, 'NonOwnerVisibility'=>'public',
+    'no_validation'=>'ignore_all', 'details'=>array(7=>array('100'), 5=>array('200'), 6=>array('9878'), 10=>array('2031-01-01'), 3=>array('Preservation example'))));
 same('200',mysql__select_value($db,'SELECT dtl_Value FROM recDetails WHERE dtl_RecID=100 AND dtl_DetailTypeID=1177'),'History overrides a manual location');
 $deleted=recordDelete($system,array($created['data']));
 same(HEURIST_OK,$deleted['status'],'The last history relationship can be deleted');

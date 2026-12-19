@@ -253,13 +253,13 @@ class UImage {
 
             if($img_icon===false) {return;}
 
-            $color_old = array(0,0,0);//???? 54,100,139);
+            $color_old = array(0, 0, 0);//???? 54,100,139);
             $color_new = (!$color_new)?array(255, 0, 0):$color_new;  //array(54,64,80);
             /* RGB of your inside color */
             $rgb = $color_new; //array(0,0,255);
 
             // Negative values, don't edit
-            $rgb = array(($color_old[0]-$rgb[0]),($color_old[1]-$rgb[1]),($color_old[2]-$rgb[2]));
+            $rgb = array(($color_old[0]-$rgb[0]), ($color_old[1]-$rgb[1]), ($color_old[2]-$rgb[2]));
             imagefilter($img_icon, IMG_FILTER_NEGATE);
             imagefilter($img_icon, IMG_FILTER_COLORIZE, $rgb[0], $rgb[1], $rgb[2]);
             imagefilter($img_icon, IMG_FILTER_NEGATE);
@@ -1305,7 +1305,7 @@ class UImage {
 
                     // add the point to the histogram
                     $histo[$V] += $V / $n;
-                    $histo_color[$V] = UImage::_rgb2hex(array($r,$g,$b));
+                    $histo_color[$V] = UImage::_rgb2hex(array($r, $g, $b));
                 }
             }
 

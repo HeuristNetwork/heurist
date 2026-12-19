@@ -75,7 +75,7 @@ final class SearchRequest
         $this->valueText = trim((string)($options['text'] ?? ''));
         $this->valueSort = strtolower(trim((string)($options['valueSort'] ?? 'count'))) === 'value' ? 'value' : 'count';
         if(isset($options['via']) && is_array($options['via'])){ $this->valueVia = array_values($options['via']); }
-        foreach(array('groupby','ranges','match') as $key){
+        foreach(array('groupby', 'ranges', 'match') as $key){
             if(isset($options[$key]) && is_scalar($options[$key])){ $this->valueRanges[$key] = (string)$options[$key]; }
         }
         $this->crosstab = $options['crosstab'] ?? null;

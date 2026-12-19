@@ -278,7 +278,7 @@ if(in_array(@$requestUri[3], array('dbs', 'databases'), true)){
     $req_params['db'] = null;
 }
 
-$allowed_methods = array('search','add','save','delete');
+$allowed_methods = array('search', 'add', 'save', 'delete');
 
 // Preserve the normalised HTTP verb for route-specific method checks.
 $http_method = strtoupper((string)$method);
@@ -375,15 +375,15 @@ if($is_timeline_query && $http_method === 'POST'){
     }
     if(is_array($json)){
         foreach(array(
-            'query','q','ids','timefields','timeFields','fields','resolveDetails',
-            'rules','limit','offset','sort','filter'
+            'query', 'q', 'ids', 'timefields', 'timeFields', 'fields', 'resolveDetails',
+            'rules', 'limit', 'offset', 'sort', 'filter'
         ) as $key){
             if(array_key_exists($key, $json)){ $req_params[$key] = $json[$key]; }
         }
         if(!array_key_exists('fields', $json)){ unset($req_params['fields']); }
         if(!isset($req_params['query']) && !isset($req_params['q']) && !isset($req_params['ids'])){
             $contractKeys = array(
-                'timefields','timeFields','fields','resolveDetails','rules','limit','offset','sort','filter','debug'
+                'timefields', 'timeFields', 'fields', 'resolveDetails', 'rules', 'limit', 'offset', 'sort', 'filter', 'debug'
             );
             $isList = empty($json) || array_keys($json) === range(0, count($json)-1);
             if($isList || empty(array_intersect(array_keys($json), $contractKeys))){
@@ -400,7 +400,7 @@ if(($is_map_record_query || $is_timeline_query) && $http_method === 'POST'){
 // The modern records collection search is read-only for both GET and POST.
 $is_record_query = ($resource === 'records' && !isset($requestUri[4]));
 if($is_record_query){
-    if(!in_array($http_method, array('GET','POST'), true)){
+    if(!in_array($http_method, array('GET', 'POST'), true)){
         exitWithError('Method not allowed', 405, array('Allow' => 'GET, POST'));
     }
     if($http_method === 'POST'
@@ -410,7 +410,7 @@ if($is_record_query){
     }
     if($http_method === 'POST' && is_array($json)
         && !isset($req_params['query']) && !isset($req_params['q']) && !isset($req_params['ids'])){
-        $contractKeys = array('limit','offset','fields','detail','resolveDetails','defs','sort','filter','debug');
+        $contractKeys = array('limit', 'offset', 'fields', 'detail', 'resolveDetails', 'defs', 'sort', 'filter', 'debug');
         $isList = empty($json) || array_keys($json) === range(0, count($json)-1);
         if($isList || empty(array_intersect(array_keys($json), $contractKeys))){
             $req_params['query'] = $json;
@@ -433,7 +433,7 @@ if($is_record_query){
 // same query parameters as the records search. See RecordQueryController::aggregate().
 $is_record_aggregate = ($resource === 'records' && @$requestUri[4] === 'aggregate' && empty($requestUri[5]));
 if($is_record_aggregate){
-    if(!in_array($http_method, array('GET','POST'), true)){
+    if(!in_array($http_method, array('GET', 'POST'), true)){
         exitWithError('Method not allowed', 405, array('Allow' => 'GET, POST'));
     }
     if($http_method === 'POST'
@@ -442,8 +442,8 @@ if($is_record_aggregate){
         exitWithError('Invalid JSON request body', 400);
     }
     if($http_method === 'POST' && is_array($json)){
-        foreach(array('query','q','ids','filter','op','field','via','text','sort','limit','offset',
-            'groupby','ranges','match','debug','rid') as $key){
+        foreach(array('query', 'q', 'ids', 'filter', 'op', 'field', 'via', 'text', 'sort', 'limit', 'offset',
+            'groupby', 'ranges', 'match', 'debug', 'rid') as $key){
             if(array_key_exists($key, $json)){ $req_params[$key] = $json[$key]; }
         }
     }
@@ -481,7 +481,7 @@ if($is_record_edit){
 // request contract (query, links, rule, limits) separate from /records.
 $is_graph_query = ($resource === 'graph' && !isset($requestUri[4]));
 if($is_graph_query){
-    if(!in_array($http_method, array('GET','POST'), true)){
+    if(!in_array($http_method, array('GET', 'POST'), true)){
         exitWithError('Method not allowed', 405, array('Allow' => 'GET, POST'));
     }
     if($http_method === 'POST'
@@ -490,7 +490,7 @@ if($is_graph_query){
         exitWithError('Invalid JSON request body', 400);
     }
     if($http_method === 'POST' && is_array($json)){
-        $graphContractKeys = array('query','q','ids','links','rule','rules','limit','offset','limits','debug');
+        $graphContractKeys = array('query', 'q', 'ids', 'links', 'rule', 'rules', 'limit', 'offset', 'limits', 'debug');
         if(!isset($req_params['query']) && !isset($req_params['q']) && !isset($req_params['ids'])){
             $isList = empty($json) || array_keys($json) === range(0, count($json)-1);
             if($isList || empty(array_intersect(array_keys($json), $graphContractKeys))){
@@ -514,13 +514,13 @@ if($is_graph_query){
 $is_system_query = ($resource === 'sys');
 // GET /sys/{user|group}/{id}/asset is answered by the write controller too (plan 20, 4d, plan 28a)
 $is_system_asset = $is_system_query && (string)($requestUri[6] ?? '') === 'asset';
-$is_system_write = $is_system_query && (!in_array($http_verb, array('GET','HEAD'), true) || $is_system_asset)
+$is_system_write = $is_system_query && (!in_array($http_verb, array('GET', 'HEAD'), true) || $is_system_asset)
     && isset($requestUri[5]) && $requestUri[5] !== '';
 if($is_system_write){
-    if(!in_array($http_verb, $is_system_asset ? array('GET','PUT','DELETE') : array('POST','PUT','PATCH','DELETE'), true)){
+    if(!in_array($http_verb, $is_system_asset ? array('GET', 'PUT', 'DELETE') : array('POST', 'PUT', 'PATCH', 'DELETE'), true)){
         exitWithError('Method not allowed', 405, array('Allow'=>'GET, POST, PUT, PATCH, DELETE'));
     }
-    if(in_array($http_verb, array('POST','PUT','PATCH'), true)
+    if(in_array($http_verb, array('POST', 'PUT', 'PATCH'), true)
         && stripos($contentType, 'application/json') === 0
         && !is_array($json)){
         exitWithError('Invalid JSON request body', 400);
@@ -535,7 +535,7 @@ if($is_system_query){
     if($hasSystemItem && preg_match('/^(\d+-)?[1-9]\d*$/', (string)$requestUri[5]) !== 1){
         exitWithError('System record id is invalid', 400);
     }
-    $allowedSystemMethods = $hasSystemItem ? array('GET') : array('GET','POST');
+    $allowedSystemMethods = $hasSystemItem ? array('GET') : array('GET', 'POST');
     if(!in_array($http_method, $allowedSystemMethods, true)){
         exitWithError('Method not allowed', 405, array('Allow'=>implode(', ', $allowedSystemMethods)));
     }
@@ -546,13 +546,13 @@ if($is_system_query){
     }
     if($http_method === 'POST' && is_array($json)){
         foreach(array(
-            'query','q','ids','fields','detail','resolveDetails','rules','limit','offset','sort','filter'
+            'query', 'q', 'ids', 'fields', 'detail', 'resolveDetails', 'rules', 'limit', 'offset', 'sort', 'filter'
         ) as $key){
             if(array_key_exists($key, $json)){ $req_params[$key] = $json[$key]; }
         }
         if(!array_key_exists('fields', $json)){ unset($req_params['fields']); }
         if(!isset($req_params['query']) && !isset($req_params['q']) && !isset($req_params['ids'])){
-            $contractKeys = array('rules','limit','offset','fields','detail','resolveDetails','sort','filter','debug');
+            $contractKeys = array('rules', 'limit', 'offset', 'fields', 'detail', 'resolveDetails', 'sort', 'filter', 'debug');
             $isList = empty($json) || array_keys($json) === range(0, count($json)-1);
             if($isList || empty(array_intersect(array_keys($json), $contractKeys))){
                 $req_params['query'] = $json;
@@ -571,21 +571,21 @@ $is_files_query = ($resource === 'files');
 $is_files_search = false;
 if($is_files_query){
     $fileSegment = (string)($requestUri[4] ?? '');
-    $is_files_content = in_array((string)($requestUri[5] ?? ''), array('asset','thumbnail','web'), true)
+    $is_files_content = in_array((string)($requestUri[5] ?? ''), array('asset', 'thumbnail', 'web'), true)
         && $fileSegment !== '' && !ctype_digit($fileSegment);
     // the search and /files/aggregate (op=count|rectypes) read the same JSON contract
     $is_files_search = (($fileSegment === '' || $fileSegment === 'aggregate')
-        && empty($requestUri[5]) && in_array($http_verb, array('GET','POST'), true));
-    if(!in_array($http_verb, array('GET','HEAD','POST','PUT','PATCH','DELETE'), true)){
+        && empty($requestUri[5]) && in_array($http_verb, array('GET', 'POST'), true));
+    if(!in_array($http_verb, array('GET', 'HEAD', 'POST', 'PUT', 'PATCH', 'DELETE'), true)){
         exitWithError('Method not allowed', 405, array('Allow'=>'GET, POST, PUT, PATCH, DELETE'));
     }
-    if(in_array($http_verb, array('POST','PUT','PATCH'), true)
+    if(in_array($http_verb, array('POST', 'PUT', 'PATCH'), true)
         && stripos($contentType, 'application/json') === 0
         && !is_array($json)){
         exitWithError('Invalid JSON request body', 400);
     }
     if($is_files_search && $http_verb === 'POST' && is_array($json)){
-        $fileContractKeys = array('query','q','ids','fields','detail','op','resolveDetails','defs','limit','offset','sort','filter','total');
+        $fileContractKeys = array('query', 'q', 'ids', 'fields', 'detail', 'op', 'resolveDetails', 'defs', 'limit', 'offset', 'sort', 'filter', 'total');
         foreach($fileContractKeys as $key){
             if(array_key_exists($key, $json)){ $req_params[$key] = $json[$key]; }
         }
@@ -599,7 +599,7 @@ if($is_files_query){
         }
     }
     // reads stay "search" (content and thumbnails also for guests, below); writes need a login
-    $method = ($is_files_search || $is_files_content || in_array($http_verb, array('GET','HEAD'), true)) ? 'search' : 'save';
+    $method = ($is_files_search || $is_files_content || in_array($http_verb, array('GET', 'HEAD'), true)) ? 'search' : 'save';
 }
 
 // The modern definitions collection returns one cached database-structure
@@ -624,7 +624,7 @@ if($is_def_query){
 // Background jobs (plan 12): /api/{db}/jobs[/{id}[/cancel|result]], logged-in users only.
 // See srv/Controller/JobController.php.
 $is_jobs_query = ($resource === 'jobs');
-if($is_jobs_query && !in_array($http_method, array('GET','POST','DELETE'), true)){
+if($is_jobs_query && !in_array($http_method, array('GET', 'POST', 'DELETE'), true)){
     exitWithError('Method not allowed', 405, array('Allow' => 'GET, POST, DELETE'));
 }
 
@@ -645,7 +645,7 @@ if($is_external_query){
 // record controller (srv/Controller/RecordEditController.php::executeEntity) with the entity's hooks and
 // actions (srv/Records/Entity/RecordEntityRegistry.php); POST /{entity}/{id}/execute starts its job.
 $record_entity = Heurist\Records\Entity\RecordEntityRegistry::isEntity((string)$resource) ? (string)$resource : null;
-if($record_entity !== null && !in_array($http_verb, array('GET','POST','PUT','PATCH','DELETE'), true)){
+if($record_entity !== null && !in_array($http_verb, array('GET', 'POST', 'PUT', 'PATCH', 'DELETE'), true)){
     exitWithError('Method not allowed', 405, array('Allow' => 'GET, POST, PUT, PATCH, DELETE'));
 }
 
@@ -703,7 +703,7 @@ if($method === 'search'){
 }
 // GET /sys: a guest (a published Explorer page, plan 27b §11.3) reads only the saved filters of
 // group 4 "Website filters"; SystemQueryBuilder::appendAccess gives guests nothing else
-if($is_system_query && in_array($http_verb, array('GET','HEAD'), true)){
+if($is_system_query && in_array($http_verb, array('GET', 'HEAD'), true)){
     $allow_anonymous = true;
 }
 // GET /{entity}/{id}[/{field}]: RecordEditController::executeEntity refuses everything else for a guest
@@ -1152,8 +1152,8 @@ else
             // fields object. Restore its explicit query parameters from JSON.
             if(is_array($json)){
                 foreach(array(
-                    'query','q','ids','fields','detail','resolveDetails','defs','limit','offset',
-                    'sort','filter','debug'
+                    'query', 'q', 'ids', 'fields', 'detail', 'resolveDetails', 'defs', 'limit', 'offset',
+                    'sort', 'filter', 'debug'
                 ) as $key){
                     if(array_key_exists($key, $json)){ $req_params[$key] = $json[$key]; }
                 }

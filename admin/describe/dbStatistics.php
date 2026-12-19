@@ -94,14 +94,14 @@ if($is_csv){
     if (false === $fd) {
         die('Failed to create temporary file');
     }
-    $record_row = array('Name','Records','File MBytes','Data updated','Structure modified','Reg ID','DB Vsn','Owner','eMail','Institution');
+    $record_row = array('Name', 'Records', 'File MBytes', 'Data updated', 'Structure modified', 'Reg ID', 'DB Vsn', 'Owner', 'eMail', 'Institution');
     fputcsv($fd, $record_row, ',', '"', '\\');
 }else{
     $arr_databases = array();
 
-    $arr_header = array("dbname","db_regid","cnt_recs", //"cnt_vals",
+    $arr_header = array("dbname", "db_regid", "cnt_recs", //"cnt_vals",
                     "db_version",
-                    "date_mod", "date_struct_mod","owner");
+                    "date_mod", "date_struct_mod", "owner");
 }
 
 $broken_dbs = array();

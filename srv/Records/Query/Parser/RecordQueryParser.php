@@ -24,17 +24,17 @@ final class RecordQueryParser
 {
     private const MAX_SQL_LINK_DEPTH = 8;
     private const KEYWORD_ALIASES = array(
-        'type'=>'t','typeid'=>'t','typename'=>'t','t'=>'t','id'=>'ids','ids'=>'ids',
-        'title'=>'title','url'=>'url','notes'=>'notes','added'=>'added','modified'=>'modified',
-        'before'=>'before','after'=>'after','since'=>'after','addedby'=>'addedby','owner'=>'owner',
-        'workgroup'=>'owner','wg'=>'owner','access'=>'access','user'=>'user','usr'=>'user',
-        'ws'=>'ws','workset'=>'ws','tag'=>'tag','keyword'=>'tag','kwd'=>'tag','field'=>'f','f'=>'f',
-        'count'=>'fc','cnt'=>'fc','fc'=>'fc','geo'=>'geo','file'=>'file','linked_to'=>'lt',
-        'linkedto'=>'lt','lt'=>'lt','linked_from'=>'lf',
-        'linkedfrom'=>'lf','lf'=>'lf','related_to'=>'rt',
-        'relatedto'=>'rt','rt'=>'rt','related_from'=>'rf','relatedfrom'=>'rf','rf'=>'rf',
-        'related'=>'related','links'=>'links','connected'=>'connected','relf'=>'relf','r'=>'r','any'=>'any','all'=>'all',
-        'not'=>'not','sortby'=>'sortby','sort'=>'sortby','s'=>'sortby'
+        'type'=>'t', 'typeid'=>'t', 'typename'=>'t', 't'=>'t', 'id'=>'ids', 'ids'=>'ids',
+        'title'=>'title', 'url'=>'url', 'notes'=>'notes', 'added'=>'added', 'modified'=>'modified',
+        'before'=>'before', 'after'=>'after', 'since'=>'after', 'addedby'=>'addedby', 'owner'=>'owner',
+        'workgroup'=>'owner', 'wg'=>'owner', 'access'=>'access', 'user'=>'user', 'usr'=>'user',
+        'ws'=>'ws', 'workset'=>'ws', 'tag'=>'tag', 'keyword'=>'tag', 'kwd'=>'tag', 'field'=>'f', 'f'=>'f',
+        'count'=>'fc', 'cnt'=>'fc', 'fc'=>'fc', 'geo'=>'geo', 'file'=>'file', 'linked_to'=>'lt',
+        'linkedto'=>'lt', 'lt'=>'lt', 'linked_from'=>'lf',
+        'linkedfrom'=>'lf', 'lf'=>'lf', 'related_to'=>'rt',
+        'relatedto'=>'rt', 'rt'=>'rt', 'related_from'=>'rf', 'relatedfrom'=>'rf', 'rf'=>'rf',
+        'related'=>'related', 'links'=>'links', 'connected'=>'connected', 'relf'=>'relf', 'r'=>'r', 'any'=>'any', 'all'=>'all',
+        'not'=>'not', 'sortby'=>'sortby', 'sort'=>'sortby', 's'=>'sortby'
     );
     /**
      * OUTDATED aliases of the link and relationship predicates, kept only for backward
@@ -47,8 +47,8 @@ final class RecordQueryParser
         'linked_to'=>'lt', 'linkedto'=>'lt', 'linked_from'=>'lf', 'linkedfrom'=>'lf',
         'related_to'=>'rt', 'relatedto'=>'rt', 'related_from'=>'rf', 'relatedfrom'=>'rf'
     );
-    private const LINK_PREDICATES = array('lt','linked_to','linkedto','lf','linked_from','linkedfrom',
-        'rt','related_to','relatedto','rf','related_from','relatedfrom','related','links','connected','relf','r');
+    private const LINK_PREDICATES = array('lt', 'linked_to', 'linkedto', 'lf', 'linked_from', 'linkedfrom',
+        'rt', 'related_to', 'relatedto', 'rf', 'related_from', 'relatedfrom', 'related', 'links', 'connected', 'relf', 'r');
     private $textSubqueries = array();
     /** @var array<string,bool> Additional logical fields normalized to f:<name>. */
     private $logicalFields = array();
@@ -111,7 +111,7 @@ final class RecordQueryParser
         // of the alternatives and applies to the whole query.
         $result = array();
         $sort = array();
-        foreach($this->splitTokens($tokens, array('AND','&&')) as $part){
+        foreach($this->splitTokens($tokens, array('AND', '&&')) as $part){
             $alternatives = array();
             foreach($this->splitTokens($part, array('OR')) as $alternative){
                 $predicates = array();
@@ -192,7 +192,7 @@ final class RecordQueryParser
             if($hasInlineValue){
                 $value = $inlineValue;
             }else{
-                if(in_array($keyword, array('user','ws'), true)
+                if(in_array($keyword, array('user', 'ws'), true)
                     && ($next === null || $this->looksLikeKeywordToken($next))){
                     $value = 'current';
                 }elseif($next === null){
@@ -292,11 +292,11 @@ final class RecordQueryParser
             if(!$this->isKnownPredicate($base)){
                 throw new QueryValidationException('Unknown query predicate: '.$key);
             }
-            if(in_array($base, array('fc','count','cnt'), true)
+            if(in_array($base, array('fc', 'count', 'cnt'), true)
                 && ($suffix === '' || !$this->isResolvableFieldSuffix($suffix))){
                 throw new QueryValidationException('Predicate '.$key.' requires a field ID or field name');
             }
-            if(in_array($base, array('f','field'), true)
+            if(in_array($base, array('f', 'field'), true)
                 && $suffix !== '' && !$this->isValidFieldSuffix($suffix)){
                 throw new QueryValidationException('Predicate '.$key.' has an invalid field ID');
             }
@@ -333,7 +333,7 @@ final class RecordQueryParser
             if(($base === 'any' || $base === 'all' || $base === 'not') && is_array($value)){
                 $this->assertFlatExecutable($this->normalizeQueryArray($value));
             }elseif(is_array($value) && !in_array($base, array(
-                't','type','typeid','id','ids','tag','keyword','kwd','sortby','sort','s'
+                't', 'type', 'typeid', 'id', 'ids', 'tag', 'keyword', 'kwd', 'sortby', 'sort', 's'
             ), true)){
                 throw new UnsupportedQueryException('Nested query requires Phase 2 execution: '.$key);
             }
@@ -350,18 +350,18 @@ final class RecordQueryParser
             $key = (string)array_keys($predicate)[0];
             $value = $predicate[$key];
             list($base, $suffix) = $this->predicateParts($key);
-            if(in_array($base, array('r','relf'), true)){
+            if(in_array($base, array('r', 'relf'), true)){
                 throw new UnsupportedQueryException('Predicate requires chunked execution: '.$key);
             }
-            if(in_array($base, array('lt','linked_to','linkedto','lf','linked_from','linkedfrom'), true)
+            if(in_array($base, array('lt', 'linked_to', 'linkedto', 'lf', 'linked_from', 'linkedfrom'), true)
                 && $this->isLinkFieldPresenceTest($suffix, $value)){
                 continue;
             }
-            if(in_array($base, array('any','all','not'), true)){
+            if(in_array($base, array('any', 'all', 'not'), true)){
                 $this->assertSqlExecutable($this->normalizeQueryArray($value), $depth);
             }elseif(in_array($base, self::LINK_PREDICATES, true)){
                 $child = $this->linkedValueQuery($value);
-                if(in_array($base, array('rt','related_to','relatedto','rf','related_from','relatedfrom','related'), true)){
+                if(in_array($base, array('rt', 'related_to', 'relatedto', 'rf', 'related_from', 'relatedfrom', 'related'), true)){
                     list($child, $relationship) = $this->splitRelationshipQuery($child);
                     $this->assertSqlExecutable($relationship, $depth+1);
                 }elseif($base === 'connected' && $this->hasRelationshipConstraint($child)){
@@ -370,7 +370,7 @@ final class RecordQueryParser
                 $this->assertSqlExecutable($child, $depth+1);
             }elseif(is_array($value)
                 && !in_array($base, array(
-                    't','type','typeid','id','ids','tag','keyword','kwd','sortby','sort','s','geo'
+                    't', 'type', 'typeid', 'id', 'ids', 'tag', 'keyword', 'kwd', 'sortby', 'sort', 's', 'geo'
                 ), true)){
                 throw new UnsupportedQueryException('Nested query cannot be compiled to SQL: '.$key);
             }
@@ -384,12 +384,12 @@ final class RecordQueryParser
     private function isKnownPredicate(string $base): bool
     {
         return in_array($base, array(
-            '_all','plain','t','type','typeid','typename','id','ids','title','url','notes',
-            'added','modified','before','after','since','addedby','owner','workgroup','wg',
-            'access','user','usr','ws','workset','tag','keyword','kwd','f','field','fc','count','cnt',
-            'geo','file','lt','linked_to','linkedto','lf','linked_from','linkedfrom',
-            'rt','related_to','relatedto','rf','related_from','relatedfrom','related',
-            'links','connected','relf','r','any','all','not','sortby','sort','s','exists'
+            '_all', 'plain', 't', 'type', 'typeid', 'typename', 'id', 'ids', 'title', 'url', 'notes',
+            'added', 'modified', 'before', 'after', 'since', 'addedby', 'owner', 'workgroup', 'wg',
+            'access', 'user', 'usr', 'ws', 'workset', 'tag', 'keyword', 'kwd', 'f', 'field', 'fc', 'count', 'cnt',
+            'geo', 'file', 'lt', 'linked_to', 'linkedto', 'lf', 'linked_from', 'linkedfrom',
+            'rt', 'related_to', 'relatedto', 'rf', 'related_from', 'relatedfrom', 'related',
+            'links', 'connected', 'relf', 'r', 'any', 'all', 'not', 'sortby', 'sort', 's', 'exists'
         ), true);
     }
     private function isAssociative(array $value): bool
@@ -512,7 +512,7 @@ final class RecordQueryParser
         }else{
             $base = $lower; $suffix = '';
             // only a field keyword takes a glued name: fGender:male, fcAuthor:>2
-            foreach(array('field','fc','f') as $prefix){
+            foreach(array('field', 'fc', 'f') as $prefix){
                 if($hasValue && strpos($lower, $prefix) === 0 && strlen($raw)>strlen($prefix)){
                     $base = $prefix; $suffix = substr($raw, strlen($prefix)); break;
                 }
@@ -543,7 +543,7 @@ final class RecordQueryParser
                 $base = self::LEGACY_LINK_ALIASES[$base];
                 $key = $base.($suffix !== '' ? ':'.$suffix : '');
             }
-            if(is_array($value) && (in_array($base, array('any','all','not'), true)
+            if(is_array($value) && (in_array($base, array('any', 'all', 'not'), true)
                 || (in_array($base, self::LINK_PREDICATES, true) && !$this->isScalarValueList($value)))){
                 $value = $this->replaceLegacyLinkAliases($this->normalizeQueryArray($value));
             }
@@ -565,7 +565,7 @@ final class RecordQueryParser
             $value = $predicate[$key];
             list($base) = $this->predicateParts($key);
             if(isset($this->logicalFields[$base])){ $key = 'f:'.$base; }
-            if(is_array($value) && in_array($base, array('any','all','not'), true)){
+            if(is_array($value) && in_array($base, array('any', 'all', 'not'), true)){
                 $value = $this->normalizeLogicalFields($this->normalizeQueryArray($value));
             }
             $result[] = array($key=>$value);
@@ -588,7 +588,7 @@ final class RecordQueryParser
             $key = (string)array_keys($predicate)[0];
             $value = $predicate[$key];
             list($base) = $this->predicateParts($key);
-            $isGroup = in_array($base, array('any','all','not'), true);
+            $isGroup = in_array($base, array('any', 'all', 'not'), true);
             if($isGroup && is_string($value) && trim($value) !== ''){
                 $decoded = json_decode(trim($value), true);
                 $value = json_last_error() === JSON_ERROR_NONE && is_array($decoded)
@@ -609,7 +609,7 @@ final class RecordQueryParser
         return array_values(array_filter($group, function($predicate){
             if(!is_array($predicate) || count($predicate) !== 1){ return true; }
             list($base) = $this->predicateParts((string)array_keys($predicate)[0]);
-            return !in_array($base, array('sortby','sort','s'), true);
+            return !in_array($base, array('sortby', 'sort', 's'), true);
         }));
     }
 

@@ -126,8 +126,8 @@ class QuerySourcePresentationService
         if($value === true || $value === 1 || $value === '1'){ return true; }
         $code = strtolower((string)$this->querySources->getTermCode(intval($value)));
         $label = strtolower((string)$this->querySources->getTermLabel(intval($value)));
-        return !in_array($code, array('no','false','0'), true)
-            && !in_array($label, array('no','false'), true);
+        return !in_array($code, array('no', 'false', '0'), true)
+            && !in_array($label, array('no', 'false'), true);
     }
 
     private function numberOrNull($value)

@@ -207,7 +207,7 @@
 
             //has calculation field
                 //load calculation fields
-                $colNames = array('cfn_ID','cfn_Name','cfn_Domain','cfn_FunctionSpecification','cfn_Modified','cfn_RecTypeIDs');
+                $colNames = array('cfn_ID', 'cfn_Name', 'cfn_Domain', 'cfn_FunctionSpecification', 'cfn_Modified', 'cfn_RecTypeIDs');
                 $cfields = array();
                 $query = 'SELECT DISTINCT '.implode(',', $colNames).' FROM defCalcFunctions, defRecStructure WHERE cfn_ID=rst_CalcFunctionID';
                 $rtStructs['calcfields'] = array();

@@ -61,7 +61,7 @@
 $requestUri = str_replace( '?'.$_SERVER['QUERY_STRING'], '', $_SERVER['REQUEST_URI'] );
 
 $requestUri = explode('/', trim($requestUri,'/'));
-$allowedActions = array('website','web','hml','tpl','view','edit','adm');
+$allowedActions = array('website', 'web', 'hml', 'tpl', 'view', 'edit', 'adm');
 $requestContent = array('xml'=>'text/xml',
                         'hml'=>'application/hml+xml',
                         'json'=>'application/json',
@@ -157,7 +157,7 @@ $isMediaRequest = false;
 // /db/rty/1376/10
 if( (count($requestUri)==3 || count($requestUri)==4)
     && $requestUri[0]=='db'
-    && in_array($requestUri[1], array('record','rec','rty','dty','rst','trm','file')) ) 
+    && in_array($requestUri[1], array('record', 'rec', 'rty', 'dty', 'rst', 'trm', 'file')) ) 
 {
     //redirect to record info
     if(count($requestUri)==4){
@@ -199,7 +199,7 @@ if( (count($requestUri)==3 || count($requestUri)==4)
 
     $isMediaRequest = ($requestUri[1]=='file');
 
-    if(in_array($requestUri[1], array('rty','dty','rst','trm'))){
+    if(in_array($requestUri[1], array('rty', 'dty', 'rst', 'trm'))){
         $_REQUEST[$requestUri[1]] = $recID;    
     }else{
         $_REQUEST['recID'] = $recID;    
@@ -572,7 +572,7 @@ if($database_url!=null){ //redirect to resolver for another database
 
 }elseif(@$_REQUEST['db']){
 
-    if(in_array($format, array('xml','json','rdf','gephi','geojson','iiif','nodexl','pajek','rocrate'))){
+    if(in_array($format, array('xml', 'json', 'rdf', 'gephi', 'geojson', 'iiif', 'nodexl', 'pajek', 'rocrate'))){
 
         $redirect = 'hserv/controller/record_output.php?vers=2&fmt='.$format;
 

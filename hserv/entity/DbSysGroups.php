@@ -339,7 +339,7 @@ class DbSysGroups extends DbEntityBase
         $this->recordIDs = null; //reset to obtain ids from $data
 
         $this->foreignChecks = array(
-                    array('SELECT FIND_IN_SET(1, "#IDS#")','Cannot remove "Database Owners" group'),
+                    array('SELECT FIND_IN_SET(1, "#IDS#")', 'Cannot remove "Database Owners" group'),
                     array('SELECT count(rec_ID) FROM Records WHERE rec_FlagTemporary=0 AND rec_OwnerUGrpID IN (#IDS#) LIMIT 1',
                           'Deleting Group with existing Records not allowed')
                 );
@@ -432,7 +432,7 @@ class DbSysGroups extends DbEntityBase
      */
     public function batch_action(){
 
-        if(!in_array(@$this->data['role'],array('remove','admin','member'))){
+        if(!in_array(@$this->data['role'],array('remove', 'admin', 'member'))){
             $this->system->addError(HEURIST_INVALID_REQUEST, 'Invalid parameter "role"');
             return false;
         }

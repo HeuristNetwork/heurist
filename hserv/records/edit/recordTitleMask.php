@@ -1062,7 +1062,7 @@ private static function __get_rt_id( $rt_search ){
         $params = null;
         if($where==''){
             if($rt_search>0){
-                $params = array('i',intval($rt_search));
+                $params = array('i', intval($rt_search));
                 $where = 'rty_ID=?';
             }else{
                 $params = array('s', mb_strtolower($rt_search, 'UTF-8'));

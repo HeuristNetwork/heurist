@@ -71,7 +71,7 @@ function sendEmailNewDatabase($user_record, $database_name, $source_database){
     $email_title = (($source_database!=null)?'CloneDB: ':'NewDB: ')
                     .'Getting up to speed with your Heurist database ('.$database_name.') on '.HEURIST_SERVER_NAME;
 
-    return sendEmail(array($user_record['ugr_eMail'],HEURIST_MAIL_TO_ADMIN), $email_title, $message,
+    return sendEmail(array($user_record['ugr_eMail'], HEURIST_MAIL_TO_ADMIN), $email_title, $message,
                                                     true, __DIR__.'/Heurist Welcome attachment.pdf');
 }
 
@@ -105,6 +105,6 @@ Heurist is research-led and responds rapidly to evolving user needs - we often t
 For more information email us at support@HeuristNetwork.org and visit our website at HeuristNetwork.org. We normally respond within hours, depending on time zones. We are actively developing new documentation and training resources for version 6 and can make advance copies available on request.
 EOD;
 
-sendEmail(array($usr_owner['ugr_eMail'],HEURIST_MAIL_TO_ADMIN), $email_title, $email_text);
+sendEmail(array($usr_owner['ugr_eMail'], HEURIST_MAIL_TO_ADMIN), $email_title, $email_text);
 
 }

@@ -1310,7 +1310,7 @@ public static function validateImport($params) {
 
                 //if UTM zone is not specified need validate for possible UTM values
                 // northing, easting
-                $geo_fields = array($field_name1,$field_name2);
+                $geo_fields = array($field_name1, $field_name2);
             }
 
         }elseif($ft_vals[$idx_fieldtype] == "geo"){
@@ -2957,7 +2957,7 @@ public static function performImport($params, $mode_output){
         $utm_zone = strtoupper($utm_zone);
         if(strpos($utm_zone, 'S')==false){ $hemisphere='N';}
         else {$hemisphere = 'S';}
-        $utm_zone = intval(str_replace(array('N','S'),'',$utm_zone));
+        $utm_zone = intval(str_replace(array('N', 'S'),'',$utm_zone));
         if($utm_zone<1 || $utm_zone>60) {
             $utm_zone = 0;
         }else{
@@ -3695,7 +3695,7 @@ public static function performImport($params, $mode_output){
         }
 
         //update counts array
-        $new_counts = array( self::$rep_updated+self::$rep_added, self::$rep_processed, 0,0 );
+        $new_counts = array( self::$rep_updated+self::$rep_added, self::$rep_processed, 0, 0 );
 
         if($ignore_insert){
             if($use_sequence){
@@ -4158,8 +4158,8 @@ public static function verifyDatabaseAgainstSource($params){
     // Verification report column order; Batch is conditional on its presence
     // in the source file.
     // MODIFIED for verifyDBAgainstSource: concise standard name for the Heurist identifier column
-    $report_header = array('Source row','H-ID (Heurist ID)','Status','Fieldtype','Source column(s)',
-                           'Heurist field','Source value(s)','Database value(s)');
+    $report_header = array('Source row', 'H-ID (Heurist ID)', 'Status', 'Fieldtype', 'Source column(s)',
+                           'Heurist field', 'Source value(s)', 'Database value(s)');
     if($batch_field!==null){
         array_splice($report_header, 2, 0, array('Batch'));
     }

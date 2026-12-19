@@ -465,7 +465,7 @@ class MapPresentationService
         if($value === true || $value === 1 || $value === '1'){ return true; }
         $code = strtolower((string)$this->terms->getTermCode(intval($value)));
         $label = strtolower((string)$this->terms->getTermLabel(intval($value)));
-        return !in_array($code, array('no','false','0'), true) && !in_array($label, array('no','false'), true);
+        return !in_array($code, array('no', 'false', '0'), true) && !in_array($label, array('no', 'false'), true);
     }
 
     private function parseQuery($value)

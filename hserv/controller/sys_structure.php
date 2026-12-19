@@ -189,9 +189,9 @@ ini_set('max_execution_time', 0);
                     $ids = null;
                 }elseif(preg_match('/^[1-9][0-9]*(?:\s*,\s*[1-9][0-9]*)*$/D', $selector)){
                     $ids = prepareIds($selector);
-                }elseif(in_array($selector, array('freetext','blocktext','integer','date','year','relmarker',
-                    'boolean','enum','relationtype','resource','float','file','geo','separator',
-                    'calculated','fieldsetmarker','urlinclude'), true)){
+                }elseif(in_array($selector, array('freetext', 'blocktext', 'integer', 'date', 'year', 'relmarker',
+                    'boolean', 'enum', 'relationtype', 'resource', 'float', 'file', 'geo', 'separator',
+                    'calculated', 'fieldsetmarker', 'urlinclude'), true)){
                     $ids = $selector;
                 }else{
                     $system->errorExit('Invalid detailtypes selector', HEURIST_INVALID_REQUEST);
