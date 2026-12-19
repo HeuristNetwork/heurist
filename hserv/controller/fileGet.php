@@ -216,7 +216,7 @@ function _download_file($filename, $content_type){
         $file_size = filesize($filename);
         $last_modified = filemtime($filename);
         $file_inode = fileinode($filename);
-        $etag = '"' . sha1($filename . '|' . $file_size . '|' . $last_modified . '|' . $file_inode) . '"';
+        $etag = '"' . hash('sha256', $filename . '|' . $file_size . '|' . $last_modified . '|' . $file_inode) . '"';
 
         // Allow browser caching for entity images while retaining validators so
         // replaced thumbnails are picked up after a short freshness period.
