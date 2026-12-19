@@ -356,20 +356,28 @@ function openSearchMenu(that, $select, has_filter=true, is_terms=false){
             });
         }
 
-        // Check all selectable terms first. Only add thumbnail areas when at least
-        // one term has an image; if so, retain empty placeholders for the others.
-        // Read IDs from menu items because filter/blank rows are not source options.
+        // Check whether thumbnails exist. HAPI4 caches these checks briefly,
+        // while the actual stable image URLs are cached by the browser.
+        // Do not add any image layout if this vocabulary has no thumbnails.
         const term_items = [];
         $menu.find('li.ui-menu-item').each(function(){
             const $item = $(this);
-            const trm_id = $item.attr('data-hid');
-            if(window.hWin.HEURIST4.util.isPositiveInt(trm_id)){
-                term_items.push({
-                    id: trm_id,
-                    $wrapper: $item.find('.ui-menu-item-wrapper').first(),
-                    hasImage: false
-                });
+
+            if($item.attr('data-term-image-probed')){
+                return;
             }
+
+            const trm_id = $item.attr('data-hid');
+            if(!window.hWin.HEURIST4.util.isPositiveInt(trm_id)){
+                return;
+            }
+
+            $item.attr('data-term-image-probed', 1);
+            term_items.push({
+                id: trm_id,
+                $wrapper: $item.find('.ui-menu-item-wrapper').first(),
+                hasImage: false
+            });
         });
 
         if(term_items.length > 0){
@@ -407,7 +415,7 @@ function openSearchMenu(that, $select, has_filter=true, is_terms=false){
                             });
 
                             if(item.hasImage){
-                                const image_url = window.hWin.HAPI4.getImageUrl('defTerms', item.id, 'thumb', null, null, true);
+                                const image_url = window.hWin.HAPI4.getImageUrl('defTerms', item.id, 'thumb');
                                 $('<img>', {
                                     src: image_url,
                                     alt: '',
@@ -1112,16 +1120,15 @@ function browseTerms(_editing_input, $input, value){
 
                         const ele_context = this;
 
-                        window.hWin.HAPI4.checkImage('defTerms', term_id, 'thumb', function(response){
+                        // Reuse the image already loaded for this menu item. Do not
+                        // request a default placeholder for terms without thumbnails.
+                        const $term_image = $target_ele.find('.term-thumbnail-box img').first();
+                        if($term_image.length > 0){
+                            const image_url = $term_image.attr('src');
+                            details += `<br><br><img src="${image_url}" alt="" style="width:256px;height:256px;max-width:100%;object-fit:contain;display:block;" />`;
+                        }
 
-                            if(response.status == window.hWin.ResponseStatus.OK && response.data == 'ok'){
-                                const image_url = window.hWin.HAPI4.getImageUrl('defTerms', term_id, 'thumb', null, null, true);
-                                details += `<br><br><img src='${image_url}' alt="" style="width:256px;height:256px;max-width:100%;object-fit:contain;display:block;" />`;
-                            }
-
-                            callback.call(ele_context, details);
-                        });
-
+                        callback.call(ele_context, details);
                         return '';
                     },
                     open: function(event, ui){ // Add custom CSS + class
