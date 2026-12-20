@@ -211,8 +211,13 @@ final class ExportColumns
                     : (self::HEADER_NAMES[$field['header']] ?? $field['header']);
                 break;
             }
-            if(preg_match('/^(lt|lf|rt|rf|r)?([0-9]*)$/i', $step, $match) !== 1){ continue; }
+            if(preg_match('/^(lt|lf|rt|rf|rel|r)?([0-9]*)((?:\.[0-9]+)*)$/i', $step, $match) !== 1){ continue; }
             $stepField = intval($match[2]);
+            if(strtolower($match[1]) === 'rel'){
+                // field of the relationship record
+                $names[] = $this->definitions->fieldName(0, $stepField);
+                break;
+            }
             if($index === count($tokens) - 1){
                 // terminal field of the owner record type (pointer or relationship field itself)
                 $names[] = $stepField > 0 ? $this->definitions->fieldName($owner, $stepField) : $step;
@@ -224,6 +229,12 @@ final class ExportColumns
                 : 'Related '.$this->definitions->rectypeName($next);
             if($stepField > 0 && ($operator === 'lt' || $operator === 'rt')){
                 $stepName .= ' ('.$this->definitions->rectypeName($next).')';
+            }
+            if($match[3] !== ''){
+                // relation types of the step
+                $stepName .= ' ['.implode(', ', array_map(function($id){
+                    return (string)($this->definitions->term(intval($id))['label'] ?? $id);
+                }, explode('.', substr($match[3], 1)))).']';
             }
             $names[] = $stepName;
             $owner = $next;

@@ -103,10 +103,12 @@ final class TimeDataService
 
         $linkedByTraversal = array();
         foreach($selection['linked'] as $field){
-            $linkedByTraversal[$field['traversal']][] = $field;
+            // dates of the relationship records and of the related records are different periods
+            $linkedByTraversal[$field['traversal'].(empty($field['relation']) ? '' : '|rel')][] = $field;
         }
 
-        foreach($linkedByTraversal as $traversal=>$fields){
+        foreach($linkedByTraversal as $fields){
+            $traversal = $fields[0]['traversal'];
             $graph = $this->expansion->expand(new ExpansionRequest($topIds, $traversal));
             $internalPathId = null;
             foreach($graph->getPaths() as $pathId=>$code){
@@ -115,6 +117,7 @@ final class TimeDataService
             if($internalPathId === null){ continue; }
 
             $occurrences = $graph->getOccurrences($internalPathId);
+            if(!empty($fields[0]['relation'])){ $occurrences = $this->expansion->relationOccurrences($occurrences); }
             $owners = array();
             foreach($occurrences as $occurrence){
                 $chain = $occurrence['recordIds'] ?? array();

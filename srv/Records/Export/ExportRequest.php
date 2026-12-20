@@ -229,7 +229,7 @@ final class ExportRequest
         foreach($value as $code){
             $code = trim((string)(is_array($code) ? ($code['field'] ?? '') : $code));
             if($code === ''){ continue; }
-            if(preg_match('/^[A-Za-z0-9_:]{1,200}$/', $code) !== 1){
+            if(preg_match('/^[A-Za-z0-9_:.]{1,200}$/', $code) !== 1){
                 throw new InvalidArgumentException('Invalid '.$kind.' field: '.$code);
             }
             $codes[$code] = $code;

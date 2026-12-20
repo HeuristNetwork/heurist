@@ -16,6 +16,7 @@ declare(strict_types=1);
 
 namespace Heurist\Records\Time;
 
+use Heurist\Records\Expansion\ExpansionRuleParser;
 use Heurist\Records\Query\QueryValidationException;
 
 /** Normalizes direct detail IDs and linked detail paths requested by timeline. */
@@ -62,35 +63,13 @@ final class TimeFieldSelector
         );
     }
 
-    /** @return array{code:string,fieldId:int,traversal:?string} */
+    /** @return array{code:string,fieldId:int,traversal:?string,relation:bool} */
     private function parseCode(string $code): array
     {
-        $tokens = array_values(array_map('trim', explode(':', $code)));
-
-        // As in geofields, `recordTypeID:detailTypeID` is a direct field
-        // qualification rather than a traversal.
-        if(count($tokens)===2 && ctype_digit($tokens[0]) && ctype_digit($tokens[1])){
-            return array('code'=>$code, 'fieldId'=>intval($tokens[1]), 'traversal'=>null);
-        }
-
-        if(count($tokens)<4 || count($tokens)%2!==0 || !ctype_digit($tokens[0])){
+        $field = ExpansionRuleParser::parseFieldPath($code);
+        if($field === null){
             throw new QueryValidationException('Invalid temporal field path: '.$code);
         }
-        $terminal = array_pop($tokens);
-        if(!ctype_digit($terminal) || intval($terminal)<1){
-            throw new QueryValidationException('Temporal field path must end with a detail-type ID: '.$code);
-        }
-        for($index=1; $index<count($tokens); $index+=2){
-            if(!preg_match('/^(lt|lf|rt|rf|r)[0-9]*$/i', $tokens[$index])
-                || !isset($tokens[$index+1]) || !ctype_digit($tokens[$index+1])){
-                throw new QueryValidationException('Invalid temporal field path: '.$code);
-            }
-        }
-
-        return array(
-            'code'=>$code,
-            'fieldId'=>intval($terminal),
-            'traversal'=>implode(':', $tokens)
-        );
+        return $field;
     }
 }

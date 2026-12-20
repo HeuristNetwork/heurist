@@ -20,6 +20,8 @@ declare(strict_types=1);
 
 namespace Heurist\Presentations;
 
+use Heurist\Records\Expansion\ExpansionRuleParser;
+
 /** Form check of the settings of a story map. */
 final class StoryMapSettings
 {
@@ -273,7 +275,7 @@ final class StoryMapSettings
     {
         if(!is_array($value) || !self::isList($value)){ return false; }
         foreach($value as $item){
-            if(!is_string($item) || preg_match('/^\d+(?::(?:lt|lf|rt|rf|r)\d*:\d+)*:\d+$/i', trim($item)) !== 1){
+            if(!is_string($item) || ExpansionRuleParser::parseFieldPath(trim($item)) === null){
                 return false;
             }
         }

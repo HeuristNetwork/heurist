@@ -244,12 +244,15 @@ final class MapFeatureService
 
                 $linkedByTraversal = array();
                 foreach($part['linked'] as $field){
-                    $linkedByTraversal[$field['traversal']][] = $field;
+                    // fields of the relationship records apart: the extent is not a condition on the related record
+                    $linkedByTraversal[$field['traversal'].(empty($field['relation']) ? '' : '|rel')][] = $field;
                 }
-                foreach($linkedByTraversal as $traversal=>$fields){
+                foreach($linkedByTraversal as $fields){
+                    $traversal = $fields[0]['traversal'];
+                    $relation = !empty($fields[0]['relation']);
                     $graph = $this->expansion->expand(new ExpansionRequest(
                         $topIds,
-                        $this->expansionRules($traversal, $extent),
+                        $this->expansionRules($traversal, $relation ? null : $extent),
                         array('includeHeaders'=>true)
                     ));
                     $graphArray = $graph->toArray();
@@ -269,6 +272,7 @@ final class MapFeatureService
                     }
                     if($internalPathId === null){ continue; }
                     $occurrences = $graph->getOccurrences($internalPathId);
+                    if($relation){ $occurrences = $this->expansion->relationOccurrences($occurrences); }
                     $owners = array();
                     foreach($occurrences as $occurrence){
                         $chain = $occurrence['recordIds'] ?? array();

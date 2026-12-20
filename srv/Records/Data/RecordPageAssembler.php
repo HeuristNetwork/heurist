@@ -81,7 +81,16 @@ final class RecordPageAssembler
             $publicPathId = (string)(count($paths)+1);
             $paths[$publicPathId] = $traversal;
             $occurrences = $expansion->getOccurrences($terminalPathId);
+            $relations = null;
             foreach($pathFields as $field){
+                if(!empty($field['relation'])){
+                    // field of the relationship record (...:rel11)
+                    $relations = $relations ?? $engine->relationOccurrences($occurrences);
+                    $this->dataService->attachLinkedValues(
+                        $records, $field, $relations, $publicPathId, $valueOptions
+                    );
+                    continue;
+                }
                 if(!empty($field['header'])){
                     // header field of the linked records (rec_Title, rec_ID, ...)
                     $this->dataService->attachLinkedHeaders($records, $field, $occurrences, $publicPathId);

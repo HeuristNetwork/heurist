@@ -21,12 +21,65 @@ use Heurist\Records\Query\QueryValidationException;
 /** Parses canonical JSON rules and the established compact path notation. */
 final class ExpansionRuleParser
 {
+    /**
+     * A link of a field path: the operator, its field and, for relationships only, the
+     * relation types with dots (commas separate field codes in requests): r155.3001.3002
+     */
+    private const FIELD_LINK = '/^(?:(?:lt|lf)[0-9]*|(?:rt|rf|r)[0-9]*(?:\.[0-9]+)*)$/i';
+
     /** @var RecordQueryParser */
     private $queryParser;
 
     public function __construct(?RecordQueryParser $queryParser = null)
     {
         $this->queryParser = $queryParser ?? new RecordQueryParser();
+    }
+
+    /** Is it a link step of a field path (lt12, lf, r155.3001)? */
+    public static function isFieldLink(string $token): bool
+    {
+        return preg_match(self::FIELD_LINK, $token) === 1;
+    }
+
+    /**
+     * Links of a field path without its last part: 10:lt134:12, 10:r155.3001:14.
+     *
+     * @param string[] $tokens Path parts.
+     * @param bool $relation The field belongs to the relationship record, so the last
+     *        link must be a relationship.
+     */
+    public static function isTraversalPath(array $tokens, bool $relation = false): bool
+    {
+        $count = count($tokens);
+        if($count < 3 || $count%2 === 0 || !ctype_digit($tokens[0])){ return false; }
+        for($index=1; $index<$count; $index+=2){
+            if(!self::isFieldLink($tokens[$index]) || !ctype_digit($tokens[$index+1])){ return false; }
+        }
+        return !$relation || strtolower($tokens[$count-2][0]) === 'r';
+    }
+
+    /**
+     * Read the code of a geographic or time field: rty:dty, a linked path (10:lt134:12:28,
+     * 10:r155.3001:14:28) or a field of the relationship record (10:r155.3001:14:rel11).
+     *
+     * @return array{code:string,fieldId:int,traversal:?string,relation:bool}|null Null when
+     *         it is not a field path.
+     */
+    public static function parseFieldPath(string $code): ?array
+    {
+        $tokens = array_map('trim', explode(':', $code));
+        if(preg_match('/^(rel)?([0-9]+)$/i', (string)array_pop($tokens), $match) !== 1 || intval($match[2]) < 1){
+            return null;
+        }
+        $relation = $match[1] !== '';
+        $direct = !$relation && count($tokens) === 1 && ctype_digit($tokens[0]);
+        if(!$direct && !self::isTraversalPath($tokens, $relation)){ return null; }
+        return array(
+            'code'=>$code,
+            'fieldId'=>intval($match[2]),
+            'traversal'=>$direct ? null : implode(':', $tokens),
+            'relation'=>$relation
+        );
     }
 
     /** Return a normalized rule tree without removing sibling branches. */
@@ -62,7 +115,7 @@ final class ExpansionRuleParser
         $root = array();
         $level =& $root;
         for($index=1; $index<count($tokens); $index+=2){
-            if(!preg_match('/^(lt|lf|rt|rf|links|related|connected|r)([0-9]*)$/i', $tokens[$index], $match)
+            if(!preg_match('/^(lt|lf|rt|rf|links|related|connected|r)([0-9]*)((?:\.[0-9]+)*)$/i', $tokens[$index], $match)
                 || !$isType($tokens[$index+1])){
                 throw new QueryValidationException('Invalid compact expansion path step: '.$tokens[$index]);
             }
@@ -70,6 +123,11 @@ final class ExpansionRuleParser
             $field = $match[2];
             if($operator === 'connected' && $field !== ''){
                 throw new QueryValidationException('connected does not accept a field: '.$tokens[$index]);
+            }
+            // relation types: r155.3001.3002, given to the engine as "r" of the parent query
+            $relationTypes = array_values(array_filter(array_map('intval', explode('.', $match[3]))));
+            if(!empty($relationTypes) && !in_array($operator, array('rt', 'rf', 'related', 'r'), true)){
+                throw new QueryValidationException('Relation types need a relationship step: '.$tokens[$index]);
             }
             $childType = $tokens[$index+1] === '*' ? 0 : intval($tokens[$index+1]);
             if($tokens[$index+1] !== '*' && $childType < 1){
@@ -79,7 +137,9 @@ final class ExpansionRuleParser
                 'links'=>'links', 'related'=>'related', 'r'=>'related', 'connected'=>'connected')[$operator];
             $key = $inverse.($field === '' ? '' : ':'.$field);
             $query = $childType > 0 ? array(array('t'=>$childType)) : array();
-            $query[] = array($key=>$parentType > 0 ? array(array('t'=>$parentType)) : array());
+            $parentQuery = $parentType > 0 ? array(array('t'=>$parentType)) : array();
+            if(!empty($relationTypes)){ $parentQuery[] = array('r'=>$relationTypes); }
+            $query[] = array($key=>$parentQuery);
             $rule = array('query'=>$query);
             $level[] = $rule;
             $last = count($level)-1;

@@ -358,7 +358,7 @@ final class RecordDataService
             foreach($record['details'] ?? array() as $key=>$values){
                 // the key is a field id, a type-qualified id (10:20) or a path code ending with the field id
                 $parts = explode(':', (string)$key);
-                $type = $lookup->fieldType(intval(end($parts)));
+                $type = $lookup->fieldType(intval(preg_replace('/^[a-z]+/i', '', (string)end($parts))));
                 foreach((array)$values as $value){
                     if($type === 'enum' || $type === 'relationtype'){
                         $termId = is_array($value) ? ($value['trm_ID'] ?? $value['value'] ?? 0) : $value;

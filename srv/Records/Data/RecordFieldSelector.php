@@ -14,6 +14,7 @@
 
 namespace Heurist\Records\Data;
 
+use Heurist\Records\Expansion\ExpansionRuleParser;
 use Heurist\Records\Query\QueryValidationException;
 
 /** Converts the fields parameter into validated header and detail selections. */
@@ -46,7 +47,9 @@ final class RecordFieldSelector
      * another traversal: it identifies the resource/relationship field that
      * is itself part of the requested output. A path may also end with a
      * header field of the linked records (10:lt241:12:rec_ID): the entry then
-     * has `header` (the Records column) and fieldId 0.
+     * has `header` (the Records column) and fieldId 0. `rel` before the last ID
+     * is a field of the relationship record of the last link (10:r155:14:rel11):
+     * the entry then has `relation`.
      */
     public function parse($fields): array
     {
@@ -111,22 +114,17 @@ final class RecordFieldSelector
     private function parsePath(string $path): array
     {
         $tokens = array_values(array_map('trim', explode(':', $path)));
-        if(count($tokens)<4 || count($tokens)%2!==0 || !ctype_digit($tokens[0])){
+        $fieldToken = (string)array_pop($tokens);
+        $relation = preg_match('/^rel[0-9]+$/i', $fieldToken) === 1;
+        if(!ExpansionRuleParser::isTraversalPath($tokens, $relation)){
             throw new QueryValidationException('Invalid linked output field path: '.$path);
         }
-        $fieldToken = array_pop($tokens);
         $header = self::HEADERS[strtolower($fieldToken)] ?? null;
-        if($header === null && (preg_match('/^(?:(?:lt|lf|rt|rf|r))?([0-9]+)$/i', $fieldToken, $terminalMatch)!==1
+        if($header === null && (preg_match('/^(?:(?:lt|lf|rt|rf|rel|r))?([0-9]+)$/i', $fieldToken, $terminalMatch)!==1
             || intval($terminalMatch[1])<1)){
             throw new QueryValidationException('Linked output path must end with a detail-type ID or a header field: '.$path);
         }
         $fieldId = $header === null ? intval($terminalMatch[1]) : 0;
-        for($index=1; $index<count($tokens); $index+=2){
-            if(!preg_match('/^(lt|lf|rt|rf|r)[0-9]*$/i', $tokens[$index])
-                || !isset($tokens[$index+1]) || !ctype_digit($tokens[$index+1])){
-                throw new QueryValidationException('Invalid linked output field path: '.$path);
-            }
-        }
         $field = array(
             'key'=>$path,
             'fieldId'=>$fieldId,
@@ -134,6 +132,7 @@ final class RecordFieldSelector
             'traversal'=>implode(':', $tokens)
         );
         if($header !== null){ $field['header'] = $header; }
+        if($relation){ $field['relation'] = true; }
         return $field;
     }
 }

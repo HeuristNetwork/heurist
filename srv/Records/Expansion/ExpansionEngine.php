@@ -68,6 +68,30 @@ final class ExpansionEngine
         return $result;
     }
 
+    /**
+     * Occurrences that end with the relationship record instead of the related record: for
+     * fields of the relationship itself (path codes ending with rel11). The last link of the
+     * path must be a relationship. Relationship records the user may not see are left out.
+     *
+     * @param array $occurrences ExpansionResult::getOccurrences().
+     * @return array Occurrences in the same format.
+     */
+    public function relationOccurrences(array $occurrences, array $context = array()): array
+    {
+        $result = array();
+        $ids = array();
+        foreach($occurrences as $occurrence){
+            $chain = array_slice($occurrence['recordIds'] ?? array(), 0, -1);
+            if(count($chain) < 2){ continue; }
+            $ids[intval(end($chain))] = intval(end($chain));
+            $result[] = array('recordIds'=>$chain) + $occurrence;
+        }
+        $visible = array_fill_keys($this->filterCandidates(array_values($ids), array(), $context), true);
+        return array_values(array_filter($result, static function($occurrence) use ($visible){
+            return isset($visible[intval(end($occurrence['recordIds']))]);
+        }));
+    }
+
     /** Execute sibling rules independently against the same parent set. */
     private function executeLevel(
         array $rules,
@@ -290,6 +314,11 @@ final class ExpansionEngine
             'links'=>'links', 'related'=>'r', 'connected'=>'connected'
         )[$anchor['base']];
         $operator = $outward.($anchor['suffix'] === '' ? '' : $anchor['suffix']);
+        if(in_array($outward, array('rt', 'rf', 'r'), true)){
+            // relation types are a part of the step, as in the path of a field code (r155.3001)
+            $types = $this->relationshipTypes($parentQuery);
+            if(!empty($types)){ $operator .= '.'.implode('.', $types); }
+        }
         $prefix = $parent === '' ? $parentType : $parent;
         return $prefix.':'.$operator.':'.$type;
     }
