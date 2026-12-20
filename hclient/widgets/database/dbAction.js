@@ -442,6 +442,37 @@ $.widget( "heurist.dbAction", $.heurist.baseAction, {
                 if (response.status == window.hWin.ResponseStatus.OK) {
                     that._afterActionEventHandler(response.data, response.message);
                 } else {
+                    // A database rename can succeed even when the automatic update of
+                    // its Reference Index registration fails. In that case, direct the
+                    // owner to the existing registration record after explaining why.
+                    const responseMessage = String(response.message || response.error || '');
+                    if(that.options.actionName == 'rename'
+                        && /Failed to update reference index/i.test(responseMessage))
+                    {
+                        const sysinfo = window.hWin.HAPI4.sysinfo;
+                        const registrationID = Number(sysinfo.db_registeredid || 0);
+                        if(registrationID > 0 && sysinfo.referenceServerURL
+                            && sysinfo.referenceServerIndexDatabase)
+                        {
+                            const registrationURL = sysinfo.referenceServerURL
+                                + '?fmt=edit&recID=' + registrationID
+                                + '&db=' + sysinfo.referenceServerIndexDatabase;
+                            const buttons = {};
+                            buttons.Continue = function(){
+                                dialog.dialog('close');
+                                window.hWin.document.location = registrationURL;
+                            };
+                            const message = 'Please update the registration details in the Heurist reference index.<br><br>'
+                                + 'We will attempt to login as the owner of the present database '
+                                + '(using your user email and password, which were recorded in the index at time of registration). '
+                                + 'If either has been changed since registration you will need to request a new password at the login screen.'
+                                + '<br><br><strong>IMPORTANT: don\'t forget to edit the database name in the URL at the top of the form.</strong>';
+                            const dialog = window.hWin.HEURIST4.msg.showMsgDlg(
+                                message, buttons, {title:'Update database registration'},
+                                {default_palette_class:'ui-heurist-admin'});
+                            return;
+                        }
+                    }
                     that._$('.ent_wrapper').hide(); // Hide form fields
                     that._$('#div_header').show();  // Show initial page/header again
                     if(that.options.actionName == 'create' && response.template_fallback_available === true){
