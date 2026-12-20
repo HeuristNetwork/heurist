@@ -11,6 +11,7 @@
 *   gallery   Media gallery widget, `settings.ids`
 *   storymap  Story map widget, `settings.preset` (a Presentation set, plan 27q1)
 *   crosstabs Crosstabs widget, `settings.preset` (a Presentation set, plan 27q2)
+*   workspace Filter widget, `settings.preset` (a Presentation set, plan 21b)
 *   filter    the query source of a Saved filter (plan 27j): a Record field link `filter:<page>:<source>`, a media element,
 *             Record cards / Media gallery with the action, an action menu item; visitors must be able to read it
 * The card template (a report record) is not listed: it is read without the visitor's rights.
@@ -80,7 +81,7 @@ final class CmsRecordReferences
     }
 
     /**
-     * Presentation sets of the elements of a configuration (story map, crosstabs: `settings.preset`), for the field
+     * Presentation sets of the elements of a configuration (story map, crosstabs, filter: `settings.preset`), for the field
      * "Presentations on this page" 2-1204 (plan 27q3). All instances count, with or without their host.
      *
      * @param array $config Decoded configuration.
@@ -93,7 +94,7 @@ final class CmsRecordReferences
             if(!is_array($instance)){ continue; }
             $settings = is_array($instance['settings'] ?? null) ? $instance['settings'] : array();
             foreach(self::widgetIds((string)($instance['type'] ?? ''), $settings) as $kind => $found){
-                if($kind === 'storymap' || $kind === 'crosstabs'){ $ids = array_merge($ids, $found); }
+                if(in_array($kind, array('storymap', 'crosstabs', 'workspace'), true)){ $ids = array_merge($ids, $found); }
             }
         }
         return self::ids($ids);
@@ -149,6 +150,9 @@ final class CmsRecordReferences
             case 'crosstabs':
                 // a Presentation set of kind Crosstab (plan 27q2)
                 return array('crosstabs' => self::ids(array($settings['preset'] ?? 0)));
+            case 'filter':
+                // a Presentation set of kind Workspace (plan 21b); a filter with its own list has none
+                return array('workspace' => self::ids(array($settings['preset'] ?? 0)));
         }
         return array();
     }

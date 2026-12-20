@@ -40,7 +40,8 @@ final class PresentationEntityHandler extends RecordEntityHandler
         'crosstabs' => 'TRM_PRESENTATION_CROSSTABS',
         'export' => 'TRM_PRESENTATION_EXPORT',
         'cardreport' => 'TRM_PRESENTATION_CARD_REPORT',
-        'listreport' => 'TRM_PRESENTATION_LIST_REPORT'
+        'listreport' => 'TRM_PRESENTATION_LIST_REPORT',
+        'workspace' => 'TRM_PRESENTATION_WORKSPACE'
     );
 
     /** Kinds that are reports (a template file). */
@@ -154,7 +155,8 @@ final class PresentationEntityHandler extends RecordEntityHandler
     }
 
     /**
-     * Whether a page configuration (JSON of 2-1187) has a story map or crosstabs element of a Presentation set.
+     * Whether a page configuration (JSON of 2-1187) has a story map, crosstabs or filter (workspace, plan 21b) element of
+     * a Presentation set.
      *
      * @param string $configuration
      * @param int $presetId
@@ -164,7 +166,7 @@ final class PresentationEntityHandler extends RecordEntityHandler
         $config = json_decode($configuration, true);
         $instances = is_array($config['instances'] ?? null) ? $config['instances'] : array();
         foreach($instances as $instance){
-            if(is_array($instance) && in_array($instance['type'] ?? '', array('storymap', 'crosstabs'), true)
+            if(is_array($instance) && in_array($instance['type'] ?? '', array('storymap', 'crosstabs', 'filter'), true)
                 && intval($instance['settings']['preset'] ?? 0) === $presetId){
                 return true;
             }
@@ -205,6 +207,11 @@ final class PresentationEntityHandler extends RecordEntityHandler
             if($problems){
                 throw self::refused($configField, 'Crosstabs: '.implode('; ', $problems));
             }
+        }elseif($kind === 'workspace'){
+            $problems = WorkspaceSettings::problems($settings);
+            if($problems){
+                throw self::refused($configField, 'Workspace: '.implode('; ', $problems));
+            }
         }
         return $body;
     }
@@ -212,7 +219,7 @@ final class PresentationEntityHandler extends RecordEntityHandler
     /**
      * Kind of a term id of Presentation Type.
      *
-     * @return string|null storymap, crosstabs, export, cardreport, listreport, or null.
+     * @return string|null storymap, crosstabs, export, cardreport, listreport, workspace, or null.
      */
     public function kind(string $termId): ?string
     {

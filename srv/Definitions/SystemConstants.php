@@ -244,6 +244,7 @@ final class SystemConstants
         'TRM_PRESENTATION_STORYMAP' => array('trm', '2-10644'),
         'TRM_PRESENTATION_CARD_REPORT' => array('trm', '2-10645'), // report of one record (plan 27q3)
         'TRM_PRESENTATION_LIST_REPORT' => array('trm', '2-10646'), // report of a list of records (plan 27q3)
+        'TRM_PRESENTATION_WORKSPACE' => array('trm', '2-10648'), // workspace: a chosen list of query sources (plan 21b)
         'TRM_NO' => array('trm', '2-531'), // General 'No' term
         'TRM_NO_OLD' => array('trm', '99-5447'), // Older 'No' term, potentially from a specific DB context
         'TRM_SWF' => array('trm', '2-9453'), // Workflow stages vocabulary root/identifier

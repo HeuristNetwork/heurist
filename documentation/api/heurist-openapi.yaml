@@ -1881,6 +1881,8 @@ paths:
         - **presentation** (2-1112; a report is one of kind Card Report 2-10645 or List Report 2-10646, plan 27q3: was the entity report of 2-1104) - a report: the file name (2-62) is set here and does not change later. It has only letters, digits, spaces
           and - _ ( ) . , @, and starts with a letter, a digit or "(" (422 otherwise); empty is made from the title; a new record gets an empty file or
           takes a file without a record (registration).
+          A workspace (kind 2-10648, a list of query sources): its configuration (2-1187) is checked (422) - items [{kind "source", id, title}]
+          or folders {folder: name, children: [...]}, mode buttons / list / select / tree (folders are shown only in tree), group and search (boolean), active "source:{id}" or null.
 
         - **output** (2-1105, a generated report) - the query (2-12) may not have parameters $X$ (422); its file is
           generated-reports/{record id}.{format}; the format comes from the template.
