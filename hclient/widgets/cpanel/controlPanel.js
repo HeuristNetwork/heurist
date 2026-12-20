@@ -152,7 +152,7 @@ $.widget( "heurist.controlPanel", {
             'display': 'inline-block',
             'position': 'relative',
             'left': '10px',
-            'top': '5px',
+            'top': '-5px',
             'text-align': 'left',
             'white-space': 'nowrap',
             'line-height': '10px',
