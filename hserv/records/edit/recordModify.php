@@ -43,6 +43,7 @@ require_once __DIR__.'/../search/recordSearch.php';
 require_once __DIR__.'/../../structure/search/dbsData.php';
 require_once __DIR__.'/../../structure/dbsUsersGroups.php';
 require_once __DIR__.'/../../structure/dbsTerms.php';
+require_once __DIR__."/../../utilities/geo/mapCoordinates.php";
 
 require_once __DIR__.'/../../../hserv/records/indexing/elasticSearch.php';
 
@@ -3476,75 +3477,6 @@ $dtl_Value = preg_replace('#<([A-Z][A-Z0-9]*)(\s*)(?:(?:(?:(?!'.$allowed2.$regex
 
 } //END _prepareDetails
 
-/**
- * Prepares a geographic value by validating its WKT (Well-Known Text) format and extracting its type.
- *
- * It expects the input `$dtl_Value` to be either a full WKT string (e.g., "POINT (1 2)")
- * or a shorthand Heurist geo string (e.g., "p 1 2").
- *
- * @param \mysqli $mysqli The mysqli connection object, used to validate the WKT via `ST_GeomFromText` and `ST_asWKT`.
- * @param mixed $dtl_Value The geographic value string. This can be:
- *                          - A full WKT string, e.g., "POINT (1 2)", "POLYGON ((0 0, 1 1, 0 1, 0 0))".
- *                          - A Heurist shorthand, e.g., "p 1 2" (for POINT), "l 1 2, 3 4" (for LINESTRING),
- *                            "pl 0 0, 1 1, 0 1, 0 0" (for POLYGON), "m ..." (for MULTI* or GEOMETRYCOLLECTION),
- *                            "c ..." (for CIRCLE - though circle might be handled by specific logic not shown here),
- *                            "r ..." (for RECTANGLE - though rectangle might be handled by specific logic not shown here).
- *                          The function attempts to identify the type from the shorthand or the WKT itself.
- * @return array An array `[$geoType, $geoWKT]` on success:
- *               - `$geoType`: (string) The Heurist shorthand geo type (e.g., 'p', 'l', 'pl', 'm').
- *               - `$geoWKT`: (string) The validated Well-Known Text string (e.g., "POINT(1 2)").
- *               On failure, returns `[false, string $errorMessage]`.
- */
-function prepareGeoValue($mysqli, $dtl_Value){
-
-    $invalid = 'Invalid data value (neither WKT nor GeoJSON), please edit';
-    if(!is_string($dtl_Value)) return [false, $invalid];
-
-    $geoValue = super_trim($dtl_Value);
-    $geoType = null;
-    if(preg_match('/^\??(pl|p|l|c|r|m)(?::\d+)?\s+/i', $geoValue, $prefix)){
-        $geoType = strtolower($prefix[1]);
-        $geoValue = substr($geoValue, strlen($prefix[0]));
-    }
-
-    $isJson = str_starts_with($geoValue, '{');
-    if($isJson){
-        $query = 'SELECT ST_AsWKT(ST_GeomFromGeoJSON(?, 1, 0))';
-    }elseif(!preg_match('/^(POINT|LINESTRING|POLYGON|MULTIPOINT|MULTILINESTRING|MULTIPOLYGON|GEOMETRYCOLLECTION)\b/i', $geoValue)){
-        return [false, $invalid];
-    }elseif(preg_match('/^[A-Z]+\s+(?:Z|M|ZM)\s*\(/i', $geoValue)){
-        return [false, 'This field can only store longitude and latitude. Remove the extra coordinates and try again.'];
-    }else{
-        $query = 'SELECT ST_AsWKT(ST_GeomFromText(?))';
-    }
-
-    try{
-        $wkt = mysql__select_value($mysqli, $query, ['s', $geoValue]);
-    }catch (\Exception $e){
-        $wkt = null;
-    }
-
-    if(!$wkt || strcasecmp($wkt, 'GEOMETRYCOLLECTION EMPTY')===0){
-        return [false, $invalid];
-    }
-
-    if(preg_match('/^POINT\(([^ ]+) ([^ ]+)\)$/i', $wkt, $point)
-        && (abs((float)$point[1]) > 180 || abs((float)$point[2]) > 90)){
-
-        return [false, 'Coordinates out of range. Longitude must be between −180 and 180, and latitude between −90 and 90.'];
-    }
-
-    if($geoType===null){
-        $geoType = match(strtoupper(strtok($wkt, '( '))){
-            'POINT' => 'p',
-            'LINESTRING' => 'l',
-            'POLYGON' => 'pl',
-            default => 'm',
-        };
-    }
-
-    return [$geoType, $isJson ? $wkt : $geoValue];
-}
 //
 //  $likedRtyID is used to duplicate records of sepcified type linked to given record $id
 //
