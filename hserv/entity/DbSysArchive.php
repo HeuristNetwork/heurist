@@ -583,13 +583,10 @@ own"0","viewable",NULL,NULL,NULL,NULL
                     continue;
                 }
 
-                if(!\array_key_exists($dty_ID, $completeHistory)){
-                    $completeHistory[$dty_ID] = [];
-                    $lastEditor[$dty_ID] = [];
-                }
-                if(!\array_key_exists($dty_ID, $cur_set)){
-                    $cur_set[$dty_ID] = [];
-                }
+                $completeHistory[$dty_ID] ??= [];
+                $lastEditor[$dty_ID] ??= [];
+
+                $cur_set[$dty_ID] ??= [];
 
                 // Replace certain values, for display to user
                 $display_value = $this->prepareValueForDisplay($value, $recordFields[$dty_ID]);
@@ -607,11 +604,7 @@ own"0","viewable",NULL,NULL,NULL,NULL
                     continue;
                 }
 
-                //$res_row['arc_Action'] = empty($last_value) ? 'add' : 'mod';
-
-                if(!\array_key_exists($dty_idx, $completeHistory[$dty_ID])){
-                    $completeHistory[$dty_ID][$dty_idx] = [];
-                }
+                $completeHistory[$dty_ID][$dty_idx] ??= [];
 
                 $arc_PriKey = \intval($row_changes['arc_PriKey']);
                 if(\array_key_exists($dty_idx, $lastEditor[$dty_ID]) && !empty($lastEditor[$dty_ID][$dty_idx])){
@@ -829,16 +822,12 @@ own"0","viewable",NULL,NULL,NULL,NULL
             $value = !empty($row_current['dtl_UploadedFileID']) ? $row_current['dtl_UploadedFileID'] : $value;
             $value = !empty($row_current['dtl_Geo']) ? $row_current['dtl_Geo'] : $value;
 
-            if(empty($value) || $dty_ID < 1){ // ? Unknown
+            if(empty($value) || !isPositiveInt($dty_ID)){ // ? Unknown
                 continue;
             }
 
-            if(!\array_key_exists($dty_ID, $completeHistory)){
-                $completeHistory[$dty_ID] = [];
-            }
-            if(!\array_key_exists($dty_ID, $final_set)){
-                $final_set[$dty_ID] = [];
-            }
+            $completeHistory[$dty_ID] ??= [];
+            $final_set[$dty_ID] ??= [];
 
             $display_value = $this->prepareValueForDisplay($value, $recordFields[$dty_ID]);
 
@@ -857,11 +846,8 @@ own"0","viewable",NULL,NULL,NULL,NULL
                 continue;
             }
 
-            //$res_row['arc_Action'] = empty($last_value) ? 'add' : 'mod';
-
-            if(!\array_key_exists($dty_idx, $completeHistory[$dty_ID])){
-                $completeHistory[$dty_ID][$dty_idx] = [];
-            }
+            $completeHistory[$dty_ID][$dty_idx] ??= [];
+            $lastEditor[$dty_ID] ??= [];
 
             if(\array_key_exists($dty_idx, $lastEditor[$dty_ID]) && !empty($lastEditor[$dty_ID][$dty_idx])){
                 $res_row['arc_ChangedByUGrpID'] = $lastEditor[$dty_ID][$dty_idx];
