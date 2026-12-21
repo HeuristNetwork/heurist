@@ -350,7 +350,7 @@ function folderContent($dirs, $exts = null, $include_dates = false)
 
             $fullPath = "{$folder}{$filename}";
             $path_parts = pathinfo($filename);
-            if (in_array('folders', $exts) && is_dir($fullPath) && $filename != '.' && $filename != '..') {
+            if ($exts !== null && in_array('folders', $exts) && is_dir($fullPath) && $filename != '.' && $filename != '..') {    
 
                 $fsize = folderSize($fullPath);
 
