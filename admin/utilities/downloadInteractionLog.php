@@ -22,6 +22,8 @@
 * @since       6
 */
 
+use hserv\utilities\USanitize;
+
 define('MANAGER_REQUIRED',1);
 define('PDIR','../../');//need for proper path to js and css
 
@@ -30,11 +32,14 @@ require_once __DIR__.'/../../hclient/framecontent/initPageMin.php';
 $log_file = $system->getSysDir().'userInteraction.log';
 $mysqli = $system->getMysqli();
 
+$request = USanitize::sanitizeInputArray();
+$database = htmlspecialchars($request['db']);
+
 if(!file_exists($log_file)){
     print '<h2>There is no interactions log file</h2>';
     exit;
 }elseif(!is_readable($log_file)){
-    $system->addError(HEURIST_ERROR, 'Unable to read the interaction log file for DB ' . htmlspecialchars($_REQUEST['db']));
+    $system->addError(HEURIST_ERROR, "Unable to read the interaction log file for DB {$database}");
     print '<h2>Unable to read User interactions file</h2>';
     exit;
 }
@@ -118,7 +123,7 @@ function processStringLog(string $string) : ?array{
         $chunks[] = $part_chunks[0];
         $chunks[] = '';
 
-    }elseif($chunks[1] === 'recEdit' || $chunks[1] === 'viewRec'){ // expect record ID [6] 
+    }elseif($chunks[1] === 'recEdit' || $chunks[1] === 'viewRec'){ // expect record ID [6]
         $line[] = intval($chunks[6]);
         $line[] = '';
         $line[] = 1;
@@ -151,13 +156,13 @@ function processStringLog(string $string) : ?array{
     return $line;
 }
 
-if(@$_REQUEST['actionType']){ // filter and download interaction log as CSV file
+if(!empty($request['actionType'])){ // filter and download interaction log as CSV file
 
     $log_fd = fopen($log_file, 'r');
     $csv_fd = fopen('php://output', 'w');
 
     if(!$log_fd){ // Unable to open log
-        $system->addError(HEURIST_ERROR, 'Unable to open the interaction log file for DB ' . htmlspecialchars($_REQUEST['db']));
+        $system->addError(HEURIST_ERROR, "Unable to open the interaction log file for DB {$database}");
         print '<h2>An error has occurred while trying to open the Interaction log for this database</h2>';
         exit;
     }elseif(!$csv_fd){
@@ -170,7 +175,7 @@ if(@$_REQUEST['actionType']){ // filter and download interaction log as CSV file
     $is_all_actions = false;
     $fileprefix = "interaction";
 
-    switch ($_REQUEST['actionType']) {
+    switch ($request['actionType']) {
         case 'recuse': // record use [Edit Record, View Record, Custom Report]
             $action_filter = ['rec', 'editRec', 'viewRec', 'custRep'];
             $filename = 'record';
@@ -213,7 +218,7 @@ if(@$_REQUEST['actionType']){ // filter and download interaction log as CSV file
     }
 
     // Construct initial headers
-    $filename = "{$fileprefix}_logs_{$_REQUEST['db']}.csv";
+    $filename = "{$fileprefix}_logs_{$request['db']}.csv";
     header('Content-Type: text/csv');
     header('Content-Disposition: attachment; filename="' . $filename . '";');
     header('Pragma: no-cache');
@@ -224,8 +229,8 @@ if(@$_REQUEST['actionType']){ // filter and download interaction log as CSV file
 
     // Prepare user filtering by workgroups
     $users = [];
-    $providedWorkgroup = array_key_exists('workGroups', $_REQUEST) && $_REQUEST['workGroups'] != '' ? prepareIds($_REQUEST['workGroups']) : [];
-    $providedUsers = array_key_exists('users', $_REQUEST) && $_REQUEST['users'] != '' ? prepareIds($_REQUEST['users']) : [];
+    $providedWorkgroup = array_key_exists('workGroups', $request) && $request['workGroups'] != '' ? prepareIds($request['workGroups']) : [];
+    $providedUsers = array_key_exists('users', $request) && $request['users'] != '' ? prepareIds($request['users']) : [];
 
     if(!empty($providedWorkgroup)){
         $query = 'SELECT DISTINCT ugl_UserID FROM sysUsrGrpLinks WHERE ugl_GroupID IN ('. implode(',', $providedWorkgroup) .')';
@@ -243,8 +248,8 @@ if(@$_REQUEST['actionType']){ // filter and download interaction log as CSV file
     $today = new DateTime();
     $date_int = null;
     $lastest_date = null;
-    if(@$_REQUEST['enableDF']){
-        $date_int = new DateInterval('P'.$_REQUEST['dateAmount'].$_REQUEST['datePeriod']);
+    if(!empty($request['enableDF'])){
+        $date_int = new DateInterval("P{$request['dateAmount']}{$request['datePeriod']}");
         if($date_int){
             $lastest_date = $today->sub($date_int);
         }
@@ -257,7 +262,7 @@ if(@$_REQUEST['actionType']){ // filter and download interaction log as CSV file
 
         if(empty($line)){
             continue;
-        }            
+        }
 
         $jsonFormat = json_decode($line, true);
 
@@ -284,10 +289,11 @@ if(@$_REQUEST['actionType']){ // filter and download interaction log as CSV file
         }
 
         // Apply date filtering
-        if(@$_REQUEST['enableDF']){
+        if(!empty($request['enableDF'])){
+
             $action_date = new DateTime($line[6]);
 
-            switch (@$_REQUEST['dfType']) {
+            switch ($request['dfType'] ?? -1) {
                 case 1: // time period, e.g. last 3 months
                     if(!$date_int || !$lastest_date) { break; } // skip date filtering
 
@@ -297,8 +303,8 @@ if(@$_REQUEST['actionType']){ // filter and download interaction log as CSV file
 
                     break;
                 case 2: // time range, e.g. between 10 Jan and 11 April
-                    $start_date = new DateTime($_REQUEST['dateStart']);
-                    $end_date = new DateTime($_REQUEST['dateEnd']);
+                    $start_date = new DateTime($request['dateStart']);
+                    $end_date = new DateTime($request['dateEnd']);
 
                     if(!$start_date || !$end_date) { break; } // skip date filtering
 
@@ -312,7 +318,7 @@ if(@$_REQUEST['actionType']){ // filter and download interaction log as CSV file
             }
         }
 
-        $date = new DateTime($line[2]);
+        $date = new DateTime($line[6]);
         $line[2] = $date->format('Y-m-d H:i:s');
 
         if(count($line) < 10){
@@ -516,7 +522,7 @@ if(@$_REQUEST['actionType']){ // filter and download interaction log as CSV file
 
             <!-- Record IDs? Too specific? Too niche (e.g. 100, 13, 201, 511) -->
 
-            <button id="exportForm">Download Log</button>
+            <button id="exportForm" class="ui-button-action">Download Log</button>
         </div>
 
     </body>
