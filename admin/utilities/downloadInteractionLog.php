@@ -54,7 +54,7 @@ function processJsonLog(array $json) : ?array{
 
     $line = [];
 
-    if(empty($json['user']) || empty($json['user']['id']) || empty($json['action']) || empty($json['date'])){
+    if(($json['user']['id'] ?? -1) < 0 || empty($json['action']) || empty($json['date'])){
         return null;
     }
 
@@ -62,12 +62,17 @@ function processJsonLog(array $json) : ?array{
     $line[] = mysql__select_value($mysqli, 'SELECT ugr_Name FROM sysUGrps WHERE ugr_ID = ?', ['i', $json['user']['id']]);
     $line[] = $json['action'];
 
+    $preparedRecIDs = prepareIds($json['details'] ?? $json['details']['ids']);
+
     if(!empty($json['details']['ids'])){
         $line[] = is_array($json['details']['ids']) ? implode('|', $json['details']['ids']) : $json['details']['ids'];
     }elseif($json['action'] === 'VisitPage' && !empty($json['details']['website'])){
         $value = $json['details']['website'];
         $value .= !empty($json['details']['website']) && $json['details']['website'] != $json['details']['page'] ? "/{$json['details']['page']}" : '';
         $line[] = $value;
+    }elseif($preparedRecIDs !== []){
+        $line[] = 'Record(s): ' . implode(',', $preparedRecIDs);
+        $json['details'] = ['count' => count($preparedRecIDs)];
     }else{
         $line[] = '';
     }
@@ -265,6 +270,7 @@ if(!empty($request['actionType'])){ // filter and download interaction log as CS
         }
 
         $jsonFormat = json_decode($line, true);
+        $orgLine = $line;
 
         $line = json_last_error() === JSON_ERROR_NONE ? processJsonLog($jsonFormat) : processStringLog($line);
 
@@ -295,9 +301,8 @@ if(!empty($request['actionType'])){ // filter and download interaction log as CS
 
             switch ($request['dfType'] ?? -1) {
                 case 1: // time period, e.g. last 3 months
-                    if(!$date_int || !$lastest_date) { break; } // skip date filtering
 
-                    if($lastest_date >= $action_date){ // out of time period, skip action
+                    if($lastest_date && $lastest_date >= $action_date){ // out of time period, skip action
                         continue 2;
                     }
 
@@ -306,9 +311,9 @@ if(!empty($request['actionType'])){ // filter and download interaction log as CS
                     $start_date = new DateTime($request['dateStart']);
                     $end_date = new DateTime($request['dateEnd']);
 
-                    if(!$start_date || !$end_date) { break; } // skip date filtering
+                    if(!$start_date && !$end_date) { break; } // skip date filtering
 
-                    if(($start_date > $action_date) || ($action_date > $end_date)){ // out of range, skip action
+                    if($start_date > $action_date || $action_date > $end_date){ // out of range, skip action
                         continue 2;
                     }
 
@@ -319,7 +324,7 @@ if(!empty($request['actionType'])){ // filter and download interaction log as CS
         }
 
         $date = new DateTime($line[6]);
-        $line[2] = $date->format('Y-m-d H:i:s');
+        $line[6] = $date->format('Y-m-d H:i:s');
 
         if(count($line) < 10){
             $line = array_pad($line, 10, '');
