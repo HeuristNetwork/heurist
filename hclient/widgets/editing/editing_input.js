@@ -1473,7 +1473,6 @@ $.widget( "heurist.editing_input", {
                     }
                 }else{
                     $btn_edit_switcher = $( '<span>wysiwyg</span>', {title: 'Show/hide Rich text editor'})
-                        //.addClass('smallicon ui-icon ui-icon-gear btn_add_term')      btn_add_term
                         .addClass('smallbutton')
                         .css({'line-height': '20px','vertical-align':'top', cursor:'pointer','text-decoration':'underline'})
                         .appendTo( $inputdiv );
@@ -2187,11 +2186,9 @@ $.widget( "heurist.editing_input", {
                     .addClass('smallicon ui-icon ui-icon-image show-onhover')
                     .css({
                         'margin-top': '2px',
-                        cursor: 'pointer',
-                        display: 'inline-block'
+                        cursor: 'pointer'
                     })
-                    .appendTo( $inputdiv )
-                    .hide();
+                    .appendTo( $inputdiv );
 
                     if(that.child_terms==null){
                         
@@ -5581,7 +5578,7 @@ $.widget( "heurist.editing_input", {
             if(err_ele.length>0){
                 err_ele.remove();
             }
-            
+
             //value is not allowed
             if( !window.hWin.HEURIST4.util.isempty(allTerms) &&
                 window.hWin.HEURIST4.util.isNumber(value) && $input.val()!=value){
@@ -6090,10 +6087,10 @@ $.widget( "heurist.editing_input", {
             let ress2 = [];
             
             for (idx in this.inputs) {
+
                 let $input = this.inputs[idx];
                 
                 let res = this._getValue($input);
-
 
                 if(!window.hWin.HEURIST4.util.isempty( res )){ 
 
@@ -7154,11 +7151,17 @@ $.widget( "heurist.editing_input", {
     // Keep the normal 20-value limit, with an explicit override below 100.
     // The override belongs to this field editor and does not change its definition.
     _enumButtonsAllowed: function(vocab_id, checkOnly = false){
+
         const count = this.child_terms.length;
-        this.input_cell.find('.enum_buttons_warning').remove();
+
+        if(!checkOnly){
+            this.input_cell.find('.enum_buttons_warning').remove();
+        }
+
         if(count <= 20 || (count < 100 && this._enumButtonsOverride)){
             return true;
         }
+
         if(checkOnly){
             return false;
         }
@@ -7296,7 +7299,7 @@ $.widget( "heurist.editing_input", {
             });//each
         }
 
-        if(that.input_cell.find('.ui-icon-image').length>0){ //if edit allowed
+        if(that.input_cell.find('.ui-icon-image').length > 0){ //if edit allowed
             this._checkTermsWithImages();    
         }
     },
@@ -7310,7 +7313,6 @@ $.widget( "heurist.editing_input", {
         this._enumsHasImages = [];
 
         this.input_cell.find('.ui-icon-image').hide();
-        this.input_cell.find('.enum-image-thumb').hide().attr('src', '');
 
         if(this.child_terms.length <= 0){
             return;
@@ -7336,31 +7338,33 @@ $.widget( "heurist.editing_input", {
             let recset = new HRecordSet(response.data);
             this._enumsHasImages = recset.getIds();
 
-            this._enumsHasImages.length > 0 ? this.input_cell.find('.ui-icon-image').show() : this.input_cell.find('.ui-icon-image').hide();
+            this._enumsHasImages.length > 0 ? this.input_cell.find('.ui-icon-image').css('display', '') : this.input_cell.find('.ui-icon-image').hide();
             let $toggleThumbnails = this.element.find('.editint-inout-repeat-container .toggle-enum-thumbnails');
 
             if(this._enumButtonsAllowed(vocabID, true) && this._enumsHasImages.length > 0){
 
                 $toggleThumbnails.show();
-                const showThumbnail = $toggleThumbnails.hasClass('fa-solid');
 
                 for(const trmID of this._enumsHasImages){
 
                     let $input = this.input_cell.find(`[data-id="${trmID}"]`).parent();
+                    let $imageContainer = $input.find('.term-thumbnail-box');
+                    const termURL = window.hWin.HAPI4.getImageUrl('defTerms', trmID, null, null, null, true);
 
-                    $input.css('vertical-align', 'top');
-                    $input.find('.enum-image-thumb').attr('src', window.hWin.HAPI4.getImageUrl('defTerms', trmID));
-
-                    if(showThumbnail){
-                        $input.find('.enum-image-thumb').show();
-                    }
+                    $('<img>', {
+                        src: termURL,
+                        alt: $Db.trm(trmID, 'trm_Label'),
+                        style: 'width: 100%; height: 100%; objectFit: contain;'
+                    }).appendTo($imageContainer);
                 }
+
+                this.input_cell.find('.term-thumbnail-box').show();
             }else{
                 $toggleThumbnails.hide();
 
                 // No terms have thumbnails: remove the placeholders created while
                 // building the buttons so the image area is not shown at all.
-                this.input_cell.find('.term-thumbnail-box').remove();
+                this.input_cell.find('.term-thumbnail-box').hide();
             }
         });
     },
@@ -7503,14 +7507,14 @@ $.widget( "heurist.editing_input", {
 
             // Reserve the same thumbnail space for every term. Missing images
             // remain visible as an empty outlined placeholder.
-            const $image_box = $('<span>', {
+            $('<span>', {
                 class: 'term-thumbnail-box',
                 css: {
                     width: '120px',
                     height: '120px',
                     boxSizing: 'border-box',
-                    border: '1px solid #b8b8b8',
-                    background: '#fff',
+                    border: '1px solid #888',
+                    background: '#eee',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -7518,64 +7522,45 @@ $.widget( "heurist.editing_input", {
                 }
             }).prependTo($input);
 
-            if(window.hWin.HEURIST4.util.isPositiveInt(trm_id)){
-                window.hWin.HAPI4.checkImage('defTerms', trm_id, 'thumb', function(response){
-                    if(response.status == window.hWin.ResponseStatus.OK && response.data == 'ok'){
-                        const image_url = window.hWin.HAPI4.getImageUrl('defTerms', trm_id, 'thumb', null, null, true);
-                        $('<img>', {
-                            src: image_url,
-                            alt: window.hWin.HEURIST4.util.stripTags(trm_label),
-                            css: {
-                                width: '100%',
-                                height: '100%',
-                                objectFit: 'contain'
-                            }
-                        }).appendTo($image_box);
-                    }
-                });
-            }
-
             $('<span>', {text: trm_label}).appendTo($input);
 
             if(!window.hWin.HEURIST4.util.isPositiveInt(term)){ // for entity, not a record
                 $input.css('max-width', '');
                 this.options.showclear_button = false;
-            }else{
+            }
+        }
 
-                $('<img>', {
-                    class: 'enum-image-thumb',
-                    style: 'display: block; padding: 0.5em 1em;'
-                })
-                .appendTo($input)
-                .hide();
+        if(this._isForRecords){
 
-                let $toggleThumbnails = this.element.find('.editint-inout-repeat-container .toggle-enum-thumbnails');
-                if($toggleThumbnails.length === 0){
+            let $toggleThumbnails = this.element.find('.editint-inout-repeat-container .toggle-enum-thumbnails');
+            if($toggleThumbnails.length === 0){
 
-                    $toggleThumbnails = $('<span>', {
-                        class: 'toggle-enum-thumbnails fa-regular fa-images',
-                        style: 'width: 16px;height: 16px;cursor: pointer;padding: 0.5em 1em;font-size: 12px;',
-                        title: window.hWin.HR('Show term images inline')
-                    }).appendTo(this.element.find('.editint-inout-repeat-container'));
+                $toggleThumbnails = $('<span>', {
+                    class: 'toggle-enum-thumbnails fa-regular fa-images',
+                    style: 'width: 16px;height: 16px;cursor: pointer;padding: 0.5em 1em;font-size: 12px;',
+                    title: window.hWin.HR('Show term images inline')
+                }).appendTo(this.element.find('.editint-inout-repeat-container'));
 
-                    this.element.find('.editint-inout-repeat-container').css('vertical-align', 'top');
+                this.element.find('.editint-inout-repeat-container').css('vertical-align', 'top');
 
-                    this._on($toggleThumbnails, {
-                        click: () => {
+                this._on($toggleThumbnails, {
+                    click: () => {
 
-                            let $toggler = this.element.find('.editint-inout-repeat-container .toggle-enum-thumbnails');
-                            let isShowing = $toggler.hasClass('fa-solid');
+                        let $toggler = this.element.find('.editint-inout-repeat-container .toggle-enum-thumbnails');
+                        let isAlreadyShowing = $toggler.hasClass('fa-solid');
 
-                            $toggler.toggleClass('fa-solid fa-regular');
-                            isShowing ? this.input_cell.find('.enum-image-thumb').hide() : this.input_cell.find('.enum-image-thumb[src]:not([src=""])').show();
+                        $toggler.toggleClass('fa-solid fa-regular');
+                        isAlreadyShowing ? this.input_cell.find('.term-thumbnail-box').hide() : this.input_cell.find('.term-thumbnail-box').show();
 
-                            window.hWin.HAPI4.save_pref('editorShowEnumThumbs', isShowing ? 0 : 1);
-                        }
-                    });
+                        let tooltip = window.hWin.HR(isAlreadyShowing ? 'Show term inline images' : 'Hide term inline images');
+                        $toggler.attr('title', tooltip);
 
-                    if(window.hWin.HAPI4.get_prefs_def('editorShowEnumThumbs', 0) == 1){
-                        $toggleThumbnails.trigger('click');
+                        window.hWin.HAPI4.save_pref('editorShowEnumThumbs', isAlreadyShowing ? 0 : 1);
                     }
+                });
+
+                if(window.hWin.HAPI4.get_prefs_def('editorShowEnumThumbs', 1) == 1){
+                    $toggleThumbnails.trigger('click');
                 }
             }
         }
@@ -7583,9 +7568,10 @@ $.widget( "heurist.editing_input", {
         let $other_btns = $inputdiv.find('.smallicon, .smallbutton');
 
         if($other_btns.length > 0){
+
             $other_btns.appendTo($inputdiv);
 
-            $other_btns.filter('.smallicon').css({'top': '-4px', 'margin-top': ''});
+            $other_btns.filter('.smallicon:not(.field-visibility)').css({'top': '5px', 'margin-top': ''});
         }
 
         return true;
