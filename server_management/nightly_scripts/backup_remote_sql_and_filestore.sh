@@ -121,7 +121,7 @@ while IFS= read -r DB; do
     log "Dumping ${DB} to ${DUMP_FILE}"
     TMP_DUMP="$(mktemp "${BACKUP_DIR}/.${DB}.sql.gz.XXXXXX")" ||
         fail "Cannot create temporary dump for ${DB}."
-    mysqldump --login-path="$MYSQL_LOGIN_PATH" --connect-timeout=15 \
+    mysqldump --login-path="$MYSQL_LOGIN_PATH" \
         --single-transaction --routines --triggers --events "$DB" | gzip -c > "$TMP_DUMP" ||
         fail "mysqldump/gzip failed for ${DB}."
     [[ -s "$TMP_DUMP" ]] || fail "Dump file is empty for ${DB}."

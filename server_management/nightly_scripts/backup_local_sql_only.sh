@@ -84,7 +84,7 @@ while IFS= read -r DB; do
     log "Dumping ${DB} to ${DUMP_FILE}"
     TMP_DUMP="$(mktemp "${BACKUP_DIR}/.${DB}.sql.bz2.XXXXXX")" ||
         fail "Cannot create temporary dump for ${DB}."
-    mysqldump --login-path="$MYSQL_LOGIN_PATH" --connect-timeout=15 \
+    mysqldump --login-path="$MYSQL_LOGIN_PATH" \
         --single-transaction --routines --triggers --events \
         --no-create-db --skip-add-drop-table --skip-dump-date "$DB" | bzip2 -c > "$TMP_DUMP" ||
         fail "mysqldump/bzip2 failed for ${DB}."
