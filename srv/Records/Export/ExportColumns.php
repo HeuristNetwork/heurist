@@ -233,7 +233,7 @@ final class ExportColumns
             if($match[3] !== ''){
                 // relation types of the step
                 $stepName .= ' ['.implode(', ', array_map(function($id){
-                    return (string)($this->definitions->term(intval($id))['label'] ?? $id);
+                    return (string)($this->definitions->term(intval($id))['term'] ?? $id);
                 }, explode('.', substr($match[3], 1)))).']';
             }
             $names[] = $stepName;
