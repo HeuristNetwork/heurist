@@ -36,9 +36,9 @@ require_once "bulkEmailSystem.php";
 
 $template = $argv[1] ?? null;
 
-//$template = '/srv/scripts/email_template_backup_your_db.txt';
+//$template = '/srv/scripts/email_template-backup_your_db.txt';
 //$template = 'c:/docs/email_template.txt';
-//$template = '/var/www/html/HEURIST/email_template_backup_your_db.txt';
+//$template = '/var/www/html/HEURIST/email_template-backup_your_db.txt';
 
 if (!$template) {
     $sMsg = "Usage: php -f bulkEmailCron.php /path/to/template.txt [--dry-run]\n";

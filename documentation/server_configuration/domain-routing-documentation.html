@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Heurist | Domain routing</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>
+  body{font:17px/1.6 system-ui,sans-serif;color:#203447;max-width:970px;margin:auto;padding:3vw 5vw 6vw}
+  h1,h2,h3{line-height:1.24;color:#103457;letter-spacing:-.02em}
+  h1{font-size:2.35em;border-top:7px solid #00796d;padding-top:.6em}
+  h2{border-top:1px solid #b5cdd1;padding-top:1em;margin-top:2em}
+  h3,a{color:#00695c}
+  a{text-underline-offset:.2em}
+  nav,blockquote{background:#eaf6f3;padding:1em 1.4em;border-left:4px solid #00796d;margin:1.4em 0}
+  nav ul{list-style:none;padding:0;columns:2;margin:0}nav li{break-inside:avoid}
+  pre{background:#f2f5f8;padding:1.2em;overflow:auto;border-radius:6px;line-height:1.45}
+  code{font: .9em/1.48 monospace;overflow-wrap:anywhere;color:#153e61}
+  table{width:100%;border-collapse:collapse;font-size:.92em}
+  th,td{text-align:left;padding:.65em;vertical-align:top;border-bottom:1px solid #c9d8df;overflow-wrap:anywhere}
+  th{background:#153e61;color:white}th code{color:white}
+  tr:nth-child(even){background:#f4f8fa}li{margin-bottom:.55em}
+  @media(max-width:680px){nav ul{columns:1}body{font-size:16px}table{display:block;overflow:auto}td{min-width:8em}h1{font-size:1.85em}}
+  @media print{body{font-size:10pt;padding:0}pre{white-space:pre-wrap;overflow-wrap:anywhere}h2,h3{break-after:avoid}tr{break-inside:avoid}th,th code{color:#153e61}}
+  </style>
+</head>
+<body>
+
+<h1 id="connect-a-domain-to-a-heurist-website">Connect a domain to a
+Heurist website</h1>
+<p><strong>Administrator’s guide · Heurist 7 · Apache 2.4 · 22 December
+2026</strong></p>
+<p>A visitor opens <strong><a
+href="https://collections.example.org/">https://collections.example.org/</a></strong>
+and sees the public website in the Heurist database
+<strong>Museum_Collections</strong>. The project address stays in the
+browser. The same server can continue to serve its main Heurist
+installation and other project websites.</p>
+<p>Only the move from HTTP to HTTPS needs a browser redirect. Once the
+HTTPS request reaches Heurist, the router looks up the hostname in
+<code>domainWebsites.json</code> and opens the corresponding website
+internally.</p>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#1-add-a-domain-to-an-existing-service"
+id="toc-1-add-a-domain-to-an-existing-service">1. Add a domain to an
+existing service</a></li>
+<li><a href="#2-gather-the-details-and-arrange-dns"
+id="toc-2-gather-the-details-and-arrange-dns">2. Gather the details and
+arrange DNS</a></li>
+<li><a href="#3-identify-the-router-and-the-active-json-file"
+id="toc-3-identify-the-router-and-the-active-json-file">3. Identify the
+router and the active JSON file</a></li>
+<li><a href="#4-configure-apache-and-https"
+id="toc-4-configure-apache-and-https">4. Configure Apache and
+HTTPS</a></li>
+<li><a href="#5-edit-domainwebsitesjson"
+id="toc-5-edit-domainwebsitesjson">5. Edit domainWebsites.json</a></li>
+<li><a href="#6-validate-and-install-the-change"
+id="toc-6-validate-and-install-the-change">6. Validate and install the
+change</a></li>
+<li><a href="#7-test-before-and-after-the-dns-change"
+id="toc-7-test-before-and-after-the-dns-change">7. Test before and after
+the DNS change</a></li>
+<li><a href="#8-diagnose-a-failure-and-roll-back"
+id="toc-8-diagnose-a-failure-and-roll-back">8. Diagnose a failure and
+roll back</a></li>
+<li><a href="#implementation-notes-and-references"
+id="toc-implementation-notes-and-references">Implementation notes and
+references</a></li>
+</ul></nav>
+<h2 id="1-add-a-domain-to-an-existing-service">1. Add a domain to an
+existing service</h2>
+<p>If another project domain already works on this server, use its
+configuration as a model. Compare a working <strong>project</strong>
+host with the new one. The main Heurist host may deliberately send
+visitors to Startup.</p>
+<ol type="1">
+<li>Open the intended website while signed out. Record its database
+name, website record ID if required, and a distinctive heading to look
+for after the change.</li>
+<li>Arrange DNS, Apache host recognition and certificate coverage for
+every public name. See sections 2–4.</li>
+<li>Locate the active mapping file and make a backup. Add the following
+member <strong>inside the existing <code>domains</code> object</strong>.
+Put a comma between adjacent members. Keep the existing entries and the
+other sections.</li>
+</ol>
+<pre class="json"><code>&quot;collections.example.org&quot;: { &quot;db&quot;: &quot;Museum_Collections&quot;, &quot;version&quot;: &quot;heurist&quot; }</code></pre>
+<ol start="4" type="1">
+<li>Validate and install the edited file using section 6. Reload Apache
+only if its configuration changed.</li>
+<li>Check the home page, a deep link and an existing project domain
+using section 7. A successful HTTP status alone cannot tell you which
+database opened.</li>
+</ol>
+<blockquote>
+<p><strong>For a database with several websites</strong>, add a numeric
+<code>website</code> property to the domain entry. For example, use
+<code>"website": 220687</code> only if that is the record ID of the
+desired website in that database. Section 5 explains how this changes
+numeric URLs.</p>
+</blockquote>
+<h2 id="2-gather-the-details-and-arrange-dns">2. Gather the details and
+arrange DNS</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Obtain from</th>
+<th>What to record</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Project owner</td>
+<td>All names visitors should be able to use</td>
+<td><code>collections.example.org</code> and optionally
+<code>www.collections.example.org</code></td>
+</tr>
+<tr class="even">
+<td>Heurist administrator</td>
+<td>Exact database name as used by Heurist</td>
+<td><code>Museum_Collections</code>, omitting the MySQL prefix
+<code>hdb_</code></td>
+</tr>
+<tr class="odd">
+<td>Website editor</td>
+<td>Public URL, website record ID and one working page ID</td>
+<td>Copy the values of <code>db</code>, <code>website</code> and
+<code>pageid</code> from a working parameterised URL where present</td>
+</tr>
+<tr class="even">
+<td>Server administrator</td>
+<td>Public endpoint, Apache document root, router and production code
+path</td>
+<td><code>/var/www/html/index.php</code> and
+<code>/var/www/html/heurist/index.php</code> in the layout below</td>
+</tr>
+<tr class="odd">
+<td>DNS or network administrator</td>
+<td>Existing records, TTL, address or target hostname, proxy and
+certificate owner</td>
+<td><code>192.0.2.25</code> is a documentation address. Replace it
+throughout.</td>
+</tr>
+</tbody>
+</table>
+<p>On a server supporting the usual Heurist query parameters, check a
+URL such as
+<code>https://heurist.example.org/heurist/?db=Museum_Collections&amp;website=0</code>.
+Use the actual service URL. For a particular website, substitute its
+website record ID for zero. Verify access in a private window. If the
+site requires a login, check publication and anonymous access with the
+editor before changing DNS. The domain mapping grants no
+permissions.</p>
+<h3 id="point-each-hostname-at-the-service">Point each hostname at the
+service</h3>
+<p>Ask the DNS administrator to create an <strong>A</strong> record for
+the public IPv4 address and an <strong>AAAA</strong> record only if the
+service also works over IPv6. Alternatively, a subdomain can have a
+<strong>CNAME</strong> pointing to the service hostname. Use one of
+these alternatives for a given name. An ordinary CNAME cannot coexist
+with other records at that name and is unsuitable at a zone apex.</p>
+<pre class="text"><code>collections.example.org.      3600 IN A     192.0.2.25
+www.collections.example.org.  3600 IN CNAME collections.example.org.</code></pre>
+<p>These are zone-file examples. A DNS control panel may expect just the
+relative name. DNS carries no URL path, database name or protocol. A
+CNAME still sends the visitor's original hostname to the web service.
+Include both names in the certificate and in Apache. Include both in
+JSON if both should remain visible.</p>
+<p>For a migration, record the old values and reduce the TTL at least
+one old TTL before cutover if possible. Prepare and test the new
+endpoint first. Keep the old site available while cached records expire.
+For a new name, coordinate DNS activation with certificate
+validation.</p>
+<pre class="bash"><code>dig +short collections.example.org A
+dig +short collections.example.org AAAA
+dig +short www.collections.example.org CNAME</code></pre>
+<p>If a proxy or load balancer terminates HTTPS, configure the public
+names and certificates there. Forward the original Host header to the
+correct backend, preserve the path and query string, and configure the
+application to recognise the public HTTPS scheme through the trusted
+proxy. Apply the HTTP upgrade once at the public edge. Check that shared
+caches distinguish hostnames.</p>
+<h2 id="3-identify-the-router-and-the-active-json-file">3. Identify the
+router and the active JSON file</h2>
+<p>The examples use Rocky Linux or AlmaLinux with Apache
+<code>httpd</code>. On Debian or Ubuntu use <code>apache2ctl</code>, the
+<code>apache2</code> service and the locally enabled sites. Run the
+server commands with administrative privileges. For an existing
+installation, start with read-only checks.</p>
+<pre class="bash"><code>sudo httpd -S
+sudo httpd -M | grep -E &#39;rewrite|ssl|alias|dir|proxy_fcgi&#39;
+sudo grep -RniE &#39;Server(Name|Alias)|DocumentRoot|DirectoryIndex|RewriteRule|Redirect|FallbackResource&#39; \
+    /etc/httpd/conf /etc/httpd/conf.d
+
+root=/var/www/html
+ls -ld &quot;$root&quot;/{index.php,heurist,HEURIST}
+readlink -f &quot;$root/heurist/index.php&quot;
+sudo grep -nE &#39;RequestRouter|mapping_file|domainWebsites|default_version|detectDb&#39; \
+    &quot;$root/index.php&quot; &quot;$root/heurist/index.php&quot; \
+    &quot;$root/heurist/hserv/controller/RequestRouter.php&quot;
+sudo ls -l &quot;$root/HEURIST/domainWebsites.json&quot; &quot;$root/domainWebsites.json&quot;</code></pre>
+<p>One missing JSON candidate is normal. Check the HTTPS virtual host
+selected for the project name. Apache's <code>DocumentRoot</code> is the
+directory corresponding to the public URL <code>/</code>. The Heurist
+source tree may be one or more levels below it, or reachable through a
+symbolic link.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Component</th>
+<th>Example in the shared-root layout</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Document root</td>
+<td><code>/var/www/html</code></td>
+<td>Serves the host and contains the root entry point</td>
+</tr>
+<tr class="even">
+<td>Root entry point</td>
+<td><code>/var/www/html/index.php</code></td>
+<td>Calls the full request router</td>
+</tr>
+<tr class="odd">
+<td>Production entry point</td>
+<td><code>/var/www/html/heurist/index.php</code></td>
+<td>Runs the selected Heurist installation</td>
+</tr>
+<tr class="even">
+<td>Preferred mapping</td>
+<td><code>/var/www/html/HEURIST/domainWebsites.json</code></td>
+<td>Shared host and alias definitions</td>
+</tr>
+<tr class="odd">
+<td>Fallback mapping</td>
+<td><code>/var/www/html/domainWebsites.json</code></td>
+<td>Alternative location when the preferred file is absent</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Check the calling code first.</strong> An explicit
+<code>mapping_file</code> overrides the router's default search. The
+September 2026 router checks
+<code>DOCUMENT_ROOT/HEURIST/domainWebsites.json</code> first, then
+<code>DOCUMENT_ROOT/domainWebsites.json</code>. If the root itself is
+<code>/var/www/html/HEURIST</code>, recalculate both paths. Do not
+create a second copy to make a mapping take effect. An extra preferred
+file can hide all the entries in the fallback file.</p>
+<p>The saved version-level <code>index.php</code> uses
+<code>dirname(__DIR__) . '/domainWebsites.json'</code> when reached
+directly. Its <code>detectDb()</code> fallback supplies the database
+alone in the code reviewed. A request can therefore find the right
+database and still miss the chosen website. Ensure the project goes
+through the <strong>root router</strong>. If the root entry point is
+absent, install the matching Heurist server routing files before using
+this example.</p>
+<h2 id="4-configure-apache-and-https">4. Configure Apache and HTTPS</h2>
+<h3 id="choose-the-appropriate-virtual-host">Choose the appropriate
+virtual host</h3>
+<p>If an existing project virtual host already passes requests to the
+router, add the new name to its <code>ServerAlias</code> list and extend
+certificate coverage before enabling it. Check the port 80 redirect
+separately. A fixed redirect to the first project's name will send every
+alias there.</p>
+<p><strong>Huma-Num example.</strong> The saved
+<code>vhost_heurist.conf</code> redirects HTTP to
+<code>heurist.huma-num.fr</code> and sends a bare HTTPS <code>/</code>
+to <code>/heurist/startup/</code>. Adding a project as a simple alias
+there would lose the project hostname on HTTP or bypass the router on
+HTTPS. Keep those rules confined to the main host. Use a project virtual
+host like the one below when those rules are in force.</p>
+<h3 id="obtain-the-certificate">Obtain the certificate</h3>
+<p>Use the hosting provider's certificate service or an existing ACME
+client. Every hostname needs a valid certificate even if it immediately
+redirects elsewhere. Check existing certificates before requesting
+another.</p>
+<pre class="bash"><code>sudo certbot certificates</code></pre>
+<p>For a new host using Certbot HTTP validation, start with a port 80
+host that serves the challenge directory. Enable it
+<strong>before</strong> referencing any new certificate files. In this
+example the existing web root already allows access to static files.</p>
+<pre class="apache"><code>&lt;VirtualHost *:80&gt;
+    ServerName collections.example.org
+    DocumentRoot &quot;/var/www/html&quot;
+&lt;/VirtualHost&gt;</code></pre>
+<p>Place the block in an included file such as
+<code>/etc/httpd/conf.d/collections.conf</code>. Run the syntax check
+and reload below. Check that public DNS points here, port 80 is
+reachable and <code>/.well-known/acme-challenge/</code> serves real
+files without authentication or interception by Heurist. If DNS still
+points to an old service, consider DNS validation through your
+provider.</p>
+<pre class="bash"><code>sudo httpd -t &amp;&amp; sudo systemctl reload httpd
+sudo certbot certonly --webroot -w /var/www/html -d collections.example.org
+sudo certbot certificates</code></pre>
+<p>For a second name on the same certificate include another
+<code>-d</code> argument after arranging DNS and validation for it. Use
+the actual paths printed by Certbot, including any numeric suffix on the
+certificate directory. The <code>certonly</code> command leaves Apache
+configuration to the administrator.</p>
+<h3 id="serve-the-project-through-the-shared-router">Serve the project
+through the shared router</h3>
+<p>Replace the temporary block with the pair below. This example assumes
+a working PHP handler, Apache 2.4 with mod_rewrite and mod_ssl, and a
+root <code>index.php</code> that runs the Heurist router. Retain the
+installation's access restrictions and TLS policy. Reuse existing
+equivalent routing rules if present.</p>
+<pre class="apache"><code>&lt;VirtualHost *:80&gt;
+    ServerName collections.example.org
+    DocumentRoot &quot;/var/www/html&quot;
+
+    # Leave webroot validation available for certificate renewal.
+    RewriteEngine On
+    RewriteCond %{REQUEST_URI} !^/\.well-known/acme-challenge/
+    RewriteRule ^ https://collections.example.org%{REQUEST_URI} [R=302,L,NE]
+&lt;/VirtualHost&gt;
+
+&lt;VirtualHost *:443&gt;
+    ServerName collections.example.org
+    DocumentRoot &quot;/var/www/html&quot;
+
+    SSLEngine on
+    SSLCertificateFile /etc/letsencrypt/live/collections.example.org/fullchain.pem
+    SSLCertificateKeyFile /etc/letsencrypt/live/collections.example.org/privkey.pem
+
+    # Send the home page to the root PHP router, even if index.html exists.
+    DirectoryIndex disabled
+    DirectoryIndex index.php
+
+    &lt;Directory &quot;/var/www/html&quot;&gt;
+        # Only add these rules if the site has no equivalent shared rules.
+        # Existing scripts, images, stylesheets and directories pass through.
+        RewriteEngine On
+        RewriteCond %{REQUEST_FILENAME} !-f
+        RewriteCond %{REQUEST_FILENAME} !-d
+        RewriteRule ^ /index.php [END]
+    &lt;/Directory&gt;
+
+    ErrorLog /var/log/httpd/collections-error_log
+    CustomLog /var/log/httpd/collections-access_log combined
+&lt;/VirtualHost&gt;</code></pre>
+<p>In this layout, <code>DirectoryIndex</code> handles the existing root
+directory. The internal rewrite handles a path such as
+<code>/220687/42</code> when no matching file or directory exists. The
+original query string is retained. Check for more specific directory
+settings, global redirects and <code>.htaccess</code> rules that might
+take precedence. Keep the installation's normal PHP-FPM configuration.
+If PHP source is displayed or downloaded, withdraw the new host
+immediately and correct the PHP handler.</p>
+<p><strong>Protect the mapping file.</strong> If the mapping is under
+the document root, prevent direct downloads on every host that can serve
+it. For example, put this in shared Apache configuration outside the
+individual virtual hosts. PHP can still read the file locally. Keep
+backups outside the web tree.</p>
+<pre class="apache"><code>&lt;Files &quot;domainWebsites.json&quot;&gt;
+    Require all denied
+&lt;/Files&gt;</code></pre>
+<pre class="bash"><code>sudo httpd -t &amp;&amp; sudo httpd -S &amp;&amp; sudo systemctl reload httpd
+sudo certbot renew --dry-run</code></pre>
+<p>Expect <code>Syntax OK</code> and the intended name on both ports.
+Inspect warnings about duplicate names and earlier wildcard aliases.
+Confirm automatic renewal is scheduled and the TLS service reloads
+renewed certificates. After testing, change <code>R=302</code> to
+<code>R=301</code> for a permanent HTTP upgrade and repeat the
+configuration check and reload.</p>
+<p><strong>Two names, one website.</strong> To retain both names, put
+both in JSON, add <code>ServerAlias www.collections.example.org</code>
+to the HTTPS host and give each name its own port 80 block with its own
+fixed HTTPS destination. For a single canonical address, redirect the
+alternate name to the preferred one on both ports. The alternate HTTPS
+host still requires certificate coverage. Avoid building a redirect from
+an unchecked Host header.</p>
+<h2 id="5-edit-domainwebsitesjson">5. Edit domainWebsites.json</h2>
+<p>This complete, shortened example combines entries from the supplied
+Huma-Num configuration with the fictional collections project.
+<strong>Merge changes into the active file.</strong> Replacing it with
+this sample would remove other sites and aliases.</p>
+<pre class="json"><code>{
+  &quot;domains&quot;: {
+    &quot;bnf-rem.huma-num.fr&quot;: { &quot;db&quot;: &quot;bnf_rem&quot;, &quot;version&quot;: &quot;heurist&quot; },
+    &quot;fidovi.huma-num.fr&quot;: { &quot;db&quot;: &quot;fidovi&quot;, &quot;version&quot;: &quot;heurist&quot; },
+    &quot;idenk.net&quot;: { &quot;db&quot;: &quot;IDENK&quot;, &quot;version&quot;: &quot;heurist&quot; },
+    &quot;www.idenk.net&quot;: { &quot;db&quot;: &quot;IDENK&quot;, &quot;version&quot;: &quot;heurist&quot; },
+    &quot;collections.example.org&quot;: {
+      &quot;db&quot;: &quot;Museum_Collections&quot;,
+      &quot;version&quot;: &quot;heurist&quot;
+    }
+  },
+  &quot;dbref&quot;: {
+    &quot;IDENK&quot;: { &quot;db&quot;: &quot;IDENK&quot;, &quot;website&quot;: 1 },
+    &quot;MPCE&quot;: { &quot;db&quot;: &quot;MPCE_Mapping_Print_Charting_Enlightenment&quot; },
+    &quot;PAPA&quot;: {
+      &quot;db&quot;: &quot;MPCE_Mapping_Print_Charting_Enlightenment&quot;,
+      &quot;website&quot;: 220687
+    }
+  },
+  &quot;reserved_paths&quot;: [
+    &quot;heurist&quot;, &quot;h7-alpha&quot;, &quot;h7-beta&quot;, &quot;h7-ao&quot;, &quot;h7-bm&quot;, &quot;h7-ij&quot;,
+    &quot;h7-test&quot;, &quot;startup&quot;, &quot;matomo&quot;, &quot;errors&quot;, &quot;db&quot;, &quot;api&quot;
+  ]
+}</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th>Member</th>
+<th>How to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>domains</code></td>
+<td>Each key is a lowercase hostname. Omit the scheme, port, path, final
+dot and slash. A bare name and its <code>www</code> form are separate
+keys. The router looks for an exact match.</td>
+</tr>
+<tr class="even">
+<td><code>db</code></td>
+<td>Supply the actual Heurist database name, preserving spelling and
+case. A hyphen in a hostname need not appear in the database name. For
+example, <code>bnf-rem.huma-num.fr</code> maps to
+<code>bnf_rem</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>version</code></td>
+<td>Use the directory name or link through which the router reaches the
+code. In this example <code>heurist</code> resolves to the production
+installation. Check that the corresponding <code>index.php</code>
+exists. A mapped version takes precedence over a version prefix in the
+URL in the reviewed router.</td>
+</tr>
+<tr class="even">
+<td><code>website</code></td>
+<td>Optional integer. Omission or numeric zero requests the default
+website at the root. A positive integer selects a website record in the
+specified database. Avoid quoted numbers, especially
+<code>"0"</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>dbref</code></td>
+<td>Short names for database references on the shared service. A
+reference can also select a website on supported routes. Case matters.
+The supplied <code>PAPA</code> and <code>PaPa</code> keys are distinct.
+A dedicated domain does not require a matching alias.</td>
+</tr>
+<tr class="even">
+<td><code>reserved_paths</code></td>
+<td>First path components retained for server or application use.
+Preserve existing values and avoid clashes when naming aliases. Other
+installations may reserve different paths.</td>
+</tr>
+</tbody>
+</table>
+<p>In the supplied example, <code>idenk.net</code> and
+<code>www.idenk.net</code> both select <code>IDENK</code>. Only the
+separate <code>dbref</code> entry specifies website 1. To guarantee a
+particular website on the domain, set <code>website</code> directly on
+each relevant hostname.</p>
+<h3 id="select-one-website-from-a-database-with-several">Select one
+website from a database with several</h3>
+<p>The supplied <code>PAPA</code> alias identifies website 220687. To
+give that website a dedicated hostname, add a member like this to
+<code>domains</code>. The hostname here is illustrative.</p>
+<pre class="json"><code>&quot;prints.example.org&quot;: {
+  &quot;db&quot;: &quot;MPCE_Mapping_Print_Charting_Enlightenment&quot;,
+  &quot;version&quot;: &quot;heurist&quot;,
+  &quot;website&quot;: 220687
+}</code></pre>
+<p>The following paths illustrate the full root router before any custom
+URL substitutions. The number 42 is for illustration. Use IDs that exist
+in the target database.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Requested path</th>
+<th>Without a fixed website</th>
+<th>With <code>"website": 220687</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/</code></td>
+<td>Default website, parameter 0</td>
+<td>Website 220687</td>
+</tr>
+<tr class="even">
+<td><code>/42</code></td>
+<td>Website 42</td>
+<td>Page 42 of website 220687</td>
+</tr>
+<tr class="odd">
+<td><code>/220687/42</code></td>
+<td>Website 220687, page 42</td>
+<td>Website 220687, page 42</td>
+</tr>
+</tbody>
+</table>
+<p>A fixed website sets the starting point. Explicit query parameters
+and other routes can select other content. Enforce access restrictions
+in Heurist. Test existing bookmarks when adding or removing a fixed
+website.</p>
+<h2 id="6-validate-and-install-the-change">6. Validate and install the
+change</h2>
+<p>Use the verified active path. The following commands assume Bash,
+Python 3 and a regular file. If the file is a symlink, edit its resolved
+target. If a deployment system generates it, change the maintained
+source and deploy through that system. Use one shell session so that the
+variables remain available.</p>
+<pre class="bash"><code>map=/var/www/html/HEURIST/domainWebsites.json
+map=$(realpath -e &quot;$map&quot;)
+sudo stat &quot;$map&quot;
+work=$(mktemp -d)
+sudo cat &quot;$map&quot; &gt; &quot;$work/original.json&quot;
+cp &quot;$work/original.json&quot; &quot;$work/candidate.json&quot;
+vi &quot;$work/candidate.json&quot;</code></pre>
+<p>Stop if the original cannot be read. For a first installation with no
+file, confirm the expected location from the router, create a candidate
+with a <code>domains</code> object, an empty <code>dbref</code> object
+and the appropriate <code>reserved_paths</code> array, and set ownership
+and permissions to match a protected local configuration file readable
+by PHP. The replacement commands below assume an existing file.</p>
+<p>Use UTF-8, double quotes and no comments or trailing commas. The
+following check detects repeated keys that many JSON parsers silently
+overwrite. It also checks the intended domain and flags accidental
+changes to other mappings. Adapt the expected values for your change.
+For two names, include both in <code>expected</code>.</p>
+<pre class="bash"><code>python3 - &quot;$work/original.json&quot; &quot;$work/candidate.json&quot; &lt;&lt;&#39;PY&#39;
+import json, sys
+
+expected = {
+    &quot;collections.example.org&quot;: {&quot;db&quot;: &quot;Museum_Collections&quot;, &quot;version&quot;: &quot;heurist&quot;}
+}
+
+def unique(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(&quot;Duplicate key: &quot; + key)
+        result[key] = value
+    return result
+
+def read(path):
+    with open(path, encoding=&quot;utf-8&quot;) as file:
+        return json.load(file, object_pairs_hook=unique)
+
+old, new = map(read, sys.argv[1:])
+if not isinstance(new.get(&quot;domains&quot;), dict):
+    sys.exit(&quot;Missing domains object&quot;)
+for host, entry in new[&quot;domains&quot;].items():
+    if not host or host != host.lower() or any(c in host for c in &quot;/: &quot;):
+        sys.exit(&quot;Check hostname: &quot; + host)
+    if not isinstance(entry, dict) or not entry.get(&quot;db&quot;):
+        sys.exit(&quot;Missing database for &quot; + host)
+    site = entry.get(&quot;website&quot;, 0)
+    if type(site) is not int or site &lt; 0:
+        sys.exit(&quot;Invalid website ID for &quot; + host)
+old.setdefault(&quot;domains&quot;, {}).update(expected)
+if old != new:
+    sys.exit(&quot;Change differs from plan. Review the diff before installing.&quot;)
+print(&quot;JSON and planned mappings OK&quot;)
+PY
+diff -u &quot;$work/original.json&quot; &quot;$work/candidate.json&quot;</code></pre>
+<p>Continue only after the success message and a review of the diff.
+Differences are expected. The check cannot verify database existence,
+website publication or Apache configuration.</p>
+<h3 id="replace-the-file-without-exposing-a-partial-edit">Replace the
+file without exposing a partial edit</h3>
+<p>Use a private backup directory outside the web root. The following
+example stages the new content in the same directory as the live file,
+keeps the temporary file private while writing and restores ownership
+and mode before renaming. Choose a quiet moment and coordinate with
+other administrators.</p>
+<pre class="bash"><code>backup=&quot;/var/backups/heurist/domainWebsites-$(date +%Y%m%d-%H%M%S).json&quot;
+sudo install -d -m 0700 /var/backups/heurist
+
+install_heurist_mapping() (
+    set -eu
+    source_file=$1
+    target=$2
+    stage=$(sudo mktemp &quot;$(dirname &quot;$target&quot;)/.domains.XXXXXXXX&quot;)
+    trap &#39;sudo rm -f -- &quot;$stage&quot;&#39; EXIT
+    sudo cp -- &quot;$source_file&quot; &quot;$stage&quot;
+    sudo chown --reference=&quot;$target&quot; &quot;$stage&quot;
+    sudo chmod --reference=&quot;$target&quot; &quot;$stage&quot;
+    if command -v selinuxenabled &gt;/dev/null &amp;&amp; selinuxenabled; then
+        sudo chcon --reference=&quot;$target&quot; &quot;$stage&quot;
+    fi
+    sudo mv -fT -- &quot;$stage&quot; &quot;$target&quot;
+)
+
+sudo cmp &quot;$map&quot; &quot;$work/original.json&quot; &amp;&amp;
+    sudo cp -a -- &quot;$map&quot; &quot;$backup&quot; &amp;&amp;
+    install_heurist_mapping &quot;$work/candidate.json&quot; &quot;$map&quot; &amp;&amp;
+    sudo cmp &quot;$map&quot; &quot;$work/candidate.json&quot; &amp;&amp;
+    printf &#39;Installed. Backup saved at %s\n&#39; &quot;$backup&quot;</code></pre>
+<p>If the first comparison fails, someone may have edited the live file.
+Start again from the current copy. Record the backup path. For custom
+ACLs or other special metadata, use the site's deployment tooling to
+preserve those settings. Verify the PHP-FPM pool user can read the file
+and traverse the parent directories. The account below is typical on
+Rocky Linux.</p>
+<pre class="bash"><code>sudo -u apache test -r &quot;$map&quot; &amp;&amp; echo &quot;Readable by apache&quot;
+namei -l &quot;$map&quot;
+ls -lZ &quot;$map&quot;</code></pre>
+<p>A JSON-only change normally takes effect on a fresh request. The
+reviewed router checks file modification time. If results appear stale,
+check the selected server, file location, timestamp and proxy caches
+before restarting services. Deploy the same file to every backend
+serving the host.</p>
+<h2 id="7-test-before-and-after-the-dns-change">7. Test before and after
+the DNS change</h2>
+<p>Use the public endpoint's address below. The <code>--resolve</code>
+option directs this request to a chosen server while retaining the
+correct hostname for Apache and TLS. It does not change public DNS.
+HTTPS testing requires a valid certificate for the requested host.</p>
+<pre class="bash"><code>host=collections.example.org
+ip=192.0.2.25
+curl -sS --resolve &quot;$host:80:$ip&quot; -D - -o /dev/null \
+    &quot;http://$host/220687/42?test=1&quot;
+curl -sS --resolve &quot;$host:443:$ip&quot; -D - -o /dev/null &quot;https://$host/&quot;
+curl -sS --resolve &quot;$host:443:$ip&quot; &quot;https://$host/&quot; | head -c 1000</code></pre>
+<p>The first response should send the browser to the same host over
+HTTPS with the path and query preserved. The second should reach the
+website without a certificate error or a detour to Startup. If the HTML
+is an application shell, inspect the rendered page in a browser. Do not
+suppress certificate checks.</p>
+<p>After DNS activation, test without overrides from outside the server
+network.</p>
+<pre class="bash"><code>curl -sSL --max-redirs 6 -o /dev/null \
+    -w &#39;HTTP %{http_code}  final URL %{url_effective}\n&#39; &quot;http://$host/&quot;
+for path in /HEURIST/domainWebsites.json /domainWebsites.json; do
+    curl -sS -o /dev/null -w &#39;%{http_code} %{url_effective}\n&#39; &quot;https://$host$path&quot;
+done</code></pre>
+<ul class="task-list">
+<li><label><input type="checkbox" />In a private browser window, check
+the expected project title and a distinctive record or page. Confirm the
+address bar retains the intended name.</label></li>
+<li><label><input type="checkbox" />Follow an internal link, reload that
+page directly, and test an image, a downloadable file and a search.
+Check for blocked HTTP resources.</label></li>
+<li><label><input type="checkbox" />Repeat for every alias, and over
+IPv6 if an AAAA record exists. Confirm the certificate covers each
+name.</label></li>
+<li><label><input type="checkbox" />Verify that neither mapping URL
+returns the JSON. Expect 403 or 404. Investigate any 200 response,
+including an HTML fallback.</label></li>
+<li><label><input type="checkbox" />Verify the main Heurist Startup
+page, one existing project and an existing database alias. Confirm the
+expected restrictions on private content.</label></li>
+</ul>
+<h2 id="8-diagnose-a-failure-and-roll-back">8. Diagnose a failure and
+roll back</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Symptom</th>
+<th>First check</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Works with <code>--resolve</code> only</td>
+<td>Compare public A and AAAA answers with the tested endpoint. Check
+DNS caches and each load balancer backend.</td>
+</tr>
+<tr class="even">
+<td>Certificate warning or unrelated site</td>
+<td>Check the TLS endpoint, certificate names and <code>httpd -S</code>.
+An unmatched name may reach the first virtual host for that address and
+port.</td>
+</tr>
+<tr class="odd">
+<td>Address changes to the main Heurist server</td>
+<td>Inspect the first HTTP and HTTPS responses separately. Look for an
+unconditional redirect, registrar forwarding or proxy redirect.</td>
+</tr>
+<tr class="even">
+<td>Welcome page or Startup opens</td>
+<td>Check for a root redirect, <code>index.html</code> taking priority,
+a missing hostname key, the wrong mapping path or a proxy rewriting
+Host.</td>
+</tr>
+<tr class="odd">
+<td>Correct database, wrong website</td>
+<td>Check the website record ID on the domain itself. Confirm that the
+root router ran and that no explicit query parameter overrode the
+selection.</td>
+</tr>
+<tr class="even">
+<td>Home works, deep links fail</td>
+<td>Check the internal rewrite for non-existent paths, directory
+overrides, real directory collisions, URL substitutions and the numeric
+path rules in section 5.</td>
+</tr>
+<tr class="odd">
+<td>All project names stop working together</td>
+<td>Check the shared JSON first. The reviewed loader can fall back to
+empty mappings on invalid JSON. Restore the last working file
+promptly.</td>
+</tr>
+<tr class="even">
+<td>403 or 500 errors</td>
+<td>Inspect Apache and PHP-FPM logs, directory traversal permissions,
+SELinux labels and the production code link. Avoid broad permission
+changes.</td>
+</tr>
+<tr class="odd">
+<td>Redirect loop</td>
+<td>Inspect each Location header. Check whether a proxy and backend
+disagree about HTTPS or two hosts redirect to one another.</td>
+</tr>
+</tbody>
+</table>
+<pre class="bash"><code>sudo tail -n 60 /var/log/httpd/collections-error_log
+sudo tail -n 30 /var/log/httpd/collections-access_log
+sudo journalctl -u httpd --since &#39;15 minutes ago&#39; --no-pager</code></pre>
+<p>Use the relevant virtual host's actual log names. For the saved
+Huma-Num main host these are <code>heurist-error_log</code> and
+<code>heurist-access_log</code>. A missing project access-log entry
+suggests the request reached another host or stopped upstream.</p>
+<h3 id="restore-the-previous-service">Restore the previous service</h3>
+<ol type="1">
+<li>Check for intervening edits. If only your new entry needs undoing,
+remove it from a fresh copy and validate that change. If the whole file
+needs restoring and no later work will be lost, use the same shell and
+function from section 6.</li>
+</ol>
+<pre class="bash"><code>sudo test -s &quot;$backup&quot; &amp;&amp;
+    sudo cmp &quot;$map&quot; &quot;$work/candidate.json&quot; &amp;&amp;
+    install_heurist_mapping &quot;$backup&quot; &quot;$map&quot; &amp;&amp;
+    sudo cmp &quot;$backup&quot; &quot;$map&quot; &amp;&amp; echo &quot;Previous mapping restored&quot;</code></pre>
+<ol start="2" type="1">
+<li>Restore any changed Apache blocks from the previous configuration,
+or disable only the newly added project host. Run
+<code>sudo httpd -t &amp;&amp; sudo systemctl reload httpd</code>.
+Restore proxy settings if changed.</li>
+<li>If DNS was moved, reinstate its recorded values and allow caches to
+expire. Keep valid certificates at endpoints still receiving traffic.
+Retest the original site, main service and another mapped domain.</li>
+<li>Record the change date, hostnames, target database, website ID,
+active mapping path, certificate renewal owner and test results. Remove
+private working copies when no longer needed.</li>
+</ol>
+<h2 id="implementation-notes-and-references">Implementation notes and
+references</h2>
+<p>The mapping examples come from the supplied
+<code>domainWebsites.json</code> screenshot. Routing behaviour was
+checked against saved copies of
+<code>hserv/controller/RequestRouter.php</code> (18 September 2026) and
+the version-level <code>index.php</code> (24 September 2026). The
+main-host example comes from <code>vhost_heurist.conf</code> (7 November
+2026). These are snapshots. Confirm the installed paths and overrides
+locally, particularly after upgrades. The Apache blocks are
+configuration examples and have not been run on the production
+server.</p>
+<ul>
+<li><a
+href="https://github.com/HeuristNetwork/heurist/tree/h7dev">Heurist
+source tree, h7dev</a> · compare the installed router and entry
+points.</li>
+<li><a
+href="https://httpd.apache.org/docs/2.4/vhosts/name-based.html">Apache
+name-based virtual hosts</a> · host selection and aliases.</li>
+<li><a href="https://httpd.apache.org/docs/2.4/mod/mod_dir.html">Apache
+directory handling</a> and <a
+href="https://httpd.apache.org/docs/2.4/mod/mod_rewrite.html">rewrite
+rules</a> · home pages and internal routing.</li>
+<li><a href="https://httpd.apache.org/docs/2.4/mod/mod_ssl.html">Apache
+TLS configuration</a> · certificate directives.</li>
+<li><a href="https://letsencrypt.org/docs/challenge-types/">Let’s
+Encrypt challenge types</a> and <a
+href="https://eff-certbot.readthedocs.io/en/stable/using.html">Certbot
+usage</a> · certificate issuance and renewal.</li>
+</ul>
+</body>
+</html>

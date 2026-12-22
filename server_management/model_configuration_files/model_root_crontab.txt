@@ -1,0 +1,232 @@
+
+# HEURIST root crontab  (derived from HeuristRef.net 22 Dec 2026, work in progress)
+
+# load this file with :     sudo  crontab  model_root_crontab.txt
+# then edit crontab with :  sudo crontab -e 
+
+# ======================================================================
+
+# SETTINGS - revise according to server and Heurist version
+# This file includes items which only run on the HeuristRef.net server
+
+# Determine items to run on HeuristRef.net or on other servers
+IS_HEURISTREF=FALSE
+
+# Change to TRUE if this server is set up to connect to edit databases on a remote server 
+USES_REMOTE=FALSE
+
+# We use h7-alpha to make use of latest bug fixes, update with current version number
+HPATH=/var/www/html/HEURIST/h7-alpha
+
+# Outputs server id and script name at start of email subject
+CRONMAIL=$HPATH/server_management/code_setup_and_monitor/cronmail.sh
+
+MAILTO=<email address(es) of Heurist adminstrator(s) - comma delimited>
+HEURIST_URL=https://<server>/heurist/
+HX_ALPHA=h7-alpha <update to current version>
+HX_TEST=h7-test <update to indicate a test version if configured>
+SERVER=<XYZ - short label to identify the server at start of email subject>
+
+# =======================================================================
+# Notes: 
+# mins hour  day  month  weekday  command   * indicates any, weekdays 0 - 6
+# Time is in UTC, so in France jobs run 1 hour later in winter and 2 hours later in summer
+#  >/dev/null 2>&1 suppresses all errors (discard standard output, 
+# sends standard errors (2) to standard output (1)
+# =======================================================================
+
+
+# CHECK THAT CRONMAIL IS PRESENT AND EXECUTABLE
+00 00 * * * if [ ! -x "$CRONMAIL" ]; then echo "ERROR: cronmail.sh is missing or not executable: $CRONMAIL"; fi
+
+# SERVER MONITORING
+
+# Monitor server metrics every 5 minutes, warn if exceeding specified load 
+# average, report by email hourly if load average remains high. 
+8-58/5 * * * * $CRONMAIL $SERVER alert_server.sh /bin/bash $HPATH/server_management/code_setup_and_monitor/alert_server.sh >/dev/null 2>&1
+
+# Create cumulative log of memory allocation every X minutes (0 = once only)
+# Writes to file in /var/log/heurist. Cumulates midday for 24 hours.
+12 00 * * * $CRONMAIL $SERVER server-config-report.sh /bin/bash $HPATH/server_management/code_setup_and_monitor/server-config-report.sh 5  >/dev/null 2>&1
+
+
+# ==============================================================================
+
+# SET PERMISSIONS
+
+# Protective reset of permissions on HEURIST and HEURIST_FILESTORE
+# This takes several minutes to an hour but does not generate much server load
+
+# 00 00 * * * /bin/bash $HPATH/server_management/code_setup_and_monitor/setPermissions.sh  >/dev/null
+
+# TODO: THINK ABOUT THIS   ?????????
+# remote dbs directory needs to be accessible to special dbtunnel user which has limited access
+# This directory and user do not live on heuristref.net, they are on eg. huma-num
+# 00 00 * * * chown -R root:dbtunnel /var/www/html/HEURIST/HEURIST_FILESTORE/_DBS_FROM_REMOTES
+# 00 05 * * * chmod -R ug+rwx /var/www/html/HEURIST/HEURIST_FILESTORE/_DBS_FROM_REMOTES
+
+# =======================================================================
+
+# HOURLY PROGRAM UPDATES       *** HeuristRef.net only ***
+
+# UPDATE THE DISTRIBUTION DIRECTORY HOURLY FROM GITHUB
+# Create downloadable distributions of /heurist/ and /hx-alpha/ (h7 in 2026, h8 sometime in 2027)
+
+# SYNC GIT REPO with hx-alpha development directory hourly, takes a few seconds
+# TODO: NEED TO CHANGE SCRIPT NAME AND PASS VERSION AS PARAMETER
+00 * * * * if [ "$IS_HEURISTREF" = "TRUE" ]; then $CRONMAIL $SERVER sync_code_repo.sh /bin/bash $HPATH/server_management/server_synchronisation/code_synchronisation/sync_code_repo.sh >/dev/null 2>&1; fi
+
+# SYNC GIT REPO with heurist-explorer and create bundles. Takes a couple of minutes
+01 * * * * if [ "$IS_HEURISTREF" = "TRUE" ]; then $CRONMAIL $SERVER build_client_modules.sh /bin/bash $HPATH/server_management/heuristref/build_client_modules.sh >/dev/null 2>&1; fi
+
+# Copy and zip the hx-alpha version to the DISTRIBUTION directory for access by other servers
+05 * * * * if [ "$IS_HEURISTREF" = "TRUE" ]; then cd /var/www/html/HEURIST/$HX_ALPHA && /bin/bash copy_distribution_files.sh $HX_ALPHA >/dev/null 2>&1; fi
+
+# Make these accessible for remote curl access for other servers to install or update their copies of Heurist
+06 00 * * * if [ "$IS_HEURISTREF" = "TRUE" ]; then cp $HPATH/server_management/code_setup_and_monitor/install_heurist.sh /var/www/html/HEURIST/DISTRIBUTION/; fi
+07 00 * * * if [ "$IS_HEURISTREF" = "TRUE" ]; then cp $HPATH/server_management/code_setup_and_monitor/update_heurist.sh /var/www/html/HEURIST/DISTRIBUTION/; fi
+
+# 'Production' version only needs updating once a day (at most)
+08 00 * * * if [ "$IS_HEURISTREF" = "TRUE" ]; then cd /var/www/html/HEURIST/heurist && /bin/bash copy_distribution_files.sh heurist >/dev/null 2>&1; fi
+
+# Note: The current 'production' version of Heurist is determined by /heurist/ running on heuristref.net, which
+# is updated manually from hx-alpha. Other instances check with this and report outdated if subversion differs.
+
+# Puts a copy of the support directory files on the server as a backup against the HeuristRef.net server going down
+10 00 * * * if [ "$IS_HEURISTREF" = "FALSE" ]; then $CRONMAIL $SERVER sync_HEURIST_SUPPORT_from_HeuristRefNet.sh /bin/bash $HPATH/server_management/server_synchronisation/code_synchronisation/sync_HEURIST_SUPPORT_from_HeuristRefNet.sh >/dev/null 2>&1; fi
+
+# =======================================================================
+
+# MEMBERSHIP OF HEURIST NETWORK ASSOCIATION     *** HeuristRef.Net only ***
+
+# Database is Heurist_Contacts on the heuristRef.net server, user is memsec
+
+# Update /var/www/html/HEURIST/association_members.txt every hour
+10 * * * * if [ "$IS_HEURISTREF" = "TRUE" ]; then php -f $HPATH/admin/utilities/refreshMembershipList.php >/dev/null; fi 
+
+# set membership status in jobtrack database nightly
+15 00 * * * if [ "$IS_HEURISTREF" = "TRUE" ]; then php -f $HPATH/admin/utilities/checkMembershipBatch.php -- -db=Heurist_Job_Tracker >/dev/null; fi
+
+# ==============================================================================
+
+# HEURIST CODE UPDATES        *** All other servers ***
+
+# Update hx-alpha from reference server
+10 00 * * * if [ "$IS_HEURISTREF" = "FALSE" ]; then curl -fsSL https://heuristref.net/HEURIST/DISTRIBUTION/update_heurist.sh | bash -s $HX_ALPHA >/dev/null; fi
+
+# OPTIONAL: Also create identical hx-test to allow uploading and testing small changes before committing
+# 15 00 * * * if [ "$IS_HEURISTREF" = "FALSE" ]; then rm -rf /var/www/html/HEURIST/$HX_TEST; cp -R /var/www/html/HEURIST/$HX_TEST/   /var/www/html/HEURIST/$HX_TEST/; fi
+
+# =======================================================================
+
+# DATABASE BACKUPS - LOCAL
+
+# Local backups for all databases
+00 01 * * * /bin/bash $HPATH/server_management/nightly_scripts/backup_local_sql_only.sh  >/dev/null
+
+# Creates archive copy of database dumps when bz2 files change
+00 02 * * * /bin/bash $HPATH/server_management/nightly_scripts/archive_bzip_dbs.sh >/dev/null
+
+# Removes redundant older bz2 files of SQL database dumps
+00 03 * * * /bin/bash $HPATH/server_management/nightly_scripts/purge_ARCHIVE.sh >/dev/null
+
+
+# ---------------------------------------------------------------
+
+# DATABASE BACKUPS - REMOTE     *** On HeuristRef.net or a satellite server ***
+
+# Remote backups for all databases and rsync filestores to a remote server.
+# heurist.huma-num.fr in the case of HeuristRef.net, in dircectory  _DBS_FROM_REMOTES  
+# Uses special dbtunnel user
+# without logging :
+# 20 03 * * * if [ "$USES_REMOTE" = "TRUE" ]; then /bin/bash $HPATH/server_management/nightly_scripts/backup_remote_sql_and_filestore.sh /dev/null; fi 
+# with logging when debug required:
+20 03 * * * if [ "$USES_REMOTE" = "TRUE" ]; then /bin/bash $HPATH/server_management/nightly_scripts/backup_remote_sql_and_filestore.sh >> /var/log/heurist_backup.log 2>&1; fi
+
+# ---------------------------------------------------------------
+
+# BookStack sync - backup & git      *** HeuristRef.net server only ***
+
+# Backup the BookStack documentation Understanding Heurist to heurist.huma-num.fr _DBS_FROM_REMOTE
+# It should really be to a separate directory, but this keeps everything in one place ( HEURIST_FILESTORE)
+
+# Add this if you want a log of changes >> /var/log/BookStack_Backup.log
+
+# Does a daily dated backup in /srv/BACKUP/BookStack, kept for a month
+# 18/7/26 Check if this one is needed  
+# ********************* curl 500 EREROR
+30 03 * * * if [ "$IS_HEURISTREF" = "TRUE" ]; then /bin/bash $HPATH/server_management/heuristref/BookStack_API_Daily_Dump.sh >/dev/null; fi
+
+# Does a daily dated backup in /srv/BACKUP/BookStack
+# Added 18/7/26 - not sure if this is needed
+40 03 * * * if [ "$IS_HEURISTREF" = "TRUE" ]; then /bin/bash $HPATH/server_management/heuristref/BookStack_SQL_and_Files_Daily_Dump.sh >/dev/null; fi
+
+# Does a daily backup overwriting the previous backup in /srv/BACKUP/Bookstack/API_Exports
+50 03 * * * if [ "$IS_HEURISTREF" = "TRUE" ]; then /bin/bash $HPATH/server_management/heuristref/BookStack_MD_JSon_PNG_Snapshot.sh >/dev/null; fi
+# **************** curl 500 EREROR
+
+# Push any changes in the files, Json and Markdown files to gitHub
+# JSON will likely change every day with no activity, the others should depend on activity
+20 04 * * * if [ "$IS_HEURISTREF" = "TRUE" ]; then /bin/bash $HPATH/server_management/heuristref/BookStack_Commit_To_GitHub.sh >/dev/null 2>&1; fi
+# **************** SENDS DAILY SUCCESS MESSAGE, suppress
+
+# Push the backups of BookStack to the remote server (Heurist on Huma-Num)
+50 04 * * * if [ "$IS_HEURISTREF" = "TRUE" ]; then /bin/bash $HPATH/server_management/heuristref/BookStack_push_to_remote.sh >/dev/null; fi
+
+# --------------------------------------------------------------
+
+# CHECK AND PURGE DATABASES
+
+# Cleanup database folders (root, backup and scratch) 4:30am on Monday
+10 05 * * 1  php -f $HPATH/admin/utilities/cleanupFoldersDBs.php -- -purge >/dev/null
+
+# Purge inactive databases, import and sysArchive tables on Sunday
+30 05 * * 0  php -f $HPATH/admin/utilities/purgeInactiveDBs.php -- -purge >/dev/null
+
+# Check all database tables
+50 05 * * 0 /bin/bash $HPATH/server_management/nightly_scripts/check_for_required_tables.sh >/dev/null
+
+# --------------------------------------------------------------
+
+# AUTOMATED REPORTING ON USERS AND SETUP OF THE DATABASES
+# set last item to * for daily, 0 for sunday, 1 for Monday mailout
+
+# THIS SCRIPT DOES NOT EXIST ON THIS SERVER (HeuristRef.Net)
+# 00 04 * * 0 /srv/scripts/run_checks_and_email_lists_to_support.sh >/dev/null
+
+# Email reminders and update scheduled smarty reports    at 4am daily
+00 04 * * *  php -f $HPATH/admin/setup/dboperations/dailyCronJobs.php >/dev/null
+# ************* SUPPRESS DAILY EMAILS SENT MESSAGE, allow email for reorting errors
+
+# Update harvestable static HTML descriptive pages for each database on the server - very quick
+00 01 * * * php -f $HPATH/admin/utilities/writeIndexablePagePerDB.php >/dev/null
+
+# Weekly analysis of httpd logs to build cumulative lsit of external Heurist servers
+# Only on HeuristRef.net web server which is consulted by other servers for latest code version
+00 23 * * 0  /bin/bash $HPATH/server_management/heuristref/list_all_heurist_servers.sh  >/dev/null
+
+# -----------------------------------------------------------------------------------
+
+# MISCELLANEOUS
+
+# Crawl DeepWiki help files and update, monthly. This is in case the service disappears or becomes paying.
+00 23 1 * * if [ "$IS_HEURISTREF" = "TRUE" ]; then sudo node "$HPATH/documentation/Structural Documentation - DeepWiki/deepwiki_crawler/crawl_deepwiki.js"  >/dev/null; fi
+
+# TODO: CHECK WHETHER THESE ARE NEEDED ON THIS SERVER
+#  Apply security patches
+# @daily yum -y -q -e 0 update --security
+# 0 21 * * * nice -n 10 /opt/snow/snowagent -w /opt/snow/ >/dev/null 2>&1
+
+# ----------------------------------------------------------------------------------
+
+# NEXT VERSION (h8-alpha) for association members only
+
+# AT 00:25 Merge h7dev into h8dev branch so that h8 development occurs within evolviong h7dev codebase
+# Fails and sends email on any merge conflicts
+# NOTE: succesful merge does not mean that the code is coherent ...
+# 22/11/26 not needed at the moment
+#          THE COPY SCRIPT TRIES TO COPY A COUPLE OF NON-EXISTENT DIRECTORIES
+#00 01  * * * /srv/scripts/sync_code_repo_h8-alpha.sh >> /var/log/heurist-sync-h8-alpha.log >/dev/null
+# Update h8-alpha distribution from h8-alpha development directory: build runs daily after midnight
+# 10 01 * * * cd /var/www/html/HEURIST/h8-alpha/;./copy_distribution_files.sh h8-alpha >/dev/null 
+
