@@ -7505,22 +7505,25 @@ $.widget( "heurist.editing_input", {
                     })
                     .appendTo($inputdiv);
 
-            // Reserve the same thumbnail space for every term. Missing images
-            // remain visible as an empty outlined placeholder.
-            $('<span>', {
-                class: 'term-thumbnail-box',
-                css: {
-                    width: '120px',
-                    height: '120px',
-                    boxSizing: 'border-box',
-                    border: '1px solid #888',
-                    background: '#eee',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    margin: '0 auto 4px'
-                }
-            }).prependTo($input);
+            if(this._isForRecords){
+
+                // Reserve the same thumbnail space for every term. Missing images
+                // remain visible as an empty outlined placeholder.
+                $('<span>', {
+                    class: 'term-thumbnail-box',
+                    css: {
+                        width: '120px',
+                        height: '120px',
+                        boxSizing: 'border-box',
+                        border: '1px solid #888',
+                        background: '#eee',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        margin: '0 auto 4px'
+                    }
+                }).prependTo($input);
+            }
 
             $('<span>', {text: trm_label}).appendTo($input);
 
