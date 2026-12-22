@@ -1,0 +1,25 @@
+EXAMPEL DomainWebsites.json
+
+The JSon content below is an example of a domainWebsites.json file. 
+
+The domains section defines incoming domains pointed to the server and which database and website to open. Incomign domains wil require a virtual host to be defined - see 
+
+The dbref section defines shortened or alternative database names which will be redirected to the actual database. Note that they are case sensitive, as with all database names.
+
+The reserved_paths section defines names which should not be interpreted as database names and will need updating when the version of Heurist is changed
+
+{
+  "domains": {
+    "parramattafoodcultures.net": { "db": "parramatta_food_cultures", "website": 68, "version": "heurist" },
+    "china-australia-heritage-corridor.net": { "db": "WSU_China_Australia_Heritage_Corridor", "website": 1551, "version": "heurist" },
+    "dicobiosport.huma-num.fr": { "db": "dicobiosport", "version": "heurist" },
+    "privileges.huma-num.fr": { "db": "privileges", "version": "heurist" },
+    "heuristnetwork.org": { "db": "Heurist_Contacts", "version": "heurist" },
+    "mbh.example.com": { "db": "Manuscripta_Bibliae_Hebraicae", "version": "heurist" }
+  },
+  "dbref": {
+    "MBH": { "db": "MBH_Manuscripta_Bibliae_Hebraicae", "website": 123 },
+    "BEnum": { "db": "BE_Bulletin_Epigraphique" }
+  },
+  "reserved_paths": ["heurist","h7-alpha","h7-ao","h7-bm","startup","matomo","errors","db","api"]
+}
