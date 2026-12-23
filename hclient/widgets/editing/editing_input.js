@@ -2182,14 +2182,6 @@ $.widget( "heurist.editing_input", {
                 if (!(window.hWin.HEURIST4.util.isempty(allTerms) && 
                     this.options.dtID==window.hWin.HAPI4.sysinfo['dbconst']['DT_RELATION_TYPE'])) {
 
-                    let $btn_termsel = $( '<span>', {title: 'Select Term By Picture'})
-                    .addClass('smallicon ui-icon ui-icon-image show-onhover')
-                    .css({
-                        'margin-top': '2px',
-                        cursor: 'pointer'
-                    })
-                    .appendTo( $inputdiv );
-
                     if(that.child_terms==null){
                         
                         const vocab_id = that.f('rst_FilteredJsonTermIDTree');    
@@ -2199,37 +2191,6 @@ $.widget( "heurist.editing_input", {
                     }else if(that._enumsHasImages.length > 0){
                         $btn_termsel.show();
                     }
-
-                    this._on( $btn_termsel, { click: function(){
-
-                        let vocab_id = Number(this.f('rst_FilteredJsonTermIDTree'));    
-                        
-                        if(this.is_disabled || !(vocab_id>0)) return;
-
-                        let selectmode = that.enum_buttons == 'checkbox' ? 'select_multi' : 'select_single';
-                        let dlg_title = 'Term selection for ' + that.f('rst_DisplayName');
-
-                        window.hWin.HEURIST4.ui.showEntityDialog('defTerms', {
-                            empty_remark: 'No terms available',
-                            title: dlg_title,
-                            hide_searchForm: true,
-                            select_mode: selectmode, 
-                            view_mode: 'thumbs',
-                            initial_filter: vocab_id,
-                            default_palette_class: 'ui-heurist-populate',
-                            onselect:function(event, data){
-                                if(data && data.selection && data.selection.length > 0){
-
-                                    if(selectmode == 'select_multi'){
-                                        that.setValue(data.selection, false);
-                                    }else{
-                                        browseTerms(that, $input, data.selection[0]);                                    
-                                    }
-                                    that.onChange();
-                                }
-                            }
-                        });
-                    }});
 
                     let vocab_id = Number(allTerms);
 
@@ -7299,7 +7260,7 @@ $.widget( "heurist.editing_input", {
             });//each
         }
 
-        if(that.input_cell.find('.ui-icon-image').length > 0){ //if edit allowed
+        if(this._isForRecords){
             this._checkTermsWithImages();    
         }
     },
@@ -7311,8 +7272,6 @@ $.widget( "heurist.editing_input", {
     _checkTermsWithImages: function(){ 
                            
         this._enumsHasImages = [];
-
-        this.input_cell.find('.ui-icon-image').hide();
 
         if(this.child_terms.length <= 0){
             return;
@@ -7338,7 +7297,6 @@ $.widget( "heurist.editing_input", {
             let recset = new HRecordSet(response.data);
             this._enumsHasImages = recset.getIds();
 
-            this._enumsHasImages.length > 0 ? this.input_cell.find('.ui-icon-image').css('display', '') : this.input_cell.find('.ui-icon-image').hide();
             let $toggleThumbnails = this.element.find('.editint-inout-repeat-container .toggle-enum-thumbnails');
 
             if(this._enumButtonsAllowed(vocabID, true) && this._enumsHasImages.length > 0){
