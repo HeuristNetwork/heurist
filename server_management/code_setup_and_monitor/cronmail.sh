@@ -4,6 +4,8 @@ SERVER="$1"
 shift
 
 SCRIPT=$(basename "$1")
+shift
+
 OUTPUT=$(mktemp)
 
 trap 'rm -f "$OUTPUT"' EXIT
