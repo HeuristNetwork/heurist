@@ -13,7 +13,7 @@ REMOTE_BASE="/data/HEURIST_FILESTORE/_DBS_FROM_REMOTES"
 SSH_KEY="/home/tunnel/.ssh/dbtunnel_ed25519"
 
 LOG_DIR="/var/log/heurist"
-LOG_FILE="${LOG_DIR}/backup_remote_sql_and_filestore_$(date +%Y%m%d).log"
+LOG_FILE="${LOG_DIR}/remote_backups/backup_remote_sql_and_filestore_$(date +%Y%m%d).log"
 CURRENT_STEP="initialisation"
 TMP_DUMP=""
 

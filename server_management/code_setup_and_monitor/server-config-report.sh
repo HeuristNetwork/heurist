@@ -25,26 +25,35 @@ if (( EUID != 0 )); then echo 'Run this script with sudo bash or from root cron.
 export LC_ALL=C PATH=/usr/sbin:/usr/bin:/sbin:/bin
 umask 077
 shopt -s nullglob
-# Avoid following symlinks or using a web-writable report directory.
 report_dir=/var/log/heurist/server-reports
+
+# Ensure log and report directories exist and are writable.
+report_dir=/var/log/heurist/server-reports
+
+mkdir -p -- "$report_dir" || {
+    echo "Cannot create report directory: $report_dir" >&2
+    exit 1
+}
+
 for dir in /var/log/heurist "$report_dir"; do
-    if [[ -L $dir || ( -e $dir && ( ! -d $dir || ! -O $dir ) ) ]]; then
-        echo "Unsafe report directory: $dir" >&2; exit 1
-    fi
-    if [[ ! -d $dir ]]; then mkdir -m 0700 -- "$dir" || exit 1; fi
-    if [[ $(stat -c %a "$dir") != 700 ]]; then
-        echo "Report directory must be mode 0700: $dir" >&2; exit 1
+    if [[ -L $dir || ! -d $dir || ! -w $dir ]]; then
+        echo "Log/report directory unsafe permissions or not writable: $dir" >&2
+        exit 1
     fi
 done
+
 work_dir=$(mktemp -d "$report_dir/.work.XXXXXXXX") || exit 1
+
 trap 'rm -rf -- "$work_dir"' EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
 trap 'exit 129' HUP
+
 script_path=$(realpath -- "${BASH_SOURCE[0]}") || exit 1
 app_root=$(dirname "$(dirname "$(dirname "$script_path")")")
 base=$(dirname "$app_root")
 server_name=$(hostname -f 2>/dev/null || hostname)
+
 mysql_client=(mysql --login-path=heurist-root --protocol=SOCKET --user=root --connect-timeout=5 --batch --force)
 
 section() { printf '\n========== %s ==========\n' "$1"; }

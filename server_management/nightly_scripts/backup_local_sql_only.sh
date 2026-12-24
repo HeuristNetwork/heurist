@@ -9,7 +9,7 @@ MYSQL_LOGIN_PATH="heurist-root"
 DB_PREFIX="hdb_"
 
 LOG_DIR="/var/log/heurist"
-LOG_FILE="${LOG_DIR}/backup_local_sql_only_$(date +%Y%m%d).log"
+LOG_FILE="${LOG_DIR}/local_backups/backup_local_sql_only_$(date +%Y%m%d).log"
 CURRENT_STEP="initialisation"
 TMP_DUMP=""
 
