@@ -1,6 +1,6 @@
 {
     "entityName": "sysBugreport",
-    
+
     "entityTitle": "Create ticket",
 
     "fields": [
@@ -41,10 +41,10 @@
             "dtID": "bug_Type",
             "dtFields":{
                 "dty_Type": "enum",
-                "rst_DisplayName": "Feedback type",
+                "rst_DisplayName": "Type of issue",
                 "rst_DisplayHelpText": "",
-                "rst_MaxValues": 0,
-                "rst_TermsAsButtons": 1,
+                "rst_MaxValues": 1,
+                "rst_TermsAsButtons": 0,
                 "rst_RequirementType": "required",
                 "rst_FieldConfig": [
                     {"key": "7615", "title": "1. Suggestion or feature request"},
