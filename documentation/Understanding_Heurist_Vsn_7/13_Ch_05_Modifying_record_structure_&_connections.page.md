@@ -6,28 +6,29 @@ One of the most powerful features of Heurist is the ability to modify record str
 
 To open the structure modifying interface :
 
-- **Either :** Design → Record Types → \[click on the pen next to the Record Type name\] → \[bottom of the pop up window\] **Modify record structure (fields, tabs etc.)** - was **Edit fields** in older versions.
+Design → Record Types → \[click on the pen next to the Record Type name\]
 
-![](https://heurist-doc.huma-num.fr/uploads/e889bbc7-1173-4d96-8704-94836a9d9670.jpg)
+[![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-12/scaled-1680-/Oc7image.png)](https://docs.heuristref.net/uploads/images/gallery/2026-12/Oc7image.png)
 
-or
+then
 
 [![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-08/scaled-1680-/YQnimage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-08/YQnimage.png)
 
-**Or :** Create a new record or open an existing record of the appropriate type for editing   
- and click Modify structure (at the top of the form).
+**Or :** Create a new record or open an existing record of the appropriate type for editing
+
+[![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-12/scaled-1680-/xQQimage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-12/xQQimage.png)
+
+and click Modify structure (at the top of the form).
 
 <p class="callout info"> **We recommend using this method to dynamically change structure as you start to develop your data**</p>
 
-![](https://heurist-doc.huma-num.fr/uploads/e5e17e5b-ef6a-449a-86ee-d419f673d79a.png)
-
 Note: Shifting to Modify structure mode will save the record data without checking it for validity. It can be useful to temporarily save a record but you should use Admin &gt; Test integrity to check for any records which have been incompletely described. Incomplete records do not cause Heurist any problem, it is just that data which should be there is missing so counts, record titles or formatted output could be affected.
 
-Modify Structure will open the data entry/strcuture modification window :
+Modify Structure will open the data entry/structure modification window :
 
 <p class="callout info">You can continue to edit the data while you are in structure modification mode - it is a useful way to test that the structue you are creating coresponds with your real needs.</p>
 
-![](https://heurist-doc.huma-num.fr/uploads/456d4a51-3fc6-4361-ac01-73a6a20b2461.png)
+[![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-12/scaled-1680-/Ty7image.png)](https://docs.heuristref.net/uploads/images/gallery/2026-12/Ty7image.png)
 
 The example above shows a complex form with 12 tabs and nearly 150 fields, before cleanup, imported from a legacy database. The navigation tree is synched to the fields so that one can navigate in either the form or the tree, and move or delete fields from the tree. The form on the right is updated immediately. The tree also shows details of the field on hover.
 
