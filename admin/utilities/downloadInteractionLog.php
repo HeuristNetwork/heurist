@@ -308,10 +308,10 @@ if(!empty($request['actionType'])){ // filter and download interaction log as CS
 
                     break;
                 case 2: // time range, e.g. between 10 Jan and 11 April
+                    // A range needs both dates; DateTime('') creates "now", not false.
+                    if(empty($request['dateStart']) || empty($request['dateEnd'])) { break; }
                     $start_date = new DateTime($request['dateStart']);
                     $end_date = new DateTime($request['dateEnd']);
-
-                    if(!$start_date && !$end_date) { break; } // skip date filtering
 
                     if($start_date > $action_date || $action_date > $end_date){ // out of range, skip action
                         continue 2;

@@ -30,6 +30,7 @@
 */
 use hserv\utilities\USanitize;
 use hserv\utilities\USystem;
+use hserv\utilities\USafeRemoteRequest;
 
 $glb_curl_code = null;
 $glb_curl_error = '';
@@ -1193,114 +1194,36 @@ function loadRemoteURLContent($url, $bypassProxy = true)
  */
 function loadRemoteURLContentWithRange($url, $range, $bypassProxy = true, $timeout = 30, $additional_headers = null, $includeContentType = false)
 {
-
     global $glb_curl_code, $glb_curl_error;
 
     $glb_curl_code = null;
-    $glb_curl_error = null;
+    $glb_curl_error = '';
 
-    if (!function_exists("curl_init")) {
+    // A configured mandatory proxy resolves destinations itself, so application-side
+    // DNS validation and CURLOPT_RESOLVE pinning cannot be guaranteed.
+    $useProxy = defined('HEURIST_HTTP_PROXY_ALWAYS_ACTIVE') && HEURIST_HTTP_PROXY_ALWAYS_ACTIVE;
+    $useProxy = $useProxy || (!$bypassProxy && defined('HEURIST_HTTP_PROXY'));
 
-        $glb_curl_code = HEURIST_SYSTEM_FATAL;
-        $glb_curl_error = 'Cannot init curl extension. Verify php installation';
+    $response = USafeRemoteRequest::fetch((string)$url, array(
+        'range' => $range,
+        'timeout' => $timeout,
+        'headers' => $additional_headers,
+        'use_proxy' => $useProxy
+    ));
 
-        return false;
-    }
-
-    $url = filter_var($url, FILTER_VALIDATE_URL);
-    if (empty($url) || $url === false) {
-        $glb_curl_code = HEURIST_INVALID_REQUEST;
-        $glb_curl_error = 'URL is not defined or invalid';
-
-        return false;
-    }
-
-    if (!(strpos(strtolower($url), 'https://') === 0 || strpos(strtolower($url), 'http://') === 0)) {
-        $glb_curl_code = HEURIST_INVALID_REQUEST;
-        $glb_curl_error = 'URL is not started with a trusted scheme';
-        return false;
-    }
-
-    /*
-    if(false && strpos($url, HEURIST_SERVER_URL)===0){
-        return loadRemoteURLviaSocket($url);
-    }
-    */
-
-    $useragent = 'Mozilla/5.0 (Windows; U; Windows NT 6.0; en-US; rv:1.9.0.6) Gecko/2009011913 Firefox/3.0.6';
-    //'Firefox (WindowsXP) - Mozilla/5.0 (Windows; U; Windows NT 5.1; en-GB; rv:1.8.1.6) Gecko/20070725 Firefox/2.0.0.';
-    $ch = curl_init();
-    curl_setopt($ch, CURLOPT_COOKIEFILE, '/dev/null');
-    curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);//return the output as a string from curl_exec
-    curl_setopt($ch, CURLOPT_NOBODY, 0);
-    curl_setopt($ch, CURLOPT_HEADER, 0);//don't include header in output
-    curl_setopt($ch, CURLOPT_FOLLOWLOCATION, 1);// follow server header redirects
-    //Vulnerability curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, 0);// don't verify peer cert
-    if (strpos(strtolower($url), strtolower(HEURIST_MAIN_SERVER)) === 0) {
-        curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2);
-    }
-    curl_setopt($ch, CURLOPT_TIMEOUT, $timeout);// timeout after ten seconds
-    curl_setopt($ch, CURLOPT_MAXREDIRS, 5);// no more than 5 redirections
-
-    curl_setopt($ch, CURLOPT_USERAGENT, $useragent);
-    curl_setopt($ch, CURLOPT_FAILONERROR, true);
-    curl_setopt($ch, CURLOPT_AUTOREFERER, true);
-    //curl_setopt($ch, CURLOPT_REFERER, HEURIST_SERVER_URL);
-
-    if ($range) {
-        curl_setopt($ch, CURLOPT_RANGE, $range);
-    }
-
-    // check if the proxy needs to be used, $httpProxyActive defined in heuristConfigIni.php
-    if (defined('HEURIST_HTTP_PROXY_ALWAYS_ACTIVE') && HEURIST_HTTP_PROXY_ALWAYS_ACTIVE) {
-        $bypassProxy = false;
-    }
-
-    if ((!$bypassProxy) && defined('HEURIST_HTTP_PROXY')) {
-        curl_setopt($ch, CURLOPT_PROXY, HEURIST_HTTP_PROXY);
-        if (defined('HEURIST_HTTP_PROXY_AUTH')) {
-            curl_setopt($ch, CURLOPT_PROXYUSERPWD, HEURIST_HTTP_PROXY_AUTH);
-        }
-    }
-
-    if (is_array($additional_headers) && !empty($additional_headers)) { // Add additional/custom headers
-        curl_setopt($ch, CURLOPT_HTTPHEADER, $additional_headers);
-        //curl_setopt($curl, CURLOPT_HTTPHEADER, array('Expect:'));
-    }
-
-    curl_setopt($ch, CURLOPT_URL, $url);
-    $data = curl_exec($ch);
-
-    $error = curl_error($ch);
-
-    if ($error) {
-
+    if ($response['data'] === false) {
         $glb_curl_code = 'curl';
-        $glb_curl_error = $error;
-
-        $code = intval(curl_getinfo($ch, CURLINFO_HTTP_CODE));
-
-        if (strpos($glb_curl_error, $code) !== false) { // http error
-            $glb_curl_error = explode(': ', $glb_curl_error)[1];
-            $glb_curl_error = 'Error Code : ' . $error;
+        $glb_curl_error = (string)$response['error'];
+        if ($response['status'] > 0) {
+            $glb_curl_error .= ' (HTTP ' . intval($response['status']) . ')';
         }
-
-        unset($ch);
         return false;
-    } else {
-        if (!$data) {
-            $code = intval(curl_getinfo($ch, CURLINFO_HTTP_CODE));
-
-            $glb_curl_code = HEURIST_SYSTEM_FATAL;
-            $glb_curl_error = 'HTTP Response Code: ' . $code;
-        }
-
-        $data = $includeContentType ? ['data' => $data, 'type' => curl_getinfo($ch, CURLINFO_CONTENT_TYPE)] : $data;
-
-        unset($ch);
-
-        return $data;
     }
+
+    $glb_curl_code = intval($response['status']);
+    return $includeContentType
+        ? array('data' => $response['data'], 'type' => $response['type'])
+        : $response['data'];
 }
 
 /**

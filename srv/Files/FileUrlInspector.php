@@ -177,31 +177,24 @@ final class FileUrlInspector
             'body' => (string)($response['body'] ?? ''));
     }
 
-    /** Default fetch: curl, redirects followed, 10 s, body up to MAX_BODY. */
+    /** Fetch using the shared SSRF-resistant HTTP client. */
     public static function curlFetch(string $url, bool $headOnly): array
     {
-        if(!function_exists('curl_init')){ return array('status' => 0, 'type' => '', 'body' => ''); }
-        $body = '';
-        $handle = curl_init($url);
-        curl_setopt_array($handle, array(
-            CURLOPT_NOBODY => $headOnly,
-            CURLOPT_FOLLOWLOCATION => true,
-            CURLOPT_MAXREDIRS => 5,
-            CURLOPT_CONNECTTIMEOUT => 5,
-            CURLOPT_TIMEOUT => 10,
-            CURLOPT_USERAGENT => 'Heurist',
-            CURLOPT_PROTOCOLS => CURLPROTO_HTTP | CURLPROTO_HTTPS,
-            CURLOPT_RETURNTRANSFER => false,
-            CURLOPT_WRITEFUNCTION => static function($curl, $data) use (&$body){
-                if(strlen($body) + strlen($data) > self::MAX_BODY){ return 0; }
-                $body .= $data;
-                return strlen($data);
-            }
+        $response = \hserv\utilities\USafeRemoteRequest::fetch($url, array(
+            'head' => $headOnly,
+            'timeout' => 10,
+            'max_bytes' => self::MAX_BODY
         ));
-        curl_exec($handle);
-        $status = intval(curl_getinfo($handle, CURLINFO_RESPONSE_CODE));
-        $type = (string)curl_getinfo($handle, CURLINFO_CONTENT_TYPE);
-        unset($handle); // freed with the object (curl_close does nothing since PHP 8)
-        return array('status' => $status, 'type' => $type, 'body' => $body);
+        return array(
+            'status' => intval($response['status']),
+            'type' => (string)$response['type'],
+            'body' => is_string($response['data']) ? $response['data'] : ''
+        );
+    }
+
+    /** True only for globally routable unicast addresses. */
+    public static function isPublicIp(string $address): bool
+    {
+        return \hserv\utilities\USafeRemoteRequest::isPublicIp($address);
     }
 }
