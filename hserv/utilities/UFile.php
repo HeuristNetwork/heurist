@@ -30,6 +30,7 @@
 */
 use hserv\utilities\USanitize;
 use hserv\utilities\USystem;
+use hserv\utilities\USafeRemoteRequest;
 
 $glb_curl_code = null;
 $glb_curl_error = '';
