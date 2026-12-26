@@ -201,14 +201,32 @@ final class USafeRemoteRequest
         if ($packed === false) {
             return false;
         }
-        if (strlen($packed) === 16) {
+        if (strlen($packed) === 4) {
+            $a = ord($packed[0]);
+            $b = ord($packed[1]);
+            $c = ord($packed[2]);
+
+            // Non-global, shared, documentation, benchmarking and special-purpose IPv4 ranges.
+            if ($a === 0 || $a === 10 || $a === 127 || $a >= 224
+                || ($a === 100 && $b >= 64 && $b <= 127)
+                || ($a === 169 && $b === 254)
+                || ($a === 172 && $b >= 16 && $b <= 31)
+                || ($a === 192 && (($b === 0 && ($c === 0 || $c === 2))
+                    || ($b === 88 && $c === 99) || $b === 168))
+                || ($a === 198 && ($b === 18 || $b === 19 || ($b === 51 && $c === 100)))
+                || ($a === 203 && $b === 0 && $c === 113)) {
+                return false;
+            }
+        } elseif (strlen($packed) === 16) {
             $first = ord($packed[0]);
             if ($first < 0x20 || $first > 0x3f) {
                 return false;
             }
-            // Exclude IPv6 transition/tunnelling ranges which can encode IPv4 destinations.
-            if (substr($packed, 0, 2) === "\x20\x02"
-                || substr($packed, 0, 4) === "\x20\x01\x00\x00"
+            // Exclude documentation, transition/tunnelling and special-purpose IPv6 ranges.
+            if (substr($packed, 0, 2) === "\x20\x02" // 6to4
+                || substr($packed, 0, 4) === "\x20\x01\x00\x00" // Teredo
+                || substr($packed, 0, 4) === "\x20\x01\x0d\xb8" // documentation
+                || substr($packed, 0, 3) === "\x3f\xff\x00" // documentation
                 || substr($packed, 0, 12) === "\x00\x64\xff\x9b\x00\x00\x00\x00\x00\x00\x00\x00") {
                 return false;
             }
