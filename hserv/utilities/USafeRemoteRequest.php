@@ -38,6 +38,14 @@ final class USafeRemoteRequest
 
         $currentUrl = $url;
         for ($hop = 0; $hop <= 5; $hop++) {
+            // filter_var returns a validated URL string; host and address validation below
+            // additionally restrict the destination to public IP space.
+            $validatedUrl = filter_var($currentUrl, FILTER_VALIDATE_URL);
+            if ($validatedUrl === false) {
+                return self::failure('URL is invalid');
+            }
+            $currentUrl = $validatedUrl;
+
             $parts = self::urlParts($currentUrl);
             if ($parts === null) {
                 return self::failure('URL is invalid or does not use HTTP/HTTPS');
@@ -160,7 +168,7 @@ final class USafeRemoteRequest
         }
         $scheme = strtolower($parts['scheme']);
         $port = intval($parts['port'] ?? ($scheme === 'https' ? 443 : 80));
-        if ($port < 1 || $port > 65535) {
+        if ($port < 1) {
             return null;
         }
         return array('scheme' => $scheme, 'host' => $host, 'port' => $port);
@@ -226,7 +234,7 @@ final class USafeRemoteRequest
             if (substr($packed, 0, 2) === "\x20\x02" // 6to4
                 || (substr($packed, 0, 2) === "\x20\x01" && ord($packed[2]) <= 0x01) // IETF special-purpose 2001::/23, including Teredo
                 || substr($packed, 0, 4) === "\x20\x01\x0d\xb8" // documentation
-                || substr($packed, 0, 3) === "\x3f\xff\x00" // documentation
+                || (ord($packed[0]) === 0x3f && (ord($packed[1]) & 0xf0) === 0xf0) // 3fff::/20 documentation
                 || substr($packed, 0, 12) === "\x00\x64\xff\x9b\x00\x00\x00\x00\x00\x00\x00\x00") {
                 return false;
             }
