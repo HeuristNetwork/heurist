@@ -267,7 +267,7 @@ final class FileUrlInspector
 
         if(filter_var($host, FILTER_VALIDATE_IP) === false){
             // Reject non-canonical numeric IPv4 forms (integer, octal or hexadecimal hosts).
-            if(preg_match('/^[0-9.]+$/', $host)
+            if(preg_match('/^(?:0x[0-9a-f]+|[0-9]+)(?:\\.(?:0x[0-9a-f]+|[0-9]+))*$/i', $host)
                 || !preg_match('/^(?=.{1,253}$)[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*\\.?$/i', $host)){
                 return null;
             }
