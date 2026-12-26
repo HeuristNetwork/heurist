@@ -38,10 +38,15 @@ final class USafeRemoteRequest
 
         $currentUrl = $url;
         for ($hop = 0; $hop <= 5; $hop++) {
-            // filter_var returns a validated URL string; host and address validation below
-            // additionally restrict the destination to public IP space.
+            // Sanitize and validate the URL before it reaches cURL. Reject any input
+            // changed by sanitization rather than silently changing the requested target.
+            $sanitizedUrl = filter_var($currentUrl, FILTER_SANITIZE_URL);
+            if (!is_string($sanitizedUrl) || $sanitizedUrl === '' || $sanitizedUrl !== $currentUrl) {
+                return self::failure('URL contains invalid characters');
+            }
+            $currentUrl = $sanitizedUrl;
             $validatedUrl = filter_var($currentUrl, FILTER_VALIDATE_URL);
-            if ($validatedUrl === false) {
+            if (!is_string($validatedUrl)) {
                 return self::failure('URL is invalid');
             }
             $currentUrl = $validatedUrl;
