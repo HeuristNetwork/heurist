@@ -16,7 +16,7 @@ final class USafeRemoteRequest
      * Fetch a public HTTP(S) URL.
      *
      * Options: head (bool), range (?string), timeout (int), headers (string[]),
-     * max_bytes (?int), bypass_proxy (bool). Proxy use is rejected because a
+     * max_bytes (?int), use_proxy (bool). Proxy use is rejected because a
      * proxy performs its own DNS resolution and defeats destination-IP pinning.
      *
      * @return array{data:string|false,type:string,status:int,error:string}
