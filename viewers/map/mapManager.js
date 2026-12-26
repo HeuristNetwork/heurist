@@ -591,17 +591,53 @@ function HMapManager( _options )
                             mapDocuments.setMapDocumentVisibility(mapdoc_id, is_selected);
                         
                             if(node.hasChildren()){
-                                let mapdoc_vis = is_selected;
-                                //set selection in legend for child layers
+                                // Keep each child layer's selection independently of the
+                                // parent document's visibility. The parent only controls
+                                // whether children can be edited and whether their layers
+                                // are currently displayed.
                                 _suppress_select_event = true;
                                 $.each(node.getChildren(), function(i, layer_node){
 
                                     let node_key = layer_node.key;
 
-                                    if(!Object.hasOwn(_mapdoc_layers, mapdoc_id)){ _mapdoc_layers[mapdoc_id] = { node_key: true }; }
+                                    if(!Object.hasOwn(_mapdoc_layers, mapdoc_id)){
+                                        _mapdoc_layers[mapdoc_id] = {};
+                                    }
 
-                                    let display_layer = mapdoc_vis && _mapdoc_layers[mapdoc_id][node_key];
-                                    layer_node.setSelected( display_layer );
+                                    // Restore the saved selection, or retain the current
+                                    // selection when no saved state exists yet.
+                                    let child_selected = Object.hasOwn(_mapdoc_layers[mapdoc_id], node_key)
+                                        ? _mapdoc_layers[mapdoc_id][node_key]
+                                        : layer_node.isSelected();
+
+                                    layer_node.setSelected(child_selected);
+
+                                    // Disable the whole child entry (including any theme
+                                    // checkboxes) while its parent is switched off.
+                                    layer_node.setDisabled(!is_selected);
+                                    if(layer_node.children){
+                                        $.each(layer_node.children, function(j, theme_node){
+                                            theme_node.setDisabled(!is_selected);
+                                        });
+                                    }
+
+                                    // Parent visibility and child selection are separate:
+                                    // a checked child is hidden while the parent is off,
+                                    // and restored when the parent is checked again.
+                                    let layer_rec = mapDocuments.getLayer(mapdoc_id, node_key);
+                                    if(layer_rec && layer_rec.layer){
+                                        layer_rec.layer.setVisibility(is_selected && child_selected);
+
+                                        if(layer_node.children && layer_node.children.length > 0){
+                                            let active_themes = [];
+                                            $.each(layer_node.children, function(j, theme_node){
+                                                if(theme_node.isSelected()){
+                                                    active_themes.push(theme_node.data.theme);
+                                                }
+                                            });
+                                            layer_rec.layer.applyThematicMap(is_selected ? active_themes : []);
+                                        }
+                                    }
                                 });
                                 _suppress_select_event = false;
                             }
