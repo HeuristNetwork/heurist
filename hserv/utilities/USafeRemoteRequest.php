@@ -6,7 +6,7 @@
  * validated and pinned for each request; redirects are handled and validated
  * one hop at a time.
  */
-namespace hserv\\utilities;
+namespace hserv\utilities;
 
 final class USafeRemoteRequest
 {
@@ -203,9 +203,9 @@ final class USafeRemoteRequest
                 return false;
             }
             // Exclude IPv6 transition/tunnelling ranges which can encode IPv4 destinations.
-            if (substr($packed, 0, 2) === "\\x20\\x02"
-                || substr($packed, 0, 4) === "\\x20\\x01\\x00\\x00"
-                || substr($packed, 0, 12) === "\\x00\\x64\\xff\\x9b\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00") {
+            if (substr($packed, 0, 2) === "\x20\x02"
+                || substr($packed, 0, 4) === "\x20\x01\x00\x00"
+                || substr($packed, 0, 12) === "\x00\x64\xff\x9b\x00\x00\x00\x00\x00\x00\x00\x00") {
                 return false;
             }
         }
