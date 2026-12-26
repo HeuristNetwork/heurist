@@ -553,12 +553,6 @@ parameters:
 			path: admin/utilities/downloadInteractionLog.php
 
 		-
-			message: '#^Negated boolean expression is always false\.$#'
-			identifier: booleanNot.alwaysFalse
-			count: 2
-			path: admin/utilities/downloadInteractionLog.php
-
-		-
 			message: '#^Variable \$chunks in empty\(\) always exists and is not falsy\.$#'
 			identifier: empty.variable
 			count: 1
