@@ -224,7 +224,7 @@ final class USafeRemoteRequest
             }
             // Exclude documentation, transition/tunnelling and special-purpose IPv6 ranges.
             if (substr($packed, 0, 2) === "\x20\x02" // 6to4
-                || substr($packed, 0, 4) === "\x20\x01\x00\x00" // Teredo
+                || (substr($packed, 0, 2) === "\x20\x01" && ord($packed[2]) <= 0x01) // IETF special-purpose 2001::/23, including Teredo
                 || substr($packed, 0, 4) === "\x20\x01\x0d\xb8" // documentation
                 || substr($packed, 0, 3) === "\x3f\xff\x00" // documentation
                 || substr($packed, 0, 12) === "\x00\x64\xff\x9b\x00\x00\x00\x00\x00\x00\x00\x00") {
