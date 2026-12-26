@@ -180,7 +180,7 @@ final class FileUrlInspector
     /** Fetch using the shared SSRF-resistant HTTP client. */
     public static function curlFetch(string $url, bool $headOnly): array
     {
-        $response = \hserv\utilities\\USafeRemoteRequest::fetch($url, array(
+        $response = \hserv\utilities\USafeRemoteRequest::fetch($url, array(
             'head' => $headOnly,
             'timeout' => 10,
             'max_bytes' => self::MAX_BODY
@@ -195,6 +195,6 @@ final class FileUrlInspector
     /** True only for globally routable unicast addresses. */
     public static function isPublicIp(string $address): bool
     {
-        return \hserv\utilities\\USafeRemoteRequest::isPublicIp($address);
+        return \hserv\utilities\USafeRemoteRequest::isPublicIp($address);
     }
 }
