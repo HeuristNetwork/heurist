@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Heurist\Tests\Files;
 
 use Heurist\Files\FileUrlInspector;
+use hserv\utilities\USafeRemoteRequest;
 use PHPUnit\Framework\TestCase;
 
 final class FileUrlInspectorTest extends TestCase
@@ -36,7 +37,7 @@ final class FileUrlInspectorTest extends TestCase
             self::assertFalse(FileUrlInspector::isPublicIp($address), $address.' must not be public');
         }
     }
-}
+
     public function testRemoteFetchRejectsLoopbackAndMetadataAddresses(): void
     {
         foreach(array('http://127.0.0.1/', 'http://169.254.169.254/latest/meta-data/', 'http://[::1]/') as $url){
@@ -52,4 +53,4 @@ final class FileUrlInspectorTest extends TestCase
         self::assertFalse($response['data']);
         self::assertSame(0, $response['status']);
     }
-
+}
