@@ -2669,9 +2669,35 @@ This option recalculates all the constructed (composite) record titles, compares
 
 # Chapter 5. Modifying record structure and connections
 
-One of the great advantages of Heurist is that you do not have to settle every aspect of a data model in advance; in fact we encourage you to start with the easiest and most obvious elements and then iteratively develop the structure while entering real data. In Humanities research, where sources often reveal unexpected categories, connections and exceptions, this iterative approach is particularly useful. In Heurist you can modify the database structure continuously without rebuilding the database or reprogramming the interface.
+### Background
 
-The structure of a Heurist database consists of the following elements:
+One of the great advantages of Heurist is that you do not have to settle every aspect of a data model in advance. In fact we encourage you to start with the easiest and most obvious elements and then iteratively develop the structure while entering real data. In Humanities research, where sources often reveal unexpected categories, connections and exceptions, this iterative approach is particularly useful.
+
+<p class="callout info">In Heurist you can modify the database structure continuously without rebuilding the database or reprogramming the interface.</p>
+
+##### Example
+
+Suppose you are cataloguing paintings and discover that several artists worked on the same painting. Initially your **Painting** record type contains an **Artist** field (a record pointer) pointing to a Person record. You then realise that paintings can have multiple artists, so you can change this field to repeatable, allowing several artists to be listed.
+
+If you then discover that some artists are in fact **Collectives** (eg. Workshop of da Vinci) and not **Persons**, you can have the **Artist** field point to **Persons** OR **Collectives**, and the list of artists can be a mixture of the two types (eg. da Vinci and Workshop of da Vinci).
+
+If you also need to define the role of each artists eg. who designed the composition (da Vinci) and who painted the background (Workshop of da Vinci), you might add a way to describe each artist’s contribution (see section 5.6).
+
+All these changes can be made via the **Modify structure** link at the top of the data entry form, shown by the arrow in the image above.
+
+##### Developing a new database
+
+A useful way to develop a database is to:
+
+1. Start with a small number of suitable record types, using existing definitions wherever possible (every new database includes around 80 pre-defined record types which can be used and adapted through Modify structure);
+2. Enter a representative record, including its connections to other records (in Heurist the relational connections so essential in the Humanities are simply defined through special connection fields which require no special technical knowledge);
+3. Enter additional records which may be less straightforward in order to push the envelope and detect weaknesses in your structure. Examples might include records with uncertain dates, items with multiple creators with different rôles, objects with uncertain provenance, or diverse objects with distinct sets of attributes such as different architectural elements;
+4. Continue to refine and add tabs and ordering of fields, the fields themselves, vocabularies, help texts, and the constructed title of records. A detailed discussion of each of these follow in this chapter.
+5. Keep entering records, modifying structure as you go along until the final design settles down. But that doesn't mean you can't add a new field or new connections 5 years down the track when research needs change.
+
+#### What is database structure?
+
+The structure of a Heurist database consists of the following elements. It is important to clearly understand these terms, particularly the different between a record and a record type.
 
 - **Records:** A set of database records which describe a particular real or conceptual entity (eg. a person, place, institution, period, structure, document, illustration, object, epidemic, idea etc.);
 - **Record types:** Records belong to a **record type** which defines how entities of that type are described and connected;
@@ -2680,61 +2706,67 @@ The structure of a Heurist database consists of the following elements:
     - *record pointers*, which are a directional link from one record to one or more other records eg. a book to its authors, a person to their library loans, a manuscript to its illustrations, an event to its participants;
     - *relationship markers*, which are bidirectional links providing additional data about the linkage such as the rôle or type of relationship, forward and inverse relationships, strength and applicable dates.
 
-When we speak of <u>modifying the structure of a database</u> we mean the addition of new record types, the modification of record types by adding or modifying the fields which define them (including the fields which define their connections to other record types).
+When we speak of <u>modifying the structure of a database</u> we mean the addition of new record types and the modification of existing record types (by adding or modifying the fields which define them, including the fields which define their connections to other record types). Unlike a conventional relational databases you deal only with the record types which represent the entities that you study; everything else is taken care of for you behind the scenes.
 
-With the exception of adding a new record type, almost all structural modifications are carried out directly via the Modify structure button on the data entry form :
+With the exception of adding a new record type through Design &gt; Record types, almost all structural modifications can be carried out directly via the Modify structure button on the data entry form so that you can immediately see how your data fits with the structure you are developing (this is far better than creating a structure in the abstract removed from the actual data you are recording) :
 
 [![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-12/scaled-1680-/NUpimage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-12/NUpimage.png)
 
-##### Example
+You will see your data entry form with a tree view of all the fields on the left, and cogwheel items next to every field. You can still continue editing the data (for the current record) while modifying the structure (for all records). This mode therefore allows you to dynamically change structure while working with real data.
 
-Suppose you are cataloguing paintings and discover that several artists worked on the same painting. Initially your **Painting** record type contains an **Artist** field (a record pointer) pointing to a Person record. You then realise that paintings can have multiple artists, so you can change this field to repeatable, allowing several artists to be listed.
+[![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-12/scaled-1680-/Ty7image.png)](https://docs.heuristref.net/uploads/images/gallery/2026-12/Ty7image.png)
 
-If you then discover that some artists are in fact **Collectives** (eg. Workshop of da Vinci) and not **Persons**, you can have the **Artist** field point to **Persons** OR **Collectives**, and the list of artists can be a mixture of the two types (eg. da Vinci and Workshop of da Vinci).
+<p class="callout info">Adding tabs and headings, reordering fields, changing field names and descriptions or editing labels makes absolutely no difference to the data stored in the database (you are simply changing the human-readable labels for internally stored codes).   
+  
+We therefore strongly encourage you to experiment repeatedly to make the layout of the form as convenient as possible, and even to change it from time to time when the emphasis of your recording shifts to different data fields eg. when revisiting a lot of existing records to add further data. </p>
 
-If you also need to define the role of each artists eg. who designed the composition (da Vinci) and who painted the background (Workshop of da Vinci), you might add a way to describe each artist’s contribution. Both these changes make use of **Modify structure**, which we describe below.
+<p class="callout warning">Keep in mind that, while editing the value in a field only affects the particular record you are editing, **changing the structure of a record type affects all records of that type**, not just the record you happen to be editing. On a shared database make sure that your changes will not upset other contributors.</p>
 
-##### Developing a new database
+##### <span style="color:rgb(149,165,166);">Saving incomplete data</span>
 
-A useful way to develop a database is to:
+***Advanced topic***
 
-1. Start with a small number of suitable record types, using existing definitions wherever possible (every new database includes around 80 pre-defined record types which can be used and adapted through Modify strucuture);
-2. Enter a representative record, including its connections to other records (in Heurist the relational connections so essential in the Humanities are simply defined through special connection fields which require no special technical knowledge);
-3. Enter additional records which may be less straightforward in order to push the envelope and detect weaknesses in your structure. Examples might include records with uncertain dates, items with multiple creators with different rôles, objects with uncertain provenance, or diverse objects with distinct sets of attributes such as different architectural elements;
-4. Continue to refine and add tabs and ordering of fields, the fields themselves, vocabularies, help texts, and the constructed title of records. A detailed discussion of each of these follow in this chapter.
-5. Keep entering records, modifying structure as you go along until the final design settles down. But that doesn't mean you can't add a new field or new connections 5 years down the track when research needs change.
+<span style="color:rgb(149,165,166);">Shifting to Modify structure mode will save the record data without checking it for validity (since we check the validity AFTER the structure is changed). This can be used as a trick to temporarily save an incomplete record, but you should use Admin &gt; Test integrity to check for any records which have been incompletely described. Incomplete records do not cause Heurist any problem, it is just that data which should be there is missing so counts, record titles or formatted output could be affected.</span>
 
-Keep in mind that **changing the structure of a record type affects all records of that type**, not just the record you happen to be editing. On a shared database make sure that your changes will not upset other contributors.
+##### <span style="color:rgb(149,165,166);">Base fields - the way fields are shared across record types</span>
 
-Changing the underlying base field, vocabulary or term can affect several record types.
+***Advanced topic***
 
-[](https://docs.heuristref.net/books/understanding-heurist-2026-vsn-7/page/ch-03-basic-structuring-concepts)
+<span style="color:rgb(149,165,166);">TODO: move later</span>
 
-<p class="callout info">Reordering fields makes absolutely no difference to the data stored in the database. We therefore encourage you to experiment repeatedly to make the layout of the form as convenient as possible. </p>
+<span style="color:rgb(149,165,166);">The same field can be used in many different record types. For instance, almost all record types share a simple text field which is used as either the title (of a book, a painting, a lecture, ...) or the name (of a place, a person, an organisation, ...). Other common shared fields are a short summary or description; date, start and end date, geographic location and so forth. When records share a field they are using what is called a </span>**base field** <span style="color:rgb(149,165,166);">which sets the basic characteristics of the field - the type of field, and the vocabulary and target record types where applicable. When you create a completely new field you actually define a new base field and the specific names and labels you give your new field provide the default values for the name, help text and description if tht base field is reused by another record.</span>
 
-[Chapter 3: Basic structuring concepts](https://docs.heuristref.net/books/understanding-heurist-2026-vsn-7/page/ch-03-basic-structuring-concepts) introduces record types, fields and vocabularies; [Chapter 4: Data entry](https://docs.heuristref.net/books/understanding-heurist-2026-vsn-7/page/ch-04-data-entry) explains the entry form. This chapter concentrates on modifying the model in practice, its consequences for existing data, and the design of record connections.
+<span style="color:rgb(149,165,166);">Each record type is then free to modify those characteristics which are not fundamental to fit with the use it makes of the base field - the name of the field, the help text and description, whether repeatable and required and some other display characteristics. </span>
+
+<p class="callout warning"><span style="color:rgb(149,165,166);">Note that changing a base field type (only limited changes are permitted), its vocabulary or target record types will affect any record types with fields which are based on it.</span></p>
 
 ## 5.1 Open the structure editor
 
-When developing a database, start with a real example. Create a record or open one for editing, then click **Modify structure** at the top of the form. You can continue entering data while you adjust the layout.
+When developing a database, start with a real example. Create a new record or open one for editing, then click **Modify structure** at the top of the form. You can continue entering data while you adjust the layout.
 
-You need appropriate database management privileges to change the structure. In a collaborative database, agree who will manage shared definitions and tell contributors before making changes that affect their work. See [Chapter 10: Administration of databases](https://docs.heuristref.net/books/understanding-heurist-2026-vsn-7/page/ch-10-adminstration-of-databases) for workgroups and permissions. If the Modify structure control is unavailable, check your role rather than assuming that the form is fixed.
+You need appropriate database management privileges to change the structure (see [Chapter 10: Administration of databases](https://docs.heuristref.net/books/understanding-heurist-2026-vsn-7/page/ch-10-adminstration-of-databases) for workgroups and permissions). If the Modify structure control is unavailable this most likely reflects your defined rôle (member rather than administrator)
 
-> **Before you switch modes** Heurist saves the current record without validating it. Finish the record afterwards. Use **Admin → Verify integrity** (also referred to as Test integrity) to find incomplete records that could affect counts, titles or reports.
-
-You can also open the editor from **Design → Record Types**. Click the pencil beside the record type, then **Modify record structure (fields, tabs etc.)** at the bottom of the dialogue. Older versions call this **Edit fields**.
-
-[![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-08/scaled-1680-/YQnimage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-08/YQnimage.png)
+Note that, when switching to structure modification, Heurist saves the current record without validating it. The form can be closed if there are no further modifications, but it cannot be saved with further changes until it passes validation. Invalid records can be identified and fixed at a later date using Admin → Verify integrity (invalid records will not in themselves cause a problem, but could affect counts, titles or report output).
 
 ### Find your way around a large form
 
-The form below comes from a legacy database. It has 12 tabs and nearly 150 fields. The tree on the left shows the entire form, including hidden fields, and is synchronised with the form on the right. Navigate in either. The form changes immediately as you reorganise its fields. Use the tree to see which fields contain data before you start removing or rearranging them.
+<span style="color:rgb(68,68,68);background-color:rgb(255,255,255);">The example below shows a complex form with 12 tabs and nearly 150 fields, before cleanup, imported from a legacy database. The navigation tree on the left is synched to the fields in the form so that one can navigate in either the tree or the form, and move or delete fields from the tree. The form is updated immediately. The tree also shows details of the field on hover (full description, base field name and internal codes).</span>
+
+`<span class="editor-theme-code">TODO: <add illustrations></span>` 1. MBH or similar form 2. **Annotated screenshot** — Show the structure editor with one field selected in the tree and its counterpart highlighted on the form. Keep the tabs and panel divider visible.
+
+##### **Navigation panel**
+
+<span style="color:rgb(68,68,68);background-color:rgb(255,255,255);">The navigation tree is particularly useful for cleanup of legacy data (or for self-criticism!) as it shows how many times each field has been used in records of the current type. This allows one to spot unused or nearly unused fields. The icons following the count (tick and slash) then lead to a search for all the records with the field and without the field respectively, allowing immediate verification and correction.</span>
+
+**Options (above the tree)**
 
 [![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-07/scaled-1680-/jg8image.png)](https://docs.heuristref.net/uploads/images/gallery/2026-07/jg8image.png)
 
-- Click **«** to narrow the panel; click **»** to expand it again. You remain in structure editing mode.
-- Click **Update Counts** to refresh usage figures. If a record type has more than 100,000 records, you may need to click **Count** to calculate them.
-- Use **Export fields as CSV** to review field settings and usage in a spreadsheet. For a blank spreadsheet to collect data, use **Template download** on the right of the entry form.
+**&lt;&lt; chevrons** - clicking on the chevrons will shrink the navigation panel, but you are still in Modify Structure mode. The chevrons will reverse to **&gt;&gt;** which allows you to reopen the panel;
+
+**Update Counts** refreshes the usage counts shown on the right of each field in the tree. If the record type has more than 100,000 records, you need to click this button to show them;
+
+**Export fields as CSV** : gives a list of fields with their parameters and usage count in CSV format.
 
 ```
 "Field name","Field type","Multivalue","Requirement","Usage count"
@@ -2744,23 +2776,36 @@ The form below comes from a legacy database. It has 12 tabs and nearly 150 field
 "Start date","Date / temporal","Single","Optional","N=198"
 ```
 
-### Read the counts and rearrange fields
+There is a **Template download** link towards the right of the data entry form which downloads a CSV file which can be opened in a spreadsheet to use as a base for data collection.
 
-Drag fields in the tree to change their order or move them between tabs. You can move several at once.
+##### Rearrange fields
+
+Drag fields in the tree to change their order or move them between tabs. Dragging a heading will also move all the fields underneath it.
+
+<span style="color:rgb(0,0,0);background-color:rgb(255,255,255);">Note that all fields, including hidden fields, appear when in Modify Structure mode, since otherwise there would be no way of resetting their status or deleting them.</span>
+
+##### <span style="color:rgb(0,0,0);background-color:rgb(255,255,255);">View usage</span>
+
+<span style="color:rgb(0,0,0);background-color:rgb(255,255,255);">Each field shows how often it is usd and provides links to see which records use the field and which do not.</span>
 
 [![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-07/scaled-1680-/HxYimage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-07/HxYimage.png)
 
-A count is the number of **values**. A painting with three artists contributes three to the Artist count. Once counts have been calculated, a blank means the field is unused.
-
-Click the tick to find records with a value, or the crossed-out icon to find records without one. Hover over the field name to see its description, internal code and concept code.
-
 Usage counts are especially useful after importing a legacy database or reviewing a template. A rarely used field is not necessarily unnecessary: it may record significant exceptions. Look at the actual records returned by the tick before deciding whether to hide, repurpose or remove it.
+
+- Each field in the tree shows:
+    - the field name;
+    - the number of times that this field is used in this record type (multiple values are counted, it is not just the number of records which use the field);
+    - the tick icon opens a search on all records using that field;
+    - the cross-out icon opens a search on all records <u>not</u> using that field;
+    - On hover, you see the internal code, concept code and description of the field:
 
 [![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-07/scaled-1680-/k4Ximage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-07/k4Ximage.png)
 
 ## 5.2 Choose and add fields
 
-Hover over the cogwheel to the left of a field. The lower part of the menu lets you change its width, whether it is required and whether it can repeat. New fields start as **Recommended**.
+Hover over the cogwheel to the left of a field to choose operations related to the field or the location within the form.
+
+The lower part of the menu lets you change its width, whether it is required and whether it can repeat. New fields start as **Recommended**.
 
 [![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-07/scaled-1680-/Cpuimage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-07/Cpuimage.png)
 
