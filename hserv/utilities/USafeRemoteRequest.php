@@ -71,7 +71,6 @@ final class USafeRemoteRequest
                 CURLOPT_PROTOCOLS => CURLPROTO_HTTP | CURLPROTO_HTTPS,
                 CURLOPT_PROXY => '',
                 CURLOPT_RETURNTRANSFER => false,
-                CURLOPT_RESOLVE => $resolve,
                 CURLOPT_HEADERFUNCTION => static function($curl, string $header) use (&$location): int {
                     if (stripos($header, 'Location:') === 0) {
                         $location = trim(substr($header, 9));
@@ -86,13 +85,19 @@ final class USafeRemoteRequest
                     return strlen($chunk);
                 }
             );
+            if (!empty($resolve)) {
+                $curlOptions[CURLOPT_RESOLVE] = $resolve;
+            }
             if ($range !== null && $range !== '') {
                 $curlOptions[CURLOPT_RANGE] = $range;
             }
             if (!empty($headers)) {
                 $curlOptions[CURLOPT_HTTPHEADER] = $headers;
             }
-            curl_setopt_array($handle, $curlOptions);
+            if (!curl_setopt_array($handle, $curlOptions)) {
+                curl_close($handle);
+                return self::failure('Unable to configure secure cURL request');
+            }
             curl_exec($handle);
             $curlError = curl_error($handle);
             $status = intval(curl_getinfo($handle, CURLINFO_RESPONSE_CODE));
@@ -123,7 +128,6 @@ final class USafeRemoteRequest
                 $headers = array();
             }
             $currentUrl = $nextUrl;
-            $range = null;
         }
 
         return self::failure('Too many redirects');
