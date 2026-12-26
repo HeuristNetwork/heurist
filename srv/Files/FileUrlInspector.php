@@ -177,192 +177,24 @@ final class FileUrlInspector
             'body' => (string)($response['body'] ?? ''));
     }
 
-    /**
-     * Default fetch: only public destinations, pinned DNS, and manually validated redirects.
-     * Each redirect is resolved and checked independently; cURL never follows it itself.
-     */
+    /** Fetch using the shared SSRF-resistant HTTP client. */
     public static function curlFetch(string $url, bool $headOnly): array
     {
-        if(!function_exists('curl_init')){ return array('status' => 0, 'type' => '', 'body' => ''); }
-
-        $currentUrl = $url;
-        for($redirects = 0; $redirects <= 5; $redirects++){
-            $parts = self::safeUrlParts($currentUrl);
-            if($parts === null){ return array('status' => 0, 'type' => '', 'body' => ''); }
-
-            $addresses = self::publicAddresses($parts['host']);
-            if(empty($addresses)){ return array('status' => 0, 'type' => '', 'body' => ''); }
-
-            $body = '';
-            $location = '';
-            $handle = curl_init($currentUrl);
-            if($handle === false){ return array('status' => 0, 'type' => '', 'body' => ''); }
-
-            $resolve = array();
-            if(!filter_var($parts['host'], FILTER_VALIDATE_IP)){
-                $address = $addresses[0];
-                $resolveAddress = strpos($address, ':') !== false ? '['.$address.']' : $address;
-                $resolve[] = $parts['host'].':'.$parts['port'].':'.$resolveAddress;
-            }
-
-            curl_setopt_array($handle, array(
-                CURLOPT_NOBODY => $headOnly,
-                CURLOPT_FOLLOWLOCATION => false,
-                CURLOPT_CONNECTTIMEOUT => 5,
-                CURLOPT_TIMEOUT => 10,
-                CURLOPT_USERAGENT => 'Heurist',
-                CURLOPT_PROTOCOLS => CURLPROTO_HTTP | CURLPROTO_HTTPS,
-                CURLOPT_PROXY => '',
-                CURLOPT_RETURNTRANSFER => false,
-                CURLOPT_RESOLVE => $resolve,
-                CURLOPT_HEADERFUNCTION => static function($curl, string $header) use (&$location): int {
-                    if(stripos($header, 'Location:') === 0){
-                        $location = trim(substr($header, 9));
-                    }
-                    return strlen($header);
-                },
-                CURLOPT_WRITEFUNCTION => static function($curl, string $data) use (&$body): int {
-                    if(strlen($body) + strlen($data) > self::MAX_BODY){ return 0; }
-                    $body .= $data;
-                    return strlen($data);
-                }
-            ));
-
-            curl_exec($handle);
-            $status = intval(curl_getinfo($handle, CURLINFO_RESPONSE_CODE));
-            $type = (string)curl_getinfo($handle, CURLINFO_CONTENT_TYPE);
-            unset($handle); // freed with the object (curl_close does nothing since PHP 8)
-
-            if(!in_array($status, array(301, 302, 303, 307, 308), true) || $location === ''){
-                return array('status' => $status, 'type' => $type, 'body' => $body);
-            }
-            if($redirects === 5){
-                return array('status' => $status, 'type' => $type, 'body' => $body);
-            }
-
-            $nextUrl = self::redirectUrl($currentUrl, $location);
-            if($nextUrl === null){ return array('status' => 0, 'type' => '', 'body' => ''); }
-            $currentUrl = $nextUrl;
-        }
-
-        return array('status' => 0, 'type' => '', 'body' => '');
-    }
-
-    /**
-     * Parse and constrain an HTTP URL before resolving or connecting to it.
-     *
-     * @return array{host:string,port:int}|null
-     */
-    private static function safeUrlParts(string $url): ?array
-    {
-        $parts = parse_url($url);
-        if(!is_array($parts) || !isset($parts['scheme'], $parts['host'])
-            || !in_array(strtolower($parts['scheme']), array('http', 'https'), true)
-            || isset($parts['user']) || isset($parts['pass'])){
-            return null;
-        }
-
-        $host = trim((string)$parts['host'], '[]');
-        if($host === '' || strlen($host) > 253){ return null; }
-
-        if(filter_var($host, FILTER_VALIDATE_IP) === false){
-            // Reject non-canonical numeric IPv4 forms (integer, octal or hexadecimal hosts).
-            if(preg_match('/^(?:0x[0-9a-f]+|[0-9]+)(?:\\.(?:0x[0-9a-f]+|[0-9]+))*$/i', $host)
-                || !preg_match('/^(?=.{1,253}$)[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*\\.?$/i', $host)){
-                return null;
-            }
-        }
-
-        $port = intval($parts['port'] ?? (strtolower($parts['scheme']) === 'https' ? 443 : 80));
-        if($port < 1 || $port > 65535){ return null; }
-        return array('host' => $host, 'port' => $port);
-    }
-
-    /**
-     * Resolve every address and fail closed if any answer is not globally routable.
-     * The selected address is subsequently pinned with CURLOPT_RESOLVE to prevent DNS rebinding.
-     *
-     * @return string[] Public IPv4/IPv6 addresses, or an empty array on any failure.
-     */
-    private static function publicAddresses(string $host): array
-    {
-        if(filter_var($host, FILTER_VALIDATE_IP) !== false){
-            return self::isPublicIp($host) ? array($host) : array();
-        }
-
-        $records = @dns_get_record($host, DNS_A | DNS_AAAA);
-        if(!is_array($records) || empty($records)){ return array(); }
-
-        $addresses = array();
-        foreach($records as $record){
-            $address = (string)($record['ip'] ?? $record['ipv6'] ?? '');
-            if($address === ''){ continue; }
-            if(!self::isPublicIp($address)){ return array(); }
-            $addresses[] = $address;
-        }
-        return array_values(array_unique($addresses));
+        $response = \\hserv\\utilities\\USafeRemoteRequest::fetch($url, array(
+            'head' => $headOnly,
+            'timeout' => 10,
+            'max_bytes' => self::MAX_BODY
+        ));
+        return array(
+            'status' => intval($response['status']),
+            'type' => (string)$response['type'],
+            'body' => is_string($response['data']) ? $response['data'] : ''
+        );
     }
 
     /** True only for globally routable unicast addresses. */
     public static function isPublicIp(string $address): bool
     {
-        $flags = FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE;
-        if(filter_var($address, FILTER_VALIDATE_IP, $flags) === false){ return false; }
-
-        $packed = @inet_pton($address);
-        if($packed === false){ return false; }
-        if(strlen($packed) === 16){
-            // Global unicast IPv6 is currently within 2000::/3. Exclude transition
-            // mechanisms that can encode or tunnel to otherwise blocked IPv4 ranges.
-            $first = ord($packed[0]);
-            if($first < 0x20 || $first > 0x3f){ return false; }
-            if(substr($packed, 0, 2) === "\x20\x02" // 6to4
-                || substr($packed, 0, 4) === "\x20\x01\x00\x00" // Teredo
-                || substr($packed, 0, 12) === "\x00\x64\xff\x9b\x00\x00\x00\x00\x00\x00\x00\x00"){
-                return false;
-            }
-        }
-        return true;
-    }
-
-    /** Resolve an HTTP Location header, including relative references, against the current URL. */
-    private static function redirectUrl(string $baseUrl, string $location): ?string
-    {
-        $location = trim($location);
-        if($location === '' || preg_match('/[\\r\\n]/', $location)){ return null; }
-        if(preg_match('#^https?://#i', $location)){ return $location; }
-
-        $base = parse_url($baseUrl);
-        if(!is_array($base) || empty($base['scheme']) || empty($base['host'])){ return null; }
-        $origin = strtolower($base['scheme']).'://'.$base['host'];
-        if(isset($base['port'])){ $origin .= ':'.$base['port']; }
-        if(strpos($location, '//') === 0){ return strtolower($base['scheme']).':'.$location; }
-        if(strpos($location, '#') === 0){
-            $path = (string)($base['path'] ?? '/');
-            $query = isset($base['query']) ? '?'.$base['query'] : '';
-            return $origin.$path.$query;
-        }
-        if(strpos($location, '?') === 0){
-            return $origin.(string)($base['path'] ?? '/').$location;
-        }
-        if(strpos($location, '/') === 0){
-            $path = $location;
-        }else{
-            $basePath = (string)($base['path'] ?? '/');
-            $directory = substr($basePath, 0, strrpos($basePath, '/') === false ? 0 : strrpos($basePath, '/') + 1);
-            $path = $directory.$location;
-        }
-
-        // Remove dot segments without decoding path bytes or changing the query string.
-        $query = '';
-        $queryAt = strpos($path, '?');
-        if($queryAt !== false){ $query = substr($path, $queryAt); $path = substr($path, 0, $queryAt); }
-        $segments = array();
-        foreach(explode('/', $path) as $segment){
-            if($segment === '' || $segment === '.'){ continue; }
-            if($segment === '..'){ array_pop($segments); }
-            else{ $segments[] = $segment; }
-        }
-        return $origin.'/'.implode('/', $segments).$query;
+        return \\hserv\\utilities\\USafeRemoteRequest::isPublicIp($address);
     }
 }
