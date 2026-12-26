@@ -6,7 +6,10 @@ namespace Heurist\Tests\Files;
 use Heurist\Files\FileUrlInspector;
 use hserv\utilities\USafeRemoteRequest;
 use PHPUnit\Framework\TestCase;
+use PHPUnit\Framework\Attributes\CoversClass;
 
+#[CoversClass(FileUrlInspector::class)]
+#[CoversClass(USafeRemoteRequest::class)]
 final class FileUrlInspectorTest extends TestCase
 {
     public function testOnlyGloballyRoutableAddressesAreAccepted(): void
@@ -35,6 +38,7 @@ final class FileUrlInspectorTest extends TestCase
             '2001:db8::1',
             '2001:20::1',
             '3fff::1',
+            '3fff:f000::1',
             '2002:7f00:0001::1',
             '2001:0000::1'
         ) as $address){
