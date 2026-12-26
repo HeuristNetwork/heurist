@@ -37,3 +37,19 @@ final class FileUrlInspectorTest extends TestCase
         }
     }
 }
+    public function testRemoteFetchRejectsLoopbackAndMetadataAddresses(): void
+    {
+        foreach(array('http://127.0.0.1/', 'http://169.254.169.254/latest/meta-data/', 'http://[::1]/') as $url){
+            $response = USafeRemoteRequest::fetch($url);
+            self::assertFalse($response['data'], $url.' must not be fetched');
+            self::assertSame(0, $response['status']);
+        }
+    }
+
+    public function testRemoteFetchRejectsNonHttpSchemes(): void
+    {
+        $response = USafeRemoteRequest::fetch('file:///etc/passwd');
+        self::assertFalse($response['data']);
+        self::assertSame(0, $response['status']);
+    }
+
