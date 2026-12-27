@@ -553,18 +553,6 @@ parameters:
 			path: admin/utilities/downloadInteractionLog.php
 
 		-
-			message: '#^Negated boolean expression is always false\.$#'
-			identifier: booleanNot.alwaysFalse
-			count: 4
-			path: admin/utilities/downloadInteractionLog.php
-
-		-
-			message: '#^Result of \|\| is always false\.$#'
-			identifier: booleanOr.alwaysFalse
-			count: 2
-			path: admin/utilities/downloadInteractionLog.php
-
-		-
 			message: '#^Variable \$chunks in empty\(\) always exists and is not falsy\.$#'
 			identifier: empty.variable
 			count: 1
@@ -7736,12 +7724,6 @@ parameters:
 
 		-
 			message: '#^Strict comparison using \=\=\= between '''' and non\-falsy\-string will always evaluate to false\.$#'
-			identifier: identical.alwaysFalse
-			count: 1
-			path: hserv/utilities/UFile.php
-
-		-
-			message: '#^Strict comparison using \=\=\= between non\-falsy\-string and false will always evaluate to false\.$#'
 			identifier: identical.alwaysFalse
 			count: 1
 			path: hserv/utilities/UFile.php

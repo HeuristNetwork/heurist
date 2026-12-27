@@ -61,6 +61,8 @@
                     if (@$req_params['translations']) {$remoteURL = $remoteURL.'&translations='.$req_params['translations'];}
                     if (@$req_params['mode']) {$remoteURL = $remoteURL.'&mode='.$req_params['mode'];}
 
+                    // This endpoint is intentionally available for public remote structure retrieval.
+                    // loadRemoteURLContent enforces public-IP validation and checks every redirect.
                     $data = loadRemoteURLContent($remoteURL);//load defitions from remote database
 
                     if($data==false){
