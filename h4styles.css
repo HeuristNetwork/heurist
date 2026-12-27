@@ -1626,6 +1626,12 @@ span.fancytree-checkbox{
     width:16px;
 }
 
+/* Grey out map legend checkboxes whose parent result set is switched off. */
+.tree-map .fancytree-node.fancytree-unselectable > .fancytree-checkbox{
+    opacity: 0.4;
+    cursor: default;
+}
+
 .fancytree-ext-filter{
     color: black !important;
 }
