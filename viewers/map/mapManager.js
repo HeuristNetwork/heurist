@@ -586,7 +586,7 @@ function HMapManager( _options )
                             node.setExpanded(false);
                         }
 
-                        if(node.isExpanded() || mapDocuments.isLoaded(mapdoc_id)){
+                        if(node.isExpanded() || node.hasChildren() || mapDocuments.isLoaded(mapdoc_id)){
 
                             mapDocuments.setMapDocumentVisibility(mapdoc_id, is_selected);
                         
