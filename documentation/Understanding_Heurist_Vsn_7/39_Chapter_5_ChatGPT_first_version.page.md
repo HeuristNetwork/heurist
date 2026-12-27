@@ -69,13 +69,17 @@ We therefore strongly encourage you to experiment repeatedly to make the layout 
 
 <span style="color: rgb(149, 165, 166);">The same field can be used in many different record types. For instance, almost all record types share a simple text field which is used as either the title (of a book, a painting, a lecture, ...) or the name (of a place, a person, an organisation, ...). Other common shared fields are a short summary or description; date, start and end date, geographic location and so forth. When records share a field they are using what is called a </span>**base field** <span style="color: rgb(149, 165, 166);">which sets the basic characteristics of the field - the type of field, and the vocabulary and target record types where applicable. When you create a completely new field you actually define a new base field and the specific names and labels you give your new field provide the default values for the name, help text and description if tht base field is reused by another record.</span>
 
+Open **Design → Base fields** to manage these underlying definitions directly; the structure editor's **Edit definition** normally modifies the field's use in the current record type. The option **also change base field name and help** updates the defaults in the base definition, but does not rename or rewrite the help of other already configured local uses.
+
+The internal ID identifies the definition within a particular database. A concept code identifies its origin, which helps recognise shared definitions across databases; do not assume that equivalent local IDs on two databases signify the same field. Preserve the purpose of established definitions, particularly system definitions used for specific functions. See Chapter 3 for concept IDs and section 5.8 for reusing structures from other databases.
+
 <span style="color: rgb(149, 165, 166);">Each record type is then free to modify those characteristics which are not fundamental to fit with the use it makes of the base field - the name of the field, the help text and description, whether repeatable and required and some other display characteristics. </span>
 
-<p class="callout warning"><span style="color: rgb(149, 165, 166);">Note that changing a base field type (only limited changes are permitted), its vocabulary or target record types will affect any record types with fields which are based on it.</span></p>
+<p class="callout warning"><span style="color: rgb(149, 165, 166);">Note that changing a base field type (only limited changes are permitted), its vocabulary or target record types will affect any record types with fields which are based on it. If you edit them make sure that it does not mess up other record types you are using. It is a good idea to run Admin &gt; Check integrity after changing a base field to ensure that existing data does not conflict with new settings. </span></p>
 
 ## 5.1 Open the structure editor
 
-When developing a database, start with a real example. Create a new record or open one for editing, then click **Modify structure** at the top of the form. You can continue entering data while you adjust the layout.
+When developing a database, start with a real example. Create a new record or open one for editing, then click **Modify structure** at the top of the form. You can continue entering data while you adjust the fields and layout.
 
 You need appropriate database management privileges to change the structure (see [Chapter 10: Administration of databases](https://docs.heuristref.net/books/understanding-heurist-2026-vsn-7/page/ch-10-adminstration-of-databases) for workgroups and permissions). If the Modify structure control is unavailable this most likely reflects your defined rôle (member rather than administrator)
 
@@ -84,6 +88,8 @@ Note that, when switching to structure modification, Heurist saves the current r
 ### Find your way around a large form
 
 <span style="color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);">The example below shows a complex form with 12 tabs and nearly 150 fields, before cleanup, imported from a legacy database. The navigation tree on the left is synched to the fields in the form so that one can navigate in either the tree or the form, and move or delete fields from the tree. The form is updated immediately. The tree also shows details of the field on hover (full description, base field name and internal codes).</span>
+
+[![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-12/scaled-1680-/LUzimage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-12/LUzimage.png)
 
 `<span class="editor-theme-code">TODO: <add illustrations></span>` 1. MBH or similar form 2. **Annotated screenshot** — Show the structure editor with one field selected in the tree and its counterpart highlighted on the form. Keep the tabs and panel divider visible.
 
@@ -136,119 +142,230 @@ Usage counts are especially useful after importing a legacy database or reviewin
 
 ## 5.2 Choose and add fields
 
-Hover over the cogwheel to the left of a field to choose operations related to the field or the location within the form.
-
-The lower part of the menu lets you change its width, whether it is required and whether it can repeat. New fields start as **Recommended**.
+The gearwheel icon left of each field displays a small dropdown on rollover:.
 
 [![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-07/scaled-1680-/Cpuimage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-07/Cpuimage.png)
 
-<table id="bkmrk-menu-optionwhat-you-"><colgroup><col></col><col></col></colgroup><tbody><tr><th>Menu option
+The bottom section allows rapid adjustment of field width, requirement and repeatability (multiple values in one field). By default new fields are set to *Recommended*.
+
+<table id="bkmrk-menu-optionwhat-you-"><colgroup><col style="width: 188px;"></col><col></col></colgroup><tbody><tr><th>Menu option
 
 </th><th>What you can do
 
-</th></tr><tr><td>**Edit definition**
+</th></tr><tr><td>[![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-12/scaled-1680-/61Rimage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-12/61Rimage.png)**Edit definition**
 
-</td><td>Change the label, help text and other field settings.
+</td><td>Access to all the settings associated with an existing field – its name, help, width and height, requirement, repeatability, vocabulary, target record types and more.
 
 </td></tr><tr><td>**+ field**
 
-</td><td>Reuse a base field or create one.
+</td><td>Insertion of new fields (which may re-use fields from other record types or create a completely new field).
 
 </td></tr><tr><td>**+ connection**
 
-</td><td>Add a record pointer or relationship marker.
+</td><td>Insert the connection field types (record pointers and relationship markers). It exists to encourage users to think about, and use, these very useful functions.
 
 </td></tr><tr><td>**+ tab or heading**
 
-</td><td>Divide the form into sections.
+</td><td>Insertion of new structural and layout elements such as tabs and dividers within tabs (these are shown as expansible sections in the navigation tree and may be dragged to move blocks of fields associated with them).
 
 </td></tr><tr><td>**+ explanatory text**
 
-</td><td>Insert instructions for contributors in the form, without creating a value to enter.
+</td><td>Insertion of a non-editable block of text which can be used to provide instructions or make notes on record structure changes which are needed (it will appear on every record). It has a title, which appears even if help is off, and a body which appears only if help is on.
 
 </td></tr><tr><td>**+ sub-record**
 
-</td><td>Move a group of fields and their data into linked child records. Read §5.6 before using this option.
+</td><td>Designate a set of fields to be transferred to a new record type, linked to the current record type by a child record pointer field. The data are then transferred and linked for all records. Read §5.6 before using this option.
 
 </td></tr></tbody></table>
 
-### Choose a field type
+### Adding fields - preliminary considerations
+
+The + field entry pops up the following form. The top section re-uses existing fields while the bottom section creates entirely new fields (which you can later re-use as existing fields in other record types).
+
+We will first discuss the sorts of choices to be made when adding fields.
+
+[![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-12/scaled-1680-/W2Eimage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-12/W2Eimage.png)
+
+#### Choosing field types
 
 Think first about how you will search, sort, analyse and display the values, and whether the same piece of information needs to be reused elsewhere. Prefer the type which reflects the meaning of the information, rather than the way it happened to be written in a spreadsheet or catalogue.
 
-<table id="bkmrk-what-you-want-to-rec"><colgroup><col></col><col></col><col></col></colgroup><tbody><tr><th>What you want to record
+<table id="bkmrk-what-you-want-to-rec"><colgroup><col style="width: 202px;"></col><col style="width: 131px;"></col><col style="width: 397px;"></col></colgroup><tbody><tr><th>What you want to record
 
 </th><th>Field type
 
-</th><th>Example
+</th><th>Examples
 
-</th></tr><tr><td>A short label or identifier
+</th></tr><tr><td>A short name or identifier
 
 </td><td>Single-line text
 
-</td><td>An accession number with leading zeroes
+</td><td>Names, titles, accession numbers mixing text and characters (preserves leading zeroes). URLs (strt with https://). Limited html formatting.
 
 </td></tr><tr><td>An extended description
 
-</td><td>Memo
+</td><td>Multi-line text (aka. memo field)
 
-</td><td>A transcription or catalogue entry
+</td><td>Original text or catalogue entry, summaries, notes, web page content, comptuer code. Up to 64K per value but can be repeated for longer texts.
 
 </td></tr><tr><td>A choice from a controlled vocabulary
 
 </td><td>Terms list
 
-</td><td>A material such as granite
+</td><td>A categorisation such as style, material, size range, period, century. Can be hierarchical.
 
-</td></tr><tr><td>A year, date or period
+</td></tr><tr><td>A year, date or time range
 
 </td><td>Date / temporal
 
-</td><td>The date of an excavation
+</td><td>Any form of modern or historical date eg. date of recording, date of a historical event, up to millions of years. Can represent uncertainty, fuzzy limits and date ranges.
 
 </td></tr><tr><td>A quantity you will compare or calculate with
 
 </td><td>Numeric
 
-</td><td>The length of a wall in metres
+</td><td>Length, width and height of objects, page numbers, population count, financial transaction amounts. Can be integer, decimal or float.
 
-</td></tr><tr><td>A reference to a record with its own description
+</td></tr><tr><td>A reference to a record describing another entity
 
 </td><td>Record pointer
 
-</td><td>The museum holding an object
+</td><td>Authors, publishers, sources, documents, collections, sites, addresses etc. where a text or object is referenced or located.
 
-</td></tr><tr><td>A location or geographical extent suitable for a map
+</td></tr><tr><td>A location or geographical extent
 
 </td><td>Geographic field
 
-</td><td>A site location or surveyed boundary
+</td><td>The mappable location or extent of a find spot, site, event, institution or adminstrative area.
 
 </td></tr><tr><td>A digital image, document, sound or other file
 
 </td><td>File / media field
 
-</td><td>A digitised manuscript page
+</td><td>Digital photos, digitised manuscripts/pages, sound or video, spreadsheet etc. Can be stored in the database or referenced in an external repository.
 
 </td></tr><tr><td>A connection whose meaning varies
 
 </td><td>Relationship marker
 
-</td><td>One person was a pupil of another
+</td><td>Marriage, ownership, master/pupil relationships, rôles in an institution or on a ship
+
+</td></tr><tr><td>A calculation made from otehr fields
+
+</td><td>Calculation (added to an existing field)
+
+</td><td>Not a field in itself but a formula involving other fields which can be applied to create the vlue of a text, date, numeric, terms or record pointer field
 
 </td></tr></tbody></table>
 
-For a historical date, type the year in the date box to jump to that year before choosing a day from the calendar.
+<p class="callout info">TODO: THIS DOES NOT REALLY BELONG HERE   
+For a historical date, type the year in the date box to jump to that year before choosing a day from the calendar.</p>
 
-**Text, memo and structured values.** Use single-line text for values intended to fit on one line, including identifiers and URLs (recognised links normally begin with `<span class="editor-theme-code">https://</span>` or `<span class="editor-theme-code">http://</span>`); a memo accommodates extended text. Where a memo supports formatted text, use that presentation option for content that genuinely needs it. A paragraph containing a person's name and biographical dates is much less useful for searching than distinct Person fields. Keep given and family names separate when it makes sense for the sources and naming practices. Preserve a transcription of the original wording in its own field where the distinction matters.
+**Text (single and multi-line)**
 
-**Numbers and dates.** An accession number, telephone number or inventory code is a label, not a quantity, even when it consists of digits. Store it as text if leading zeroes, letters or punctuation are meaningful. Use integer or decimal numeric fields for measurable quantities, and specify a consistent unit in the help. Use Date / temporal for chronological values; historical evidence may supply a year, an approximate date or a period rather than an exact day. Do not invent a precise day just to fill the field. Refer to Chapter 4 and [Chapter 6: Populating the database](https://docs.heuristref.net/books/understanding-heurist-2026-vsn-7/page/ch-06-populating-the-database) for data entry and import.
+Use single-line text for values intended to fit on one line, including names, titles, identifiers and URLs (text beginning with `<span class="editor-theme-code">https://</span>` or `<span class="editor-theme-code">http://</span>` are automatically recognised as URLs creating a hyperlink).
 
-**Terms, pointers and media.** A terms list is appropriate when values describe categories that can be defined once in a vocabulary. Use a record pointer when the value identifies an entity needing its own attributes and connections. For example, an object's material may be a term, while the organisation which holds it should usually be a record. If a digitised document needs its own metadata and connections, use an appropriate media record rather than merely recording a URL in text. See Chapter 6, including its sections on file uploads and IIIF.
+A multi-line text field (often called a memo field) accommodates extended text and can include html formatting. It can also contain a small spreadsheet or code. The data entry form provides four editing formats - simple text, wysiwyg text, code editor and spreadsheet editor.
 
-### Reuse a base field
+By all means use a text field to record a transcription of an original source, but avoid concatenating significant data into a single text field. For example, a paragraph containing a person's name, biographical dates and relationships is much less useful for searching and analysis than distinct Person fields and connections. Keep given and family names separate when it makes sense for the sources and naming practices (as is generally the case).
 
-A **base field** is a reusable definition with a consistent meaning. A field in a record type is a particular use of that definition, not an entirely independent field. Each use can have its own label and instructions: **Name or title** might appear as **Title of painting** in one form and **Book title** in another.
+Multi-line text fields can also support the insertion of URLs and media when edited in wysiwyg mode - see the data entry chapter. A useful shortcut URL is simply to insert a Heurist record ID which will be interpteted as a link to the corresponding record.
+
+Formatting within text fields should be restricted to a few words such as a name, it should not be applied to the whole field; that should be the rôle a a report format which will determine what style is used for the field for every record.
+
+An accession number, telephone number or inventory code is a label, not a quantity, even when it consists of digits. Store it as text if it contains letters or punctuation, or leading zeroes (which would be removed from a number).
+
+**Numbers**
+
+Use a numeric field for measurable quantities. By default Heurist will store and correctly interpret integers, decimals and floats, but the data entry format can be constrained if needed. **Always** specify the units of measurements either in the field name eg. *Length (cm)* or at the very least in the description of the field. Numbers without units for dimensions, weights or currency are a frequent source of inherent error (data may be entered inconsistently) or later incomprehensibility (did they use pounds or kilograms; yards or metres; inches or cms; acres or hectares; GBP, new Francs or Euros?).
+
+**Date / temporal**
+
+Heurist's date field support contemporary dates with year, month and day, as well as historical dates which may only be known to the month, the year or a broader range, and archaeological or geological dates in the tens of thousands to millions of years. Positive dates are CE, negative dates are BCE, radiocarbon dates are (by definition) pre-1950. Other calendars are also supported.
+
+TODO:
+
+- Date ranges, different ways of representing
+- Fuzzy start and end
+- Different calendar and conversion
+- Import and auto-correction of dates
+
+**Term list / dropdown (see §5.5)**
+
+A terms list is appropriate when values describe categories that can be defined once in a vocabulary.
+
+TODO:
+
+- Vocabularies - see more detailed discussion of vocabularies later??
+- Adding terms
+- Importing terms
+- Hierarchical terms, importing, retrieval
+- Terms as checkboxes/radio buttons
+- Image terms
+- Description and standard code
+- Term translations
+- Linked terms
+- Relationship terms - see under relationship markers
+- Checkboxes and radio buttons
+
+**Record pointers (see §5.6)**
+
+Use a record pointer when the value identifies an entity needing its own attributes and connections. For example, an object's material may be a term, while the organisation which holds it should usually be a record. If a digitised document needs its own metadata and connections, use an appropriate media record rather than merely recording a URL in text.
+
+TODO:
+
+- - Pointer mode
+    - Child records
+    - Filter browse list
+
+**Relationship markers**
+
+TODO:
+
+**Files / media**
+
+The *File* field type is a powerful tool for incorporating files (such as images, spreadsheets, video, audio and 3D models) both through upload to the Heurist database and through referencing stable external sources such as institutional databases and repositories eg. BnF Gallica, Zenodo, Nakala and others.
+
+Files referenced by *File* fields, whether local or remote, can be managed through the menu entries at the end of the **Populate** menu. Functions include the upload and download of files to/from repositories.
+
+Although Heurist will store and serve audio, video and 3D models, we intentionally limit maximum web upload size to 30M (modifiable through server settings, can be bypassed with direct server access) to discourage anything beyond small clips. Ther are two reasons. 1. to avoid saturation of limited storage shared by thousands of databases; and 2. to discourage large uncompressed images and map scans, video and audio files which are better delivered through a dedicated map server or streaming service (although Heurist has a built-in tile server and IIIF capabilities, the default file delivery is monolithic which works poorly for large files and non web-compatible formats such as TIF - stick to JPG, PNG or GIF).
+
+For a detailed discussion see Chapter 6, including its sections on file uploads and IIIF.
+
+### Insert field: reusing an existing field 
+
+Rather than defining every field from scratch, you can pick some frequently used pre-defined fields from the existing **Base fields** (the list is extended by any fields you create from scratch, see later). A *field* in a record type is a particular use of the *base field definition* from which it is derived, not an entirely independent field. Each use can have its own label and instructions. For example *Name or title* might appear as *Title of painting* in one form and *Book title* in another or *Family name* in another.
+
+A base field is a reusable definition with a consistent meaning (field type, vocabulary and target record type as appropriate). It also defines default values for name, description, semantic URI and so forth, which are automatically transferred to any field created from the base field (and can then be edited).
+
+You can rename the fields created from the base field to what you actually want once selected - the new name applies to the current record type only (the base field retains its name). However it is important that the base fields chosen should have a similar sense of meaning, e.g. use Start date for Birth date but not for the end date of an event, Creator for Author but not for participants or characters in a play, Short description for Abstract but not for a transcription of the full text, Extended description for Notes but not for the title of a work.
+
+Use the existing base definitions as much as possible, without stretching their meanings. Significant change to the meaning of a field may later lead to confusion and reduce the degree of interoperability between databases. Reusing shared definitions carefully supports compatibility, structure imports and exchanges between databases.
+
+To reuse an existing field in a new record you have two options:
+
+1. Start typing the name in the lower section of the form; a dropdown will appear with any partially matching field names from which you can select an appropriate field;
+2. If you see nothing suitable, click on *Choose base fields* in the top section of the form:
+
+[![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-12/scaled-1680-/L8kimage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-12/L8kimage.png)
+
+This will popup a list of all the existing fields defined (represented by their base fields), organised into tabs (corresponding with the groups defined in Design &gt; Base fields). There are more than two hundred fields already defined, with many more that can be downloaded from registered databases through *Design &gt; Browse templates*.
+
+1. At the top right of the form, use **Search for field** to find an existing definition;
+2. Check its meaning and data type, then select the field or fields to insert.
+3. If searching for a standard definition, try its English name first, as well as any local wording which might apply;
+4. You can select several fields, then search again and select more : all selected fields will be inserted;
+5. Fields with a tick rather than a checkbox are already included in the record type being edited (a field can only be included once in a record type).
+
+[![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-12/scaled-1680-/j2iimage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-12/j2iimage.png)
+
+To enter several values, for example authors, do not create multiple fields (as one often sees in spreadsheets with columns labelled xxx 1, xxx 2, xxx 3 etc.) but simply make the field *repeatable* (multi-valued).
+
+For two or more distinct roles such as **Artist** and **Restorer**, you may use separate *record pointer* fields, use a single repeatable record pointer field to an intermediate record which includes rôle, date, source and other relevant information and points to the target record type(s), or use a single *relationship marker* field and describe the rôles in the relationship type.
+
+Intermediate records or relationship marker fields are preferred wherever there are many possible values or it is important to provide additional information about the role/relationship eg. sources, notes or dates.
+
+If you need to define the reciprocal relationship eg. isWideOf vs isHusbandOf, isOwnedBy vs isOwnerOf or isStudentOf vs isMasterOf it is best to use relationship marker records. However all relationship records use the same structure, so relationships with structure diverging significantly from the standard structure are best handled through an intermediate record.
 
 <table id="bkmrk-propertylevel-at-whi"><colgroup><col></col><col></col></colgroup><tbody><tr><th>Property
 
@@ -280,55 +397,85 @@ A **base field** is a reusable definition with a consistent meaning. A field in 
 
 </td></tr></tbody></table>
 
-Use the existing base definitions as much as possible, without stretching their meanings. A general **Start date** may be useful for **Birth date** in a Person form; **Family name** should not be renamed to mean a street. Reusing shared definitions supports compatibility, structure imports and exchanges between databases. Giving two genuinely different concepts identical labels does not make them equivalent.
+### Insert field : creating a new field
 
-1. Choose **+ field**.
-2. In the upper part of the form, use **Search for field** to find an existing definition.
-3. Check its meaning and data type, then select the field or fields to insert. If searching a standard definition, try its English name as well as any local wording.
+Use the lower part of the form if no existing definition fits. Start entering a name. After three characters, Heurist suggests possible matches with existing fields. Check these before creating another definition.
 
-A base field can appear only once in a record type. The list omits fields already used in that type. To enter several artists, make **Artist** repeatable. For two distinct roles such as **Artist** and **Restorer**, use separate base fields or describe the roles in the connections.
+[![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-12/scaled-1680-/gK0image.png)](https://docs.heuristref.net/uploads/images/gallery/2026-12/gK0image.png)
 
-> **Check before changing a base field.** The data type, vocabulary and permitted target record types are shared by every use of that base field. Edit these in the base field editor. If the change only makes sense for one record type, consider creating a separate base field.
+If none is suitable, select the new name you have typed (which will be flagged NEW).
 
-Open **Design → Base fields** to manage these underlying definitions directly; the structure editor's **Edit definition** normally modifies the field's use in the current record type. The option **also change base field name and help** updates the defaults in the base definition, but does not rename or rewrite the help of other already configured local uses.
+- Enter the default description (which is used as the help text shown under the field when help is turned on) and choose the data type;
+- For a terms list or relationship marker field, select or create the appropriate vocabulary;
+- For a record pointer or relationship marker, configure allowable target types;
+- Set the requirement and repeatability as appropriate.
+- Where you are mapping to a formal standard or linked-data ontology, add the relevant semantic/reference URI rather than relying on the label alone.  
+    Note: in an upcoming version of Heurist it will be possible to pre-populate th semantic URIs form a reference database maintained by *Heurist Network*.
 
-The internal ID identifies the definition within a particular database. A concept code identifies its origin, which helps recognise shared definitions across databases; do not assume that equivalent local IDs on two databases signify the same field. Preserve the purpose of established definitions, particularly system definitions used for specific functions. See Chapter 3 for concept IDs and section 5.8 for reusing structures from other databases.
+**Create new field** adds the field to the form and creates a reusable base field with the field type, name, description, and if applicable vocabulary and target record types selected.
 
-### Create a field
+**Create and customise new field** does the same, then opens the local settings for the current record type. This allows you to configure some more specific settings for this record type, such as showing a terms field with buttons rather than a dropdown, supplying a default value, enabling parent-child record pointers or automatic filtering of the selection list.
 
-Use the lower part of the form if no existing definition fits. Enter a name. After three characters, Heurist suggests possible matches. Check these before creating another definition. If none is suitable, select the proposed new name (marked NEW), enter the default help text and choose the data type. For a terms list or relationship marker, select or create the appropriate vocabulary; for a pointer or relationship marker, configure allowable target types. Set the requirement and repeatability as appropriate. Where you are mapping to a formal standard or linked-data ontology, add the relevant semantic/reference URI rather than relying on the label alone.
+[![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-12/scaled-1680-/nllimage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-12/nllimage.png)
 
-**Create new field** adds the field to the form and creates a reusable base field. **Create and customise new field** also opens the local settings. This lets you give the base field a general name and immediately choose a more specific label for the form.
+### Inserting connections
 
-### Organise the form
+**+ connection** actually duplicates **+ field** but only shows the two special connection fields. It's there to encourage users to make use of these fields to connect their entities / record types together, which is an essential function of Heurist.
 
-Choose **+ tab or heading**. Group fields that people fill in together. For a painting, you might put title, artist and date on the first tab and conservation history on a second.
+### Organising the form - tabs, headings and explanatory text
 
-- **Tabs** run across the top of the form. **Tab (new group)** starts another group.
-- **Blocks** group related fields within the form.
-- **Section headings** divide a tab or block into smaller groups.
+Tabs and other headings/separators can be used to make your forms much more usable. You will first be asked what sort of separator is required, and after initial creation you will be able to enter the name and description (which will show as the text below the name if Help is on).
 
-Blocks and headings can be fixed or collapsible. For collapsible sections, choose whether they open or close by default.
+[![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-12/scaled-1680-/BRWimage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-12/BRWimage.png)[![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-12/scaled-1680-/t5mimage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-12/t5mimage.png)[![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-12/scaled-1680-/Xjkimage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-12/Xjkimage.png)
 
-Use the heading's help text for instructions which apply to a group of fields. To move a whole group, drag its tab, block or heading in the tree rather than repositioning each field. Use **+ explanatory text** for more substantial instructions or examples which appear on every form of this record type. Its heading remains visible when Help is off; its body appears when Help is on. This is a structure element, not a field in which a contributor enters a value.
+Use **+ tab / heading** to group fields that people fill in together. Typically the first tab will contain the most critical identifying information - identifier, title, short description, basic classification, thumbnail etc., and subsequent tbs will contain more specialised information such as detailed descriptions, location, events, measurements, classification, textual content, bibliographic references, notes etc.
 
-## 5.3 Edit existing field definitions safely
+- **Tabs** run across the top of the form.
 
-Choose **Edit definition**. Give the field a short label and explain what belongs there. For a measurement, state the unit and how to measure it. For a name, specify whether to transcribe the source or use a standard form.
+[![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-12/scaled-1680-/li1image.png)](https://docs.heuristref.net/uploads/images/gallery/2026-12/li1image.png)
 
-[![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-07/scaled-1680-/5jwimage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-07/5jwimage.png)
+- **Tab (new group)** starts another group below the first tab group.
+- **Blocks and Section headings** divide a tab or block into smaller groups with specific behaviours (for collapsible sections, choose whether they open or close by default).
 
-The **Additional** section holds a longer description for XML and archive exports. It does not appear on the entry form. The Heurist team can use **Status** to protect a definition against changes.
+Use the heading's help text for instructions which apply to a group of fields. It may be left blank.
 
-[![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-07/scaled-1680-/60Kimage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-07/60Kimage.png)
+To obtain a simple divider line you can simply leave both the name and the description/help text blank.
 
-For a memo field, adjust the height if the default of three lines is too small.
+To move a whole group, drag its tab, block or section heading up or down in the tree rather than repositioning each field individually.
+
+##### Explanatory text
+
+Use **+ explanatory text** to insert more more substantial instructions or examples which appear on the data entry form for this record type. Its heading remains visible when Help is off; its body appears when Help is on. Explanatory text is simply to allow instructions or explanations at a particular point in the form, it does not represent any sort of field in which a contributor enters a value.
+
+## 5.3 Edit existing field definitions
+
+Choose **Edit definition** in the dropdown next to the field.
+
+The edit field definitions form opens up within the data entry form and gives access to all the settings specific to the current field - field name, help/description, field width and height, default value, incrementing and several controls on access to and display of the field (see later).
+
+[![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-12/scaled-1680-/dgtimage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-12/dgtimage.png)
+
+Checking the box “*also change base field name and help*”, provides a convenient way of updating the name and description of the *base field* – this will not change the name and description in any other record type, but will change the defaults for future fields created from the base field.
+
+Some settings (the field type, the vocabulary used, the target record type(s)) are functions of the *base field* on which the current field is based and are thus shared with all record types which use this base field. They may only be edited through the Base field editor).
+
+[![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-12/scaled-1680-/wrqimage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-12/wrqimage.png)
+
+The **Additional** section of the field structure edit form allows for an extended description of the field simply for documentation purposes (it does not appear anywhere in the interface, but is included in XML and archive output). It also allows the Heurist team to block certain fields from modification through the Status dropdown.
+
+The bottom of the form shows the local ID in the database, and the Concept-ID which represents this field with globally unique identifier which is used to map structure across databases. The Concept ID is only displayed for fields originating in other databases or local fields when the database has been registered.
+
+[![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-12/scaled-1680-/1xXimage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-12/1xXimage.png)
+
+#### Editing the base field
+
+TODO
 
 ### Set requirement and repeatability (cardinality)
 
-These are independent properties: requirement governs whether a value should be present; repeatability governs how many values the record may contain for the field.
+These are independent properties: **requirement** governs whether a value should be present; **repeatability** governs how many values the record may contain for the field.
 
-<table id="bkmrk-requirementuse-it-wh"><colgroup><col></col><col></col></colgroup><tbody><tr><th>Requirement
+<table id="bkmrk-requirementuse-it-wh"><colgroup><col style="width: 135px;"></col><col></col></colgroup><tbody><tr><th>Requirement
 
 </th><th>Use it when
 
@@ -342,7 +489,7 @@ These are independent properties: requirement governs whether a value should be 
 
 </td></tr><tr><td>**Optional**
 
-</td><td>The information is useful for some records and not relevant for others. Contributors can hide optional fields in the entry form.
+</td><td>The information is useful for some records but not relevant in many cases. Contributors can hide optional fields in the entry form to have a cleaner interface for entering the important data. Clicking the *Optional* checkbox at the top of the data entry form displays all the optional fields when required..
 
 </td></tr><tr><td>**Hidden**
 
@@ -350,30 +497,24 @@ These are independent properties: requirement governs whether a value should be 
 
 </td></tr></tbody></table>
 
-For example, the title or identifying description of a painting may be required, the date recommended because not every work can be dated, and conservation notes optional. A painting may have several artists, so the Artist pointer should be repeatable if that possibility is within the scope of the database. A field can be required and repeatable: together these settings express that at least one value is expected.
+For example:
 
-Think about the records you already have before changing the settings:
+- the title or identifying description of a painting may be *required*, the date can be *recommended* because not every work can be dated, and conservation notes *optional*.
+- A painting may have several artists, so the Artist pointer should be *repeatable* if that possibility is within the scope of the database. A field can be *required* and *repeatable*: together these settings express that at least one value is expected.
 
-- **Single to repeatable:** retains the meaning of the first value and allows further values of the same kind. Review reports and title masks which previously expected only one value.
-- **Repeatable to single:** find records with more than one value, decide how to represent the additional values and deal with them before narrowing the definition. Do not assume Heurist will select the correct value automatically.
-- **Optional or recommended to required:** use the missing-value search in the tree; ensure you can supply genuine values for existing records and that contributors can meet the new requirement. A new constraint is not proof that historical records satisfy it.
-- **Required to recommended:** may be appropriate when sources are incomplete, but adjust any search, title or reporting assumptions which depended on a populated field.
-
-After substantive changes, run the integrity checks in **Admin → Verify integrity** (called Test integrity in some documentation) and correct exceptions deliberately.
+After setting *recommended* or *optional* fields to *required* or setting *repeatable* fields to *single value*, run **Admin → Verify integrity** to identify and correct any records which do not satisfy those restrictions.
 
 ### Change data types and constraints
 
 Do not treat a change in data type as merely changing the way a value looks on the form. A field may be used in several record types, and the data may already be stored, indexed or used by searches, saved facets, reports, calculations, title masks, imports or websites.
 
-A change to the base field can require migration rather than a direct edit. Even if the interface permits changing a definition, test what happens to existing values first. The following examples illustrate typical cases:
+A change to the base field type can require migration through export of the field, some modification in a spreadsheet or Open Refine, and re-import. Even if the interface permits changing a definition, test what happens to existing values first. The following examples illustrate typical cases:
 
-<table id="bkmrk-existing-field-and-p"><colgroup><col></col><col></col></colgroup><tbody><tr><th>Existing field and problem
+<table id="bkmrk-existing-field-and-p"><colgroup><col style="width: 273px;"></col><col></col></colgroup><tbody><tr><th>Existing field and problem
 
 </th><th>Recommended approach
 
-</th></tr><tr><td>Text measurements such as
-
-`<span class="editor-theme-code">34 cm</span>`
+</th></tr><tr><td>Text measurements such as `<span class="editor-theme-code">34 cm</span>`
 
  need sorting and calculation
 
@@ -408,64 +549,102 @@ A safe migration usually proceeds as follows:
 
 Not every structural change warrants cloning a whole database. Reordering fields or adjusting a help text is low-risk. Converting populated fields, merging terms, transferring data or altering the meaning of a connection calls for much greater care.
 
-### Suggest a value for new records
+**Insert a default value for new records**
 
-Set a **default value** when the same answer is usually correct. For a controlled field, choose an allowed term or browse to select the default linked record, as appropriate. For date fields, Heurist converts `<span class="editor-theme-code">today</span>`, `<span class="editor-theme-code">yesterday</span>` and `<span class="editor-theme-code">tomorrow</span>` to calendar dates. Leave the default blank if a preselected answer could be mistaken for an observation.
+The default value is applied to the field for all new records. Where it is a controlled value, it is chosen from a dropdown (terms) or browse for records (record pointer), or it is simply typed in for text, date and numeric fields (`<span class="editor-theme-code">today</span>`, `<span class="editor-theme-code">yesterday</span>` and `<span class="editor-theme-code">tomorrow</span>` are acceptable values for dates which will be converted to actual dates).
+
+Default values can save a lot of time where most records will have the same value, eg. setting count to 1 where most records relate to a single object or condition to 'exists' where most of the recording relates to actual objects. If a preselected default value could be mistaken for an observation it is generally not a good idea to use a default.
+
+**Incrementing values**
+
+For simple text and numeric fields one can alternatively define an **increment**. This will provide a default value for new records which increments the largest number found at the end of any of the values for the field.
+
+- If the field contains values such ACR-1, ACR-2, ACR-5, ACR-6, ACR-95, it will automatically generate ACR-96.
+- If the numbers are ACR-0001 …. ACR-0095 it will generate ACR-0096.
+- If the last value was XYZ-0095 it would generate XYZ-0096
+
+Increment takes its cue from the highest number that it finds at the end of any value). The default value generated is editable.
 
 For text and numeric fields, an **increment** suggests the next number. Heurist looks for the largest number at the end of an existing value. With ACR-0001, ACR-0005 and ACR-0095, it suggests ACR-0096. If the highest suffix belongs to XYZ-0097, it suggests XYZ-0098. Take care when several numbering systems share a field.
 
-You can edit the suggestion. An increment does not guarantee uniqueness. Use **Admin → Find duplicate records** (Duplicates in older versions) to find possible duplicates, compare them and merge records where appropriate. Heurist retains connections and redirects merged record identifiers. Refer to Chapter 10 for duplicate detection and merging.
+You can edit the suggestion. An increment does not guarantee uniqueness. Use **Admin → Find duplicate records** to find possible duplicates, compare them and merge records where appropriate. Heurist retains connections and redirects merged record identifiers. Refer to Chapter 10 for duplicate detection and merging.
 
 ### Hide a field or restrict access to its values
 
-Mark a field **Hidden** to leave it and its values out of the ordinary interface while retaining the definition and data. This is useful when adapting a template: you can reveal the field later in **Modify structure** without reconstructing the definition. Hiding an unused or superseded field is different from deleting it. Do not rely on Hidden for confidentiality; configure access restrictions.
+Fields can be marked as **Hidden**. In that case neither the field nor its value (if any) is shown in any mode *except* structure modification. Hidden fields are particularly useful, and were originally developed, to allow a template to contain many fields for different uses so that they are available to be unhidden as required, rather than presenting the user with a plethora of fields which is highly confusing/off-putting, that they then need to delete (and in the process lose, requiring more thought than simply exposing an existing field).
 
-Use **Restrict visibility** to control who can see data. For example, you might publish a site description while restricting access to its precise location.
+For example, the supplied Person record type contains a lot of fields which will only be useful to biographical or prosopographic research, whereas many projects only require a name and perhaps gender, birth and death years. But if the database later evolves into more detailed analysis, leaving the extra fields as hidden rather than deleting them means they can be reinstated with a single click. Retaining hidden fields has no noticeable effect on performance.
 
-**Visible to anyone who can view the record** follows the record’s access settings. To withhold a particular value from the public, hover over the field and click the eye.
+**Individual field/value visibility**
 
-The value turns grey. You can still edit it.
+By default all values are visible to anyone - owner, logged in user or member of the public - who has access to view the record.
 
-**Visible to anyone + hide from public checkbox** keeps the eye visible and adds a checkbox below the field. Either control hides the value from public view. Use this option when contributors need a reminder to consider disclosure.
+[![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-12/scaled-1680-/Lxiimage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-12/Lxiimage.png)
 
-**Visible to logged in users only** hides the value from anonymous visitors. **Visible to owner/owner group only** limits it to the record’s owner or owning group.
+**Restrict visibility** restricts visibility of the data for the field from members of the public (not logged in) or even further to only the owners of the record. For example, you might publish a site description showing the data from most fields, while restricting access to the fields which reveal its precise location.
 
-Record ownership, visibility of the record and access to an individual field are separate matters. Test a confidential field from the perspective of a normal contributor or anonymous visitor, including the relevant reports and published pages; do not infer permissions from the administrator's edit form. See Chapter 10 for access policy and Chapter 9 for publishing.
+- **Visible to anyone who can view the record** follows the record’s access settings.   
+    To withhold a particular value from the public, hover over the field and click the eye symbol. The value turns grey to show that it is not visible to the public even if the record itself is public. You can still edit the value.
+- **Visible to anyone + hide from public checkbox** keeps the eye visible and adds a checkbox below the field. Either control hides the value from public view. Use this option when contributors need a reminder to consider disclosure.
+- **Visible to logged in users only** hides the value from anonymous visitors.
+- **Visible to owner/owner group only** limits it to the record’s owner or owning group.
+
+Note: Record ownership, visibility of the record and access to an individual field are separate matters. To be sure you have the settings right, test a confidential field from the perspective of a normal contributor or anonymous visitor, including the relevant reports and published pages; do not infer permissions from the administrator's edit form sicne you will see things others will not.
+
+See Chapter 10 for access policy and Chapter 9 for publishing.
 
 ### Control changes to a value
 
-Under **May modify**, leave **Editable** selected for ordinary data entry. Choose **Edit discouraged** to warn users before they change a value that occasionally needs correction. Lock a field when the original value must be preserved, for example an identifier imported from a legacy database.
+**May modify** determines what classes of user are able to edit the data in teh fields
 
-### Remove a value or a field
+[![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-12/scaled-1680-/rY2image.png)](https://docs.heuristref.net/uploads/images/gallery/2026-12/rY2image.png),
 
-To remove **one value from one record**, hover over the field and click the **X** beside that value.
+By default this value is set to **Editable** allowing ordinary data entry. Choose **Edit discouraged** to warn users before they change a value that occasionally needs correction. Lock a field when the original value must be preserved, for example an identifier imported from a legacy database or a calculated field which should not be tinkered with..
+
+### Removing a field
 
 To remove **a field from the whole record type**, hover over its name in the navigation tree and click **Delete**.
 
 [![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-07/scaled-1680-/HBeimage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-07/HBeimage.png)
 
+Heurist will check that you want to do this:
+
 [![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-07/scaled-1680-/ppdimage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-07/ppdimage.png)
 
-> **The checkbox determines what happens to existing data.** Leave it clear to retain the values. Selecting it permanently deletes the field’s data for this record type.
+By default the field is removed from the record type, but the data is retained. It then appears at the bottom of the form labelled "*Non-standard data for this record type*". To restore the field for all records of this type, click the upward arrow beside a retained value. Heurist restores the base name and description. Reapply any local wording, such as *Title of painting* in place of *Name or title*.
 
-Retained values appear under **Non-standard data for this record type** at the bottom of the form. You can copy them to another field and then delete them individually.
+If you are sure that the data in the field is no longer required, check the box in the popup. Once this is done the data is permanently deleted when you click Proceed.
 
-To restore the field for all records of this type, click the upward arrow beside a retained value. Heurist restores the base name and description. Reapply any local wording, such as **Title of painting** in place of **Name or title**.
+If no values use the base field anywhere in the database and it is not referenced by any record type, Heurist will offer to delete the definition too. It is a good idea to keep standard base fields which were part of the initial set up of the database, as they may come in handy later and they promote standards across many databases. Remove a custom definition only when you are sure it is redundant.
 
-If no values use the base field anywhere in the database, Heurist may offer to delete the definition too. Also check whether the definition is used in other forms or by reports, imports and title masks before removing it. Keep standard base fields for future use. Remove a custom definition only when you are sure it is redundant.
+To remove a value from a record you are editing, hover over the field and click the **X** beside that value. This is not part of structure modification, it is a normal data entry function.
 
-## 5.4 Calculate field values
+## 5.4 Calculated field values
 
-A formula can combine values in the current record or summarise data from linked records. Heurist stores the result in an ordinary text, date or numeric field. Choose a field type that can hold the result.
+Heurist provides an ability to compute field values in a variety of ways, enabling users to integrate statistical analysis into the process of data entry, or the generation of websites. A particularly useful way of using this is to automatically split up a complex field, such as a bibliographic reference or a complex item identifier, into its components.
 
-1. Open the field definition and click **select** beside **Formula**.
-2. Choose a saved calculation or click **Add new calculation**.
-3. Write the calculation in Smarty, the template language used in Heurist custom reports (see [Chapter 8a: Getting started with custom reports](https://docs.heuristref.net/books/understanding-heurist-2026-vsn-7/page/8a-getting-started-with-custom-reports)). The calculation should output the value to store, not an explanation of the result. For numeric, date and single-line text results, avoid HTML; a memo used for formatted content can contain HTML as in a report.
-4. Save the calculation and test the field on records with known source values. Check the stored result in the entry form and in a search or report.
+The calculation can be based solely on fields within the record (e.g. combining the length and breadth of a painting to calculate its area) or can combine information from linked records (e.g. counting all the children of a particular Person).
 
-Calculations are stored field values, not a separate type of field, and are not the same as the constructed title (section 5.7). A calculated field can be searched and used elsewhere as a field value. You might use it to normalise a legacy reference, calculate an area, or summarise the number of records of a given kind linked to a person. Keep source values and derived values separate so the calculation can be revised later.
+Rather than using special calculated fields, Heurist simply stores the result in an ordinary field. Choose a field type that can hold the result, for example a text field (anything), numeric field (numbers only), date field (appropriately formatted dates), term list field (results which are term codes), record pointer field (record IDs).
 
-### Work with the current record
+Calculations are stored field values, not a separate type of field, and are not the same as the constructed title (section 5.7) although calculated field values can be used in the constdructed title when the simple title mask system is unable to satisfy your formatting needs.
+
+A calculated field can be searched and used elsewhere as a field value. You might use it to normalise a legacy reference, calculate an area, or summarise the number of records of a given kind linked to a person. Keep source values and derived values separate so the calculation can be revised later.
+
+Defining a calculation:
+
+- Open the field definition and click **select** beside **Formula**.
+- Choose a saved calculation or click **Add new calculation** button which will lead to the calculation construction form, where one can develop the code using [SMARTY syntax](https://docs.heuristref.net/https:/www.smarty.net/docs/en/language.basic.syntax.tpl/) in the same way it is used for custom reports (see [Chapter 8a: Getting started with custom reports](https://docs.heuristref.net/books/understanding-heurist-2026-vsn-7/page/8a-getting-started-with-custom-reports)).
+- You can simply ask an AI to write Smarty code for you and replace the variable names it uses such as {$pages} with the appropriate Heurist field such as {$r.f1118}.
+- The final line of the code must print a value which is the bare value which will be inserted into the field. See example below.
+- Save the calculation and test the field on records with known source values. Make sure the calculation copes correctly with missing values, division by zero and otherpotential error conditions.
+- Check the stored result in the entry form and in a search or report.
+
+**&lt;add illustration&gt;**<span style="color: rgb(146, 69, 0);"> Screenshot detail — Show Formula and the selection control beside it, then the editor with a short calculation and its destination field.</span>
+
+<p class="callout warning">For numeric, date and single-line text results, avoid HTML; a multi-line text used for formatted content can contain HTML as in a report.</p>
+
+**Examples**
 
 In these examples, `<span class="editor-theme-code">$r</span>` is the current record and `<span class="editor-theme-code">f1014</span>` means field 1014. Substitute the field and record type IDs from your database. Test each example with known values before relying on the result.
 
@@ -493,7 +672,7 @@ To extract the page reference, remove everything up to and including the first c
 {$r.f1118|regex_replace:'/^[^:]*:\s*/':''}
 ```
 
-### Summarise linked records
+**Summarise linked records**
 
 The query uses `<span class="editor-theme-code">[ID]</span>` for the current record. The final argument supplies that record. For example, count linked life events if Life event is record type 48.
 
@@ -509,7 +688,9 @@ To calculate mean height, suppose Person is type 10 and Height is field 1014.
 
 The first argument pairs a field identifier with an operation such as `<span class="editor-theme-code">sum</span>`, `<span class="editor-theme-code">count</span>` or `<span class="editor-theme-code">avg</span>`. A call can include several pairs.
 
-For more control, retrieve records and work through the results. This example lists titles for all records of type 48. It illustrates the loop. For a single numeric field, adapt the calculation to return one number.
+It is possible to execute several aggregation requests per call. The first parameter of *getRecordsAggr* is an array of pairs using either sum, count or average: field id: sum | count | avg
+
+It is also possible to perform a defined query and work with the result set as usual in smarty. This example lists titles for all records of type 48. It illustrates using a loop. For a single numeric field, adapt the calculation to return one number.
 
 ```smarty
 {$records = $heurist->getRecords('{"t":"48"}')}
@@ -526,6 +707,8 @@ To limit a query to linked records of type 12, supply the current record as the 
 ```
 
 ### Recalculate and check the results
+
+<span style="color: rgb(0, 0, 0);">After changing a formula, use Admin → Rebuild calculation fields to refresh existing values. Check a known result before and after the rebuild. For a count of linked events, try a person with two events and another with none.</span>
 
 Test formulas before adopting them for an entire record type. A numeric zero is different from an unknown value; an empty input or a value in inconsistent units must not silently become a confident answer. Try a complete record, an incomplete record, zero where legitimate, multiple values where allowed, and a record with no linked results. If the output is to be numeric or temporal, ensure the formula returns an appropriate single value. Adjust the formula for the actual repeatability and datatype of the fields it reads.
 
