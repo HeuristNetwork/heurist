@@ -612,12 +612,15 @@ function HMapManager( _options )
 
                                     layer_node.setSelected(child_selected);
 
-                                    // Disable the whole child entry (including any theme
-                                    // checkboxes) while its parent is switched off.
-                                    layer_node.setDisabled(!is_selected);
+                                    // Disable child checkboxes while the parent is switched off.
+                                    // Fancytree's unselectable state greys the checkbox and
+                                    // prevents user interaction without clearing its selection.
+                                    layer_node.unselectable = !is_selected;
+                                    layer_node.render();
                                     if(layer_node.children){
                                         $.each(layer_node.children, function(j, theme_node){
-                                            theme_node.setDisabled(!is_selected);
+                                            theme_node.unselectable = !is_selected;
+                                            theme_node.render();
                                         });
                                     }
 
@@ -674,7 +677,14 @@ function HMapManager( _options )
                     else if(node.type=='layer'){   //show/hide layer
                         
                         if(_suppress_select_event) return;
-                        
+
+                        // Child layers of the Current query must not be interactive
+                        // while the parent result set is switched off. In particular,
+                        // never let a child action switch the parent back on.
+                        if(node.parent && node.parent.type=='mapdocument' && !node.parent.isSelected()){
+                            return;
+                        }
+
                         let mapdoc_id = node.data.mapdoc_id;
                         let not_visible = true;
                         if((mapdoc_id>0 && mapdoc_visible[mapdoc_id]) || mapdoc_id==0 || mapdoc_id=='temp'){
@@ -689,16 +699,15 @@ function HMapManager( _options )
                         if(mapdoc_id>0 && !mapdoc_visible[mapdoc_id]){
                             not_visible = true; //mapdocument is not visible
                         }
-                        if(not_visible && node.parent){ // toggle map doc
+                        if(not_visible && node.parent && node.parent.type!='mapdocument'){ // toggle parent layer only
 
                             let parent_key = node.parent.key;
-                            let node_key = node.key
+                            let node_key = node.key;
 
                             if(!Object.hasOwn(_mapdoc_layers, parent_key)) {
-                                _mapdoc_layers[parent_key] = { node_key: true }; 
-                            }else{
-                                _mapdoc_layers[parent_key][node_key] = true;
+                                _mapdoc_layers[parent_key] = {};
                             }
+                            _mapdoc_layers[parent_key][node_key] = true;
 
                             node.parent.setSelected(true);
                             not_visible = false;
@@ -731,6 +740,14 @@ function HMapManager( _options )
 
                         let mapdoc_id = node.data.mapdoc_id;
                         let layer_id = node.data.layer_id;
+
+                        // Themes, like layers, cannot reactivate a switched-off parent result set.
+                        if(node.parent && node.parent.parent
+                            && node.parent.parent.type=='mapdocument'
+                            && !node.parent.parent.isSelected()){
+                            return;
+                        }
+
                         let not_visible = true; 
                         if( layer_id>0 && 
                             ((mapdoc_id>0 && mapdoc_visible[mapdoc_id])|| mapdoc_id==0 || mapdoc_id=='temp')){
