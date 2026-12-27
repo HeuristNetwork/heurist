@@ -1626,10 +1626,15 @@ span.fancytree-checkbox{
     width:16px;
 }
 
-/* Grey out map legend checkboxes whose parent result set is switched off. */
-.tree-map .fancytree-node.fancytree-unselectable > .fancytree-checkbox{
-    opacity: 0.4;
+/* Grey out map legend checkboxes whose parent result set is switched off.
+   Fancytree may place its unselectable class on the node wrapper or its list item,
+   so use a descendant selector rather than assuming a particular DOM level. */
+.tree-map .fancytree-unselectable .fancytree-checkbox,
+.tree-map li.fancytree-unselectable .fancytree-checkbox{
+    opacity: 0.35;
+    filter: grayscale(1);
     cursor: default;
+    pointer-events: none;
 }
 
 .fancytree-ext-filter{
