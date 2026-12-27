@@ -615,12 +615,12 @@ function HMapManager( _options )
                                     // Disable child checkboxes while the parent is switched off.
                                     // Fancytree's unselectable state greys the checkbox and
                                     // prevents user interaction without clearing its selection.
-                                    layer_node.unselectable = !is_selected;
-                                    layer_node.render();
+                                    layer_node.data.unselectable = !is_selected;
+                                    layer_node.render(true);
                                     if(layer_node.children){
                                         $.each(layer_node.children, function(j, theme_node){
-                                            theme_node.unselectable = !is_selected;
-                                            theme_node.render();
+                                            theme_node.data.unselectable = !is_selected;
+                                            theme_node.render(true);
                                         });
                                     }
 
@@ -783,10 +783,12 @@ function HMapManager( _options )
 
                 },
                 dblclick: function(e, data) {
+                    if(data.node.data.unselectable) return false;
                     data.node.toggleSelected();
                 },
                 keydown: function(e, data) {
                     if( e.which === 32 ) {
+                        if(data.node.data.unselectable) return false;
                         data.node.toggleSelected();
                         return false;
                     }
