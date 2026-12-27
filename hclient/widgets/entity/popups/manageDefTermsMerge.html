@@ -5,7 +5,7 @@
 * @fileOverview This file defines the HTML structure for the popup dialog used when merging terms within a vocabulary, typically invoked from the manageDefTerms widget.
 *
 * @project     Heurist academic knowledge management system
-* @package  hclient\widgets\entity\popups
+* @package  hclient\\widgets\\entity\\popups
 * @link        https://HeuristNetwork.org
 * @copyright   (C) 2005-2023 University of Sydney, (C) 2024 onwards Heurist Network
 * @license     https://www.gnu.org/licenses/gpl-3.0.txt GNU License 3.0
@@ -14,22 +14,26 @@
 * @since       4.0
 */
 -->
-<div>
+<div class="terms-merge-content">
 
-    <div style="margin: 2em 0px 1.5em 2em;">
-        <span id="term1_id" style="padding:4px 0 0 4px;font-size: 2em;vertical-align: middle;padding-right: 1em;"></span>
-        merge into &gt;
-        <span id="term2_id" style="padding:4px 0 0 4px;font-size: 2em;font-weight: bold;vertical-align: middle;padding-left: 1em;"></span>
+    <div class="terms-merge-heading">
+        <div class="terms-merge-source">
+            <span id="term1_id"></span>
+        </div>
+        <div class="terms-merge-destination">
+            <span class="terms-merge-instruction">merge into &gt;</span>
+            <span id="term2_id"></span>
+        </div>
     </div>
 
-    <fieldset>
+    <fieldset class="terms-merge-fields">
         <legend style="display:none"></legend>
 
-        <div style="display: table-row;">
-            <div class="header" style="vertical-align: top; display: table-cell;">
+        <div class="terms-merge-row">
+            <div class="header terms-merge-label">
                 Standard Code:
             </div>
-            <div class="input-cell">
+            <div class="input-cell terms-merge-values">
                 <div class="input-div">
                     <input type="checkbox" id="term1_code_cb" class="text" style="vertical-align: -3px;"/>
                     <label id="term1_code" for="term1_code_cb">.</label>
@@ -41,22 +45,101 @@
             </div>
         </div>
 
-        <div style="display: table-row;">
-            <div class="header" style="vertical-align: top; display: table-cell;">
+        <div class="terms-merge-row">
+            <div class="header terms-merge-label">
                 Description:
             </div>
-            <div class="input-cell">
+            <div class="input-cell terms-merge-values">
                 <div class="input-div">
                     <input type="checkbox" id="term1_desc_cb" class="text" style="vertical-align: -3px;"/>
                     <label id="term1_desc" for="term1_desc_cb">.</label>
                 </div>
                 <div class="input-div">
-                    <input type="checkbox"  id="term2_desc_cb" class="text" style="vertical-align: -3px;"/>
+                    <input type="checkbox" id="term2_desc_cb" class="text" style="vertical-align: -3px;"/>
                     <label id="term2_desc" for="term2_desc_cb">.</label>
                 </div>
             </div>
         </div>
-
     </fieldset>
+
+    <style>
+        .terms-merge-content {
+            box-sizing: border-box;
+            width: 100%;
+            min-height: 100%;
+            padding: 0 24px 24px;
+        }
+
+        .terms-merge-heading {
+            margin: 28px 16px 42px;
+            color: #222;
+        }
+
+        .terms-merge-source,
+        .terms-merge-destination {
+            font-size: 2em;
+            line-height: 1.25;
+        }
+
+        .terms-merge-source {
+            margin-bottom: 14px;
+        }
+
+        .terms-merge-destination {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .terms-merge-instruction {
+            flex: 0 0 auto;
+            font-size: 0.5em;
+            font-weight: normal;
+            white-space: nowrap;
+        }
+
+        #term2_id {
+            font-weight: bold;
+        }
+
+        .terms-merge-fields {
+            display: table;
+            margin: 0 auto;
+            padding: 0;
+            border: 0;
+            width: auto;
+        }
+
+        .terms-merge-row {
+            display: table-row;
+        }
+
+        .terms-merge-label {
+            display: table-cell;
+            width: 180px;
+            padding: 4px 14px 4px 0;
+            text-align: right;
+            vertical-align: top;
+            white-space: nowrap;
+            color: #7890ae;
+            box-sizing: border-box;
+        }
+
+        .terms-merge-values {
+            display: table-cell;
+            min-width: 320px;
+            padding: 4px 0;
+            vertical-align: top;
+        }
+
+        .terms-merge-values .input-div {
+            margin: 0 0 3px;
+            line-height: 1.45;
+        }
+
+        .terms-merge-values label {
+            vertical-align: top;
+        }
+    </style>
 
 </div>
