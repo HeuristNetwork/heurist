@@ -711,7 +711,6 @@ function HMapManager( _options )
                         }
                         if(not_visible && node.parent && node.parent.type=='layer'){
                             // A nested layer may require its containing layer to be enabled.
-                            let parent_key = node.parent.key;
                             let node_key = node.key;
 
                             if(!Object.hasOwn(_mapdoc_layers, mapdoc_id)){
@@ -769,19 +768,19 @@ function HMapManager( _options )
                         
                             let active_themes = [];
                             let layer_rec = mapDocuments.getLayer(mapdoc_id, layer_id);
-                            if(layer_rec){
+                            if(layer_rec && layer_rec.layer){
                                 let siblings = node.parent.children;
                                 
                                 for(let i=0; i<siblings.length; i++){
-                                        if(siblings[i].isSelected()){
-                                            active_themes.push(siblings[i].data.theme);
-                                            not_visible = false;
-                                        }
+                                    if(siblings[i].isSelected()){
+                                        active_themes.push(siblings[i].data.theme);
+                                        not_visible = false;
+                                    }
                                 }
+
+                                layer_rec.layer.applyThematicMap(active_themes);
+                                layer_rec.layer.setVisibility(active_themes.length>0);
                             }
-                            
-                            layer_rec.layer.applyThematicMap(active_themes);
-                            layer_rec.layer.setVisibility(active_themes.length>0);
                         }
                         if(not_visible){ //all themes are invisible - hide parent layer as well
                             mapdoc_id = node.parent.data.mapdoc_id;
