@@ -624,7 +624,7 @@ function HMapManager( _options )
                                     layer_node.render(true);
                                     if(layer_node.children){
                                         $.each(layer_node.children, function(j, theme_node){
-                                            theme_node.unselectable = !is_selected;
+                                            theme_node.unselectable = !is_selected || !child_selected;
                                             theme_node.render(true);
                                         });
                                     }
@@ -643,7 +643,7 @@ function HMapManager( _options )
                                                     active_themes.push(theme_node.data.theme);
                                                 }
                                             });
-                                            layer_rec.layer.applyThematicMap(is_selected ? active_themes : []);
+                                            layer_rec.layer.applyThematicMap(is_selected && child_selected ? active_themes : []);
                                         }
                                     }
                                 });
@@ -697,28 +697,27 @@ function HMapManager( _options )
                         }
                         _mapdoc_layers[mapdoc_id][node.key] = is_selected;
 
+                        let layer_rec = mapDocuments.getLayer(mapdoc_id, node.key);
                         let not_visible = true;
                         if((mapdoc_id>0 && mapdoc_visible[mapdoc_id]) || mapdoc_id==0 || mapdoc_id=='temp'){
-                            //node.key - heurist layer record id
-                            let layer_rec = mapDocuments.getLayer(mapdoc_id, node.key);
-                            if(layer_rec){
+                            if(layer_rec && layer_rec.layer){
                                 //set layer visibility on map
-                                (layer_rec['layer']).setVisibility( is_selected );  
+                                layer_rec.layer.setVisibility(is_selected);
                                 not_visible = !is_selected;
                             }
                         }
                         if(mapdoc_id>0 && !mapdoc_visible[mapdoc_id]){
                             not_visible = true; //mapdocument is not visible
                         }
-                        if(not_visible && node.parent && node.parent.type!='mapdocument'){ // toggle parent layer only
-
+                        if(not_visible && node.parent && node.parent.type=='layer'){
+                            // A nested layer may require its containing layer to be enabled.
                             let parent_key = node.parent.key;
                             let node_key = node.key;
 
-                            if(!Object.hasOwn(_mapdoc_layers, parent_key)) {
-                                _mapdoc_layers[parent_key] = {};
+                            if(!Object.hasOwn(_mapdoc_layers, mapdoc_id)){
+                                _mapdoc_layers[mapdoc_id] = {};
                             }
-                            _mapdoc_layers[parent_key][node_key] = true;
+                            _mapdoc_layers[mapdoc_id][node_key] = true;
 
                             node.parent.setSelected(true);
                             not_visible = false;
@@ -726,22 +725,29 @@ function HMapManager( _options )
 
                         if(not_visible){
                             node.setSelected(false);
-                        }else if(mapdoc_id==0 || mapdoc_id=='temp'){
-                            //need to make all themes visible if none of them marked
-                            let themes = node.children;
-                            if(themes && themes.length>0){
-                                let all_hidden = true;
-                                for(let i=0; i<themes.length; i++){
-                                    if(themes[i].isSelected()){
-                                        all_hidden = false;
-                                        break;
-                                    }
+                        }
+
+                        // A layer's thematic children retain their individual selections
+                        // while the parent layer is off. Only their ability to change is
+                        // disabled; when the parent is re-enabled, apply those selections
+                        // to the map rather than assuming all themes should be visible.
+                        const layer_is_selected = node.isSelected();
+                        if(node.children && node.children.length>0){
+                            let active_themes = [];
+                            $.each(node.children, function(i, theme_node){
+                                theme_node.unselectable = !layer_is_selected;
+                                theme_node.render(true);
+                                if(theme_node.isSelected()){
+                                    active_themes.push(theme_node.data.theme);
                                 }
-                                if(all_hidden)
-                                for(let i=0; i<themes.length; i++){
-                                    themes[i].setSelected(true);
-                                }
+                            });
+
+                            if(layer_rec && layer_rec.layer){
+                                layer_rec.layer.setVisibility(layer_is_selected && active_themes.length>0);
+                                layer_rec.layer.applyThematicMap(layer_is_selected ? active_themes : []);
                             }
+                        }else if(layer_rec && layer_rec.layer){
+                            layer_rec.layer.setVisibility(layer_is_selected);
                         }
                     }
                     else if(node.type=='theme'){ //on show/hide theme
@@ -753,9 +759,7 @@ function HMapManager( _options )
                         let layer_id = node.data.layer_id;
 
                         // Themes, like layers, cannot reactivate a switched-off parent result set.
-                        if(node.unselectable || (node.parent && node.parent.parent
-                            && node.parent.parent.type=='mapdocument'
-                            && !node.parent.parent.isSelected())){
+                        if(node.unselectable || (node.parent && !node.parent.isSelected())){
                             return;
                         }
 
@@ -776,17 +780,13 @@ function HMapManager( _options )
                                 }
                             }
                             
-                            (layer_rec['layer']).applyThematicMap( active_themes );
+                            layer_rec.layer.applyThematicMap(active_themes);
+                            layer_rec.layer.setVisibility(active_themes.length>0);
                         }
                         if(not_visible){ //all themes are invisible - hide parent layer as well
                             mapdoc_id = node.parent.data.mapdoc_id;
                             if(mapdoc_id==0 || mapdoc_id=='temp'){ //current search
                                 node.parent.setSelected(false);    
-                            }
-                        }else{
-                            //something is visible but parent layer is not - set it visible
-                            if(!node.parent.isSelected()){
-                                node.parent.setSelected(true);    
                             }
                         }
                         
