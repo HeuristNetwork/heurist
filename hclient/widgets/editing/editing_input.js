@@ -2188,8 +2188,6 @@ $.widget( "heurist.editing_input", {
                         that.child_terms = $Db.trm_TreeData(vocab_id, 'set');
 
                         that._checkTermsWithImages(); //show hide $btn_termsel
-                    }else if(that._enumsHasImages.length > 0){
-                        $btn_termsel.show();
                     }
 
                     let vocab_id = Number(allTerms);
@@ -7298,6 +7296,7 @@ $.widget( "heurist.editing_input", {
             this._enumsHasImages = recset.getIds();
 
             let $toggleThumbnails = this.element.find('.editint-inout-repeat-container .toggle-enum-thumbnails');
+            let $termThumbnails = this.input_cell.find('.term-thumbnail-box');
 
             if(this._enumButtonsAllowed(vocabID, true) && this._enumsHasImages.length > 0){
 
@@ -7316,13 +7315,15 @@ $.widget( "heurist.editing_input", {
                     }).appendTo($imageContainer);
                 }
 
-                this.input_cell.find('.term-thumbnail-box').show();
+                if(window.hWin.HAPI4.get_prefs_def('editorShowEnumThumbs', 1) == 1){
+                    $termThumbnails.show();
+                }
             }else{
                 $toggleThumbnails.hide();
 
                 // No terms have thumbnails: remove the placeholders created while
                 // building the buttons so the image area is not shown at all.
-                this.input_cell.find('.term-thumbnail-box').hide();
+                $termThumbnails.hide();
             }
         });
     },

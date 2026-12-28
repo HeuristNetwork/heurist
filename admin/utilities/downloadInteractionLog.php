@@ -48,10 +48,6 @@ function processJsonLog(array $json) : ?array{
 
     global $mysqli;
 
-    if(!is_array($json)){
-        return null;
-    }
-
     $line = [];
 
     if(($json['user']['id'] ?? -1) < 0 || empty($json['action']) || empty($json['date'])){
@@ -62,11 +58,9 @@ function processJsonLog(array $json) : ?array{
     $line[] = mysql__select_value($mysqli, 'SELECT ugr_Name FROM sysUGrps WHERE ugr_ID = ?', ['i', $json['user']['id']]);
     $line[] = $json['action'];
 
-    $preparedRecIDs = prepareIds($json['details'] ?? $json['details']['ids']);
+    $preparedRecIDs = $json['action'] == 'viewRec' || !empty($json['details']['ids']) ? prepareIds($json['details']['ids'] ?? $json['details']) : [];
 
-    if(!empty($json['details']['ids'])){
-        $line[] = is_array($json['details']['ids']) ? implode('|', $json['details']['ids']) : $json['details']['ids'];
-    }elseif($json['action'] === 'VisitPage' && !empty($json['details']['website'])){
+    if($json['action'] === 'VisitPage' && !empty($json['details']['website'])){
         $value = $json['details']['website'];
         $value .= !empty($json['details']['website']) && $json['details']['website'] != $json['details']['page'] ? "/{$json['details']['page']}" : '';
         $line[] = $value;
@@ -80,7 +74,7 @@ function processJsonLog(array $json) : ?array{
     if(!empty($json['details']['q'])){
         $line[] = is_array($json['details']['q']) ? json_encode($json['details']['q']) : $json['details']['q'];
     }elseif(!empty($json['details']['svs'])){
-        $line[] = 'Saved Search: ' . intval($json['details']['q']);
+        $line[] = 'Saved Search: ' . intval($json['details']['svs']);
     }else{
         $line[] = '';
     }
@@ -310,6 +304,7 @@ if(!empty($request['actionType'])){ // filter and download interaction log as CS
                 case 2: // time range, e.g. between 10 Jan and 11 April
                     // A range needs both dates; DateTime('') creates "now", not false.
                     if(empty($request['dateStart']) || empty($request['dateEnd'])) { break; }
+
                     $start_date = new DateTime($request['dateStart']);
                     $end_date = new DateTime($request['dateEnd']);
 
