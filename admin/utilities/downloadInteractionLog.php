@@ -29,11 +29,16 @@ define('PDIR','../../');//need for proper path to js and css
 
 require_once __DIR__.'/../../hclient/framecontent/initPageMin.php';
 
-$log_file = $system->getSysDir().'userInteraction.log';
-$mysqli = $system->getMysqli();
-
 $request = USanitize::sanitizeInputArray();
 $database = htmlspecialchars($request['db']);
+
+if(!isset($system)){
+    $system = new \hserv\System();
+    $system->init($database);
+}
+
+$log_file = $system->getSysDir().'userInteraction.log';
+$mysqli = $system->getMysqli();
 
 if(!file_exists($log_file)){
     print '<h2>There is no interactions log file</h2>';
@@ -99,7 +104,7 @@ function processStringLog(string $string) : ?array{
 
     $chunks = explode(',', $string);
 
-    if(empty($chunks) || count($chunks) < 3 || count($chunks) > 7){ // check for valid entry (userID, action, timestamp) and apply action filter
+    if(count($chunks) < 3 || count($chunks) > 7){ // check for valid entry (userID, action, timestamp) and apply action filter
         return null;
     }
 

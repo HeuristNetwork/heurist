@@ -541,30 +541,6 @@ parameters:
 			path: admin/utilities/downloadDBMetadata.php
 
 		-
-			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
-			identifier: function.alreadyNarrowedType
-			count: 1
-			path: admin/utilities/downloadInteractionLog.php
-
-		-
-			message: '#^If condition is always true\.$#'
-			identifier: if.alwaysTrue
-			count: 1
-			path: admin/utilities/downloadInteractionLog.php
-
-		-
-			message: '#^Variable \$chunks in empty\(\) always exists and is not falsy\.$#'
-			identifier: empty.variable
-			count: 1
-			path: admin/utilities/downloadInteractionLog.php
-
-		-
-			message: '#^Variable \$system might not be defined\.$#'
-			identifier: variable.undefined
-			count: 5
-			path: admin/utilities/downloadInteractionLog.php
-
-		-
 			message: '#^If condition is always true\.$#'
 			identifier: if.alwaysTrue
 			count: 1
