@@ -213,6 +213,7 @@ function hMapDocument( _options )
                                         $theme['mapdoc_id'] = mapdoc_id;
                                         $theme['theme'] = theme;
                                         $theme['selected'] = (theme.active===true);
+                                        $theme['unselectable'] = !$res['selected'];
 
                                         $themes.push($theme);
                                     }
