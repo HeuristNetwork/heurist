@@ -6,7 +6,7 @@ When you create or edit a record it opens automatically in **data entry** mode. 
 
 [![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-10/scaled-1680-/eZGimage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-10/eZGimage.png)
 
-<p class="callout info">The data entry form is also a data structure modification form - click **Modify structure** at the top (available to database adminstrators only). This allows direct modification of the structure for the record type being edited so that the changes can be tested as you work. See later, and the following chapter.</p>
+<p class="callout info">The data entry form is also a data structure modification form - click **Modify structure** at the top (available to database adminÍstrators only). This allows direct modification of the structure for the record type being edited so that the changes can be tested as you work. See later, and the following chapter.</p>
 
 ---
 
@@ -14,9 +14,9 @@ When you create or edit a record it opens automatically in **data entry** mode. 
 
 ### 1.1. New Record
 
-To create a new record and fill its data entry form, you can click the <span style="color: rgb(132, 63, 161);">\[New\]</span> button. The type of the record you add by doing so is indicated in italics under "New". It will be the same type as the last record you added. To change it, just stay over the button without clicking it : a slide tray appears and allow you to click the correct **record type** (entity type).
+To create a new record and fill its data entry form, you can click the <span style="color: rgb(132, 63, 161);">\[New\]</span> button. The type of the record you add by doing so is indicated in italics under "New". It will be the same type as the last record you added. To change it, just stay over the button without clicking it : a slide tray appears and allowS you to click the correct **record type** (entity type).
 
-[![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-10/scaled-1680-/m1uimage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-10/m1uimage.png)![](https://heurist-doc.huma-num.fr/uploads/46d9a187-6ad3-4a15-b737-a7117bb456ca.png)
+[![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-10/scaled-1680-/m1uimage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-10/m1uimage.png)
 
 Another way to add new records is with the \[Populate\] menu. See chapter 6 for further details.
 
@@ -34,21 +34,31 @@ The Data Entry form allows you to edit the record you're consulting and its meta
 
 [![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-10/scaled-1680-/7V6image.png)](https://docs.heuristref.net/uploads/images/gallery/2026-10/7V6image.png)![](https://heurist-doc.huma-num.fr/uploads/27a5f4b5-b954-4910-ad96-e08f6c0f865c.png)
 
-The heart of the Data Entry is the form which allows you to indicate the values of your record. At the right of the form, there is an expandable column with metadata about the record. At the top of the form are some buttons, either related to the record type <span style="color: rgb(0, 0, 0);">(</span><span style="color: rgb(132, 63, 161);">\[Modify Structure\]</span><span style="color: rgb(0, 0, 0);"> and </span><span style="color: rgb(132, 63, 161);">\[Constructed title\]</span><span style="color: rgb(0, 0, 0);">) </span>or to the form itself (in green on the screenshot). Finaly, two horizontal bars frame the windows : they govern the window itself and the interactions the latter allows with the database. We will examine each of the components of this form in turn.
+The heart of data entry is the form (lefthand panel) which allows you to enter or correct the data values of your record.
+
+To the right of the form, there is an expandable panel with metadata about the record.
+
+At the top of the form are some buttons, either related to the record type <span style="color: rgb(0, 0, 0);">(</span><span style="color: rgb(132, 63, 161);">\[Modify Structure\]</span><span style="color: rgb(0, 0, 0);"> and </span><span style="color: rgb(132, 63, 161);">\[Constructed title\]</span><span style="color: rgb(0, 0, 0);">) </span>or to the display of the form and its data.
+
+Finally, two horizontal bands frame the windows : they govern the window itself and the interactions the latter allows with the database. We will examine each of the components of this form in turn.
 
 ### 2.1. Top and bottom bands
 
 #### 2.1.1. Top band
 
-The top band gives a summary about the record : its record type, unique ID number for the database, and its **constructed title** (which is the name of the record in the database). On the right side of the top band, there is a <span style="color: rgb(132, 63, 161);">\[Fullscreen\]</span> and a <span style="color: rgb(132, 63, 161);">\[Standard\]</span> button : the first one expands the window, the other centers a smaller view of it. When screen scaling is changed, the form automatically resizes to keep the controls onscreen.
+The top band gives a summary about the record : its record type, unique ID number for the database, and its **constructed title** (a title constructed from the data in the record used as a shorthand identifier for the record in lists and other output).
+
+On the right side of the top band, there are <span style="color: rgb(132, 63, 161);">\[Fullscreen\]</span> , <span style="color: rgb(132, 63, 161);">\[Standard\] and \[Small\]</span> buttons : the first one expands the window to near the maximum available, the others center smaller views of it. When screen scaling is changed, the form automatically resizes to keep the controls onscreen; unchecking the autoresize checkbox disables this behaviour so that you can resize the form the way you want it.
 
 #### 2.1.2. Bottom band
 
-At the left of the bottom band are the navigation controls. If the record has been opened from a set, you will have the option of stepping to and fro through it (the order is determined by the filter applied to reach the data, if non it is antechronological by last modification). If any change has been made, you will be proposed to save the changes.
+At the left of the bottom band are the navigation controls. If the record has been opened from a set, you will have the option of stepping to and fro through it (the order is determined by the filter applied to reach the data, the order is often reverse chronological - most recent at start - or alphabetical by constructed title). If any change has been made, you will be proposed to save the changes before moving to the next of previous record.
 
 The <span style="color: rgb(132, 63, 161);">\[Dupe\]</span> button will create an identical duplicate of the current record, with a different ID.
 
-The <span style="color: rgb(132, 63, 161);">\[New\]</span> button will create a new blank record of the same type as the one you are editing. If any change has been made on the source record, they will be saved automatically. On the right are the means to save, close and cancel any changes made to the data.
+The <span style="color: rgb(132, 63, 161);">\[New\]</span> button will create a new blank record of the same type as the one you are editing. If any change has been made on the source record, they will be saved automatically.
+
+On the right are the <span style="color: rgb(132, 63, 161);">\[Save\], \[ \[Save and close\], \[Close\] </span>and <span style="color: rgb(132, 63, 161);">\[Cancel</span> buttons.
 
 <p class="callout info">Some buttons are disabled if no changes have been made to the data, but even when apparently disabled the <span style="color: rgb(132, 63, 161);">\[Save\]</span> button can be clicked to update the record title or the personal data which do not trigger the changed data flag.</p>
 
@@ -56,11 +66,11 @@ The <span style="color: rgb(132, 63, 161);">\[New\]</span> button will create a 
 
 [![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-10/scaled-1680-/aKJimage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-10/aKJimage.png)![](https://heurist-doc.huma-num.fr/uploads/f7bce0ad-9234-47db-a572-345d6c919cdd.png)
 
-In the top left corner are the icon and name of the record type to which the data belongs.
+In the top left corner are the icon and name of the record type to which the displayed record belongs.
 
 #### 2.2.1. Modify structure of the record type form
 
-Click <span style="color: rgb(132, 63, 161);">\[Modify Structure\]</span> to modify the fields of the record type. A new windows will open with a summary of the fields to be completed for a record of this record type on the left, and the Data Entry form on the right.
+If you are an adminstrator you will see the <span style="color: rgb(132, 63, 161);">\[Modify Structure\]</span> button which allows you to modify the fields of the record type (affecting all records of that type). A new panel will open on the left with a treeview list of all the fields for a record of this record type, synchronised with the Data Entry form on the right. Changes in the tree will be immediately carried through to the form on the right.
 
 <p class="callout info">This is an extremely powerful function, as it allows you to modify the structure of your database on the fly without affecting existing data (other than intentional deletion of fields and associated data, which comes with adequate warnings). Fields can be added, renamed, reorganised, grouped under headings and to some extent field type changes are permitted (without loss of data).   
   
@@ -68,11 +78,11 @@ The numbers next to the tree show how many times a field has been used; this is 
   
 The tick and crossed-out circle icons allow one to open a new browser window for all the records with / without the given field.</p>
 
-See chapter 5 for further details.
+See chapter 5 for a detailed discussion of structure modification.
 
 [![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-10/scaled-1680-/D5Simage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-10/D5Simage.png)![](https://heurist-doc.huma-num.fr/uploads/50cb926d-1385-40e1-bf45-1b39110d81cc.png)
 
-A gear icon appear at the left of the fields. Rollover displays a short menu of frequently used changes. Clicking on it allows you to edit the field in question.
+In structure modification mode <span style="color: rgb(132, 63, 161);">a</span> gear icon appears at the left of each field. Rollover displays a short menu of frequently used changes. Clicking on it allows you to edit the definition of the field in question.
 
 [![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-10/scaled-1680-/rl1image.png)](https://docs.heuristref.net/uploads/images/gallery/2026-10/rl1image.png)
 
@@ -84,27 +94,31 @@ Click the gearwheel left of <span style="color: rgb(132, 63, 161);">\[Constructe
 
 [![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-10/scaled-1680-/AEWimage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-10/AEWimage.png)![](https://heurist-doc.huma-num.fr/uploads/f042a27b-b7e7-49dd-932f-51c1ca509b4d.png)
 
-The title mask gives you a summary of the record content which is displayed in lists of results and where a record is referenced through a record pointer or a relationship marker. The form you get by clicking on <span style="color: rgb(132, 63, 161);">\[Constructed title\]</span> allows you to personalise it by selecting the fields which are concatenated to provide the title. See chapter 5 for further details.
+The title mask gives you a summary of the record content which is displayed in lists of results and where a record is referenced through a record pointer or a relationship marker. The form you get by clicking on <span style="color: rgb(132, 63, 161);">\[Constructed title\]</span> allows you to personalise it by selecting the fields which are concatenated to provide the title. See chapter 5 for detailed information on designing the constructed title mask.
 
 ### 2.3. Form options
 
-At the right of the record type related buttons are several options :
+Several additional options are displayed at the top of the form:
 
 [![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-10/scaled-1680-/Mnyimage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-10/Mnyimage.png)
 
-When checked <span style="color: rgb(132, 63, 161);">\[Show help\]</span> shows the **Help text**, which specifies the expected value of the field under it. This help text corresponds with the Description of the field entered when defining the field (and can be changed)  
+When checked <span style="color: rgb(132, 63, 161);">\[Show help\]</span> shows the **Help text** for each field, which ideally specifies what the field is for and if necessary how to enter the data in the field above it. This help text corresponds with the Description of the field entered when defining the field (and can be changed).  
    
-The <span style="color: rgb(132, 63, 161);">\[Optional fields\]</span> checkbox allows you to show or hide optional fields in the form. Note that ther are tow levels of optional field - Recommended and Optional. Only the ones marked *Optional* are hidden by this button. The internt of recommended vs optional is to allow very little used fiels (optioonal) to be hidden for a less clutterd data entry form.
+The <span style="color: rgb(132, 63, 161);">\[Optional fields\]</span> checkbox allows you to show or hide optional fields in the form. Note that there are two levels of optional field - *Recommended* and *Optional*. Only the ones marked *Optional* are hidden by this button. The intent of *Recommended* vs *Optional* is to allow very little used fields (marked as *optional*) to be hidden for a less clutterd data entry form.
 
-<span style="color: rgb(132, 63, 161);">\[Hide from public\]</span> : when clicked, only the registered users can see the record. When unclicked the record is readable by anyone. The visibility of the record is indicated in the <span style="color: rgb(132, 63, 161);">\[Record Summary\]</span> (see 2.4), at the end of the record view (which everybody can see with the HTML link if the record is public, even if the database is not), and in the result view with the color (blue if public) and eye symbol.
+<span style="color: rgb(132, 63, 161);">\[Hide from public\]</span> : click on this to temporarily hide a publicly visible record from the public (this may be useful whilst data is being edited). When unclicked the record is again readable by anyone. This has no effect on recods which are not publicly visible.
+
+The visibility of the record is indicated in the <span style="color: rgb(132, 63, 161);">\[Record Summary\]</span> (see 2.4), at the end of the record view on the right of the Explore screen (which everybody can see with the HTML link if the record is public), and indicated by a blue eye symbol on the left of the Explore view results list (if the symbol is crossed out and orange or red the record is not public, if it is red it is only visible to its owner/owner group).
 
 [![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-10/scaled-1680-/ADVimage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-10/ADVimage.png)
 
-<span style="color: rgb(132, 63, 161);">\[Refresh structure\]</span> : refresh the structure. Useful if modifications have been made to the record type from the data entry form to apply them to the actual record. The constructed title can be refreshed by hitting Save even if the save button is greyed out (it is always available but is grey when no data on the form has been edited).
+<span style="color: rgb(132, 63, 161);">\[Refresh structure\]</span> : refresh the database structure cached in browser memory. This is sometimes reequired if modifications have been made to the structure and the modifications are not showing up properly.   
+  
+The constructed title can be refreshed by hitting Save even if the save button is greyed out (it is always available but is grey when no data on the form has been edited).
 
-<span style="color: rgb(132, 63, 161);">\[History\]</span> : open the History section of the \[Record Summary\] (see 2.4)
+<span style="color: rgb(132, 63, 161);">\[History\]</span> : open the History section of the \[Record Summary\] (see 2.4). The history of changes to the record is displayed in the righthand panel, sorted by field or by date, and changes can be reversed individually,
 
-<span style="color: rgb(132, 63, 161);">\[Template\]</span> : download a csv summary of the form for the record type with details about the fields and their accepted values, starting with the values automatically asked for all the records, regardless of their record type (H-ID : the unique identifier automatically attributed to the record ; rec\_URL : the record URL ; rec\_Tags : the tags attributed to the record).For use in offline or highly repetitive data collection using a spreadsheet. Lists of terms can be used to control data entry (requires setup in the spreadsheet). Data can be imported back to Heurist with Import &gt; Delimited text / CSV.
+<span style="color: rgb(132, 63, 161);">\[Template\]</span> : download a csv summary of the form for the record type with details about the fields and their accepted values, starting with the metadata values (the unique record ID, record URL, modification date rec\_Tags : the tags attributed to the record) which are automatically included in all record types .For use in offline or highly repetitive data collection using a spreadsheet. Lists of terms can be used to control data entry (requires setup in the spreadsheet). Data can be imported back to Heurist with Import &gt; Delimited text / CSV.
 
 <span style="color: rgb(132, 63, 161);">\[Create ticket\]</span> : open a form to report a bug
 

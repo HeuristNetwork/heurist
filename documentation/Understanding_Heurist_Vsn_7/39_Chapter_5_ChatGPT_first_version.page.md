@@ -447,6 +447,12 @@ To move a whole group, drag its tab, block or section heading up or down in the 
 
 Use **+ explanatory text** to insert more more substantial instructions or examples which appear on the data entry form for this record type. Its heading remains visible when Help is off; its body appears when Help is on. Explanatory text is simply to allow instructions or explanations at a particular point in the form, it does not represent any sort of field in which a contributor enters a value.
 
+**Create sub-record**
+
+This is a complex function. We recommend, therefore, making a backup copy of the database with Admin &gt; Clone before running it (and perhaps trying it on a clone before running it on your production database).
+
+Essentially you identify a series of fields which should be moved into a connected child record and create (or choose) this record type and al lteh data in those fields is moved into those record and connected back to its source by a child record pointer in the source.
+
 ## 5.3 Edit existing field definitions
 
 Choose **Edit definition** in the dropdown next to the field.
@@ -631,7 +637,9 @@ Calculations are stored field values, not a separate type of field, and are not 
 
 A calculated field can be searched and used elsewhere as a field value. You might use it to normalise a legacy reference, calculate an area, or summarise the number of records of a given kind linked to a person. Keep source values and derived values separate so the calculation can be revised later.
 
-Defining a calculation:
+**Defining a calculation**
+
+[![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-12/scaled-1680-/bCAimage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-12/bCAimage.png)
 
 - Open the field definition and click **select** beside **Formula**.
 - Choose a saved calculation or click **Add new calculation** button which will lead to the calculation construction form, where one can develop the code using [SMARTY syntax](https://docs.heuristref.net/https:/www.smarty.net/docs/en/language.basic.syntax.tpl/) in the same way it is used for custom reports (see [Chapter 8a: Getting started with custom reports](https://docs.heuristref.net/books/understanding-heurist-2026-vsn-7/page/8a-getting-started-with-custom-reports)).
@@ -720,46 +728,47 @@ Document the purpose of the calculation, the relevant input fields, the expected
 
 ## 5.5 Manage vocabularies and terms
 
-A **vocabulary** groups related terms, possibly in a hierarchy. A **term list** is the selection of terms available for a particular terms-list base field. Such a field may be used in several record types. For example, a Language vocabulary might include English, French, Italian and Spanish. A project cataloguing French and Italian letters might offer just those two languages in its **Language of letter** field.
+One of the most important features of Heurist is its ability to provide categorisation / classification with structured terminology through **Term list** fields.
 
-Define a category once rather than repeatedly typing variants as free text. Because records refer to terms by identity, not merely by their displayed wording, a consistent vocabulary supports reliable searches, filtering, comparison and multilingual presentation. Add a distinct term when the concept is genuinely distinct; correct the label of an existing term where its identity and meaning have not changed. Use descriptions to define categories that contributors might otherwise interpret differently.
+Term list fields use a **Vocabulary** to control the terms which may be selected through a dropdown in data entry or imported into the database. Controlled lists of terms help prevent errors in data entry which arise from the use of free text fields, and are more conducive to accurate searches and quantification of results.
 
-### Choose the terms for a field
+Vocabularies can be hierarchical, for example, a Language vocabulary might have the following structure:
 
-Select the vocabulary in the field definition and choose the terms to offer. Use the cogwheel to manage terms. The pencil edits an existing entry and **+ Add** creates one.
+- Language (this is the name of the field or term list)
+    - European
+        - English (term)
+        - French (term)
+    - Asian
+        - Vietnamese
+        - Mandarin
+    - African
+        - Arabic
+        - Swahili
+    - etc.
 
-Use **Add Terms** to adjust the selection available to this terms-list base field, **Edit Terms Tree** to work on the underlying vocabulary, or **Add Vocabulary** to create a vocabulary. Remember that other record types using the same base field share its settings.
+Searching a field based on a higher level term, eg. Asian in theis example, will automatically include any records which contain a lower level term such as Mandarin or Vietnamese.
 
-> After adding a term to the shared vocabulary, check each different base field which should offer it. Individual selections may need to be updated separately. Removing a term from the list of permitted choices is different from deleting the term from the vocabulary: review existing records using that term before restricting the available values.
+Heurist provides an extensive set of predefined vocabularies which you can edit and add to as required.
 
-### Find, add and edit terms
+Term lists are also used for specifying relationships for *Relationship Marker* fields. In this case, terms may be defined as the inverse of one-another, for example Is Parent Of is the inverse of Is Child Of.
 
-Open **Design → Vocabularies**. Select a vocabulary to show its terms. The title bar of the Terms pane provides these controls.
+The following properties help other contributors interpret terms consistently.
 
-- Add a term
-- Import terms
-- Export terms
-- Find terms across vocabulary groups
-
-Enter part of a label in **Find** before adding a term. Click a match to locate it in the tree. To edit an entry, select it, change its properties and click **Save Term**.
-
-To create a top-level vocabulary, enter its details and click **Add Vocabulary**. The following properties help other contributors interpret the terms consistently.
-
-<table id="bkmrk-propertywhat-to-ente"><colgroup><col></col><col></col></colgroup><tbody><tr><th>Property
+<table id="bkmrk-propertywhat-to-ente"><colgroup><col style="width: 142px;"></col><col style="width: 560px;"></col></colgroup><tbody><tr><th>Property
 
 </th><th>What to enter
 
 </th></tr><tr><td>**Term**
 
-</td><td>The label displayed in the tree.
+</td><td>The label displayed in the tree of terms for data entry, selection and elsewhere
 
 </td></tr><tr><td>**Description**
 
-</td><td>The meaning of the term and when to use it.
+</td><td>The meaning of the term including hwo it is defined. The more information provided the better the longevity of the meaning of the term.
 
 </td></tr><tr><td>**Standard Code**
 
-</td><td>An agreed identifier, such as a three-letter country code.
+</td><td>A widely used identifier, such as a three-letter country code or Munsell colour code.
 
 </td></tr><tr><td>**URL / semantic URI**
 
@@ -767,78 +776,179 @@ To create a top-level vocabulary, enter its details and click **Add Vocabulary**
 
 </td></tr><tr><td>**Image**
 
-</td><td>An illustration to display during data entry, ideally 400 × 400 pixels. Save a new term before attaching the image.
+</td><td>An illustration to display during data entry, ideally 400 × 400 pixels.
 
 </td></tr><tr><td>**Status**
 
-</td><td>Set
-
-**Approved**
-
- when the term should be protected from further changes.
+</td><td>Set to *Approved* or *Reserved* when the term should be protected from further changes. The latter can only be overridden by the Heurist team to maintain coherence across all Heurist databases.
 
 </td></tr></tbody></table>
-
-To add a child term, select its parent and click **Add a term**. Replace *new term* with the label and click **Save Term**. Select the parent again before adding the next term at the same level. Heurist initially places new terms in alphabetical order.
 
 Where the same concept is required in more than one vocabulary, consider linking to the existing term instead of creating independent copies. For example, create a regional selection from the existing country vocabulary rather than re-entering the definitions of those countries. This keeps the identity and descriptions consistent and makes corrections easier to manage.
 
 Use a hierarchy where broader/narrower categories are useful, and use the field's term selection to decide which entries contributors should actually choose. Where available, the checkbox or radio-button presentation of a terms-list field may be helpful for short lists; choose this according to the purpose and multiplicity of the field rather than its visual appearance alone. Image terms can help users distinguish objects, motifs or classifications with which they are not familiar. For multilingual term labels, see the language configuration discussed in Chapter 10; check which interfaces display translations in the version you are using.
 
-### Organise a hierarchy
+##### Choosing the vocabulary
 
-A hierarchy lets you record the most precise identification the evidence supports. If you know only that an object is made of stone, choose **Stone**. If you can identify the rock, choose a narrower term such as **Granite**.
+When defining a terms list field, you need to either select an existing vicabulary or add a new one with the **+ add vocabulary** button. The pencil icon opens the vocabulary editor if you need to adjust the vocabulary, but we recommend doing this later when first entering data for the field.
 
-Drag a term under another to make it a child. In the **Terms** pane, check the destination before dropping it: moving a branch moves its descendants. Existing records linked to a term retain that reference, but queries which rely on the hierarchy can now have different results. Review broader-category searches after reorganising a branch.
+[![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-12/scaled-1680-/4Jximage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-12/4Jximage.png)
 
-[![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-07/scaled-1680-/jHIimage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-07/jHIimage.png)
+### Managing terms in a vocabulary
 
-To reorder terms within a branch, hover over a term and click![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-07/scaled-1680-/OWcimage.png). Drag the terms into the order you want in the window that opens.
+You manage the vocabularies that underly term list fields via the Manage Terms screen. Here you can edit the standard vocabularies, or create new vocabularies and terms. Click a vocabulary to show its available terms. Open **Design → Vocabularies** and select a vocabulary to show its terms.
 
-A hierarchy also lets you search at different levels. In the example below, you can search broadly for *Bénédictins* or focus on the *Ordre de Fontevraud*.
+[![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-12/scaled-1680-/8qZimage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-12/8qZimage.png)
 
-### Merge or delete entries
+#### Terms panel
 
-To combine vocabularies, drag the source vocabulary onto the one you want to keep in the **Vocabularies** pane.
+The terms panel shows a list of terms in a vocabulary, hierarchised if appropriate, as shown above
 
-When combining two equivalent terms, choose **Merge into target term**. Records using the source term are reassigned to the target term. The distinction between the two recorded identities is lost, and the merge is not reversible through the vocabulary editor. For example, merging separate spelling variants may be appropriate; merging *carved* and *engraved* merely because contributors sometimes confused them is not, without first reviewing the evidence. Check usage and which term will survive before accepting the confirmation. To keep both concepts, move one under the other without merging them.
+Dragging a term will either move it under the term onto which it is dragged (the default) or merge it with that term (if *merge into target term* is selected). Check the destination before dropping it: moving a branch moves its descendants. Existing records linked to a term retain that reference, but queries which rely on the hierarchy can now have different results.
 
-**Renaming is not recoding.** Correcting an existing label can be useful for consistent spelling and does not create an independent new concept. It changes what users see wherever that term is used. Do not rename a term to represent a substantially different category simply because the wording is convenient. Instead, create the new term and recode the affected records intentionally. Check saved queries, facets, exports, translations and any other vocabularies that link to the term.
+When terms are merged, records using the source term are reassigned to the target term. The distinction between the two terms is lost, and the merge is not reversible through the vocabulary editor. For example, merging separate spelling variants may be appropriate; merging *carved* and *engraved* merely because contributors sometimes confused them will lose the distinction. Before merging is completed you will be able to verify and choose which labellign to retain:
 
-> Deleting a vocabulary also removes its descendants. Heurist prevents deletion of terms or vocabularies used in records. Check the entire branch before choosing **Delete**.
+[![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-12/scaled-1680-/RALimage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-12/RALimage.png)
 
-### Import and export a vocabulary
+Check usage and which term will survive before accepting the confirmation. To keep both concepts, cancel the merge and move one under the other without merging them.
 
-1. Select the vocabulary or parent term and click **Import**.
-2. Paste comma- or tab-separated data, or upload a CSV file.
-3. Set the parsing options and click **Analyse**. Check the preview, especially the separation of columns and levels.
-4. Map each input column to the corresponding term property and click **Import**.
+When you correct an existing label it makes no change to the data stored in the database (the code for the term). The values simply show the corrected label rather than the former label. Changing a label does not create a new value.
 
-For a three-level hierarchy, try `<span class="editor-theme-code">Stone.Igneous.Granite</span>` and `<span class="editor-theme-code">Stone.Sedimentary.Limestone</span>`. Both paths start with Stone. If full stops are part of the labels, choose to treat them as literal characters.
+*top -&gt;* provides a place to drag to the top level of the vocabulary.
 
-To save a vocabulary as CSV, select it and click **Export**.
+The terms show the total count of usage in \[ \] that is the number of times the term is referenced in a terms kist field in all records in the database. This is very useful to spot unused terms which may no logner be relevant. Terms which are in use cannot be deleted.
 
-If importing a controlled vocabulary developed elsewhere, retain standard codes and semantic URIs when the supplied data contains them. Preview the import and avoid creating a second local concept just because a particular label is spelled differently. Export a vocabulary before substantial editing if a reference copy of its previous organisation will be useful; a vocabulary export alone is not a full database backup.
+[![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-12/scaled-1680-/4WKimage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-12/4WKimage.png)
 
-### Exercise — distinguish a category from a relationship
+Point at a term to see additional controls as shown above. The four controls are:
 
-In **Design → Vocabularies**, create **Political Ideologies**.
+- pen = **edit** : opens the editing form shown below with the existing data for the term;
+- X = **delete** : deletes the term, but only if no records use the term
+- **+ = add child** : adds a new term hierarchically below the current term
+- triangles = **change order** : this will display a draggable list of terms within the current branch (that is terms at the same level as the term under the cursor) - in the example below, Armenia is being dragged to a new position. The terms can also be sorted by ID (the order in which they were defined) or alphabetically (the default unless otherwise specified).
 
-Select the vocabulary and add **Communism** and **Neoliberalism**. These terms answer the question *Which ideology?*
+[![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-12/scaled-1680-/QPyimage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-12/QPyimage.png)
 
-Create or reuse a terms-list field in a Person record type and select these categories for the field. Enter a test Person record to verify the available choices. Make the field repeatable if the model allows more than one ideological affiliation, and consider how uncertain or changing affiliations should be represented.
+**Term controls**
 
-Now create **Political Offices** and tick **Use for relations**.
+The title bar of the **Terms** pane, below, provides the following functions.
 
-Add terms such as **is Prime Minister of** and **is Chancellor of**. Read the link as a sentence. *Angela Merkel was Chancellor of Germany* connects a person to a country. The dates belong to the period in office.
+[![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-12/scaled-1680-/Qnbimage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-12/Qnbimage.png)
 
-A term such as **is a sibling of** works in both directions (a symmetric relationship). For a directional relationship, define an inverse so that the link also reads correctly from the other end. For example, **is an edition of** becomes **has edition**. Create the inverse term in the vocabulary tree before selecting it. Then test a real relationship and its representation from both ends. See section 5.6 for adding a relationship marker using the vocabulary you have just created.
+**Find**
+
+Enter part of a label in **Find** at top right of the terms panel before. This searches across all vocabularies. Click a match to locate it in the tree of vocabularies and terms.
+
+**Add a term**
+
+If a term is selected in the tree, the new term will be added as a child of the selected term.
+
+The basic addition form allows terms to be accompanied by a description and a standard code (useful where one exists, such as the 2 and 3 letter codes for countries or Munsell colour codes). It also allows a small image (400x400 suggested) to allow visual selection during data entry.
+
+<p class="callout info">We strongly recommend an adequate description and/or semantic URI so that your data will have meaning in the future.</p>
+
+[![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-12/scaled-1680-/C3yimage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-12/C3yimage.png)
+
+**Add a term by reference**
+
+Existing terms in other vocabularies can be added to a vocabulary as a reference to avoid defining the same term in several places. One can navigate to different vocabularies with the dropdown (righthand image) then select one or more terms to be added by reference (lefthand image).
+
+.[![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-12/scaled-1680-/98himage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-12/98himage.png)
+
+Terms by reference are shown preceded by their source vocabulary:
+
+[![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-12/scaled-1680-/OZqimage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-12/OZqimage.png)
+
+**Import terms, Translate terms, Export terms**
+
+Terms or their translations can be imported in bulk from a CSV file or from pasted CSV data. The following form is displayed:
+
+[![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-12/scaled-1680-/S7rimage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-12/S7rimage.png)
+
+1. Prepare data for import as a comma or tab-separated file with column headings;
+2. Hierarchical terms can be imported by separating levels with periods, eg. Europe.France.Paris
+3. Translations should be preceded by their three letter language code, eg. ENG: or FRE:
+4. Paste the data or upload an existing CSV file (e.g. a previously exported vocabulary);
+5. Click **Analyse**, and preview the data to be imported in the lower panel;
+6. Map columns to term fields on the right. When ready to import, click **Import**.
+
+**Export terms** will simply export all terms in the vocabulary as a CSV file. If a term is selected, the export will export the term and all terms hierarchically beneath it. Hierarchical terms are shown with period separators, eg. *Language.European.French*
+
+**Delete selected**
+
+One can delete multiple selected terms. It is also possible to delete an entire vocabulary which will delete all terms within the vocabulary.
+
+[![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-12/scaled-1680-/zJMimage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-12/zJMimage.png)
+
+However neither of these deletions will proceed if the vocabulary is used by en existing field or if any of the terms have been used in existing records.
+
+[![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-12/scaled-1680-/1iwimage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-12/1iwimage.png)
+
+**Group unused terms**
+
+This will move all unused terms to a group at the end of the vocabulary. This is a useful step preceding deletion of unused terms, as one can simply select the group rather than selecting each individual term within a long vocabulary.
+
+##### Creating a vocabulary
+
+To create a vocabulary, click **Add Vocabulary** which will bring up the following form.
+
+[![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-12/scaled-1680-/gO5image.png)](https://docs.heuristref.net/uploads/images/gallery/2026-12/gO5image.png)
+
+Note that in this case the checkbox for *Use in relations* is checked. This means that hte vocabulary created can be used in *relationship marker* fields and can contain forward and reverse relationships. Normal vocabularies do not have a directionality, cannot identify inverse terms, and will not appear as a vocabulary for relationship type in a relationship marker field.
+
+Adding a new term to a relationship vocabulary also allows you to define it as symmetrical (for example, *related* works in both directions)
+
+[![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-12/scaled-1680-/6Zyimage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-12/6Zyimage.png)
+
+or to select the inverse term:
+
+[![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-12/scaled-1680-/htdimage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-12/htdimage.png)
 
 ## 5.6 Connect records
 
-Choose the connection by asking what you need to say about it. Start with one example, then try a second that is harder to describe.
+A powerful feature of Heurist is the ability to relate or link records together to connect your data in a meaningful way without the complexity one might be familiar with in relational systems. Relationships are immediately available between ANY record types, without any further work, but these should ALWAYS be constrained so that only particular relationship types are allowed between particular pairs of record types.
 
-<table id="bkmrk-what-you-need-to-exp"><colgroup><col></col><col></col><col></col></colgroup><tbody><tr><th>What you need to express
+We have two powerful methods for embedding connections directly in the records so that they appear contextualised in the data entry form: *Record pointer* &amp; *Relationship marker* fields.
+
+Record pointers are the workhorse for quickly and easily building simple relationships between records. Use a record pointer field to establish a hierarchical relationship through a pointer to a parent record (e.g. a chapter belonging to a book or a photograph belonging to a collection) or to indicate records with a specific role in relation to the entity being described (e.g. the author of a book, the producer of a film, the venue where a play is performed, a birth or commemoration event, a qualification).
+
+Relationship markers are similar to pointers but carry additional information; minimally, a relationship type, but also commonly a date range over which the relationship is applicable. Relationships are useful where there are lots of potential types of relationship (e.g. roles that people may play in relation to a theatre production), as an alternative to defining a separate pointer field for each role.
+
+They are also useful where the relationship has a limited duration (e.g. relationships of employment, patronage, residence or exhibition/loan).
+
+**Which to use**
+
+As a general rule, use a pointer field, constrained to a specific record type (e.g. place, person, series, component), where you will record a single value (e.g. parent) or a small number of values (e.g. authors) which have an unequivocal relationship with the entity being described and where multiple pointers are all equivalent (although they may be ordered—authors being a good example).
+
+Use a relationship marker field where you do not know a priori which relationships will be present and/or there are numerous possible relationship types, or the relationships have a temporal range, or the relationships are subject to interpretation and you need to provide supporting information through notes or references.
+
+### When to use a pointer and when a relationship?
+
+**Pointer or Relationship?** The primary difference (as shown in the diagram opposite) between a record pointer and a relationship marker is that in the first instance the relationship details are stored in the record whereas in the second instance the relationship details are stored in the intermediate relationship record, which gives you more control over the relationship (e.g. specifying the type of relationship, date range, label, annotations etc.). The simple rule is, if you simply need to identify a fixed type of relationship, such as an incontrovertible whole-part or a specific function such as Excavator, use a Pointer field. If you want greater richness, such as specifying an open-ended list of roles, e.g. for a film Director, Producer, Gaffer, Actor, Cinematographer, etc. and to enrich those roles with temporal limits, annotation and so forth, then use a Relationship Marker field.
+
+**When to use record pointers**
+
+<span style="color: rgb(0, 0, 0);">Example: Use a pointer when the field name tells you what the link means. A film’s Director field, for example, identifies its director. If you want one field for everyone who worked on the film, use a relationship marker so you can record each person’s role, the dates and the evidence for that particular contribution.</span>
+
+However, if there is a long list and/or time limits eg. in family relationships, or where you wish to add notes and referencing information to explain each relationship individually:
+
+- Either: use a relationship marker field (which allows a list of relationship types in the relationship type field, plus space for additional fields such as time, notes and referencing information);
+- Or: use a record pointer field to a new record type (intermediate record) which expresses the relationship and any other information you wish to record. In this case you are effectively introducing a typ of relationmship record, but one which does not use the special functions (notably inverse relationship types) of relationship records.
+- Where some entity (e.g. an author), is referenced by many records. The data about that entity (name, title, date of birth, location, roles etc.) can be entered once into the record describing the entity and then referenced from as many other records as you wish. This is preferable to listing all the related records in the single record to which they are related (which is why we reference an Author for each book or artiucle they wrote, rather than listing al lthe books and articles under each author).
+- For resource pointer fields, where you wish to constrain the pointers to one or more specific record types. This is useful, for example, if you want a pointer to a person or organisation (e.g. as the owner of copyright) and want to make sure that this pointer can only point to one of these entities and not to, say, a website or an artefact. **When to use relationship markers**
+- If the relationship is not permanent (i.e. it has a time range, such as a person as emperor of an empire)
+- There are several different types of relationship possible between any pair of entity types (for example, an organisation can be related to people as director(s), owners(s), member(s), student(s) etc. Rather than creating separate pointer fields for each of these relationships, they can be created as relationship records with a range of relationship types)
+- The relationship is not unequivocal or has rich information associated with it, and therefore requires commentary, justification or bibliographic references (which can be entered as Interpretations or notes in the relationship record – there is nowhere to store additional information in a pointer field);
+- The set of relationships is open-ended or requires complex constraints, such as genealogical relationships which might be extended with new relationships, and where one might wish to specify, for example, that a person can have no more than four grandparents, only two of whom can be grandfathers.
+- By using relationships, you can record additional information about the relationship, including the type of relationship (from a list of allowable types), the date range of the relationship and notes about the relationship
+
+**Cardinality**
+
+These connection fields also allows constraint of the number of connections / relationships allowed (e.g. one can only have one birth event and two parents or many specimen bags can only belong to one context).
+
+Below, we explain the theory behind pointers and relationships. Which should you use, when and why? Choose the connection by asking what you need to say about it. Start with one example, then try a second that is harder to describe.
+
+<table id="bkmrk-what-you-need-to-exp"><colgroup><col style="width: 221px;"></col><col style="width: 145px;"></col><col></col></colgroup><tbody><tr><th>What you need to express
 
 </th><th>Use
 
@@ -850,11 +960,11 @@ Choose the connection by asking what you need to say about it. Start with one ex
 
 </td><td>A chapter belongs to a book.
 
-</td></tr><tr><td>The link needs a term, perhaps with dates
+</td></tr><tr><td>Records describe components of a single parent
 
-</td><td>Relationship marker
+</td><td>Record pointer to child records
 
-</td><td>A person served as mayor of a town.
+</td><td>A scene forms part of a painting, alternative records describe different attributes for different parent record types eg. a building, a bridge
 
 </td></tr><tr><td>The connection has several attributes of its own
 
@@ -862,23 +972,37 @@ Choose the connection by asking what you need to say about it. Start with one ex
 
 </td><td>A production links a play to a theatre, with a cast and a run of performances.
 
-</td></tr><tr><td>One record describes a component of a single parent
+</td></tr><tr><td>The link needs a relationship term, dates and other info
 
-</td><td>Child record pointer
+</td><td>Relationship marker
 
-</td><td>A scene forms part of a painting.
+</td><td>.A person served as mayor of a town between specific dates, recorded in various documents.
 
 </td></tr></tbody></table>
 
 ### Record pointers
 
-A record pointer stores the identity of another record, not a copy of that record's title or attributes. For a chapter in an edited volume, add a **Book** pointer to the Chapter record type and restrict the target to Book records. Each chapter can then point to the same book. Correct the publication details once in the Book record and the link continues to refer to it.
+The simplest way to connect two records to one another is using a *Record pointer* field. For example, if you wish to record that a particular Building is situated in a particular Place, it would usually be sufficient to have a record pointer field called *Location* in the Building record which simply points to the *Place* where it is located. However, Heurist provides many additional ways of linking records to one another, when the simple Record Pointer solution is inconvenient.
 
-A pointer is directional: the link is stored in the source field, and has a target. You can nevertheless retrieve and follow the connection in both directions. You generally do not need a mirror field listing every source record in the target. For example, keep a book's authors in the Book record rather than manually recording a list of the books by each person in the Person form. A person may have written hundreds of publications.
+A record pointer is a field within a record that defines or references a one-way link to one or more specific record types. You define pointers between data when you create the database structure. The type of a pointer can be constrained so you can only select a record of a particular type (or types).
 
-Choose the direction that makes data entry straightforward. When entering a chapter, you usually know which book it belongs to. Enter the link there. You can find the chapters linked to a book without maintaining a second list by hand.
+Similar to term lists, pointers allow a field to be populated from a controlled list, but in this case the list is all records, or a filtered subset of records, in the database of a particular type, or types. This effectively ‘embeds’ all the information from the chosen record in your current record (but it is only stored once, however often it is referenced).
+
+Typically, record pointers are used when there is a specific known relationship. For example, to identify people (authors, owners, actors, ..), multimedia items (pdf, images, video), events, places, organisations etc. with specific relationships to a record. Record pointers can define relationships between heterogeneous records (e.g. events with people records, building with period recods etc.).
+
+For example, imagine a record about a chapter in an edited book. It has one or more authors and it belongs to a book. But it may share the author(s) with many other books, book chapters, articles and so forth, and the book with a dozen or so other chapters, each with different authors. Rather than entering the author(s) as text fields and repeating this information for every chapter in the book, you can create records for each of these Author entities and link them into the record for the chapter. You can then use the Author(s) field (which in this cases is a repeatable field) to select exciting authors in the database, or if they do not already exist, create them. In the same way you can create book records, series records, publisher records and so forth, and simply point to these records instead of re-entering the data.
+
+Using pointers saves typing, reduces data entry errors, and ensures a continuous connection between records that share the same source material (e.g. authors, books, publishers etc.). A record pointer stores the identity of another record, not a copy of that record's title or attributes. For a chapter in an edited volume, one might add a **Book** pointer to the Chapter record type and restrict the target to Book records. Each chapter of a book can then point to the same book record. If one corrects the publication details in the Book record, and the links continue to refer to it and so each of the chapters is contextualised by the oen record, avoiding redundant data.
+
+**Which direction for a record pointer**
+
+A pointer is by nature directional: the link is stored in the source field, and has a target. You can nevertheless retrieve and follow the connection in both directions when creating filters or reports. Choose the direction that makes data entry straightforward. When entering a chapter, you usually know which book it belongs to so enter the link there.
+
+You do not need a mirror field listing every source record in the target. For example, keep a book's authors in the Book record rather than manually recording a list of the books by each person in the Person record. A person may have written hundreds of publications so it is more logical to reference them in each of the works than a list of the works in the person record.
 
 Use a repeatable pointer for several links with the same meaning, such as the authors of a chapter. If there are only a few distinct roles, separate **Author** and **Illustrator** pointers may be clearer.
+
+Note that repeated (multiple) values in a field are maintained in the order they are entered, which can be changed by dragging the values up and down in the data entry form.
 
 #### Configure a record pointer
 
@@ -888,20 +1012,34 @@ Use a repeatable pointer for several links with the same meaning, such as the au
 4. Review the available pointer mode or selection presentation. For a large set of possible targets, make use of the searchable selector; for a restricted group of targets, see whether a suitable browse-list filter can narrow the choices. A selector filter helps users find records; it should not be mistaken for an access restriction or a substitute for valid target definitions.
 5. Test in data entry, first by linking an existing record and then, if appropriate, by creating a missing target. Check the resulting links and try a search starting from the target record. Remember that changing the target types of a shared base field affects its other uses.
 
-A pointer is the simplest choice when its field label fully expresses a meaningful connection. If you have to record a date, an interpretation or a source for each individual link, do not add a single set of unrelated dates or notes to the source record: that would make it hard to tell which note belongs to which connection.
+A pointer is the simplest choice when its field label fully expresses the semantics of the connection. If you have to record a date, an interpretation or a source for each individual link, do not add a single set of unrelated dates or notes to the source record: that would make it hard to tell which note belongs to which connection.
 
 ### Relationship markers
 
-Choose **+ connection** and use a relationship marker when the person entering the data needs to choose what the connection means. For family history, one field can offer several kinship terms. For archaeological contexts, a different field can offer stratigraphic terms. Restrict the vocabulary and target record types to suit each field.
+Relationship marker fields provide a built-in method for connecting entities with typed relationships and dating. This is very useful for things like relationships between people eg. family or associates, or between people and groups eg. organisations, associations. It is valuable because Heurist can automatically 'reflect' the relationship so that a relationship marker placed in both records will show the relationship from the perspective of the record where it is located. So if A is shown as Master Of B in A's record, B will be shown as Student of A in B's record (see example of Briuno of Cologner and Willigis, Archbishop of Mainz below).
 
-Heurist stores the link as a separate Relationship record. It has a source and target record, a relationship type, and can hold a period, notes and evidence. The marker field in the entry form is a prompt and a place to display the matching relationships; it does not itself store all this information. A Relationship record connects the same two records regardless of the form from which it is viewed. If corresponding markers are present in both records, Heurist can present the relationship from each perspective, using the inverse relationship term where one has been defined.
+Relationship records can include start and end date of the relationship as well as other attributes such as notes and bibliographic references, and the user can add additional attributes if they wish, as with any other record type
+
+A **Relationship marker** is a field that defines a two-way link between two records that you wish to connect. Relationship markers allow connections to be established between any two types of entity, but also allow the type of connection to be recorded via a separate relationship record. What the relationship marker does is build in the relationship to the databases structure and prompts the user as they build their database. It provides structure as to what relationships the user can build.
+
+Use a relationship marker when the person entering the data needs to choose what the connection means. For family history, one field can offer several kinship terms. For archaeological contexts, a different field can offer stratigraphic terms. Restrict the vocabulary and target record types to suit each field.
+
+The relationship marker is implemented as a separate record that links two records together, regardless of type. All relationship details are stored in the relationship record itself, which has fields that point to the source record and the target record of the relationship. The relationship marker field is embedded directly in the data entry form – it does not actually contain any data itself, instead it acts as a marker (or prompt) to the user to create a new relationship record (‘show this type of relationship at this point in the form’). When the form is displayed it will find any relationships for the record which satisfy its constraints and display them.
+
+Relationship markers may be further constrained to specific record types and a limited set of relationship types appropriate to that point in the form; the constraints restrict the term list (of relationships available) and the target record types. Relationship markers are useful in recording connections that are less standardised. For instance, have lots of different options (such as stratigraphic relationships or family relationships by birth) or have a time-limited component (such as museum loans or personal relationships by marriage or association) or otherwise require additional information (such as assignments of connections which require interpretation and explanation).
+
+A good example of a relationship is that between a brother and sister. You can use a relatinship to represent Jack being Jill's brother, as in the diagram. In this case, there are three entities at play: Person(Jack) + Relationship(Siblinghood) + Person(Jill). In this case, Heurist automatically deals with Jack and Jill's genders, and implies that Jill is Jack's sister as soon as you enter that Jack is Jill's brother.
+
+<p class="callout info">The relationship marker field in the entry form is a prompt and a place to display the matching relationships; it does not itself store this information. It is not therefore possible to import a relationship makrer, one can only import the relationship records which link tow records.</p>
+
+A Relationship record connects the same two records regardless of the direction from which it is viewed. If corresponding markers are present in both records, Heurist can present the relationship from each perspective, using the inverse relationship term where one has been defined.
 
 For example:
 
 - Person A → **is teacher of** → Person B
 - Person B → **is pupil of** → Person A
 
-The inverse should describe the same fact, not require entering a second independent link. For a symmetric relationship, such as **is sibling of**, the term can be the same in both directions.
+The inverse should describe the same relationship viewed from the perspective of the second record. For a symmetric relationship, such as **is sibling of**, the term can be the same in both directions.
 
 #### Configure a relationship marker
 
@@ -911,15 +1049,25 @@ The inverse should describe the same fact, not require entering a second indepen
 4. In a test record, create a connection using the marker. Identify its source and target, choose the meaning of the relationship, and record any applicable dates, notes or references in the Relationship record.
 5. Open the other end, inspect the displayed link, and test the marker with several representative relationships. Decide whether a corresponding marker is useful in that record type too.
 
-It is possible to express relationships without placing a dedicated marker in each form. Markers are particularly valuable because they make expected classes of relationship visible at the relevant point of data entry and restrict inappropriate choices. If your model requires stronger constraints on relationships or the number of links, review the relationship constraints offered by the system and test them rather than assuming a marker enforces all the rules of your research model.
+It is possible to express relationships without placing a dedicated marker in each form. Markers are particularly valuable because they make expected classes of relationship visible at the relevant point of data entry and restrict inappropriate choices.
 
-All Heurist Relationship records share one record type. Fields added to that type for a particular project purpose become available to other relationships in the database. Keep additions generally relevant (such as dates, interpretation or references). If, for instance, a stratigraphic connection requires detailed field observations that do not make sense for other kinds of relationship, a specific intermediate record may be preferable.
+All Heurist Relationship records share one record type. Fields added to that type for a particular project purpose become available to other relationships in the database. Keep additions generally relevant (such as dates, interpretation or references).
+
+<p class="callout info">If a particular relationship, eg. a stratigraphic relationship, requires detailed field observations that do not make sense for other kinds of relationship, a specific intermediate record may be preferable.</p>
 
 ### Intermediate records
 
-Suppose you want to know which theatres staged a play. A direct link tells you where it was performed. Now imagine the same theatre staged it twice, with different casts. Which actors appeared in which production?
+although relationship markers can define the set of relationships which are allowed and the types of entity which are to be related - so we can have family connections of people and stratigraphic relations of archaeological contexts in the same database - relationship records are limited by the fact that there is only one type of Relationship record. So, if one adds additional attributes they will be added to all Relationships.
 
-Create a **Production** record type with pointers to **Play** and **Theatre**. Give each production its own record. Add the opening and closing dates, the version of the text, and links to the cast and crew. You can now distinguish two productions even when both pointers are identical.
+This may not make a lot of sense if one starts to add, for instance, fields for stratigraphic drawings, photos and field notes describing the stratigraphic relationships, which will then appear for family relationships; although its is perfectly OK just to ignore them, it's inelegant. This is where intermediate records connecting entities come in to play. They take on much the same role as relationship records, but each type of relationship will have its own record type with the attributes specific to that relationship.
+
+However it may be worth creating an intermediate record even if there is only one type of relationship in order not to overload relationship records with additional fields and with a view to adding other intermediate record types in future.
+
+**Sub records and child records / Intermediate records**
+
+Relationship markers are ideal when you wish to record many different types of relatively simple relationships between different records. For example, Relationship Markers are ideally for recording family relationships – there are many different types of family relationship, but from a data perspective most family relationships are quite simple (some simply *is* someone else's mother). However, if you want to record a more complex interconnection between two records, then you may need an intermediate record type. For example, imagine that you wish to record where a particular play was performed. You have a number of plays in your database, and a number of theatres. Now a play is not simply performed in a theatre – each production potentially has a different cast and crew, runs for a different number of weeks, uses a particular text or version of the play and so on. So instead of creating a Record Pointer or Relationship Marker that directly connects a play to all the theatres where it was performed, you may wish to create an intermediate record type, such as 'Production', which sits in between plays and theatres. The 'Production' would record which play was produced and in which theatre(s). You could also record any other information you liked about each Production, such as the cast and crew, acting style, budget and so on. Sometimes you may need to create a number of intermediate record types to link two records together. Thinking about linking records in this way can be a good way of building the structure of your database.Suppose you want to know which theatres staged a play. A direct link tells you where it was performed. Now imagine the same theatre staged it twice, with different casts. Which actors appeared in which production?
+
+Create a **Production** record type with pointers to **Play** and **Theatre**. Each production will have its own record. Add the opening and closing dates, the version of the text, and links to the cast and crew. The *Production*  records will then be linked to the
 
 The same approach works for the painting at the start of this chapter. If you need a role, a source and a degree of certainty for each attribution, create an **Attribution** record pointing to the painting and the artist. Each attribution can carry its own evidence.
 
@@ -943,13 +1091,13 @@ An intermediate record can be searched, displayed and linked as an entity in its
 
 ### Child records and sub-records
 
-A **child record pointer** is a special mode of record pointer for a component which belongs to exactly one parent record. It is not simply another name for any hierarchical-looking connection. A painting can have many scenes, and a scene can have further child records for individual figures or motifs. Each Scene is a Heurist record in its own right (with its own H-ID, attributes and potential connections), but has a single parent Painting. The child knows the identity of its parent through the parent-child connection, so its title can include the parent's title, and the parent is visible at the top of the child's edit form.
+A **child record pointer** is a special mode of record pointer for a component which belongs to exactly one parent record. A *Painting* can have many scenes as child records, and a scene can have further child records for individual figures or motifs. Each *Scene* is a Heurist record in its own right (with its own H-ID, attributes and potential connections), but has a single parent Painting. The child knows the identity of its parent through the parent-child connection, so its title can include the parent's title, and the parent is visible at the top of the child's edit form.
 
 This works both for repeated components and for specialised descriptions of different classes of entity. For instance:
 
-- A building may consist of several Room records, several Doorway records and one Roof record, each with a set of fields appropriate to that component.
+- A building may consist of several *Room* records, several *Doorway* records and one *Roof* record, each with a set of fields appropriate to that component.
 - An artefact may have general fields for material, weight and dimensions, and a separate child description for each recorded edge, with location, use-wear and associated evidence entered together.
-- A stone artefact may have one child record describing technical properties specific to a particular class of object rather than filling the general form with fields useful only for ground axes or scrapers.
+- A stone artefact may have different child record types describing technical properties specific to a particular class of artefact rather than filling the general form with groups of fields which are only used by a specific class of artefact.
 - A Production may belong to exactly one Play and still have ordinary pointers to Theatre, Person and other records. A child record can consequently also serve as an intermediate record.
 
 If a photograph belongs to several collections, or one Person is referenced by many paintings, use ordinary pointers rather than making it a child of all of them. A child is intended to be created and maintained in the context of its parent, not treated as an independent reusable entity in multiple parents.
@@ -962,6 +1110,15 @@ Painting (parent)
       Figures [repeatable child-record pointer]
         Figure 1 (identity, gesture, clothing)
 ```
+
+### Child records and sub-records
+
+A somewhat similar usage is to break down sets of attributes which apply to components of an entity or only appy to particular subtypes of an entity. For example:
+
+- Components: individual scenes (components) of a painting or decoration panel might be recorded as sub-records, and they might have further sub-records describing individual figures or motifs.
+- An architectural structure might similarly be broken down into components, some of which may be repeated eg. rooms, doorways, while others may only occur once eg. roof, with each of these component types having its own distinct set of attributes.
+- Subtypes: A stone artefact might have general attributes such as type of material, weight, dimensions, measurements and artefact class eg. ground axe, core, scraper etc., and then for each of these classes a sub-record, of which only one will be present, describing the more specific attributes relating to that class of object.
+- In the Intermediate records section, we used the example of a database about plays and the theatres where they were performed. In that example, we suggested that you might create a 'Production' record type to link plays to theatres. Now each 'Production' would usually, by definition, be a 'Production' of only one particular play – this would be a good use case for a Child Record Pointer. By making the 'Production' a child record of the 'Play' record type, you ensure that each Production is linked to a play and to only one play. This also makes it easier to read your database, as the 'Productions' will be neatly listed in the data entry form for each Play, and the Play for each Production will appear prominently at the top of the data entry form for each Production. In all of these examples, the sub-records are records in their own right, and can be seen as such in the database, but they 'belong to' a specific parent record. This is implemented by making the pointer from the parent record to the component or subtype record a child record pointer (the lefthand image shows only the most relevant fields from the record pointer field modification form, the righthand image shows how the child record indicates its parent):
 
 #### Create a child record pointer
 
@@ -976,8 +1133,6 @@ When introducing child relationships to data where ordinary pointers already exi
 #### Removing a child connection
 
 Be particularly careful about deletion of children and parents. Removing a relationship is different in intent from deleting the underlying record and its data. For a normal pointer, removing a value is intended to remove the reference; the target may remain in use elsewhere. With a child, removing its parent connection can leave it without the parent to which it conceptually belongs, or a deletion operation may affect its data. Before removing a child pointer field, deleting a parent record, deleting a child, or moving an existing child to another parent, check what the offered action and confirmation mean for the records involved. Test the actual behaviour in a disposable database or clone, including nested children and children with additional links, rather than assuming all deletion actions behave like ordinary pointers. If the records should be retained, establish the new representation and validate it before removing the old one.
-
-> **Before moving existing fields**, use **Admin → Clone** and try the operation on the clone. Treat the change as irreversible.
 
 #### Move existing fields into sub-records
 
@@ -994,15 +1149,13 @@ Before running it:
 
 Treat this operation as non-reversible through the entry form. A separately stored backup or clone is essential if the original structure and data would otherwise be difficult to reconstruct.
 
-### Follow connections in searches and reports
-
-Start with the type of record you want in the results. To find paintings containing a particular motif, start with Painting, follow the pointer to Scene and apply the condition to the motif field. To find artefacts with polish on the left edge, follow the link to the edge description and check both the position and the wear on that edge.
-
-You can follow connections in the filter builder, the facets builder, custom reports and constructed titles.
-
-Use **Design → Visualise** (introduced in Chapter 3) to review relationships between record types and identify surprising omissions or overly complex paths. A diagram of the structure is useful, but a working search is the real test: start with a research question and verify the actual returned records, especially when several conditions must match the same child or intermediate record. For detailed search construction and report syntax, refer to Chapters 7 and 8.
-
 ## 5.7 Build useful record titles
+
+One of the most powerful and underutilised features of Heurist is hidden-in-plain-sight. It is the title used to represent records in the results list, in connections, in reports and many other places.
+
+The **Constructed title** is like the reference you might find in the bibliography at the end of a book: it uses a concatenation of important fields, sometimes shortened, to uniquely identify and summarise the database record in question. The constructed title is generated on-the-fly when the record is created or modified.
+
+Constructed titles are used to represent records when they are listed in search results and as the visible representation of the record referenced in a pointer field (first image below) or relationship marker field (second image below).
 
 A **constructed title** (also called Record title or RecTitle) is a generated summary used to recognise a record in a list. A **title mask** specifies which values to include and how to arrange them. The same mask applies to all records of a type and the title is generated when records are created or modified. A well-designed mask is especially helpful in identifying records when browsing possible targets for pointers and relationships. It is a display aid, not a guarantee of uniqueness or a replacement for record identifiers.
 
@@ -1022,21 +1175,38 @@ Check how the titles read in search results and when choosing a record to link t
 
 Titles can also appear in reports and visualisations. If you sort by title, put the most useful sorting element first, such as the family name for a person.
 
-### Create and test a mask
+### Constructed title creation the title mask
 
-**Step 1.** Open an existing record or start a new one. Click **Constructed title** to the left of the title at the top of the form.
+Constructed titles can also be used in reports and visualisations, for sorting, in other constructed titles, and as the constructed title of connected records. We strongly recommend putting a little thought into the design of the constructed titles, as well-designed constructed titles can greatly improve the clarity and ease of use of the database.
+
+The **Title Mask defines the** choice of fields in the constructed title. Title masks are one of the most useful, and perhaps misunderstood or under-used features of Heurist. A separate title mask, with different fields, is defined for each record type. The constructed value is used as the extended title displayed in search results and other lists.
+
+The title mask builds a format with which to build a constructed title from the values of fields in the record.
+
+**Step 1.** Open any record. Click the gearwheel next to **Constructed title** near the top of the form.
 
 [![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-08/scaled-1680-/acvimage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-08/acvimage.png)
 
 The editor lists available fields, including fields reached through pointers. You can also open **Edit Mask** after saving a record type.
 
-**Step 2.** Place the cursor in **Build Mask**. Select one or more fields in the tree and click **Insert Fields**. Repeat as needed. Selecting fields from the tree ensures that the names match the definition.
+[![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-12/scaled-1680-/EQTimage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-12/EQTimage.png)
+
+**Step 2.** Place the cursor in the blank rectangle in the righthand panel. Select one or more fields in the tree and click **Insert below**. Repeat as needed. Selecting fields from the tree ensures that the names match the definition.
+
+<p class="callout info">Read the detailed instructions at the bottom of the righthand panel. They will tell you most of what you need to know.</p>
+
+- Fields are identified by \[ \] e.g. \*\*\[Title\], pp. \[Start\_Page\]-\[End\_Page\] \*\*might generate: **"Alice in Wonderland, pp. 37-39"** **Conditional text**
+- Add optional text before a field (if it has a value) or a different set of text if a value is not available by adding {\\Text for existing value \\Text for missing value} after a field, for example: **\[Starting\_date\] {\\Starting date: \\Start date unknown}** will either generate: **"Starting date: 04-11-1974"** if there is a date, or **"Start date unknown"** if Starting\_date is empty. You can also leave the value blank, in which case nothing will be output in the case of a missing value.
+- **Inserting a literal square-bracket** : use two consecutive square-brackets (\[\[ or \]\]).
+- **Inserting fields from the tree** : The element names in square brackets should match field names for the record type, and this is ensured by providing a tree of available fields which can be inserted\[image unavailable\]
 
 **Step 3.** Type punctuation and fixed text outside the square brackets. For example, `<span class="editor-theme-code">[Title], pp. [Start_Page]-[End_Page]</span>` could produce *Alice in Wonderland, pp. 37-39*.
 
 **Step 4.** Choose a record in **Test Mask** and click **Test**. Try a complete record and one with missing values.
 
 **Step 5.** When both titles read correctly, click **Save Mask**.
+
+<p class="callout info">You will find it much easier to construct the title mask if you make it easily readable by placing each field on a separate line</p>
 
 ### Handle missing values
 
@@ -1046,7 +1216,7 @@ A label such as *Starting date* makes sense only when you have a date to display
 [Starting_date] {\Starting date: \Start date unknown}
 ```
 
-With a date, the result might be *Starting date: 04-11-1974*. Without one, it reads *Start date unknown*. Leave the alternative wording empty if you want to omit that part of the title. To print a literal square bracket, double it as `<span class="editor-theme-code">[[</span>` or `<span class="editor-theme-code">]]</span>`.
+With a date, the result might be *Starting date: 04-11-1974*. Without one, it reads *Start date unknown*. Leave the alternative wording empty if you want to omit that part of the title. To print a literal square bracket, double it as `<span class="editor-theme-code">[[</span>` or `<span class="editor-theme-code">]]</span>`
 
 A child record can include fields from its parent. For example, give a scene a title that identifies both the painting and the scene.
 
@@ -1054,7 +1224,7 @@ A title can also include fields accessed through an ordinary record pointer. Ins
 
 A person mask such as `<span class="editor-theme-code">[Family Name], [Given Name(s)]</span>` is helpful for alphabetical sorting in databases whose naming conventions suit that order. A document title might include its identifier and date; a chapter title might include the referenced book and a page range.
 
-A limited set of simple HTML formatting tags can be used in constructed titles, including emphasis or superscript. Keep the markup well formed and the title understandable without formatting. Check the result in search, pointers and the output contexts where it is used; unsupported tags may be stripped. Do not use a restricted or sensitive field in the title unless you have checked how that value is exposed in the intended display contexts.
+A limited set of simple HTML formatting tags can be used in constructed titles, including bold emphasis, italics, underline and superscript. Keep the markup well formed and the title understandable without formatting. Check the result in search, pointers and the output contexts where it is used; unsupported tags may be stripped. Do not use a restricted or sensitive field in the title unless you have checked how that value is exposed in the intended display contexts.
 
 [![image.png](https://docs.heuristref.net/uploads/images/gallery/2026-08/scaled-1680-/C2Gimage.png)](https://docs.heuristref.net/uploads/images/gallery/2026-08/C2Gimage.png)
 
@@ -1062,13 +1232,17 @@ A limited set of simple HTML formatting tags can be used in constructed titles, 
 
 Use **Admin → Verify Title Masks** to check the masks. After changing a mask, use **Admin → Rebuild Record Titles** to recalculate titles and update those that have changed.
 
-Review the totals and follow **View updated records** to inspect the results. Check records whose new title would be blank. If many records have the same problem, revise the mask to handle missing values. If an individual record lacks essential data, correct the record.
+This function recalculates all the constructed (composite) record titles, compares them with the existing title and updates the title where the title has changed (generally due to changes in the title mask for the record type). At the end of the process it will display a list of records for which the titles were changed and a list of records for which the new title would be blank (an error condition).
+
+Note. To check the validity of title masks, see Administration | Verify Title Masks.
 
 ## 5.8 Reuse structures from other databases (Browse templates)
 
 As explained in Chapter 3, Heurist databases need not be designed independently of one another. **Design → Browse templates** allows you to borrow structure selectively from another database registered with the Heurist service. You can start with a carefully developed model and adapt it to your project, while retaining the shared concepts which make databases interoperable.
 
 The term *template* here refers to a set of structural definitions, not a copy of somebody else's research data, users or entire database. It is quite different from cloning a database or importing records from a spreadsheet. See Chapter 6 for importing data into an already defined structure.
+
+<span style="background-color: rgb(255, 255, 255);">If two definitions have the same label, compare their descriptions and concept codes to check whether they represent the same thing.</span>
 
 ### Select and import definitions
 
@@ -1163,3 +1337,32 @@ Continue to refine the model as new material reveals problems, rather than tryin
 Use **Design → Download → Structure (Text)** for a readable description of the database or **Structure (XML)** for a machine-readable version. To review usage figures for a single record type, export the field list as CSV from the navigation panel.
 
 A structure export is valuable for documenting a model and comparing versions; it is not a backup of all records and files. Use the archive/safeguard facilities described in [Chapter 9: Publishing and database archiving](https://docs.heuristref.net/books/understanding-heurist-2026-vsn-7/page/09a-publishing-websites-and-database-archiving) and the administrative tools described in Chapter 10 for appropriate backups. Archive packages include structure and descriptions, so the field and term documentation you create now remains useful beyond the life of the working database.
+
+**Hints and examples of good structure**
+
+**Proposal** @todo: need examples @todo: Keep fields separate EG family and given names
+
+1. **Clarity and Simplicity**
+    - A well-designed structure should be clear and simple. Avoid overloading forms with too many fields. Use tabs and collapsible blocks to organise fields in a logical and intuitive way. Each field should have a specific purpose and contain only relevant information.
+2. **Strategic Use of Hidden Fields**
+    - Hidden fields are useful for storing additional information that may be needed later without cluttering the user interface. For example, you can hide fields that are filled automatically or used for background processes.
+3. **Reuse of Base Fields**
+    - When creating fields, consider using base fields to reuse them in other record types. This ensures consistency and avoids data duplication.
+4. **Organise Linked Data**
+
+- For record pointer fields, ensure that the relationships between records are well-defined. This guarantees that information is easily accessible and remains consistent when updated or modified.
+
+5. **Use Section Headings and Dividers**
+    - Use section headings to divide forms into logical parts. This helps users navigate long and complex forms. You can also use horizontal dividers to visually mark sections and make the structure clearer.
+6. **Use Default Values and Smart Increments**
+    - For fields like serial numbers, use default values or increments to simplify data entry and ensure consistency in values.
+7. **Controlled Data**
+    - Use term lists for fields where only certain values are allowed. This prevents entry errors and ensures data consistency.
+
+##### **Document your database**
+
+Don’t cop out on writing proper help texts and descriptions of record types, fields and terms, even if you are the only person using the database.
+
+A few extra minutes spent writing an explanation of the content of each field will ensure that the database is still interpretable way into the future, by you or by others if deposited in an archive (your descriptions automatically become part of the archive package). Do it as you are setting up the database, because you will never come back to do it later …
+
+Keep a dated copy of the structure with your project documentation. A structure export describes the model. Keep a separate backup of the records and their files.

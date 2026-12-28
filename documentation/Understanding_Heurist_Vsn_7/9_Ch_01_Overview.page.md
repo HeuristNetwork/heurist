@@ -26,6 +26,10 @@ Specific reasons for using Heurist:
 
 *\* No one system can do everything. Heurist is a generic system designed around the needs of a broad cohort of Humanities projects needing rich interlinked data and metadata databases. It cannot be expected to provide all the domain-specific features of tools such as text analysis, on-site archaeological recording or spatial analysis, but it may still provide a means of collecting and managing data which is later fed into specific analysis tools such as R, QGis, Gephi, TAPOR etc. \**
 
+##### Completeness and Sustainability
+
+Many systems provide basic functionality in the core product and depend on plugins or links to external systems for quite common functions such as field formatting for data entry or export of common file types. This is a recipe for disaster. For example Drupal has more than 40,000 modules many of which only apply to specific versions, have not been completed to usable condition or no longer work. Heurist aims to provide a single, integrated and relatively complete environment for data management which can be centrally developed and maintained; as long as this environment is properly maintained (nearly) all applications should continue to work correctly.
+
 ## 2. Learning Resources
 
 This document aims to give a reasonably concise but comprehensive narrative of Heurist functionality in an order that corresponds as far as possible with a typical engagement with Heurist. It cross-references to the project website, training materials and pages in the online Help system, all of which give more detailed information and are organised in menu order.
