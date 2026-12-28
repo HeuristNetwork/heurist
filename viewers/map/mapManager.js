@@ -548,6 +548,11 @@ function HMapManager( _options )
 
                     }, 500);                                           
                 },
+                beforeSelect: function(e, data) {
+                    // Fancytree's unselectable property blocks checkbox interaction.
+                    // Keep this guard for consistent mouse and keyboard behaviour.
+                    return !data.node.unselectable;
+                },
                 select: function(e, data) {  //show/hide   checkbox event listener
 
                     let node = data.node;
@@ -571,7 +576,7 @@ function HMapManager( _options )
                             node.setExpanded(true); //load content - init lazy load - see lazyLoad ->  mapDocuments.openMapDocument
                         }else{
 
-                            if(node.isExpanded() && node.hasChildren()){ // save checked layers
+                            if(node.hasChildren()){ // save checked layers even when the tree is collapsed
                                 $.each(node.getChildren(), function(i, layer_node){
 
                                     let is_checked = layer_node.isSelected();
@@ -615,11 +620,11 @@ function HMapManager( _options )
                                     // Disable child checkboxes while the parent is switched off.
                                     // Fancytree's unselectable state greys the checkbox and
                                     // prevents user interaction without clearing its selection.
-                                    layer_node.data.unselectable = !is_selected;
+                                    layer_node.unselectable = !is_selected;
                                     layer_node.render(true);
                                     if(layer_node.children){
                                         $.each(layer_node.children, function(j, theme_node){
-                                            theme_node.data.unselectable = !is_selected;
+                                            theme_node.unselectable = !is_selected;
                                             theme_node.render(true);
                                         });
                                     }
@@ -681,11 +686,17 @@ function HMapManager( _options )
                         // Child layers of the Current query must not be interactive
                         // while the parent result set is switched off. In particular,
                         // never let a child action switch the parent back on.
-                        if(node.parent && node.parent.type=='mapdocument' && !node.parent.isSelected()){
+                        if(node.unselectable || (node.parent && node.parent.type=='mapdocument' && !node.parent.isSelected())){
                             return;
                         }
 
                         let mapdoc_id = node.data.mapdoc_id;
+
+                        if(!Object.hasOwn(_mapdoc_layers, mapdoc_id)){
+                            _mapdoc_layers[mapdoc_id] = {};
+                        }
+                        _mapdoc_layers[mapdoc_id][node.key] = is_selected;
+
                         let not_visible = true;
                         if((mapdoc_id>0 && mapdoc_visible[mapdoc_id]) || mapdoc_id==0 || mapdoc_id=='temp'){
                             //node.key - heurist layer record id
@@ -742,9 +753,9 @@ function HMapManager( _options )
                         let layer_id = node.data.layer_id;
 
                         // Themes, like layers, cannot reactivate a switched-off parent result set.
-                        if(node.parent && node.parent.parent
+                        if(node.unselectable || (node.parent && node.parent.parent
                             && node.parent.parent.type=='mapdocument'
-                            && !node.parent.parent.isSelected()){
+                            && !node.parent.parent.isSelected())){
                             return;
                         }
 
@@ -783,12 +794,12 @@ function HMapManager( _options )
 
                 },
                 dblclick: function(e, data) {
-                    if(data.node.data.unselectable) return false;
+                    if(data.node.unselectable) return false;
                     data.node.toggleSelected();
                 },
                 keydown: function(e, data) {
                     if( e.which === 32 ) {
-                        if(data.node.data.unselectable) return false;
+                        if(data.node.unselectable) return false;
                         data.node.toggleSelected();
                         return false;
                     }
