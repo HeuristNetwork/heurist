@@ -252,11 +252,17 @@ if(!empty($request['actionType'])){ // filter and download interaction log as CS
     $today = new DateTime();
     $date_int = null;
     $lastest_date = null;
-    if(!empty($request['enableDF'])){
-        $date_int = new DateInterval("P{$request['dateAmount']}{$request['datePeriod']}");
-        if($date_int){
-            $lastest_date = $today->sub($date_int);
-        }
+    $enableDateFiltering = !empty($request['enableDF']);
+    if($enableDateFiltering){
+
+        $periodAmount = intval($request['dateAmount'] ?? 0);
+        $periodType = $request['dataPeriod'] ?? 'D';
+        $periodType = in_array($periodType, ['D', 'M', 'Y']) ? $periodType : 'D';
+
+        $interval = new DateInterval("P{$periodAmount}{$periodType}");
+        $lastest_date = $today->sub($interval);
+
+        $enableDateFiltering = $today->format('U') !== $lastest_date->format('U');
     }
 
     while(!feof($log_fd)){
@@ -294,7 +300,7 @@ if(!empty($request['actionType'])){ // filter and download interaction log as CS
         }
 
         // Apply date filtering
-        if(!empty($request['enableDF'])){
+        if($enableDateFiltering){
 
             $action_date = new DateTime($line[6]);
 
