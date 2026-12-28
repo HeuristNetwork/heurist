@@ -307,7 +307,7 @@ if(!empty($request['actionType'])){ // filter and download interaction log as CS
             switch ($request['dfType'] ?? -1) {
                 case 1: // time period, e.g. last 3 months
 
-                    if($lastest_date && $lastest_date >= $action_date){ // out of time period, skip action
+                    if($lastest_date >= $action_date){ // out of time period, skip action
                         continue 2;
                     }
 
