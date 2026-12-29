@@ -33,7 +33,7 @@ LOG_TAG="heurist_backup"
 # Backup the BookStack dump
 ################################################################################
 
-    LOCAL_DIR="/srv/BACKUP/BookStack/"
+    LOCAL_DIR="/var/www/html/HEURIST/HEURIST_FILESTORE/_BOOKSTACK/"
     REMOTE_DIR="${REMOTE_BASE}/BookStack/"
 
     echo "[$LOG_TAG] Ensuring remote directory exists..."

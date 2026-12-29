@@ -23,7 +23,7 @@ from urllib.parse import urlsplit
 
 # Installation settings. The numeric prefix on a snapshot folder is a BookStack
 # book ID, NOT necessarily the Heurist major version.
-SNAPSHOTS = Path('/srv/BACKUP/BookStack/daily_MD_JSon_files_snapshot')
+SNAPSHOTS = Path('/var/www/html/HEURIST/HEURIST_FILESTORE/_BOOKSTACK/daily_MD_JSon_files_snapshot')
 HEURIST = Path('/var/www/html/HEURIST')
 MDBOOK = Path(shutil.which('mdbook') or '/usr/local/bin/mdbook')
 GROUP = 'heurist'

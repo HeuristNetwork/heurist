@@ -9,7 +9,7 @@ umask 022
 
 
 REPO="/srv/BACKUP/BookStack_github_staging/heurist"
-SOURCE="/srv/BACKUP/BookStack/daily_MD_JSon_files_snapshot/7_Understanding_Heurist_2026_Vsn_7/"
+SOURCE="/var/www/html/HEURIST/HEURIST_FILESTORE/_BOOKSTACK/daily_MD_JSon_files_snapshot/7_Understanding_Heurist_2026_Vsn_7/"
 DESTINATION="$REPO/documentation/Understanding_Heurist_Vsn_7/"
 
 

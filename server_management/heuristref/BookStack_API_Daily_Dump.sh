@@ -5,7 +5,7 @@ set -euo pipefail
 
 BASE_URL="https://docs.heuristref.net"
 TOKEN_FILE="/etc/bookstack-api-token"
-EXPORT_BASE="/srv/BACKUP/BookStack/API_exports_retain_1_month"
+EXPORT_BASE="/var/www/html/HEURIST/HEURIST_FILESTORE/_BOOKSTACK/API_exports_retain_1_month"
 KEEP_DAYS=30
 
 TOKEN="$(cat "$TOKEN_FILE")"

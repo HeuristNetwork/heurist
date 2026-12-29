@@ -8,7 +8,7 @@ API or need an API token: its input is the completed local export.
 For version 7, the default input is the single matching directory under:
 
 ```text
-/srv/BACKUP/BookStack/daily_MD_JSon_files_snapshot/*_Understanding_Heurist_*_Vsn_7
+/var/www/html/HEURIST/HEURIST_FILESTORE/_BOOKSTACK/daily_MD_JSon_files_snapshot/*_Understanding_Heurist_*_Version_7
 ```
 
 The output is the built static site, including `index.html`, search, and images:
@@ -61,7 +61,7 @@ existing snapshot with the reported world-writable `files` directory, fix that
 directory once on heuristref.net:
 
 ```bash
-sudo chmod o-w /srv/BACKUP/BookStack/daily_MD_JSon_files_snapshot/7_Understanding_Heurist_2026_Vsn_7/files
+sudo chmod o-w /var/www/html/HEURIST/HEURIST_FILESTORE/_BOOKSTACK/daily_MD_JSon_files_snapshot/7_Understanding_Heurist_2026_Vsn_7/files
 ```
 
 `data.json` defines the current pages, ordering, and portable asset references.

@@ -161,7 +161,7 @@ SERVER=<XYZ - short label to identify the server at start of email subject>
 # Added 18/7/26 - not sure if this is needed
 40 03 * * * if [ "$IS_HEURISTREF" = "TRUE" ]; then /bin/bash $HPATH/server_management/heuristref/BookStack_SQL_and_Files_Daily_Dump.sh >/dev/null; fi
 
-# Does a daily backup overwriting the previous backup in /srv/BACKUP/Bookstack/API_Exports
+# Does a daily backup overwriting the previous backup in /var/www/html/HEURIST/HEURIST_FILESTORE/_BOOKSTACK/API_Exports
 50 03 * * * if [ "$IS_HEURISTREF" = "TRUE" ]; then /bin/bash $HPATH/server_management/heuristref/BookStack_MD_JSon_PNG_Snapshot.sh >/dev/null; fi
 # **************** curl 500 EREROR
 
