@@ -95,7 +95,7 @@ def select_snapshot(version, override):
         require(SNAPSHOTS.is_dir(), 'Missing snapshot directory: ' + str(SNAPSHOTS))
         matches = []
         version_pattern = re.compile(
-            r'\\b(?:Version|Vsn)[ _]*' + re.escape(version) + r'\\b', re.I)
+            r'\b(?:Version|Vsn)[ _]*' + re.escape(version) + r'\b', re.I)
         for candidate in SNAPSHOTS.iterdir():
             if (not candidate.is_dir() or candidate.is_symlink()
                     or not (candidate / 'data.json').is_file()
