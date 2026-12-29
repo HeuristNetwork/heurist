@@ -447,8 +447,26 @@ $.widget( "heurist.manageSysBugreport", $.heurist.manageEntity, {
         // Bold values
         ele.find('.input-div').css('font-weight', 'bold');
 
-        // Hide field name
-        ele.find('.header').hide();
+        // Show the field name as the red label for the issue-type dropdown.
+        ele.find('.header').show().css('color', 'red');
+
+        // Add a blank first option so no issue type is preselected.
+        // The field remains required, so the user must choose one of the
+        // existing issue categories before submitting the ticket.
+        const $select = ele.find('select').first();
+
+        if($select.length){
+            if($select.find('option[value=""]').length === 0){
+                $select.prepend(
+                    $('<option>', {
+                        value: '',
+                        text: 'Please select...'
+                    })
+                );
+            }
+
+            $select.val('').trigger('change');
+        }
 
         // Add help text about pasting images, before bug type field
         if(this.element.find('.image-help').length === 0){
