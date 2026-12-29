@@ -184,6 +184,9 @@ export_book() {
   done
 
   # Replace the previous snapshot only after the new export is complete.
+  # ZIP directory modes can include other-write permission; do not retain it
+  # in snapshots consumed by the static manual publisher. Preserve other bits.
+  find -P "$work_dir/export" \( -type d -o -type f \) -exec chmod o-w -- {} +
   mkdir -p "$book_dir"
   rsync -a --delete "$work_dir/export/" "$book_dir/"
 

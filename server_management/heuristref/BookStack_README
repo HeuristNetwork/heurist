@@ -10,3 +10,10 @@ and two scripts to push the changes to the Huma-Num server and the Heurist gitHu
 
      BookStack_push_to_remote.sh
      BookStack_Commit_To_GitHub.sh       not working at 21 July 2026 due to git conflicts
+
+To publish a completed snapshot as a static mdBook manual in
+/var/www/html/HEURIST/HEURIST_SUPPORT/Understanding_Heurist_<version>:
+
+     publish_UnderstandingHeurist.sh <version> [--check]
+
+See publish_UnderstandingHeurist_README.md for prerequisites and cron ordering.
