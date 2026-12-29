@@ -89,12 +89,35 @@ def select_snapshot(version, override):
     if override:
         snapshot = override.resolve(strict=True)
     else:
-        matches = sorted(p for p in SNAPSHOTS.glob(
-            '*_Understanding_Heurist_*_Version_' + version) if p.is_dir())
-        require(len(matches) == 1, 'Expected exactly one snapshot for Heurist '
-                + version + '; found ' + str(matches) + '. Use --snapshot.')
-        snapshot = matches[0]
+        # Snapshot directory names vary between BookStack export versions.
+        # Identify this book from its exported metadata, then choose the
+        # newest complete snapshot by the data.json timestamp.
+        require(SNAPSHOTS.is_dir(), 'Missing snapshot directory: ' + str(SNAPSHOTS))
+        matches = []
+        version_pattern = re.compile(
+            r'\\b(?:Version|Vsn)[ _]*' + re.escape(version) + r'\\b', re.I)
+        for candidate in SNAPSHOTS.iterdir():
+            if (not candidate.is_dir() or candidate.is_symlink()
+                    or not (candidate / 'data.json').is_file()
+                    or not (candidate / 'files').is_dir()):
+                continue
+            try:
+                data = json.loads((candidate / 'data.json').read_text(encoding='utf-8'))
+                book = data.get('book') if isinstance(data, dict) else None
+                if not isinstance(book, dict):
+                    continue
+                title = entity_name(book)
+                if ('understanding heurist' not in title.casefold()
+                        or not version_pattern.search(title)):
+                    continue
+                matches.append((file_state(candidate / 'data.json')[1], candidate))
+            except (OSError, ValueError, TypeError):
+                continue
+        require(matches, 'No complete Understanding Heurist snapshot found for version '
+                + version + ' in ' + str(SNAPSHOTS))
+        snapshot = max(matches, key=lambda item: item[0])[1]
     require((snapshot / 'data.json').is_file(), 'Missing data.json in ' + str(snapshot))
+    require((snapshot / 'files').is_dir(), 'Missing files directory in ' + str(snapshot))
     return snapshot
 
 def build_source(snapshot, project, version, excluded):
@@ -394,6 +417,7 @@ def main():
         if previous.exists():
             shutil.rmtree(previous)
         print(f'PUBLISHED: {title} ({len(pages)} pages, {len(chapters)} chapters)')
+        print('Source:', snapshot)
         print('Destination:', target)
     for notice in notices:
         print('WARNING: ' + notice, file=sys.stderr)
