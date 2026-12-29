@@ -36,10 +36,12 @@ cron. Use `--snapshot /absolute/path/to/export` to select an export explicitly.
 Run publication only after `BookStack_MD_JSon_PNG_Snapshot.sh` completes
 successfully. For an existing root cron job, chain the publisher with `&&`;
 do not rely on two scheduled times to prevent overlapping an export and a
-build. Replace the example script directory with the actual deployment path:
+build. 
 
 ```bash
-/bin/bash /srv/scripts/BookStack_MD_JSon_PNG_Snapshot.sh && /bin/bash /srv/scripts/publish_UnderstandingHeurist.sh 7 --mdbook /usr/local/bin/mdbook
+$HPATHPUB=/var/www/html/HEURIST/h7-alpha/server_management/heuristref
+sudo /bin/bash $HPATHPUB/BookStack_MD_JSon_PNG_Snapshot.sh && sudo /bin/bash $HPATHPUB/publish_UnderstandingHeurist.sh 7 --mdbook /usr/local/bin/mdbook
+ls -lt
 ```
 
 Publication uses a per-version lock and a temporary build outside

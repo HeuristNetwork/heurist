@@ -90,7 +90,7 @@ def select_snapshot(version, override):
         snapshot = override.resolve(strict=True)
     else:
         matches = sorted(p for p in SNAPSHOTS.glob(
-            '*_Understanding_Heurist_*_Vsn_' + version) if p.is_dir())
+            '*_Understanding_Heurist_*_Version_' + version) if p.is_dir())
         require(len(matches) == 1, 'Expected exactly one snapshot for Heurist '
                 + version + '; found ' + str(matches) + '. Use --snapshot.')
         snapshot = matches[0]
