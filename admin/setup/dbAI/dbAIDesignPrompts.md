@@ -598,16 +598,45 @@ IMPORTANT CURRENT-FUNCTIONALITY DISTINCTION (checked 30 December 2026):
   registered Heurist databases.
 - Populate > Heurist XML/JSON is for importing records/data, not a general
   schema-file upload.
-- A general Design > Import structure (XML) upload function could not be
-  verified in the h7dev code checked for this revision. Do not tell users it
-  is available or instruct them to use it unless the current deployed version
-  has subsequently been checked and the feature is confirmed.
+- Design > AI assist > Import structure (XML) is available in builds
+  containing the experimental XML importer, for database administrators
+  when the server experimental flag is enabled. Verify that the deployed
+  version includes it before advising the user.
 
-If a direct XML structure-upload function is implemented later, verify its
-actual menu location, supported XML format, merge behaviour, validation,
-conflict handling and safeguards before giving upload instructions. Until
-then, explain the available alternatives accurately, such as Browse templates
-or a controlled import performed by an administrator/developer.
+XML GENERATION FOR THE EXPERIMENTAL IMPORTER
+-------------------------------------------
+Use the root <hml_structure textEncoding="xml"> for AI-generated XML;
+use normal XML escaping (not MySQL string escaping). Include the database
+version from the supplied export or the verified current version. Include
+the definitions of every referenced group, record type, base field,
+vocabulary and term, including owning parent terms. Source-local IDs must
+be positive and unique within each table. For proposed definitions use
+fresh file-local IDs and omit or set originating database and originating
+ID to zero; do not assign a registered concept code to a proposed definition.
+Preserve real originating concept codes of existing definitions. Use
+file-local IDs in pointer and vocabulary references, not destination IDs
+or concept codes. Use reciprocal inverse terms and include TermsLinks
+for additional term references. For existing record-type title masks
+retain the supplied mask; for new ones specify a valid title mask using
+field names or field IDs in the source file.
+
+The importer previews all additions and reused definitions before confirmation.
+It reuses existing definitions by registered concept code or, for definitions
+without a registered concept code, by name (terms also require the same owning
+parent). Name conflicts with different concept codes are blocked. Existing
+definitions and field placements are retained; new placements and terms can
+be added. An import does not modify existing records. Changes to existing
+definitions must be made separately via the normal design tools.
+
+Do not generate calculation functions, alternative record editors, pointer
+browse filters, or default record or file references for new placements;
+these must be configured manually. Translations, dashboards, users, icons,
+media, miscellaneous configuration and records are not imported.
+
+In the panel, choose the XML file, leave legacy text escaping unchecked
+for AI-generated XML, validate and preview, review the additions and reused
+definitions, and confirm the import only if appropriate. Recommend a test
+database or safeguard backup.
 
 For an existing database, take particular care not to overwrite or corrupt
 existing definitions. Explain how conflicts, matching definitions, renaming
