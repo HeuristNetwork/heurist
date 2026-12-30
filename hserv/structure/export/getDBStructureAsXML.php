@@ -20,10 +20,15 @@ use hserv\structure\ConceptCode;
 
 require_once __DIR__.'/../../../hclient/framecontent/initPageMin.php';
 
-header("Content-Type: application/xml");
+// An internal caller can capture the complete definitions-only export in a ZIP.
+// This flag is set by PHP code, never by a request parameter.
+$aiDesignExport = defined('HEURIST_AI_DESIGN_STRUCTURE_EXPORT') && HEURIST_AI_DESIGN_STRUCTURE_EXPORT === true;
+if (!$aiDesignExport) {
+    header("Content-Type: application/xml");
+}
 
-// Normally jsut outputs definitions, this will include users/groups
-$includeUgrps = @$_REQUEST["includeUgrps"];// returns null if not set
+// Normally just outputs definitions; this will include users/groups on request.
+$includeUgrps = $aiDesignExport ? false : (@$_REQUEST["includeUgrps"]);// returns null if not set
 
 $mysqli = $system->getMysqli();
 
@@ -35,12 +40,12 @@ $db_version = getDbVersion($mysqli);
 define('HEURIST_DBID', $system->settings->get('sys_dbRegisteredID'));
 
 $is_subset = false;
-$rty_IDs = @$_REQUEST["rty"];
-$dty_IDs = @$_REQUEST["dty"];
-$trm_IDs = @$_REQUEST["trm"];
+$rty_IDs = $aiDesignExport ? null : (@$_REQUEST["rty"]);
+$dty_IDs = $aiDesignExport ? null : (@$_REQUEST["dty"]);
+$trm_IDs = $aiDesignExport ? null : (@$_REQUEST["trm"]);
 $extra_term_IDs = [];
-$include_connected_rectypes = @$_REQUEST['connected_rty'] == 1;
-$include_terms = @$_REQUEST['include_term'] == 1;
+$include_connected_rectypes = !$aiDesignExport && @$_REQUEST['connected_rty'] == 1;
+$include_terms = !$aiDesignExport && @$_REQUEST['include_term'] == 1;
 
 if($rty_IDs !== null){
     $is_subset = true;
@@ -64,7 +69,7 @@ if($is_subset){
     $is_subset = $rty_IDs !== null || $dty_IDs !== null || $trm_IDs !== null;
     if(!$is_subset){
 print XML_HEADER;
-print "\n\n<hml_structure>";
+print "\n\n<hml_structure textEncoding=\"mysql\">";
 print "\n<error>Definition not found</error>";
 print "\n</hml_structure>";// end of file
 exit;
@@ -83,7 +88,7 @@ exit;
 
 
 print XML_HEADER;
-print "\n\n<hml_structure>";
+print "\n\n<hml_structure textEncoding=\"mysql\">";
 
 // TODO: ADD OTHER XML HEADER INFORMATION *************
 
@@ -130,6 +135,9 @@ doPrintTableXML('defOntologies');
 if(!$is_subset || $trm_IDs !== null){
 
     doPrintTableXML('defTerms', $trm_IDs);
+    if (!$is_subset) {
+        doPrintTableXML('defTermsLinks');
+    }
 }
 // ------------------------------------------------------------------------------------------
 // RECORD TYPES (this will be repeated for each of the tables)
@@ -285,7 +293,7 @@ function doPrintTableXML( $tname, $ids = [] )
 
             $val = $row[$fld];
             if(strpos($type,'text')!==false || strpos($type,'varchar')!==false){
-                $val = htmlspecialchars($mysqli->real_escape_string($val));
+                $val = htmlspecialchars($mysqli->real_escape_string((string)$val), ENT_QUOTES | ENT_XML1 | ENT_SUBSTITUTE, 'UTF-8');
             }elseif(strpos($fld,'OriginatingDBID')!==false){
                 if(!($val>0)){
                     $val = HEURIST_DBID;
@@ -295,7 +303,12 @@ function doPrintTableXML( $tname, $ids = [] )
                     $val = $row[$id_field];
                 }
             }
-            print "<$fld>$val</$fld>";
+            if ($row[$fld] === null && strpos($fld, 'OriginatingDBID') === false
+                && strpos($fld, 'IDInOriginatingDB') === false) {
+                print "<$fld nil=\"true\"></$fld>";
+            } else {
+                print "<$fld>$val</$fld>";
+            }
         }
         print "</$prefix>\n";
 

@@ -173,7 +173,7 @@ class ActionHandler {
 
         // Configuration must be re-read on every click, including when the
         // Design container is already showing this same action.
-        if (action.id === 'menu-sync-configure') {
+        if (action.id === 'menu-sync-configure' || action.id === 'menu-structure-import-xml') {
             href += '&reload=' + Date.now();
         }
 
@@ -410,6 +410,16 @@ class ActionHandler {
             return false;
         }
         
+        if (adata?.experimental === true) {
+            const allowed = typeof window.hWin.heuristExperimentalAllowed === 'boolean'
+                ? window.hWin.heuristExperimentalAllowed
+                : window.hWin.HAPI4.sysinfo?.isExperimentalAllowed === true;
+            if (!allowed) {
+                window.hWin.HEURIST4.msg.showMsgErr(window.hWin.heuristExperimentalUnavailableMessage);
+                return false;
+            }
+        }
+
         if(!dialog_options){
             dialog_options = {};
         }

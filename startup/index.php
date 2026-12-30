@@ -32,6 +32,8 @@ if (!defined('PDIR')){
     require_once $path;
 }
 
+require_once __DIR__.'/../admin/setup/dbAI/dbAICommon.php';
+
 // init main system class
 //$system = new hserv\System();
 //$system->defineConstants();
@@ -1168,7 +1170,7 @@ div.coverall-div {
 
         <?php if(!DB_LIST_ONLY){ ?>
             <!-- SCREEN#1 -->
-            <div class="center-box screen1">
+            <div class="center-box screen1"<?php if (dbAIIsEnabled()) { ?> style="height:auto;min-height:480px"<?php } ?>>
                 <h1>Set Up a New Database</h1>
 
                 <div class="helper">
@@ -1203,6 +1205,15 @@ div.coverall-div {
 
                 </div>
 
+                <?php if (dbAIIsEnabled()) { ?>
+                    <div class="entry-box">
+                        <h3>AI database design assistant</h3>
+                        <?php
+                            $dbAIDownloadUrl = dbAIDownloadUrl();
+                            include __DIR__.'/../admin/setup/dbAI/dbAIDesignIntro.php';
+                        ?>
+                    </div>
+                <?php } ?>
 
             </div>
 

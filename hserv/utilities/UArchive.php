@@ -41,9 +41,10 @@ class UArchive {
      *                                       to include. If null or not an array, all contents of $source are considered.
      * @param string $destination The path to the destination ZIP file to be created.
      * @param bool $verbose Optional. If true, outputs progress messages. Defaults to true.
+     * @param callable|null $progress Optional callback during enumeration and compression (no arguments).
      * @return bool|string True on success, or an error message string on failure if $verbose is true, otherwise false on failure.
      */
-    public static function zip($source, $only_these_folders, $destination, $verbose=true) {
+    public static function zip($source, $only_these_folders, $destination, $verbose=true, $progress=null) {
 
         if (!extension_loaded('zip')) {
             return $verbose?'PHP Zip extension is not accessible':false;
@@ -55,7 +56,7 @@ class UArchive {
 
 
         $zip = new \ZipArchive();
-        if (!$zip->open($destination, \ZipArchive::CREATE)) {
+        if ($zip->open($destination, \ZipArchive::CREATE) !== true) {
             return $verbose?('Failed to create zip file at '.htmlspecialchars($destination)):false;
         }
 
@@ -90,6 +91,7 @@ class UArchive {
 
                 foreach ($files as $file) {
 
+                    if ($progress !== null) { $progress(); }
                     $file = str_replace('\\', '/', $file);
 
                     // Ignore "."   and   ".." folders
@@ -153,7 +155,15 @@ class UArchive {
 
             // Close zip and show output if verbose
             $numFiles = $zip->numFiles;
-            $zip->close();
+            // libzip invokes this during close(), when the actual compression takes place.
+            if ($progress !== null && method_exists($zip, 'registerProgressCallback')) {
+                $zip->registerProgressCallback(0.001, static function ($ratio) use ($progress) {
+                    $progress();
+                });
+            }
+            if (!$zip->close()) {
+                return $verbose ? 'Failed to finish ZIP archive at '.htmlspecialchars($destination) : false;
+            }
             if(file_exists($destination)){
                 $size = filesize($destination) / pow(1024, 2);
 

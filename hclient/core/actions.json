@@ -452,6 +452,32 @@
         "text": "Visualise"
     },
     {
+        "id": "menu-structure-ai-design",
+        "href": "admin/setup/dbAI/dbAIDesign.php",
+        "text": "AI database design assistant",
+        "title": "Download instructions and the database structure for an AI-assisted design conversation",
+        "data": {
+            "user-admin-status": "1",
+            "experimental": true,
+            "icon": "ui-icon-lightbulb",
+            "container": "design",
+            "header": "Design > AI database design assistant"
+        }
+    },
+    {
+        "id": "menu-structure-import-xml",
+        "href": "import/utilities/importStructure.php",
+        "text": "Import structure (XML)",
+        "title": "Import database structure definitions from an XML file",
+        "data": {
+            "user-admin-status": "1",
+            "experimental": true,
+            "icon": "ui-icon-upload",
+            "container": "design",
+            "header": "Design > AI assist > Import structure (XML)"
+        }
+    },
+    {
         "id": "menu-structure-mimetypes",
         
         "data": {

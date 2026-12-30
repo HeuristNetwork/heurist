@@ -1947,6 +1947,9 @@ $.widget( "heurist.slidersMenu", {
     _initSectionMenu: function( section ){
 
         const widget = this;
+        const experimentalAllowed = widget._h8ExperimentalAllowed();
+        this.menues[section].find('[data-experimental-section]').prop('hidden', !experimentalAllowed);
+
         //loop by <li> elements - search action and init item        
         $.each(this.menues[section].find('li[data-action]'),
             function(i, item){
@@ -2013,8 +2016,17 @@ $.widget( "heurist.slidersMenu", {
                         if(action_id=='menu-url-substitutions' && action_hint){
                             item.attr('title', action_hint);
                         }
-                        if(!widget._h8ExperimentalAllowed()
-                            && ['menu-sync-configure', 'menu-sync-master', 'menu-url-substitutions', 'menu-automatic-deposit'].includes(action_id)){
+                        if(item.closest('[data-experimental-section]').length){
+                            item.find('.menu-text').css({
+                                display: 'inline-block', maxWidth: '140px', whiteSpace: 'normal', verticalAlign: 'top'
+                            }).removeClass('truncate');
+                            if(action.title){
+                                item.attr('title', action.title);
+                            }
+                        }
+
+                        if(!experimentalAllowed && (action.data?.experimental === true
+                            || ['menu-sync-configure', 'menu-sync-master', 'menu-url-substitutions', 'menu-automatic-deposit'].includes(action_id))){
                             widget._markExperimentalUnavailable(item);
                         }
                        
