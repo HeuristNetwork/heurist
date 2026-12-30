@@ -2262,7 +2262,7 @@ background: #8ea9b9
 
 /* SVG Icons, hclient/assets/ */
 .ui-icon-eye-explore, .ui-icon-date-range, .ui-icon-clear-formatting, .ui-icon-opacity, .ui-icon-network, .ui-icon-cell-merge,
-.ui-icon-border-full, .ui-icon-border-bottom, .ui-icon-border-clear, .ui-icon-border-top, .ui-icon-border-left, .ui-icon-border-right,
+.ui-icon-border-all, .ui-icon-border-bottom, .ui-icon-border-clear, .ui-icon-border-top, .ui-icon-border-left, .ui-icon-border-right,
 .ui-icon-border-inner, .ui-icon-border-outer, .ui-icon-border-horizontal, .ui-icon-border-vertical,
 .ui-icon-align-top, .ui-icon-align-middle, .ui-icon-align-bottom{
 
@@ -2295,8 +2295,8 @@ background: #8ea9b9
     background-image: url(hclient/assets/cell-merge.svg) !important;
 }
 
-.ui-icon-border-full{
-    background-image: url(hclient/assets/border-full.svg) !important;
+.ui-icon-border-all{
+    background-image: url(hclient/assets/border-all.svg) !important;
 }
 .ui-icon-border-outer{
     background-image: url(hclient/assets/border-outer.svg) !important;

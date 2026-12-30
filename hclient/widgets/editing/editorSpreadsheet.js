@@ -32,32 +32,61 @@ class EditorSpreadsheet{
 
     static #divisor = {type: 'divisor'};
 
-    static #toolbarItems = new Map([
-        ['settings', {class: 'fa-solid fa-gear'}],
-        ['import', {class: 'fa-solid fa-file-arrow-down'}],
-        ['export', {originalIndex: 2, class: 'fa-solid fa-file-arrow-up'}],
+    #toolbarItems = new Map([
+        ['settings', {
+            type: 'icon',
+            class: 'fa-solid fa-gear',
+            tooltip: 'Edit settings for this spreadsheet',
+            onclick: () => this.#editExportSettings()
+        }],
+        ['import', {
+            type: 'icon',
+            class: 'fa-solid fa-file-arrow-down',
+            tooltip: 'Import table from a file',
+            onclick: () => this.#importFile()
+        }],
+        ['export', {
+            originalIndex: 2,
+            type: 'icon',
+            class: 'fa-solid fa-file-arrow-up',
+            tooltip: 'Download table as file',
+            onclick: () => this.#exportToFile()
+        }],
         ['bold', {
             originalIndex: 7,
+            type: 'icon',
             class: 'fa-solid fa-bold',
-            updateState: (toolbar, toolbarInstance, item, worksheet) => {
-                const cell = worksheet.selectedCell;
-                if(!cell || cell.length < 1){
-                    return;
-                }
-
-                const cellObject = worksheet.records[cell[1]]?.[cell[0]];
-                if(!cellObject || !cellObject.element){
-                    return;
-                }
-
-                item.classList.toggle('selected', cellObject.element.style.fontWeight === 'bold');
-            }
+            onclick: () => this.#applyStyle('font-weight', 'bold'),
+            updateState: (toolbar, toolbarInstance, item, worksheet) => EditorSpreadsheet.#updateToolbarItemState(item, worksheet, 'fontWeight', 'bold')
         }],
-        ['italic', {class: 'fa-solid fa-italic'}],
-        ['underline', {class: 'fa-solid fa-underline'}],
-        ['strikethrough', {class: 'fa-solid fa-strikethrough'}],
-        ['comment', {class: 'ui-icon ui-icon-comment'}],
-        ['clear-format', {class: 'fa-solid fa-text-slash'}],
+        ['italic', {
+            type: 'icon',
+            class: 'fa-solid fa-italic',
+            onclick: () => this.#applyStyle('font-style', 'italic'),
+            updateState: (toolbar, toolbarInstance, item, worksheet) => EditorSpreadsheet.#updateToolbarItemState(item, worksheet, 'fontStyle', 'italic')
+        }],
+        ['underline', {
+            type: 'icon',
+            class: 'fa-solid fa-underline',
+            onclick: () => this.#applyStyle('text-decoration', 'underline'),
+            updateState: (toolbar, toolbarInstance, item, worksheet) => EditorSpreadsheet.#updateToolbarItemState(item, worksheet, 'textDecoration', 'underline')
+        }],
+        ['strikethrough', {
+            type: 'icon',
+            class: 'fa-solid fa-strikethrough',
+            onclick: () => this.#applyStyle('text-decoration', 'line-through'),
+            updateState: (toolbar, toolbarInstance, item, worksheet) => EditorSpreadsheet.#updateToolbarItemState(item, worksheet, 'textDecoration', 'line-through')
+        }],
+        ['comment', {
+            type: 'icon',
+            class: 'ui-icon ui-icon-comment',
+            onclick: () => this.#handleComment()
+        }],
+        ['clear-format', {
+            type: 'icon',
+            class: 'fa-solid fa-text-slash',
+            onclick: () => this.#clearFormatting()
+        }],
         ['undo', {originalIndex: 0, class: 'ui-icon ui-icon-undo'}],
         ['redo', {originalIndex: 1, class: 'ui-icon ui-icon-redo'}],
         ['font-family', {originalIndex: 4}],
@@ -66,6 +95,7 @@ class EditorSpreadsheet{
             originalIndex: 8,
             class: 'fa-solid fa-font h-toolbar-fontcolour',
             updateState: (toolbar, toolbarInstance, item, worksheet) => {
+
                 const cell = worksheet.selectedCell;
                 if(!cell || cell.length < 1){
                     return;
@@ -96,12 +126,12 @@ class EditorSpreadsheet{
                 item.style.borderColor = cellObject.element.style.backgroundColor || 'white';
             }
         }],
-        ['text-horizontal-align', {originalIndex: 6, class: {format_align_left: 'fa-solid fa-align-left', format_align_center: 'fa-solid fa-align-center', format_align_right: 'fa-solid fa-align-right', format_align_justify: 'fa-solid fa-align-justify'}}],
+        ['text-horizontal-align', {originalIndex: 6, class: {left: 'fa-solid fa-align-left', center: 'fa-solid fa-align-center', right: 'fa-solid fa-align-right', justify: 'fa-solid fa-align-justify'}}],
         ['text-vertical-align', {originalIndex: 10, class: {vertical_align_top: 'ui-icon ui-icon-align-top', vertical_align_center: 'ui-icon ui-icon-align-middle', vertical_align_bottom: 'ui-icon ui-icon-align-bottom'}}],
         ['cell-merge', {originalIndex: 11, class: 'ui-icon ui-icon-cell-merge'}],
         ['fullscreen', {originalIndex: 14, class: 'ui-icon ui-icon-fullscreen'}],
         ['borders', {originalIndex: 12, class: {
-            border_all: 'ui-icon ui-icon-border-full', border_outer: 'ui-icon ui-icon-border-outer', border_inner: 'ui-icon ui-icon-border-inner',
+            border_all: 'ui-icon ui-icon-border-all', border_outer: 'ui-icon ui-icon-border-outer', border_inner: 'ui-icon ui-icon-border-inner',
             border_horizontal: 'ui-icon ui-icon-border-horizontal', border_vertical: 'ui-icon ui-icon-border-vertical', border_clear: 'ui-icon ui-icon-border-clear',
             border_left: 'ui-icon ui-icon-border-left', border_top: 'ui-icon ui-icon-border-top', border_right: 'ui-icon ui-icon-border-right', border_bottom: 'ui-icon ui-icon-border-bottom',
             color_lens: 'fa-solid fa-palette'
@@ -168,6 +198,7 @@ class EditorSpreadsheet{
     #initialAttributes = [];
 
     #handledTypes = ['csv', 'json', 'table'];
+    #downloadTypes = ['csv', 'json', 'xlsx'];
     #dataType;
 
     #options = {
@@ -180,6 +211,9 @@ class EditorSpreadsheet{
         csvParsing: {
             delimiter: null,
             firstRowHeader: null
+        },
+        download: {
+            type: 'csv'
         }
     };
 
@@ -636,10 +670,9 @@ class EditorSpreadsheet{
 
         config.toolbar = (toolbar) => {
 
-            // Replace save with save_alt
-            const saveIndex = EditorSpreadsheet.#toolbarItems.get('export').originalIndex;
 
-            for(const [item, details] of EditorSpreadsheet.#toolbarItems){
+            // Update existing toolbar items
+            for(const [item, details] of this.#toolbarItems){
 
                 const itemIndex = details.originalIndex;
                 const iconClass = details.class;
@@ -651,46 +684,42 @@ class EditorSpreadsheet{
                     continue;
                 }
 
-                if(typeof updateState === 'function'){
+                if(typeof updateState === 'function'){ // Update toolbar item cosmetics when changed
                     toolbar.items[itemIndex].updateState = updateState;
                 }
 
-                toolbar.items[itemIndex].content = '';
+                toolbar.items[itemIndex].content = ''; // remove text used by Material Font
 
-                if(typeof iconClass === 'string'){
+                if(typeof iconClass === 'string'){ // Standard icon item
                     toolbar.items[itemIndex].class = iconClass;
                     continue;
                 }
+
+                // Replace dropdown options with icon html
+                toolbar.items[itemIndex].render = (iconKey) => {
+                    return iconClass[iconKey] ? `<i class="${iconClass[iconKey]}"></i>` : iconKey;
+                };
             }
 
-            if(saveIndex >= 0 && typeof tabularjs === 'function'){
+            // Update export item
+            const saveItem = this.#toolbarItems.get('export');
+            if(saveItem.originalIndex >= 0){
 
-                // Add file import
-                toolbar.items.splice(saveIndex, 0, {
-                    type: 'icon',
-                    content: '',
-                    tooltip: 'Upload file',
-                    class: EditorSpreadsheet.#toolbarItems.get('import').class,
-                    onclick: () => {
-                        if(this.#importInput){
-                            this.#importInput.click();
-                        }
-                    }
-                });
+                toolbar.items[saveItem.originalIndex] = saveItem;
 
-                toolbar.items.splice(saveIndex, 0, EditorSpreadsheet.#divisor);
+                if(typeof tabularjs === 'function'){ // Add file import if Tabular is loaded
+
+                    // Add file import
+                    toolbar.items.splice(saveItem.originalIndex, 0, this.#toolbarItems.get('import'));
+
+                    toolbar.items.splice(saveItem.originalIndex, 0, EditorSpreadsheet.#divisor);
+                }
             }
 
             toolbar.items.unshift(EditorSpreadsheet.#divisor);
 
-            // Edit settings
-            toolbar.items.unshift({
-                type: 'icon',
-                content: '',
-                tooltip: 'Edit settings for this spreadsheet',
-                class: EditorSpreadsheet.#toolbarItems.get('settings').class,
-                onclick: () => this.#editExportSettings()
-            });
+            // Add edit settings item
+            toolbar.items.unshift(this.#toolbarItems.get('settings'));
 
             return toolbar;
         };
@@ -821,8 +850,8 @@ class EditorSpreadsheet{
             dialog.querySelector('button:nth-child(2)').addEventListener('click', $__closeModal);
         }
 
-        const type = this.#handledTypes.includes(this.#options.export.type) ? this.#options.export.type : 'csv';
-        dialog.querySelector(`[name="export-format"][value="${type}"]`).checked = true;
+        const exportType = this.#handledTypes.includes(this.#options.export.type) ? this.#options.export.type : 'csv';
+        dialog.querySelector(`[name="export-format"][value="${exportType}"]`).checked = true;
 
         dialog.querySelector(`[name="include-styling"]`).checked = this.#options.export.styling;
         dialog.querySelector(`[name="include-headers"]`).checked = this.#options.export.headers;
@@ -1039,7 +1068,8 @@ class EditorSpreadsheet{
         $.getMultiScriptsSequental([
             'https://cdn.jsdelivr.net/npm/jsuites@6/dist/jsuites.min.js', // Required, jSuites
             'https://cdn.jsdelivr.net/npm/jspreadsheet-ce@5/dist/index.min.js', // Core, jSpreadsheet
-            'https://cdn.jsdelivr.net/npm/tabularjs@2/dist/index.min.js' // for file upload, TabularJS
+            'https://cdn.jsdelivr.net/npm/tabularjs@2/dist/index.min.js', // for file upload, TabularJS
+            'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.mini.min.js' // for file export in spreadhseet formats, SheetJS
         ])
         .then(() => {
             this.show();
@@ -1118,5 +1148,240 @@ class EditorSpreadsheet{
         jspreadsheet.setDictionary(dictionary);
 
         this.#dictionarySet = true;
+    }
+
+    #importFile(){
+        if(this.#importInput){
+            this.#importInput.click();
+        }
+    }
+
+    #requestDownloadType(){
+
+        let modal;
+        let dialog = this.#inputDiv.querySelector('.heurist-jss-download-format');
+
+        if(!dialog){
+
+            dialog = document.createElement('div');
+            dialog.classList.add('heurist-jss-download-format');
+            dialog.style.display = 'none';
+
+            dialog.innerHTML = `Select a format to export as:<br><br>
+            <select id="download-type">
+                <option value="csv">CSV</option>
+                <option value="json">JSON</option>
+                <option value="xlsx">XLSX</option>
+            </select>
+            <div style="position: absolute; bottom: 1em; right: 1em;">
+                <button class="ui-button-action ui-button ui-corner-all ui-widget">Download</button>
+                <button class="ui-button ui-corner-all ui-widget" style="margin-left: 1em;">Cancel</button>
+            </div>`;
+
+            this.#inputDiv.append(dialog);
+
+            let $__continueParse = () => {
+
+                let type = dialog.querySelector('#download-type').value;
+                if(!type || type === ''){
+                    return;
+                }
+
+                this.#options.download.type = type;
+                this.#exportToFile(type);
+
+                modal.close();
+            };
+
+            let $__closeModal = () => {
+                modal.close();
+            };
+
+            dialog.querySelector('button:nth-child(1)').addEventListener('click', $__continueParse);
+            dialog.querySelector('button:nth-child(2)').addEventListener('click', $__closeModal);
+
+            jSuites.dropdown(dialog.querySelector('#download-type'), {
+                width: '12.5em'
+            });
+        }
+
+        const downloadType = this.#downloadTypes.includes(this.#options.download.type) ? this.#options.download.type : 'csv';
+        dialog.querySelector('#download-type').value = downloadType;
+
+        modal = jSuites.modal(dialog, {
+            title: window.hWin.HR('File download format'),
+            closed: false,
+            width: '22.5em',
+            height: '15em'
+        });
+    }
+
+    #exportToFile(format){
+
+        if(!format){
+            this.#requestDownloadType();
+            return;
+        }
+
+        let downloadType = format ?? 'csv';
+        downloadType = downloadType === 'xlsx' && typeof XLSX !== 'object' ? 'csv' : downloadType;
+
+        switch(downloadType){
+
+            case 'json':
+
+                const json = this.#jspreadsheet[0].getData(null, null, null, true);
+                const blob = new Blob([JSON.stringify(json, null, 2)], {type: 'application/json'});
+
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(blob);
+                link.download = 'spreadsheet.json';
+                link.click();
+
+                link.remove();
+
+                break;
+
+            case 'xlsx':
+
+                const headers = this.#jspreadsheet[0].getHeaders().split(',');
+                const data = this.#jspreadsheet[0].getData();
+
+                const worksheetData = [headers, ...data];
+
+                const worksheet = XLSX.utils.aoa_to_sheet(worksheetData);
+                const workbook = XLSX.utils.book_new();
+
+                XLSX.utils.book_append_sheet(workbook, worksheet, 'Sheet 1');
+                XLSX.writeFile(workbook, 'spreadsheet.xlsx');
+
+                break;
+
+            default: // csv
+
+                this.#jspreadsheet[0].download();
+                break;
+        }
+    }
+
+    #handleComment(remove = false){
+
+        const selection = this.#jspreadsheet[0].selectedCell;
+
+        const x = Number.parseInt(selection[0], 10);
+        const y = Number.parseInt(selection[1], 10);
+
+        const cellName = jspreadsheet.helpers.getCellNameFromCoords(x, y);
+
+        if(remove){
+            this.#jspreadsheet[0].setComments(cellName, null); // remove
+            return;
+        }
+
+        const existingComment = this.#jspreadsheet[0].getComments(cellName);
+
+        let modal;
+        let dialog = this.#inputDiv.querySelector('.heurist-jss-edit-comment');
+
+        if(!dialog){
+
+            dialog = document.createElement('div');
+            dialog.classList.add('heurist-jss-edit-comment');
+            dialog.style.display = 'none';
+
+            dialog.innerHTML = `Comment:<br>
+            <textarea type="text" id="jspreadsheetComment" cols="30" rows="5"></textarea>
+            <div style="position: absolute; bottom: 1em; right: 1em;">
+                <button class="ui-button-action ui-button ui-corner-all ui-widget">Save</button>
+                <button class="ui-button ui-corner-all ui-widget" style="margin-left: 1em;">Cancel</button>
+            </div>`;
+
+            this.#inputDiv.append(dialog);
+
+            let $__continueParse = () => {
+
+                let comment = dialog.querySelector('#jspreadsheetComment').value;
+                if(!comment || comment === ''){
+                    this.#jspreadsheet[0].setComments(cellName, null); // remove
+                    return;
+                }
+
+                this.#jspreadsheet[0].setComments(cellName, comment); // save
+
+                modal.close();
+            };
+
+            let $__closeModal = () => {
+                modal.close();
+            };
+
+            dialog.querySelector('button:nth-child(1)').addEventListener('click', $__continueParse);
+            dialog.querySelector('button:nth-child(2)').addEventListener('click', $__closeModal);
+        }
+
+        dialog.querySelector('#jspreadsheetComment').value = existingComment;
+
+        modal = jSuites.modal(dialog, {
+            title: window.hWin.HR('Edit cell comment'),
+            closed: false,
+            width: '22.5em',
+            height: '17.5em'
+        });
+    }
+
+    #handleCellMerge(){
+        this.#jspreadsheet[0].setMerge(false);
+    }
+
+    #showingFullscreen = false;
+    #handleFullscreen(){
+        this.#showingFullscreen = !this.#showingFullscreen;
+        this.#jspreadsheet[0].fullscreen(this.#showingFullscreen);
+    }
+
+    #applyStyle(property, value){
+
+        const cellStyles = {};
+        const cellNames = this.#jspreadsheet[0].getSelected(true);
+        if(cellNames.length === 0){
+            return;
+        }
+
+        // Prepare JSON for changed cells
+        cellNames.foreach(cellName => {
+
+            const cell = this.#jspreadsheet[0].getCell(cellName);
+            const existingValue = cell.style[property] ?? '';
+            const newValue = String.trim(existingValue.includes(value) ? existingValue : `${existingValue} ${value}`); // ensure existing settings are maintained
+
+            cellStyles[cellName] = `${property}: ${newValue}`;
+        });
+
+        this.#jspreadsheet[0].setStyle(cellStyles);
+    }
+
+    #clearFormatting(){
+
+        const cellNames = this.#jspreadsheet[0].getSelected(true);
+        if(cellNames.length === 0){
+            return;
+        }
+
+        this.#jspreadsheet[0].resetStyle(cellNames);
+    }
+
+    static #updateToolbarItemState(item, worksheet, property, value){
+
+        const cell = worksheet.selectedCell;
+        if(!cell || cell.length < 1){
+            return;
+        }
+
+        const cellObject = worksheet.records[cell[1]]?.[cell[0]];
+        if(!cellObject || !cellObject.element){
+            return;
+        }
+
+        item.classList.toggle('selected', cellObject.element.style[property].match(`/\b${value}\b/`));
     }
 }

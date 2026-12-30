@@ -407,11 +407,11 @@ div.slidersMenu > div.ui-heurist-header:hover{
 
 .heurist-spreadsheet-editor .jtoolbar-item{
     .fa-solid, .ui-icon{
-        font-size: 18px;
-        width: 24px;
-        height: 24px;
+        font-size: 16px;
+        width: 18px;
+        height: 16px;
         display: block;
-        line-height: 24px;
+        line-height: 16px;
         transform: rotate(.03deg);
         text-align: center;
     }
