@@ -2264,7 +2264,7 @@ background: #8ea9b9
 .ui-icon-eye-explore, .ui-icon-date-range, .ui-icon-clear-formatting, .ui-icon-opacity, .ui-icon-network, .ui-icon-cell-merge,
 .ui-icon-border-all, .ui-icon-border-bottom, .ui-icon-border-clear, .ui-icon-border-top, .ui-icon-border-left, .ui-icon-border-right,
 .ui-icon-border-inner, .ui-icon-border-outer, .ui-icon-border-horizontal, .ui-icon-border-vertical,
-.ui-icon-align-top, .ui-icon-align-middle, .ui-icon-align-bottom{
+.ui-icon-align-top, .ui-icon-align-middle, .ui-icon-align-bottom, .ui-icon-text-size{
 
     width: 18px;
     height: 18px;
@@ -2293,6 +2293,9 @@ background: #8ea9b9
 
 .ui-icon-cell-merge{
     background-image: url(hclient/assets/cell-merge.svg) !important;
+}
+.ui-icon-text-size{
+    background-image: url(hclient/assets/text-size.svg) !important;
 }
 
 .ui-icon-border-all{

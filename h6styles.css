@@ -406,6 +406,7 @@ div.slidersMenu > div.ui-heurist-header:hover{
 }
 
 .heurist-spreadsheet-editor .jtoolbar-item{
+
     .fa-solid, .ui-icon{
         font-size: 16px;
         width: 18px;
@@ -419,5 +420,12 @@ div.slidersMenu > div.ui-heurist-header:hover{
     .h-toolbar-fontcolour, .h-toolbar-fontfill{
         border-bottom: 3px solid;
         border-color: inherit;
+    }
+
+    .jtoolbar-item-bordermenu{
+        font-size: 20px;
+        width: 20px;
+        height: 20px;
+        line-height: 20px;
     }
 }

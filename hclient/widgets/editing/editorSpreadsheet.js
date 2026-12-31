@@ -90,7 +90,11 @@ class EditorSpreadsheet{
         ['undo', {originalIndex: 0, class: 'ui-icon ui-icon-undo'}],
         ['redo', {originalIndex: 1, class: 'ui-icon ui-icon-redo'}],
         ['font-family', {originalIndex: 4}],
-        ['font-size', {originalIndex: 5}], // class: 'fa-solid fa-text-height'
+        ['font-size', { // @todo - replace with number dropdown, showing 6 -> 12 14 18 24 36, allow value enter
+            originalIndex: 5,
+            type: 'dropdown',
+            class: 'ui-icon ui-icon-text-size',
+            onload: (element) => {
         ['font-colour', {
             originalIndex: 8,
             class: 'fa-solid fa-font h-toolbar-fontcolour',
@@ -131,11 +135,6 @@ class EditorSpreadsheet{
         ['cell-merge', {originalIndex: 11, class: 'ui-icon ui-icon-cell-merge'}],
         ['fullscreen', {originalIndex: 14, class: 'ui-icon ui-icon-fullscreen'}],
         ['borders', {originalIndex: 12, class: {
-            border_all: 'ui-icon ui-icon-border-all', border_outer: 'ui-icon ui-icon-border-outer', border_inner: 'ui-icon ui-icon-border-inner',
-            border_horizontal: 'ui-icon ui-icon-border-horizontal', border_vertical: 'ui-icon ui-icon-border-vertical', border_clear: 'ui-icon ui-icon-border-clear',
-            border_left: 'ui-icon ui-icon-border-left', border_top: 'ui-icon ui-icon-border-top', border_right: 'ui-icon ui-icon-border-right', border_bottom: 'ui-icon ui-icon-border-bottom',
-            color_lens: 'fa-solid fa-palette'
-        }}]
     ]);
 
     static #dataEvents = new Set([
@@ -688,7 +687,13 @@ class EditorSpreadsheet{
                     toolbar.items[itemIndex].updateState = updateState;
                 }
 
-                toolbar.items[itemIndex].content = ''; // remove text used by Material Font
+                if(typeof details.onload === 'function'){ // Icon + Dropdown combo
+                    toolbar.items[itemIndex].onload = details.onload;
+                }
+
+                if(itemIndex != 5){
+                    toolbar.items[itemIndex].content = ''; // remove text used by Material Font
+                }
 
                 if(typeof iconClass === 'string'){ // Standard icon item
                     toolbar.items[itemIndex].class = iconClass;
@@ -696,9 +701,34 @@ class EditorSpreadsheet{
                 }
 
                 // Replace dropdown options with icon html
-                toolbar.items[itemIndex].render = (iconKey) => {
+                toolbar.items[itemIndex].render = (iconKey) => {console.log(iconKey);
                     return iconClass[iconKey] ? `<i class="${iconClass[iconKey]}"></i>` : iconKey;
                 };
+
+                if(itemIndex == 12){
+                    const originalOnLoad = toolbar.items[itemIndex].onload
+                    toolbar.items[itemIndex].onload = (e, t) => {
+
+                        originalOnLoad(e, t); // run original loader, adds extra controls
+
+                        // Update palette icon
+                        const colourPickerIcon = e.querySelector('i.material-icons');
+                        if(!colourPickerIcon){
+                            return;
+                        }
+                        colourPickerIcon.classList.remove('material-icons');
+                        colourPickerIcon.classList.add(...iconClass['color_lens'].split(' '));
+
+                        colourPickerIcon.style.fontSize = '18px';
+                        colourPickerIcon.innerHTML = '';
+
+                        // Add class to display options cleanly
+                        const icons = e.querySelectorAll('.jpicker-content.jpicker-columns i');
+                        icons.forEach((icon, index) => {
+                            icon.classList.add('jtoolbar-item-bordermenu');
+                        });
+                    };
+                }
             }
 
             // Update export item
@@ -1063,7 +1093,6 @@ class EditorSpreadsheet{
         // CSS styles
         $.getStyles('https://cdn.jsdelivr.net/npm/jsuites@6/dist/jsuites.min.css');
         $.getStyles('https://cdn.jsdelivr.net/npm/jspreadsheet-ce@5/dist/jspreadsheet.min.css');
-        $.getStyles('https://fonts.googleapis.com/css?family=Material+Icons'); // for toolbar icons
 
         $.getMultiScriptsSequental([
             'https://cdn.jsdelivr.net/npm/jsuites@6/dist/jsuites.min.js', // Required, jSuites
