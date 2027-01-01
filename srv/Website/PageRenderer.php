@@ -740,7 +740,7 @@ final class PageRenderer
     {
         $settings = is_array($instance['settings'] ?? null) ? $instance['settings'] : array();
         if($design || !in_array($instance['type'] ?? '', array('report', 'cards', 'gallery', 'badges', 'actionmenu'), true)){ return $settings; }
-        return array_intersect_key($settings, array('presentation' => true, 'action' => true, 'slider' => true));
+        return array_intersect_key($settings, array('presentation' => true, 'action' => true, 'slider' => true, 'tabs' => true));
     }
 
     /** Layout settings of the website (a standalone page: its own) and the hide flags of the page (plan 27f). */

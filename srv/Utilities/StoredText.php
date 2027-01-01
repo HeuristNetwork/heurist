@@ -93,7 +93,7 @@ final class StoredText
                 .'*[id|class|title|lang|dir|data-heurist-rec|data-heurist-app-id|data-inited'
                 .'|data-h-node|data-h-instance|data-h-text|data-h-control|data-h-style|data-h-media|data-h-field|data-h-link|data-h-link-values|data-h-bg-video'
                 .'|data-h-orientation|data-h-item-style|data-h-multiple|data-h-first-open|data-h-reveal|data-h-name|data-h-colors|data-h-hidden'
-                .'|data-h-layers|data-h-overlay|data-h-anchor|data-h-collapse]';
+                .'|data-h-layers|data-h-overlay|data-h-anchor|data-h-collapse|data-h-open]';
             $config->set('HTML.SafeIframe', true);
             $config->set('URI.SafeIframeRegexp', '%^(https?:)?//(www\.youtube(?:-nocookie)?\.com/embed/|player\.vimeo\.com/video/|w\.soundcloud\.com/player/)%');
             $config->set('HTML.Allowed', $allowed);
@@ -164,6 +164,8 @@ final class StoredText
                 $def->addAttribute($element, 'data-h-overlay', 'Enum#panel,popup,popup-auto');
                 $def->addAttribute($element, 'data-h-anchor', 'Enum#button,top-left,top,top-right,left,center,right,bottom-left,bottom,bottom-right');
                 $def->addAttribute($element, 'data-h-collapse', 'Enum#open,closed');
+                // a popup that opens by itself when the page opens (plan 27o §10)
+                $def->addAttribute($element, 'data-h-open', 'Enum#first,always');
             }
             $def->addAttribute('img', 'data-id', 'Number');
             $def->addAttribute('a', 'data-ref', 'Text');

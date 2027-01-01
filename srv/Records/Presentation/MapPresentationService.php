@@ -123,8 +123,6 @@ class MapPresentationService
         $sourceRecord = $this->layers->getDataSource($layer);
         if(!$sourceRecord){ return null; }
 
-        $timelineFields = $this->layers->values($layer, 'DT_TIMELINE_FIELDS');
-
         // Native zoom levels may be defined on the MapLayer itself or inherited
         // from its linked source record. For a Query Source the layer is shown
         // in the intersection of both ranges; when they do not overlap, the
@@ -147,6 +145,9 @@ class MapPresentationService
             $effectiveMinZoom = $layerMinZoom !== null ? $layerMinZoom : $sourceMinZoom;
             $effectiveMaxZoom = $layerMaxZoom !== null ? $layerMaxZoom : $sourceMaxZoom;
         }
+
+        // Date fields of the timeline: those of the layer, without them those of its source (Query Source)
+        $timelineFields = $this->timelineFields($layer) ?: $this->timelineFields($sourceRecord);
 
         $style = $this->buildStyle($this->layers->value($layer, 'DT_SYMBOLOGY'));
         // Animation and Styles (2-1090) of the layer: connection and styles of its story elements (plan 27q4 §12);
@@ -180,6 +181,21 @@ class MapPresentationService
                 'legendVisibility' => $this->legendVisibility($this->layers->value($layer, 'DT_LEGEND_OUT_ZOOM'))
             )
         );
+    }
+
+    /**
+     * Date field codes stored in DT_TIMELINE_FIELDS of a record.
+     *
+     * @param array $record Map layer or its source record.
+     * @return array<int,string>
+     */
+    private function timelineFields(array $record): array
+    {
+        return array_values(array_filter(
+            array_map(static function($value){ return trim((string)$value); },
+                $this->layers->values($record, 'DT_TIMELINE_FIELDS')),
+            static function($value){ return $value !== ''; }
+        ));
     }
 
     /**
