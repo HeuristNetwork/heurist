@@ -88,13 +88,13 @@ if (!$locked && !$session->setDbValue($dbkey, $key, $state)) {
     $stage = 'blocked';
 }
 
-$labels = ['rtg'=>'Record type groups','dtg'=>'Field type groups','vcg'=>'Vocabulary groups',
-    'ont'=>'Ontologies','rty'=>'Record types','trm'=>'Vocabularies and terms','dty'=>'Base field types',
-    'rst'=>'Fields in record types','trl'=>'Additional term references','rcs'=>'Relationship constraints'];
+$labels = ['rtg'=>'Record type groups', 'dtg'=>'Field type groups', 'vcg'=>'Vocabulary groups',
+    'ont'=>'Ontologies', 'rty'=>'Record types', 'trm'=>'Vocabularies and terms', 'dty'=>'Base field types',
+    'rst'=>'Fields in record types', 'trl'=>'Additional term references', 'rcs'=>'Relationship constraints'];
 $counts = [];
 foreach ($result['report'] ?? [] as $entry) {
     $kind = $entry['kind'];
-    if (!isset($counts[$kind])) { $counts[$kind] = ['Add'=>0,'Reuse unchanged'=>0]; }
+    if (!isset($counts[$kind])) { $counts[$kind] = ['Add'=>0, 'Reuse unchanged'=>0]; }
     $counts[$kind][$entry['action']]++;
 }
 $adds = array_sum(array_column($counts, 'Add'));

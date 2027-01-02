@@ -21,10 +21,10 @@ class XmlStructureImport
     ];
     // These are not database structure needed for the AI design workflow.
     private const IGNORED = [
-        'FileExtToMimetype','Translations','Dashboard','CalcFunctions','Crosswalk','URLPrefixes',
-        'UGrps','UsrGrpLinks','HyperlinkFilters','Tags'
+        'FileExtToMimetype', 'Translations', 'Dashboard', 'CalcFunctions', 'Crosswalk', 'URLPrefixes',
+        'UGrps', 'UsrGrpLinks', 'HyperlinkFilters', 'Tags'
     ];
-    private const HEADERS = ['HeuristBaseURL','HeuristDBName','HeuristProgVersion','HeuristDBVersion'];
+    private const HEADERS = ['HeuristBaseURL', 'HeuristDBName', 'HeuristProgVersion', 'HeuristDBVersion'];
     private array $source = [], $target = [], $columns = [], $map = [], $new = [], $report = [], $warnings = [];
     private array $metadata = [];
     private int $temporaryId = 0;
@@ -71,7 +71,7 @@ class XmlStructureImport
             self::fail('Expected a Heurist structure XML file (hml_structure), not a data export or an XML Schema (XSD).');
         }
         $encoding = $root->getAttribute('textEncoding');
-        if ($encoding && !in_array($encoding, ['mysql','xml'], true)) {
+        if ($encoding && !in_array($encoding, ['mysql', 'xml'], true)) {
             self::fail('Unknown structure text encoding.');
         }
         $legacy = $encoding === 'mysql' || (!$encoding && $legacy);
@@ -246,7 +246,7 @@ class XmlStructureImport
                     if (preg_match('/^(tinyint|smallint|mediumint|int|bigint)/i', $type)) {
                         if (!preg_match('/^-?[0-9]+$/D', $val)) { self::fail('Expected an integer in '.$key.' (#'.$id.').'); }
                         $val = (int)$val;
-                        $bits = ['tinyint'=>8,'smallint'=>16,'mediumint'=>24,'int'=>32,'bigint'=>63];
+                        $bits = ['tinyint'=>8, 'smallint'=>16, 'mediumint'=>24, 'int'=>32, 'bigint'=>63];
                         preg_match('/^[a-z]+/i', $type, $m);
                         $unsigned = str_contains($type, 'unsigned');
                         $bounds = $bits[strtolower($m[0])];
@@ -271,7 +271,7 @@ class XmlStructureImport
                     }
                 }
                 unset($val);
-                if (in_array($p, ['rty','dty','trm','ont'], true)) {
+                if (in_array($p, ['rty', 'dty', 'trm', 'ont'], true)) {
                     $concept = $this->concept($p, $row, $id);
                     if ($concept && isset($concepts[$concept])) {
                         self::fail('Duplicate originating concept code '.$concept.' in '.$p.'.');
@@ -343,7 +343,7 @@ class XmlStructureImport
 
     private function note(string $p, int $id, string $label, string $action, int $target): void
     {
-        $this->report[] = ['kind'=>$p,'source'=>$id,'label'=>$label,'action'=>$action,
+        $this->report[] = ['kind'=>$p, 'source'=>$id, 'label'=>$label, 'action'=>$action,
             'target'=>$target > 0 ? $target : null];
     }
 
@@ -368,7 +368,7 @@ class XmlStructureImport
             if ($code) { self::fail('Name conflict for '.$name.' (concept '.$code.'). Use the existing concept code or a different name.'); }
         } else { return null; }
         if ($tid < 0 || in_array($tid, $this->map[$p] ?? [], true)) { self::fail('Duplicate source definition: '.$name.'.'); }
-        foreach (['dty_Type','trm_Domain','rtg_Domain','vcg_Domain','rty_Type','rty_FlagAsFieldset'] as $key) {
+        foreach (['dty_Type', 'trm_Domain', 'rtg_Domain', 'vcg_Domain', 'rty_Type', 'rty_FlagAsFieldset'] as $key) {
             if (array_key_exists($key, $row) && (string)$row[$key] !== (string)($this->target[$p][$tid][$key] ?? '')) {
                 self::fail('Incompatible existing definition: '.$name.' ('.$key.').');
             }
@@ -511,7 +511,7 @@ class XmlStructureImport
 
     private function merge(): void
     {
-        foreach (['rtg'=>'rtg_Name','dtg'=>'dtg_Name','vcg'=>'vcg_Name','ont'=>'ont_ShortName'] as $p=>$name) {
+        foreach (['rtg'=>'rtg_Name', 'dtg'=>'dtg_Name', 'vcg'=>'vcg_Name', 'ont'=>'ont_ShortName'] as $p=>$name) {
             foreach ($this->source[$p] ?? [] as $id=>$row) {
                 if ($p === 'dtg') { $row['dtg_Description'] = $row['dtg_Description'] ?? ''; }
                 if ($p === 'ont') { $row['ont_FullName'] = $row['ont_FullName'] ?? $this->name($row, $name); }
@@ -581,12 +581,12 @@ class XmlStructureImport
             $row['dty_DetailTypeGroupID'] = $this->ref('dtg', $row['dty_DetailTypeGroupID'] ?? null, 'dty_DetailTypeGroupID');
             $row['dty_PtrTargetRectypeIDs'] = $this->csv('rty', $row['dty_PtrTargetRectypeIDs'] ?? null, 'dty_PtrTargetRectypeIDs');
             $row['dty_FieldSetRectypeID'] = $this->ref('rty', $row['dty_FieldSetRectypeID'] ?? null, 'dty_FieldSetRectypeID', true);
-            foreach (['dty_JsonTermIDTree','dty_TermIDTreeNonSelectableIDs'] as $key) {
+            foreach (['dty_JsonTermIDTree', 'dty_TermIDTreeNonSelectableIDs'] as $key) {
                 $row[$key] = $this->terms($row[$key] ?? null, $key);
             }
             $tid = $this->add('dty', $id, $row, 'dty_Name');
             if (!isset($this->new['dty'][$id])) {
-                foreach (['dty_PtrTargetRectypeIDs','dty_FieldSetRectypeID','dty_JsonTermIDTree','dty_TermIDTreeNonSelectableIDs'] as $key) {
+                foreach (['dty_PtrTargetRectypeIDs', 'dty_FieldSetRectypeID', 'dty_JsonTermIDTree', 'dty_TermIDTreeNonSelectableIDs'] as $key) {
                     if ((string)$row[$key] !== (string)($this->target['dty'][$tid][$key] ?? '')) {
                         $this->warnings[] = 'Existing base field '.$row['dty_Name'].' has different pointer or vocabulary settings; the existing settings take precedence.';
                         break;
@@ -600,7 +600,7 @@ class XmlStructureImport
             $row['rst_RecTypeID'] = $this->ref('rty', $rty, 'rst_RecTypeID');
             $row['rst_DetailTypeID'] = $this->ref('dty', $dty, 'rst_DetailTypeID');
             $label = $this->source['rty'][$rty]['rty_Name'].' / '.($row['rst_DisplayName'] ?? $this->source['dty'][$dty]['dty_Name']);
-            $existing = $this->findPair('rst', ['rst_RecTypeID'=>$row['rst_RecTypeID'],'rst_DetailTypeID'=>$row['rst_DetailTypeID']]);
+            $existing = $this->findPair('rst', ['rst_RecTypeID'=>$row['rst_RecTypeID'], 'rst_DetailTypeID'=>$row['rst_DetailTypeID']]);
             if ($existing !== null) {
                 if ($existing < 0 || in_array($existing, $this->new['rst'] ?? [], true)) { self::fail('Duplicate field placement: '.$label); }
                 $this->note('rst', $id, $label, 'Reuse unchanged', $existing);
@@ -613,14 +613,14 @@ class XmlStructureImport
             $row['rst_DisplayName'] = $row['rst_DisplayName'] ?? $this->source['dty'][$dty]['dty_Name'];
             $row['rst_DisplayDetailTypeGroupID'] = $this->ref('dtg', $row['rst_DisplayDetailTypeGroupID'] ?? null, 'rst_DisplayDetailTypeGroupID', true);
             $row['rst_PtrFilteredIDs'] = $this->csv('rty', $row['rst_PtrFilteredIDs'] ?? null, 'rst_PtrFilteredIDs');
-            foreach (['rst_FilteredJsonTermIDTree','rst_TermIDTreeNonSelectableIDs'] as $key) {
+            foreach (['rst_FilteredJsonTermIDTree', 'rst_TermIDTreeNonSelectableIDs'] as $key) {
                 $row[$key] = $this->terms($row[$key] ?? null, $key);
             }
             $type = $this->source['dty'][$dty]['dty_Type'];
             if (isset($row['rst_DefaultValue']) && $row['rst_DefaultValue'] !== '') {
-                if (in_array($type, ['enum','relmarker','relationtype'], true)) {
+                if (in_array($type, ['enum', 'relmarker', 'relationtype'], true)) {
                     $row['rst_DefaultValue'] = $this->terms($row['rst_DefaultValue'], 'rst_DefaultValue');
-                } elseif (in_array($type, ['resource','file'], true)) {
+                } elseif (in_array($type, ['resource', 'file'], true)) {
                     self::fail('Record and file defaults cannot be imported: '.$label.'.');
                 }
             }
@@ -638,7 +638,7 @@ class XmlStructureImport
         foreach ($this->source['trl'] ?? [] as $id=>$row) {
             $row['trl_ParentID'] = $this->ref('trm', $row['trl_ParentID'] ?? null, 'trl_ParentID');
             $row['trl_TermID'] = $this->ref('trm', $row['trl_TermID'] ?? null, 'trl_TermID');
-            $existing = $this->findPair('trl', ['trl_ParentID'=>$row['trl_ParentID'],'trl_TermID'=>$row['trl_TermID']]);
+            $existing = $this->findPair('trl', ['trl_ParentID'=>$row['trl_ParentID'], 'trl_TermID'=>$row['trl_TermID']]);
             if ($existing !== null) { continue; }
             if ($this->hasTermPath($row['trl_TermID'], $row['trl_ParentID'])) { self::fail('A term reference would form a circular vocabulary.'); }
             $this->insert('trl', $id, $row, 'Term reference #'.$id);
@@ -652,10 +652,10 @@ class XmlStructureImport
             $this->patch('trm', $tid, ['trm_ChildCount'=>min(127, $count)]);
         }
         foreach ($this->source['rcs'] ?? [] as $id=>$row) {
-            foreach (['rcs_SourceRectypeID'=>'rty','rcs_TargetRectypeID'=>'rty','rcs_TermID'=>'trm'] as $key=>$p) {
+            foreach (['rcs_SourceRectypeID'=>'rty', 'rcs_TargetRectypeID'=>'rty', 'rcs_TermID'=>'trm'] as $key=>$p) {
                 $row[$key] = $this->ref($p, $row[$key] ?? null, $key, true);
             }
-            $existing = $this->findPair('rcs', array_intersect_key($row, array_flip(['rcs_SourceRectypeID','rcs_TargetRectypeID','rcs_TermID'])));
+            $existing = $this->findPair('rcs', array_intersect_key($row, array_flip(['rcs_SourceRectypeID', 'rcs_TargetRectypeID', 'rcs_TermID'])));
             if ($existing !== null) {
                 if ($existing < 0 || in_array($existing, $this->new['rcs'] ?? [], true)) { self::fail('Duplicate relationship constraint #'.$id.'.'); }
                 $this->note('rcs', $id, 'Relationship constraint #'.$id, 'Reuse unchanged', $existing);
