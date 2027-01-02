@@ -373,15 +373,22 @@ def main():
         project = Path(tmp)
         title, pages, chapters, expected, notices = build_source(
             snapshot, project, args.version, set(args.exclude_page))
+
         result = subprocess.run([str(mdbook), 'build', str(project)],
                                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         require(result.returncode == 0, 'mdBook build failed:\n' + result.stdout)
+
         output = project / 'book'
         require(output.is_dir() and not output.is_symlink(), 'mdBook did not generate a book')
+
+        search_index = output / 'searchindex.js'
+        require(search_index.is_file() and search_index.stat().st_size > 0,'mdBook search index was not generated')
+        
         for relative in expected:
             path = output / relative
             require(path.is_file() and not path.is_symlink() and path.stat().st_size > 0,
                     'Missing/empty generated file: ' + relative)
+
         # Include mdBook's own warnings in the report, if any.
         notices.extend(line for line in result.stdout.splitlines()
                        if re.search(r'\bwarn(?:ing)?\b', line, re.I))
@@ -395,6 +402,7 @@ def main():
                 print('WARNING:', notice)
             return
         apply_permissions(output, gid)
+
         # Recheck destination before switching. On failure of the final rename,
         # restore the previous directory. Do not share staging with packaging.
         require(not target.is_symlink() and (not target.exists() or target.is_dir()),
