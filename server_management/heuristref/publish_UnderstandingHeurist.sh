@@ -295,7 +295,7 @@ build-dir = "book"
 create-missing = false
 
 [output.html]
-no-section-label = true
+no-section-label = false
 
 [output.html.search]
 enable = true
